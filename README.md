@@ -44,6 +44,12 @@ The original scripts still work: `python src/download_data.py` (now delegates to
 
 The FULL-mode experiment commands are in `docs/next_actions.md`.
 
+## Testing without real patients
+```bash
+FRESH=1 bash scripts/synthetic_e2e.sh   # synthetic CirCor-format data, whole pipeline incl. metrics
+```
+This writes only to `data/interim/synthetic_ws/` (git-ignored). Its numbers only show that the code can learn a planted synthetic signal.
+
 ## ISEF notes
 - Write the research plan, abstract and poster in your own words. ISEF does not allow generative AI for those.
 - Get Forms 1, 1A, the research plan and 1B completed and signed before running experiments.

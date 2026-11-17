@@ -17,16 +17,19 @@ import pandas as pd
 
 from hm.features.audio import load_wav
 from hm.features.segmentation import auto_s1_onsets, onset_agreement
-from hm.utils import IS_SYNTHETIC, PROCESSED, RESULTS, WORKSPACE
+from hm.utils import IS_SYNTHETIC, PROCESSED, RESULTS, WORKSPACE, assert_synthetic_workspace
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--full-mode", action="store_true")
     ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    ap.add_argument("--user-authorized", action="store_true",
+                    help="class project: real-data runs authorised by the user (docs/compliance_review.md)")
     ap.add_argument("--tol", type=float, default=0.06)
     a = ap.parse_args()
-    if not (IS_SYNTHETIC or (a.full_mode and a.i_confirm_isef_forms_signed)):
+    assert_synthetic_workspace()
+    if not (IS_SYNTHETIC or (a.full_mode and (a.i_confirm_isef_forms_signed or a.user_authorized))):
         raise SystemExit("Real-data segmentation agreement is an analysis: FULL mode only (see compliance_review.md).")
     rec = pd.read_csv(PROCESSED / "recordings.csv")
     rec = rec[rec["is_primary_spot"]]
@@ -37,10 +40,13 @@ def main():
         lab = seg[seg["label"] > 0]
         if lab.empty:
             continue
-        a0, a1 = lab["start"].min(), lab["end"].max()
         ref = seg.loc[seg["label"] == 1, "start"].to_numpy()
         pred = auto_s1_onsets(x, fs)
-        pred = pred[(pred >= a0 - a.tol) & (pred <= a1)]
+        # Keep detections inside expert-labelled stretches only (label-0 gaps were never checked).
+        inside = np.zeros(len(pred), bool)
+        for s0, s1 in zip(lab["start"], lab["end"]):
+            inside |= (pred >= s0 - a.tol) & (pred <= s1)
+        pred = pred[inside]
         rows.append({"recording_id": r.recording_id, "location": r.location, **onset_agreement(pred, ref, a.tol)})
     df = pd.DataFrame(rows)
     out = RESULTS / "tables"
@@ -53,8 +59,14 @@ def main():
         return {"n_recordings": int(len(d)), "precision": p, "recall": r, "f1": 2 * p * r / max(p + r, 1e-12),
                 "median_recording_f1": float(d["f1"].median())}
 
+    # Agreement by the patient's murmur pitch: if detection fails more for some pitch classes, the
+    # alignment="auto" arms are confounded with that label (review 3). Labels are used for this
+    # breakdown only, never as detector input.
+    pat = pd.read_csv(PROCESSED / "patients.csv").set_index("patient_id")
+    df["pitch"] = df["recording_id"].str.split("_").str[0].astype(int).map(pat["Systolic murmur pitch"]).fillna("no murmur")
     summary = {"tolerance_s": a.tol, "synthetic": IS_SYNTHETIC, "overall": pooled(df),
-               "by_location": {k: pooled(g) for k, g in df.groupby("location")}}
+               "by_location": {k: pooled(g) for k, g in df.groupby("location")},
+               "by_murmur_pitch": {k: pooled(g) for k, g in df.groupby("pitch")}}
     (out / "segmentation_agreement.json").write_text(json.dumps(summary, indent=1, default=float))
     print(json.dumps(summary["overall"], indent=1, default=float))
 

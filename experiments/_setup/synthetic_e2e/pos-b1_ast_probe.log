@@ -1,0 +1,38 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   7%|7         | 14/199 [00:00<00:01, 127.33it/s]Loading weights:  14%|#3        | 27/199 [00:00<00:01, 125.29it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 639.64it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+mode=synthetic cohort=four_spot patients=110 recordings=443 feature_cache=c5d33ff8ef79ee62
+task=grading fold=0 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6348290598290598} sec=8.2
+task=grading fold=1 n_train=82 n_test=22 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7332670203359859} sec=6.1
+task=grading fold=2 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7041666666666666} sec=6.3
+task=grading fold=3 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7185483870967743} sec=0.5
+task=grading fold=4 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6746031746031745} sec=0.6
+task=timing fold=0 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5849264705882352} sec=0.5
+task=timing fold=1 n_train=82 n_test=22 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6640177224736048} sec=0.6
+task=timing fold=2 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6413118131868132} sec=0.5
+task=timing fold=3 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5736111111111111} sec=0.5
+task=timing fold=4 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6979166666666666} sec=0.6
+task=shape fold=0 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8182692307692309} sec=0.6
+task=shape fold=1 n_train=82 n_test=22 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8950549450549451} sec=0.5
+task=shape fold=2 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8654761904761905} sec=0.5
+task=shape fold=3 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7444711538461539} sec=0.6
+task=shape fold=4 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.925} sec=0.5
+task=pitch fold=0 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8687499999999999} sec=0.5
+task=pitch fold=1 n_train=82 n_test=22 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.894162087912088} sec=0.5
+task=pitch fold=2 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8895833333333334} sec=0.5
+task=pitch fold=3 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8875} sec=0.5
+task=pitch fold=4 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.95} sec=0.5
+task=quality fold=0 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.8149122807017544} sec=0.4
+task=quality fold=1 n_train=82 n_test=22 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7602941176470589} sec=0.5
+task=quality fold=2 n_train=83 n_test=21 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7793478260869565} sec=0.4
+task=quality fold=3 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7552106027596223} sec=0.5
+task=quality fold=4 n_train=84 n_test=20 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.792280701754386} sec=0.5
+{"grading": 0.7087719298245614, "pitch": 0.91, "quality": 0.8280037400654511, "shape": 0.8582473340213279, "timing": 0.6721590909090909}

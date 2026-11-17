@@ -57,7 +57,7 @@ See `docs/review/review_1_response.md`. Protocol-relevant changes:
 - `alignment: none` (configs `b0_audio_only`, `m_audio_only`) uses no expert S1 segmentation. It lets the student report how much the annotation-assisted setup inflates results, and whether the system could run on new recordings.
 Note: entries are numbered in the order they were written; their timestamps are not strictly increasing because some were written after the event. Times marked ~ in decisions.md before D10 were estimated within a few minutes of the logged clock checks.
 
-### D15 — 2026-11-17 03:34 — Second encoder (PANNs CNN14-8k) deferred
+### D15 — 2026-11-17 03:34 — Second encoder (PANNs CNN14-8k) deferred *(superseded by D17)*
 - `pip install panns-inference` was tried and then uninstalled. On import it tries to fetch files with `wget` into the user's home folder (`~/panns_data`), outside the project. That is not allowed here, and `wget` is missing anyway. The import created an empty `~/panns_data` folder (03:32); it was removed with `rmdir` (empty-only). Nothing else was written outside the project.
 - A clean route for later: vendor the MIT-licensed `Cnn14_8k` class from the PANNs repo into `src/hm/features/`, and download the CC-BY-4.0 checkpoint from Zenodo 3987831 into `models_cache/`. This is only worth doing after H1 has been run with AST.
 
@@ -75,6 +75,47 @@ Note: entries are numbered in the order they were written; their timestamps are 
 
 ### D18 — 09:45 — Automatic S1 detector (`alignment: auto`)
 - `hm.features.segmentation`: band-pass envelope, autocorrelation heart period, peak picking, and S1/S2 parity from the expected systole length, with a spectral tie-break.
-- On synthetic recordings: F1 = 1.0 at 75–140 bpm with no or moderate murmur. A known failure is a loud low-pitched murmur, kept as a strict `xfail` test rather than tuned away. Tuning a detector to my own synthetic generator would be circular.
+- On synthetic recordings (after the review-3 fix to local parity): F1 = 1.0 at 75–170 bpm without a murmur, ≥ 0.95 with medium-pitched murmurs, and robust to one missed heart sound. **Low-pitched murmurs degrade it** (moderate ≈ 0.6–0.8, loud ≈ 0.1–0.2); these are kept as `xfail` tests rather than tuned away, since tuning a detector to my own synthetic generator would be circular. *Corrected 12:35: the first version of this entry overstated coverage (review 3).*
 - Its agreement with the expert segmentation on real CirCor is **not measured**, since that is data analysis and needs FULL mode: `python -m hm.run_segmentation_check`.
 - Configs `b0_auto_s1.yaml` and `m_auto_s1.yaml` give a fully automatic system.
+
+### D19 — 2026-11-17 12:35 — Review 3: synthetic data had escaped the project; guards and fixes
+- My first synthetic runs wrote to `D:\d\Connor's_Drive\heart-murmur\data\interim\synthetic_ws`, outside the project. A Git-Bash `/d/...` path became `D:\d\...` in Windows Python. The runs were stopped and the root cause fixed. The removal of `D:\d` (synthetic files only) was blocked by Claude Code's drive-root safety check and is left to the user.
+- Synthetic mode now validates the data, not just the env var; the generator refuses real-data folders; and the negative control was added. Details: `docs/review/review_3_response.md`.
+
+## Work block 3 (resumed 2026-11-17 15:31 EST; user: "continue … and do a critiquing and refinement round")
+
+### D20 — 15:40 — Unified model: per-feature input standardisation fitted on training patients
+- **Trigger:** the synthetic positive control (before any real result). `m_cnn14_8k` was near chance on every attribute, while AST arms learned the planted signal.
+- **Diagnosis (synthetic data only):**
+  - The CNN14 embeddings carry signal: a standardised linear probe separates murmur from no murmur at recording level with 0.77 accuracy (AST 0.83).
+  - They are sparse (70% zeros) with tiny variance.
+  - Rescaling did not help, because the model's per-vector LayerNorm is scale-invariant.
+  - Per-feature z-scoring with training-fold statistics raised CNN14 pitch UMS from 0.37 to 0.60 and shape from 0.29 to 0.44, and kept AST's pitch and shape (1.00, 0.97).
+  - *Correction 15:44 (critique round 1):* "left AST unchanged" was wrong. In the full synthetic arm, AST's timing rose from 0.673 to 0.763 and quality from 0.860 to 0.950 (`experiments/_setup/synthetic_e2e/*.log`, before vs after). The change helps both encoders on synthetic data.
+- **Decision:** `input_norm: zscore` is the default for all `m_*` configs. `zscore_inputs()` uses only the recorded spots of the patients the model is trained on: the inner-training set, then all outer-training patients for the refit. Missing spots stay 0. Leakage test: `test_input_zscore_uses_only_fit_patients`.
+- **Not claimed:** CNN14 stays weaker than AST on the synthetic signal. One plausible reason is that its clip-level max+mean pooling over 10 s dilutes short systolic events. This is a hypothesis about the encoder, not a result; the real comparison is ablation 4 in FULL mode.
+
+### D21 — 15:43 — Evaluation protocol v2 (critique round 1)
+- Single **proposed** primary endpoint (student to confirm): the macro-UMS over the four non-grading attributes, M − B0-cw, paired child bootstrap, superiority / non-inferiority (δ = 3, provisional).
+- Holm correction for the five per-task H1 tests. Every arm has a role, and only M vs B0-cw is confirmatory.
+- Murmur-class UMS on true-Present patients added for every arm.
+- Grade confound stated precisely: Loud ⇒ all four spots 46/46, all four ⇒ Loud 46/71, annotation reference rule 0.886.
+- Numeric pass criteria for the synthetic positive and negative controls.
+- Wording note: from here on, "I/my" in this log means the AI assistant, not the student.
+
+### D22 — 2026-11-17 16:15 — FULL mode authorised by the user for the CS4320 class project
+- User (chat): "we're not doing ISEF right now. Just do it for the class project … do all the data that you can find."
+- Scored real-data experiments are now run. If the project later goes to ISEF, today (2026-11-17) is its experimentation start date; this was the user's informed choice after the ISEF timing risk was explained.
+- The runner flag `--i-confirm-isef-forms-signed` is a historical name; here it records the user's authorisation above, not signed forms.
+- Data: all public CirCor v1.0.3 (942 patients; the other 40% of CirCor is not public). Primary cohort: 598 four-spot patients. Secondary: all 942, with missing spots masked.
+
+### D22 — 16:32 — Negative control: flagged effects did not replicate → no evidence of leakage
+- First null dataset (seed 0): label-permutation p = 0.003 (B0 quality), 0.005 (M timing), 0.033 (B0 timing).
+- The generator cannot carry label information in null mode (code path read). A patient-grouped check on the null features was inconclusive: 8 permutations cannot give p < 0.11. A recording-level check was invalid because it ignored patient grouping.
+- **Independent replicate** (`synthetic_null_s1`, seed 1): B0 quality p = 0.87, B0 timing p = 0.89, M timing p = 0.37. Only M shape is marginal (p = 0.036), 1 of 7 tests, which is in line with chance.
+- **Conclusion:** the seed-0 flags were not reproducible, so there is no evidence of a systematic leak. Caveat: two strong p-values in one run is unusual. The negative control should be run on more seeds before a publication-grade claim (`next_actions.md`).
+
+### D23 — 16:20 — Dataset registry; user-authorised FULL mode (class project)
+- `configs/datasets.yaml` + `HM_DATASET=<name>` replace the env-var pair (legacy still accepted). Each dataset has its own workspace and a unique version, which keys the caches. Real datasets other than the project root are refused until deliberately added. Tests: `tests/test_workspace_guards.py`.
+- The user authorised real-data experiments for a class project (`compliance_review.md`, top). Runners accept `--user-authorized`, and the manifest records the authorisation and dataset name.

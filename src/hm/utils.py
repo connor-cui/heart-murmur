@@ -15,9 +15,41 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 # WORKSPACE holds data/, experiments/ and results/. It defaults to the project root (real CirCor).
-# Setting HM_WORKSPACE points the whole pipeline at another folder, e.g. the SYNTHETIC dataset made
-# by scripts/make_synthetic.py, so code can be smoke-tested without touching real patient data.
-WORKSPACE = Path(os.environ.get("HM_WORKSPACE", ROOT)).resolve()
+# The dataset (and so the workspace) is chosen by name from configs/datasets.yaml via HM_DATASET;
+# synthetic datasets let the code be tested without touching real patient data.
+SYNTHETIC_ROOT = ROOT / "data" / "interim"  # the only place a synthetic workspace may live
+SYNTHETIC_MARKER = "SYNTHETIC_DATA_README.txt"
+REAL_TRAINING_CSV_SHA256 = "ed10e63a2079639d475f72473d0ca1cee49fa82ea7c23fff9c6c6e8b0621d205"  # official CirCor 1.0.3
+DATASET_REGISTRY = ROOT / "configs" / "datasets.yaml"
+
+
+def load_registry() -> dict:
+    import yaml
+
+    return yaml.safe_load(DATASET_REGISTRY.read_text(encoding="utf-8"))
+
+
+# Dataset selection. Preferred: HM_DATASET=<name from configs/datasets.yaml> (default "circor").
+# Legacy: HM_WORKSPACE + HM_DATASET_VERSION (kept so older commands still work).
+_ws = os.environ.get("HM_WORKSPACE")
+if _ws and os.name == "nt" and len(_ws) > 2 and _ws[0] == "/" and _ws[2] == "/":
+    # Git Bash style "/d/foo" is NOT understood by Windows Python (it becomes D:\d\foo). Refuse it:
+    # review 3 found a run that wrote synthetic files to D:\d\... this way.
+    raise RuntimeError(f"HM_WORKSPACE={_ws!r} is a POSIX path; use a Windows path (in Git Bash: $(pwd -W)/...).")
+if _ws:
+    DATASET_NAME = "legacy-env"
+    DATASET_SPEC = {"kind": "synthetic" if os.environ.get("HM_DATASET_VERSION", "").startswith("synthetic") else "real"}
+    WORKSPACE = Path(_ws).resolve()
+    DATASET_VERSION = os.environ.get("HM_DATASET_VERSION", "circor-1.0.3")
+else:
+    DATASET_NAME = os.environ.get("HM_DATASET", "circor")
+    _reg = load_registry()
+    if DATASET_NAME not in _reg:
+        raise RuntimeError(f"HM_DATASET={DATASET_NAME!r} is not in {DATASET_REGISTRY} ({sorted(_reg)})")
+    DATASET_SPEC = _reg[DATASET_NAME]
+    WORKSPACE = (ROOT / DATASET_SPEC["workspace"]).resolve()
+    DATASET_VERSION = DATASET_SPEC["version"]
+
 DATA = WORKSPACE / "data"
 RAW = DATA / "raw"
 CIRCOR_DIR = RAW / "extracted" / "the-circor-digiscope-phonocardiogram-dataset-1.0.3"
@@ -27,16 +59,33 @@ PROCESSED = DATA / "processed"
 SPLITS = DATA / "splits"
 EXPERIMENTS = WORKSPACE / "experiments"
 RESULTS = WORKSPACE / "results"
-MODELS_CACHE = ROOT / "models_cache"  # pretrained weights are shared across workspaces
+MODELS_CACHE = ROOT / "models_cache"  # pretrained weights are shared across datasets
 
-DATASET_VERSION = os.environ.get("HM_DATASET_VERSION", "circor-1.0.3")
-IS_SYNTHETIC = DATASET_VERSION.startswith("synthetic")
-if IS_SYNTHETIC and WORKSPACE == ROOT:
-    raise RuntimeError("Synthetic mode needs HM_WORKSPACE pointing to a separate folder (never the real data root).")
+IS_SYNTHETIC = DATASET_SPEC["kind"] == "synthetic"
+if IS_SYNTHETIC and (WORKSPACE == ROOT or SYNTHETIC_ROOT.resolve() not in WORKSPACE.parents):
+    raise RuntimeError(f"Synthetic data must live inside {SYNTHETIC_ROOT} (got {WORKSPACE}).")
 if not IS_SYNTHETIC and WORKSPACE != ROOT:
-    raise RuntimeError("HM_WORKSPACE is only for synthetic data; set HM_DATASET_VERSION=synthetic-v1 too.")
+    raise RuntimeError("A real dataset other than the project root is not supported yet: add a registry entry "
+                       "and extend these guards deliberately.")
 SPOTS = ["AV", "PV", "TV", "MV"]  # the four primary auscultation locations
 FS = 4000  # CirCor native sampling rate (Hz)
+
+
+def assert_synthetic_workspace() -> None:
+    """Called by every entry point in synthetic mode: the env var alone is not trusted (review 3).
+
+    The workspace must carry the generator's marker file, its CirCor folder must not resolve into the
+    real raw data (e.g. via a junction), and its training_data.csv must not be the real one."""
+    if not IS_SYNTHETIC:
+        return
+    if not (WORKSPACE / SYNTHETIC_MARKER).exists():
+        raise RuntimeError(f"{WORKSPACE} has no {SYNTHETIC_MARKER}; not a generated synthetic workspace.")
+    real_raw = (ROOT / "data" / "raw").resolve()
+    if CIRCOR_DIR.exists() and (CIRCOR_DIR.resolve() == real_raw or real_raw in CIRCOR_DIR.resolve().parents):
+        raise RuntimeError("Synthetic workspace resolves into the real raw data.")
+    csv = CIRCOR_DIR / "training_data.csv"
+    if csv.exists() and sha256_file(csv) == REAL_TRAINING_CSV_SHA256:
+        raise RuntimeError("Synthetic workspace contains the REAL CirCor training_data.csv.")
 
 
 def set_seed(seed: int) -> None:

@@ -1,0 +1,37 @@
+== pos-segmentation (done earlier, skipped)
+== pos-b0_late_fusion (done earlier, skipped)
+== pos-b0_class_weighted (done earlier, skipped)
+== pos-b1_ast_probe (done earlier, skipped)
+== pos-b0_auto_s1 (done earlier, skipped)
+== pos-m_attention_mtl
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.8135964912280702, "pitch": 1.0, "quality": 0.9495091164095372, "shape": 0.9721362229102166, "timing": 0.7627840909090909}
+== pos-m_mean_pool
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.8969298245614036, "pitch": 0.9450894392844857, "quality": 0.8705002337540907, "shape": 0.9017887856897145, "timing": 0.7357954545454546}
+== pos-m_hier_B
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"formulation_B_conditional": null, "B_to_A": null}
+== pos-m_single_task_grading
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['grading']
+{"grading": 0.8366228070175438}
+== pos-m_no_loc_aux
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.7510964912280702, "pitch": 1.0, "quality": 0.9387564282374942, "shape": 0.9721362229102166, "timing": 0.8210227272727273}
+== pos-m_cnn14_8k
+mode=synthetic patients=110 emb_cache=8f61ccee0dbdafc8 X=(110, 4, 2048) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.6960087719298246, "pitch": 0.7501909184726523, "quality": 0.6116035530621785, "shape": 0.502125902992776, "timing": 0.4509090909090909}
+== pos-m_auto_s1
+mode=synthetic patients=110 emb_cache=fc5d6e55b8bbc9a3 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.7927631578947368, "pitch": 1.0, "quality": 0.9280037400654512, "shape": 0.9582473340213278, "timing": 0.7315340909090909}
+== pos-location
+{
+== pos-compare
+== neg-b0_late_fusion
+mode=synthetic cohort=four_spot patients=98 recordings=396 feature_cache=acb763530eb1b9b6
+{"grading": 0.29041353383458646, "pitch": 0.22445652173913044, "quality": 0.4770689655172413, "shape": 0.2080569490895578, "timing": 0.33897058823529413}
+== neg-m_attention_mtl
+mode=synthetic patients=98 emb_cache=02734cf8c95dafc3 X=(98, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.26898496240601505, "pitch": 0.2247282608695652, "quality": 0.3824137931034483, "shape": 0.1949507617985879, "timing": 0.3786764705882353}
+SYNTHETIC_E2E_DONE
+exit 0

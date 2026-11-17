@@ -1,4 +1,11 @@
-# Compliance review (Regeneron ISEF 2027)
+# Compliance review
+
+> **Update 2026-11-17 16:15 EST — FULL MODE authorised by the user for a class project.** The user wrote in chat: "use real data for now … this isn't for isef yet, just for a class", followed by "finish the synthetic data and then add back in the data". Scored experiments on the public CirCor data run from this point.
+> - **If this work is later entered in ISEF or another SRC-governed fair:** experimentation on real data began on **2026-11-17** (smoke tests from ~02:50 EST; scored runs from this update), before any ISEF forms were signed. Disclose this honestly and never backdate forms. A fresh, pre-registered re-run after approval may be needed.
+> - Real-data runners accept `--full-mode --user-authorized` (class project) as well as `--full-mode --i-confirm-isef-forms-signed`. The authorisation used is recorded in each run's manifest.
+> - Everything below is the earlier preparation-mode record.
+
+## Earlier record: ISEF 2027 preparation-mode review
 
 **Determination (2026-11-17 02:58 EST): PREPARATION MODE.**
 This is a decision about what this AI-assisted session may do. It is not a ruling on the project's eligibility. The student and Adult Sponsor decide eligibility with their affiliated fair's SRC.

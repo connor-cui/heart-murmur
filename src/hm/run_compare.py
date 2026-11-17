@@ -22,16 +22,19 @@ import yaml
 
 from hm.data.labels import CLASSES_A
 from hm.eval.report import compare, evaluate_predictions
-from hm.utils import EXPERIMENTS, IS_SYNTHETIC, RESULTS
+from hm.utils import EXPERIMENTS, IS_SYNTHETIC, RESULTS, ROOT, WORKSPACE, assert_synthetic_workspace
 
 
 def load_run(path: Path, allow_smoke: bool = False) -> tuple[str, pd.DataFrame]:
     cfg = yaml.safe_load((path / "config.yaml").read_text())
-    if cfg.get("mode") == "synthetic" and IS_SYNTHETIC:
-        pass  # synthetic positive-control runs may be compared inside the synthetic workspace
+    real_experiments = (ROOT / "experiments").resolve()
+    if IS_SYNTHETIC:
+        # Synthetic mode: only synthetic runs from inside the synthetic workspace.
+        if cfg.get("mode") != "synthetic" or WORKSPACE not in path.resolve().parents:
+            raise SystemExit(f"{path}: synthetic mode compares only synthetic runs inside {WORKSPACE}.")
     elif cfg.get("mode") != "full":
-        # --allow-smoke exists for unit tests on synthetic folders only; never for real smoke runs.
-        if not allow_smoke or EXPERIMENTS.resolve() in path.resolve().parents:
+        # --allow-smoke exists for unit tests on throw-away folders only; never for real smoke runs.
+        if not allow_smoke or real_experiments in path.resolve().parents:
             raise SystemExit(f"{path} is a {cfg.get('mode')} run; comparisons need FULL-mode runs.")
     if cfg.get("formulation") == "B":
         # Formulation B is compared in the A label space via the declared B->A mapping.
@@ -71,6 +74,7 @@ def main(argv=None):
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--allow-smoke", action="store_true", help="tests only")
     a = ap.parse_args(argv)
+    assert_synthetic_workspace()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     ref_name, ref = load_run(Path(a.reference), a.allow_smoke)

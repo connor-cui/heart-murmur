@@ -64,3 +64,19 @@ All times are local system time (EST) from `date`.
 - The first synthetic end-to-end run (09:38) was stopped when the previous Claude session ended (~10:00). It completed 5 of 6 arms.
 - 12:02: resumed. That run showed a generator flaw: attributes were cycled in lockstep, so timing/shape/pitch/grade were collinear. Fixed with independent balanced sequences per attribute; regression test `tests/test_synthetic.py`. Re-ran the full synthetic end-to-end (`FRESH=1 bash scripts/synthetic_e2e.sh`, log `experiments/_setup/synthetic_e2e_log.txt`).
 - Synthetic metrics are positive-control checks only (D16). They are not research results and stay in `data/interim/synthetic_ws/` (git-ignored).
+
+## Work block 3 — 2026-11-17 15:31 → (user: "continue … do a critiquing and refinement round")
+- 15:31: the previous session had ended during the synthetic run. All 11 positive-control arms had completed; the negative-control training had not.
+- Positive-control findings: H3 `null` was only a print issue (the metrics are nested); location and compare work. **CNN14 was at chance** → diagnosed as LayerNorm on sparse, tiny-variance features; fixed by fold-fitted per-feature z-score (D20). CNN14 now 0.45–0.75 on synthetic data.
+- `scripts/synthetic_e2e.sh` made resumable (`.done` markers per step).
+- Critique round 1 by a fresh subagent (`docs/review/critique_round_1.md`). Applied so far:
+  - protocol v2 (proposed single primary endpoint, Holm correction, arm roles, murmur-class UMS, numeric synthetic gates, precise grade confound with reference rule 0.886);
+  - method-plan fixes;
+  - D20 correction;
+  - D21;
+  - student guide (lessons learned and glossary);
+  - literature-report fixes.
+- 16:00 negative control (`synthetic_null`): 8/10 attribute CIs include chance. B0 quality and M timing do not. Label-permutation p-values: B0 quality 0.003, M timing 0.005, B0 timing 0.033. The generator cannot carry label information in null mode (code read). A replication on an independent null dataset (seed 1) is running to separate chance from a systematic leak.
+- 16:15: user: "use real data for now … just for a class", then "finish the synthetic data and then add back in the data", then "you're probably going to need to redo the infrastructure or at least edit it for incorporating new data".
+- 16:20–16:31: negative-control replicate (seed 1) → no reproducible signal (D22). Dataset registry + `--user-authorized` (D23). Tests: 64 passed, 1 xfailed, 1 xpassed.
+- Next: FULL real-data run via `scripts/full_run.sh` (resumable, two lanes), started detached so it survives session restarts.

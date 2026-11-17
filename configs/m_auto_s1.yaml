@@ -21,3 +21,4 @@ threads: 8
 refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
 alignment: auto   # chunks start at the first automatically detected S1
 annotation_assisted: false
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)

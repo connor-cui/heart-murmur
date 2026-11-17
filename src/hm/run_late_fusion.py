@@ -21,7 +21,7 @@ from hm.data.labels import CLASSES_A, TASKS
 from hm.eval.report import evaluate_predictions
 from hm.features.mfcc import load_or_build, select_recordings
 from hm.models.late_fusion import SpotModelConfig, fit_and_predict, fuse, select_config
-from hm.utils import EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import DATASET_NAME, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -31,6 +31,8 @@ def parse():
     ap.add_argument("--config", required=True)
     ap.add_argument("--full-mode", action="store_true")
     ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    ap.add_argument("--user-authorized", action="store_true",
+                    help="class project: real-data runs authorised by the user (docs/compliance_review.md)")
     ap.add_argument("--tasks", nargs="*", default=None)
     return ap.parse_args()
 
@@ -38,10 +40,11 @@ def parse():
 def main():
     args = parse()
     cfg = yaml.safe_load(Path(args.config).read_text())
-    full = args.full_mode and args.i_confirm_isef_forms_signed
+    full = args.full_mode and (args.i_confirm_isef_forms_signed or args.user_authorized)
     if args.full_mode and not full:
-        raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
+        raise SystemExit("FULL MODE needs --user-authorized or --i-confirm-isef-forms-signed (docs/compliance_review.md).")
     mode = "full" if full else "prep-smoke"
+    assert_synthetic_workspace()
     if IS_SYNTHETIC:
         # Synthetic data (no patients): run the complete path, metrics included, as a positive control.
         full, mode = True, "synthetic"
@@ -118,7 +121,7 @@ def main():
     preds = pd.concat(all_preds, ignore_index=True)
     preds.to_csv(out / "predictions.csv", index=False)
     (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode, "tasks": tasks}))
-    manifest = {"run_id": run_id, "mode": mode, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(), "feature_cache": key,
+    manifest = {"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(), "feature_cache": key,
                 "n_patients": int(cohort["patient_id"].nunique()), "created": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "splits_meta": json.loads((SPLITS / "splits_meta.json").read_text())}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))

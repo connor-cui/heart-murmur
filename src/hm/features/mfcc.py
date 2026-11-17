@@ -97,8 +97,11 @@ def extract(recordings: pd.DataFrame, acfg: AudioConfig, mcfg: MFCCConfig, worke
 
 
 def cache_key(rec_ids, acfg, mcfg) -> str:
+    from hm.features.segmentation import SEG_CODE_VERSION
+
+    seg = SEG_CODE_VERSION if acfg.alignment == "auto" else None
     return sha256_json({"dataset": DATASET_VERSION, "audio": acfg.as_dict(), "mfcc": mcfg.as_dict(),
-                        "code": FEATURE_CODE_VERSION, "recordings": sorted(rec_ids)})[:16]
+                        "code": FEATURE_CODE_VERSION, "seg": seg, "recordings": sorted(rec_ids)})[:16]
 
 
 def load_or_build(recordings: pd.DataFrame, acfg=AudioConfig(), mcfg=MFCCConfig(), workers=8):

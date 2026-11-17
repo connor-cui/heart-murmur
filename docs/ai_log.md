@@ -23,6 +23,8 @@ ISEF rules, from the subagent's reading summarised in `docs/compliance_review.md
 | `tests/*.py` | unit, leakage, comparison and report tests |
 | `src/hm/run_compare.py`, `src/hm/eval/precision_analysis.py`, `src/hm/data/download.py`, `src/hm/data/audit_report.py` | comparison tables and figures, label-count planning aid, verified downloader, audit tables |
 | `configs/b1_ast_probe.yaml`, `configs/*audio_only.yaml` | B1 representation control, audio-only arms |
+| `src/hm/data/synthetic.py`, `src/hm/features/segmentation.py`, `src/hm/features/panns_cnn14.py`, `src/hm/run_segmentation_check.py`, `scripts/synthetic_e2e.sh`, `configs/*auto_s1.yaml`, `configs/m_cnn14_8k.yaml`, `tests/test_synthetic.py`, `tests/test_segmentation.py`, `tests/test_panns_cnn14.py`, `tests/test_workspace_guards.py`, `tests/fixtures/cnn14_8k_reference.npz` | Work block 2: synthetic positive/negative controls, automatic S1 detector, second encoder (CNN14 architecture re-implemented from the PANNs paper/code, MIT licence; fixture produced by the authors' code) |
+| `docs/review/independent_review_3.md`, `docs/review/review_3_response.md` | third independent review and response |
 | `docs/review/review_1_response.md`, `docs/review/review_2_response.md`, `docs/cinc_readiness.md`, `docs/student_guide.md`, `docs/literature/bibliography.md` | review responses, CinC checklist, pipeline guide, bibliography |
 | `configs/*.yaml`, `scripts/smoke_all.sh` | experiment configs and the smoke-test script |
 | `docs/progress_log.md`, `decisions.md`, `next_actions.md`, `compliance_review.md`, `data_card.md`, `method_plan.md`, `evaluation_protocol.md`, `review/review_1_response.md`, `ai_log.md`, `REPORT.md`, README update | documentation |

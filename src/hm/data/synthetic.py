@@ -13,7 +13,8 @@ Signal model (deliberately simple and LEARNABLE, so it works as a positive contr
       quality-> harsh = broadband noise, blowing = smoother narrowband noise
       grade  -> amplitude; soft murmurs are heard at fewer spots (mimics CirCor's grade/spread link)
   - the most-audible spot gets the largest murmur amplitude
-  - background noise at every spot; some "Unknown" patients get heavy noise
+  - background noise at every spot; ~60% of "Unknown" patients get heavy noise (not all, so Unknown is
+    not trivially detectable)
 Nothing here is derived from real recordings. Numbers produced on this data say ONLY that the code
 runs and can learn an obvious signal; they say nothing about real murmurs.
 
@@ -63,6 +64,7 @@ def make_recording(dur_s, hr, murmur, amp, noise, rng):
     period = 60.0 / hr
     t = rng.uniform(0.05, 0.3)
     rows.append((0.0, t, 0))
+    period = max(period, 60.0 / 180.0)  # generator supports <= 180 bpm (review 3: crash above ~182)
     while t + period < dur_s:
         s1, sys_len = 0.10, 0.30 * period + 0.05
         s2 = 0.08
@@ -87,7 +89,23 @@ def make_recording(dur_s, hr, murmur, amp, noise, rng):
     return x.astype("float32"), rows
 
 
-def generate(out: Path, n_patients: int = 120, seed: int = 0) -> pd.DataFrame:
+def _check_out(out: Path) -> None:
+    """Refuse to write next to real data (review 3): only an empty/marked folder under data/interim,
+    or a pytest tmp folder outside the project."""
+    from hm.utils import ROOT, SYNTHETIC_MARKER, SYNTHETIC_ROOT
+
+    out = out.resolve()
+    inside_project = ROOT.resolve() == out or ROOT.resolve() in out.parents
+    if inside_project and SYNTHETIC_ROOT.resolve() not in out.parents:
+        raise RuntimeError(f"refusing to write synthetic data to {out}: use a folder under {SYNTHETIC_ROOT}")
+    if out.exists() and any(out.iterdir()) and not (out / SYNTHETIC_MARKER).exists():
+        raise RuntimeError(f"refusing to write into non-empty, non-synthetic folder {out}")
+
+
+def generate(out: Path, n_patients: int = 120, seed: int = 0, null_signal: bool = False) -> pd.DataFrame:
+    """null_signal=True: same labels and files, but NO murmur sound anywhere (negative control:
+    every attribute metric must then be at chance; anything better means leakage)."""
+    _check_out(out)
     rng = np.random.default_rng(seed)
     base = out / "data" / "raw" / "extracted" / "the-circor-digiscope-phonocardiogram-dataset-1.0.3"
     tdir = base / "training_data"
@@ -115,7 +133,7 @@ def generate(out: Path, n_patients: int = 120, seed: int = 0) -> pd.DataFrame:
             n_heard = 4 if murmur["grade"] == "III/VI" else (int(rng.integers(1, 4)) if murmur["grade"] == "I/VI" else int(rng.integers(2, 5)))
             heard = list(rng.choice(spots, size=min(n_heard, len(spots)), replace=False))
             most = heard[int(rng.integers(len(heard)))]
-        noise = 0.6 if status == "Unknown" else rng.uniform(0.02, 0.08)
+        noise = (0.6 if rng.random() < 0.6 else rng.uniform(0.02, 0.08)) if status == "Unknown" else rng.uniform(0.02, 0.08)
         hr = rng.uniform(70, 130)
         rec_lines = []
         locs = []
@@ -123,7 +141,7 @@ def generate(out: Path, n_patients: int = 120, seed: int = 0) -> pd.DataFrame:
             for r in range(reps.get(s, 1)):
                 stem = f"{pid}_{s}" + (f"_{r + 1}" if reps.get(s, 1) > 1 else "")
                 amp = 0.0
-                if murmur is not None and s in heard:
+                if murmur is not None and s in heard and not null_signal:
                     g = {"I/VI": 0.15, "II/VI": 0.3, "III/VI": 0.55}[murmur["grade"]]
                     amp = g * (1.5 if s == most else 1.0)
                 x, seg = make_recording(rng.uniform(7.0, 10.0), hr, murmur, amp, noise, rng)
@@ -163,18 +181,30 @@ def generate(out: Path, n_patients: int = 120, seed: int = 0) -> pd.DataFrame:
             "Diastolic murmur quality", "Outcome", "Campaign", "Additional ID"]
     df[cols].to_csv(base / "training_data.csv", index=False)
     (out / "SYNTHETIC_DATA_README.txt").write_text(
-        "Synthetic CirCor-format data made by hm.data.synthetic. NOT real patients. "
+        f"Synthetic CirCor-format data made by hm.data.synthetic (seed={seed}, null_signal={null_signal}). NOT real patients. "
         "Any metric computed here only checks that the code runs and can learn an obvious signal.\n")
     return df
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", help="output workspace (or use --from-registry with HM_DATASET=<name>)")
+    ap.add_argument("--from-registry", action="store_true",
+                    help="take workspace and n/seed/null from configs/datasets.yaml for HM_DATASET")
     ap.add_argument("--n", type=int, default=120)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--null", action="store_true", help="negative control: labels kept, no murmur sound")
     a = ap.parse_args()
-    df = generate(Path(a.out), a.n, a.seed)
+    if a.from_registry:
+        from hm.utils import DATASET_SPEC, IS_SYNTHETIC, WORKSPACE
+
+        if not IS_SYNTHETIC:
+            raise SystemExit("--from-registry needs HM_DATASET to name a synthetic dataset")
+        g = DATASET_SPEC.get("generate", {})
+        a.out, a.n, a.seed, a.null = str(WORKSPACE), g.get("n", a.n), g.get("seed", a.seed), g.get("null", a.null)
+    if not a.out:
+        raise SystemExit("give --out or --from-registry")
+    df = generate(Path(a.out), a.n, a.seed, a.null)
     print(df["Murmur"].value_counts().to_dict())
 
 

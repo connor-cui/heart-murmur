@@ -1,0 +1,224 @@
+{
+ "n_patients": 120,
+ "n_groups": 118,
+ "n_with_additional_id": 4,
+ "n_additional_id_in_public_set": 4,
+ "n_four_spot": 98,
+ "n_four_spot_groups": 96,
+ "tasks": {
+  "all/grading/A": {
+   "n": 113,
+   "counts": {
+    "Normal": 47,
+    "Soft": 44,
+    "Loud": 22
+   }
+  },
+  "all/grading/B": {
+   "n": 66,
+   "counts": {
+    "Soft": 44,
+    "Loud": 22
+   }
+  },
+  "all/grading/ineligible": {
+   "murmur_unknown": 7
+  },
+  "all/timing/A": {
+   "n": 113,
+   "counts": {
+    "Normal": 47,
+    "Early": 19,
+    "Mid": 23,
+    "Holo": 24
+   }
+  },
+  "all/timing/B": {
+   "n": 66,
+   "counts": {
+    "Early": 19,
+    "Mid": 23,
+    "Holo": 24
+   }
+  },
+  "all/timing/ineligible": {
+   "murmur_unknown": 7
+  },
+  "all/shape/A": {
+   "n": 113,
+   "counts": {
+    "Normal": 47,
+    "Decrescendo": 26,
+    "Diamond": 19,
+    "Plateau": 21
+   }
+  },
+  "all/shape/B": {
+   "n": 66,
+   "counts": {
+    "Decrescendo": 26,
+    "Diamond": 19,
+    "Plateau": 21
+   }
+  },
+  "all/shape/ineligible": {
+   "murmur_unknown": 7
+  },
+  "all/pitch/A": {
+   "n": 113,
+   "counts": {
+    "Normal": 47,
+    "Low": 28,
+    "Medium": 22,
+    "High": 16
+   }
+  },
+  "all/pitch/B": {
+   "n": 66,
+   "counts": {
+    "Low": 28,
+    "Medium": 22,
+    "High": 16
+   }
+  },
+  "all/pitch/ineligible": {
+   "murmur_unknown": 7
+  },
+  "all/quality/A": {
+   "n": 113,
+   "counts": {
+    "Normal": 47,
+    "Blowing": 30,
+    "Harsh": 36
+   }
+  },
+  "all/quality/B": {
+   "n": 66,
+   "counts": {
+    "Blowing": 30,
+    "Harsh": 36
+   }
+  },
+  "all/quality/ineligible": {
+   "murmur_unknown": 7
+  },
+  "all/most_audible": {
+   "MV": 20,
+   "TV": 16,
+   "AV": 16,
+   "PV": 14
+  },
+  "all/presence": {
+   "Present": 66,
+   "Absent": 47,
+   "Unknown": 7
+  },
+  "four_spot/grading/A": {
+   "n": 94,
+   "counts": {
+    "Normal": 40,
+    "Soft": 35,
+    "Loud": 19
+   }
+  },
+  "four_spot/grading/B": {
+   "n": 54,
+   "counts": {
+    "Soft": 35,
+    "Loud": 19
+   }
+  },
+  "four_spot/grading/ineligible": {
+   "murmur_unknown": 4
+  },
+  "four_spot/timing/A": {
+   "n": 94,
+   "counts": {
+    "Normal": 40,
+    "Early": 17,
+    "Mid": 20,
+    "Holo": 17
+   }
+  },
+  "four_spot/timing/B": {
+   "n": 54,
+   "counts": {
+    "Early": 17,
+    "Mid": 20,
+    "Holo": 17
+   }
+  },
+  "four_spot/timing/ineligible": {
+   "murmur_unknown": 4
+  },
+  "four_spot/shape/A": {
+   "n": 94,
+   "counts": {
+    "Normal": 40,
+    "Decrescendo": 23,
+    "Diamond": 13,
+    "Plateau": 18
+   }
+  },
+  "four_spot/shape/B": {
+   "n": 54,
+   "counts": {
+    "Decrescendo": 23,
+    "Diamond": 13,
+    "Plateau": 18
+   }
+  },
+  "four_spot/shape/ineligible": {
+   "murmur_unknown": 4
+  },
+  "four_spot/pitch/A": {
+   "n": 94,
+   "counts": {
+    "Normal": 40,
+    "Low": 23,
+    "Medium": 20,
+    "High": 11
+   }
+  },
+  "four_spot/pitch/B": {
+   "n": 54,
+   "counts": {
+    "Low": 23,
+    "Medium": 20,
+    "High": 11
+   }
+  },
+  "four_spot/pitch/ineligible": {
+   "murmur_unknown": 4
+  },
+  "four_spot/quality/A": {
+   "n": 94,
+   "counts": {
+    "Normal": 40,
+    "Blowing": 25,
+    "Harsh": 29
+   }
+  },
+  "four_spot/quality/B": {
+   "n": 54,
+   "counts": {
+    "Blowing": 25,
+    "Harsh": 29
+   }
+  },
+  "four_spot/quality/ineligible": {
+   "murmur_unknown": 4
+  },
+  "four_spot/most_audible": {
+   "MV": 18,
+   "TV": 14,
+   "AV": 11,
+   "PV": 11
+  },
+  "four_spot/presence": {
+   "Present": 54,
+   "Absent": 40,
+   "Unknown": 4
+  }
+ }
+}

@@ -45,13 +45,29 @@ This file explains *what the code does and why*, in the order the data flows. It
 - **UMS** is the average of per-class recall. Every class counts equally, so you can't score well by always guessing "Normal". The code refuses to compute it if a class has no examples, rather than quietly averaging over fewer classes.
 - **Confidence intervals** come from bootstrap resampling of *children*.
 - **Comparing two models** uses a *paired* bootstrap on the same children. Patients that are hard for both models cancel out.
-- **Expected precision** (from label counts alone): about ±5–9 UMS points per model. A 2-point "win" is not a win.
+- **Expected precision** (from label counts alone): about ±5–9 UMS points for one model on its own. Comparing two models on the *same* children is more precise, so a small difference can still be real. Only the paired confidence interval decides, never the gap between two separate scores.
+- **One main question.** Many arms means many chances to find a "win" by luck. The protocol names one primary comparison (M vs B0-cw on the four non-grading attributes). Per-task tests are Holm-corrected, and everything else is labelled exploratory.
 
-## 7. Questions a judge might ask, and where the answer is
+## 7. Things that went wrong (and why that's fine to say)
+- **Synthetic controls.** Before using real data, the whole pipeline runs on made-up recordings (`scripts/synthetic_e2e.sh`). In the *positive* control the murmurs are planted, so every model should find them. In the *negative* control there is no murmur sound, so every model should be at chance. These caught real problems: a second audio encoder (CNN14) was stuck near chance until its inputs were standardised (D20).
+- **Automatic heartbeat finder.** Instead of the experts' marks, `alignment: auto` finds S1 itself. It works well except when there is a loud, **low-pitched** murmur, because then the murmur covers the S1 sound. So the "fully automatic" results may be worse for low-pitched murmurs specifically. The segmentation check reports this per pitch.
+- **Grade and spread.** In this data every Loud murmur was heard at all four spots, and every grade I murmur at fewer. A model could "predict grade" by noticing *how many spots* carry the murmur rather than how loud it is. A rule that only counts spots already scores 0.886 UMS (`evaluation_protocol.md` §7). Read grading results with that in mind.
+
+## 8. Glossary
+- **UMS:** the average of the recall of each class. Every class counts equally, however rare.
+- **Recall (of a class):** the fraction of patients truly in that class whom the model labels correctly.
+- **Out-of-fold:** each patient is predicted by a model that never saw them during training.
+- **Bootstrap CI:** re-draw the children many times with replacement and recompute the score. The middle 95% of those scores is the confidence interval.
+- **Paired comparison:** the same re-drawn children are used for both models, so their difficulty cancels out.
+- **Holm correction:** a rule that makes each test stricter when you run several, so lucky wins don't count.
+- **Frozen encoder:** a pretrained network used as-is (never trained on CirCor) to turn sound into numbers.
+- **Leakage:** any way information about test patients reaches training. It makes scores look better than they are.
+
+## 9. Questions a judge might ask, and where the answer is
 | Question | Where |
 |---|---|
 | Why not 735 patients like the paper? | `data_card.md` → Discrepancies |
-| How do you know there's no leakage? | `tests/test_leakage.py` (each test's docstring); `review/` |
+| How do you know there's no leakage? | No test can *prove* there is none. The evidence is: the leakage tests (`tests/test_leakage.py`), three independent code reviews (`docs/review/`), and the **negative control**, synthetic data with labels but no murmur sound, where every score must be at chance. |
 | Did you tune on the test set? | `evaluation_protocol.md` → Inner CV; `run_*` code |
 | Is attention an explanation? | No. It is *compared* with the annotated spot and with simple baselines (`run_location_analysis.py`) |
 | What did the AI do vs you? | `ai_log.md` |

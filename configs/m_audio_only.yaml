@@ -21,3 +21,4 @@ threads: 8
 refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
 alignment: none   # no expert S1 annotation: chunks start at 0 (fully audio-only system)
 annotation_assisted: false
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)

@@ -383,3 +383,20 @@ def test_compare_refuses_real_smoke_runs_even_with_allow_smoke():
         pytest.skip("no smoke runs present")
     with pytest.raises(SystemExit):
         run_compare.load_run(smoke[0], allow_smoke=True)
+
+
+def test_input_zscore_uses_only_fit_patients():
+    """D20: per-feature statistics must come from the training patients of the fold only."""
+    from hm.run_multispot import zscore_inputs
+
+    rng = np.random.default_rng(0)
+    X = rng.normal(size=(10, 4, 5)).astype("float32")
+    M = np.ones((10, 4), bool)
+    M[3, 2] = False
+    fit = np.arange(6)
+    a = zscore_inputs(X, M, fit)
+    X2 = X.copy()
+    X2[6:] *= 1000  # change only non-fit (test) patients
+    b = zscore_inputs(X2, M, fit)
+    np.testing.assert_allclose(a[:6], b[:6], rtol=1e-6)
+    assert np.all(a[3, 2] == 0)  # missing spot stays zero

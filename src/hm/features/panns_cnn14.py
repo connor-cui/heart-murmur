@@ -6,8 +6,9 @@ audioset_tagging_cnn). Weights: Zenodo 10.5281/zenodo.3987831, file Cnn14_8k_mAP
 md5 8960dff76bce262a9253183015ad171e. The checkpoint is loaded with strict=True, so any mismatch
 between this code and the published architecture fails loudly.
 
-Why this encoder: it was trained at 8 kHz, so 4 kHz heart sounds upsampled x2 leave only the
-2-4 kHz band empty (vs 2-8 kHz for 16 kHz models like AST).
+Why this encoder: it was trained at 8 kHz, so 4 kHz heart sounds upsampled x2 leave the 2-4 kHz band
+empty (vs 2-8 kHz for 16 kHz models like AST). NOTE: the pipeline band-passes 20-750 Hz before
+resampling, so in practice nothing above 750 Hz reaches either encoder.
 STFT and mel weights are taken from the checkpoint itself (the torchlibrosa conv-STFT kernels), so the
 front end matches the published model exactly.
 """
@@ -22,6 +23,7 @@ from hm.utils import MODELS_CACHE
 
 CKPT = MODELS_CACHE / "panns" / "Cnn14_8k_mAP=0.416.pth"
 CKPT_MD5 = "8960dff76bce262a9253183015ad171e"
+CNN14_CODE_VERSION = "cnn14-v2-clip-level"
 SR, N_FFT, HOP, N_MELS = 8000, 256, 80, 64
 
 
@@ -97,11 +99,11 @@ class Cnn14_8k(nn.Module):
 
 def _safe_load(path):
     """weights_only load; the checkpoint also pickles numpy arrays, so allowlist ONLY numpy array types."""
-    import numpy.dtypes as D
     from numpy._core.multiarray import _reconstruct
 
+    # Exactly the globals this checkpoint pickles (listed in review 3): nothing that can run code.
     allowed = [(_reconstruct, "numpy.core.multiarray._reconstruct"), np.ndarray, np.dtype]
-    allowed += [getattr(D, n) for n in dir(D) if n.endswith("DType")]
+    allowed += [type(np.dtype("float64")), type(np.dtype("int64")), type(np.dtype("float32"))]
     with torch.serialization.safe_globals(allowed):
         return torch.load(path, map_location="cpu", weights_only=True)
 

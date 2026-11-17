@@ -19,3 +19,4 @@ seeds: [0, 1, 2]
 val_inner_fold: 0
 threads: 8
 refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)

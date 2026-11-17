@@ -20,3 +20,4 @@ val_inner_fold: 0
 threads: 8
 refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
 encoder: panns_cnn14_8k   # ablation 4: second frozen encoder (8 kHz native; D17)
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)

@@ -105,8 +105,14 @@ def embed_segments(segs, fe, model, cfg: EmbConfig) -> np.ndarray:
 
 
 def cache_key(rec_ids, acfg, cfg, commit) -> str:
+    from hm.features.panns_cnn14 import CNN14_CODE_VERSION
+    from hm.features.segmentation import SEG_CODE_VERSION
+
     return sha256_json({"dataset": DATASET_VERSION, "audio": acfg.as_dict(), "emb": cfg.as_dict(),
-                        "commit": commit, "code": EMB_CODE_VERSION, "recordings": sorted(rec_ids)})[:16]
+                        "commit": commit, "code": EMB_CODE_VERSION,
+                        "seg": SEG_CODE_VERSION if acfg.alignment == "auto" else None,
+                        "cnn14": CNN14_CODE_VERSION if cfg.encoder == PANNS else None,
+                        "recordings": sorted(rec_ids)})[:16]
 
 
 def load_or_build(recordings: pd.DataFrame, acfg=AudioConfig(), cfg=EmbConfig(), threads: int = 12):

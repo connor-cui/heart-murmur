@@ -27,7 +27,7 @@ from hm.eval.report import evaluate_predictions
 from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
 from hm.features.mfcc import select_recordings
 from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
-from hm.utils import EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import DATASET_NAME, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -66,6 +66,18 @@ def class_weights(y: np.ndarray, k: int) -> torch.Tensor:
     counts = np.bincount(y, minlength=k).astype(float)
     w = np.where(counts > 0, len(y) / (k * np.maximum(counts, 1)), 0.0)
     return torch.tensor(w, dtype=torch.float32)
+
+
+def zscore_inputs(X: np.ndarray, M: np.ndarray, fit_idx: np.ndarray) -> np.ndarray:
+    """Standardise every embedding feature with mean/std of the RECORDED spots of `fit_idx` patients only.
+
+    Why (D20): CNN14 embeddings are sparse post-ReLU vectors with tiny variance; the model's per-vector
+    LayerNorm alone left it near chance on the synthetic positive control, while per-feature
+    standardisation recovered most of the signal and did not hurt AST. Missing spots stay exactly 0.
+    """
+    v = X[fit_idx][M[fit_idx]]
+    mu, sd = v.mean(0), v.std(0) + 1e-6
+    return (((X - mu) / sd) * M[..., None]).astype("float32")
 
 
 def split_indices(folds: np.ndarray, pids: list, inner: pd.DataFrame, k: int, val_inner_fold: int = 0):
@@ -163,12 +175,15 @@ def main():
     ap.add_argument("--config", required=True)
     ap.add_argument("--full-mode", action="store_true")
     ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    ap.add_argument("--user-authorized", action="store_true",
+                    help="class project: real-data runs authorised by the user (docs/compliance_review.md)")
     args = ap.parse_args()
     cfg = yaml.safe_load(Path(args.config).read_text())
-    full = args.full_mode and args.i_confirm_isef_forms_signed
+    full = args.full_mode and (args.i_confirm_isef_forms_signed or args.user_authorized)
     if args.full_mode and not full:
-        raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
+        raise SystemExit("FULL MODE needs --user-authorized or --i-confirm-isef-forms-signed (docs/compliance_review.md).")
     mode = "full" if full else "prep-smoke"
+    assert_synthetic_workspace()
     if IS_SYNTHETIC:
         # Synthetic data (no patients): run the complete path, metrics included, as a positive control.
         full, mode = True, "synthetic"
@@ -224,11 +239,15 @@ def main():
             continue
         probs = []
         for s in cfg["seeds"]:
-            net, ep = train_one(cfg, X, M, T, tr, va, task_sizes, seed=s)
+            # Per-feature standardisation fitted on the patients each model is trained on (D20).
+            X_tr = zscore_inputs(X, M, tr) if cfg.get("input_norm", "zscore") == "zscore" else X
+            net, ep = train_one(cfg, X_tr, M, T, tr, va, task_sizes, seed=s)
+            X_used = X_tr
             refit = cfg.get("refit_on_all_training", True)
             if refit and ep > 0:
-                net = refit_fixed_epochs(cfg, X, M, T, tr_all, task_sizes, s, ep)
-            probs.append(predict(net, X, M, te))
+                X_used = zscore_inputs(X, M, tr_all) if cfg.get("input_norm", "zscore") == "zscore" else X
+                net = refit_fixed_epochs(cfg, X_used, M, T, tr_all, task_sizes, s, ep)
+            probs.append(predict(net, X_used, M, te))
             for t_ in tasks:  # per-seed predictions, for seed mean +- SD
                 for j, i in enumerate(te):
                     seed_rows.append({"patient_id": pids[i], "fold": int(k), "seed": s, "task": t_,
@@ -279,7 +298,7 @@ def main():
         preds_b2a = pd.concat(b2a, ignore_index=True)
         preds_b2a.to_csv(out_dir / "predictions_BtoA.csv", index=False)
     (out_dir / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode}))
-    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(),
+    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(),
                                                        "embedding_cache": key, "n_patients": len(pids),
                                                        "created": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=2))
     if full:

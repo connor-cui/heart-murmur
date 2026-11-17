@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  16%|#6        | 32/199 [00:00<00:00, 311.98it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 1078.63it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.dense.bias       | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['grading']
+fold=0 seed=0 n_train=65 n_val=22 n_test=23 best_epoch=40 refit_n=87
+fold=0 seed=1 n_train=65 n_val=22 n_test=23 best_epoch=45 refit_n=87
+fold=0 seed=2 n_train=65 n_val=22 n_test=23 best_epoch=59 refit_n=87
+fold=1 seed=0 n_train=64 n_val=23 n_test=23 best_epoch=8 refit_n=87
+fold=1 seed=1 n_train=64 n_val=23 n_test=23 best_epoch=26 refit_n=87
+fold=1 seed=2 n_train=64 n_val=23 n_test=23 best_epoch=8 refit_n=87
+fold=2 seed=0 n_train=66 n_val=22 n_test=22 best_epoch=66 refit_n=88
+fold=2 seed=1 n_train=66 n_val=22 n_test=22 best_epoch=81 refit_n=88
+fold=2 seed=2 n_train=66 n_val=22 n_test=22 best_epoch=71 refit_n=88
+fold=3 seed=0 n_train=65 n_val=24 n_test=21 best_epoch=33 refit_n=89
+fold=3 seed=1 n_train=65 n_val=24 n_test=21 best_epoch=52 refit_n=89
+fold=3 seed=2 n_train=65 n_val=24 n_test=21 best_epoch=41 refit_n=89
+fold=4 seed=0 n_train=67 n_val=22 n_test=21 best_epoch=18 refit_n=89
+fold=4 seed=1 n_train=67 n_val=22 n_test=21 best_epoch=21 refit_n=89
+fold=4 seed=2 n_train=67 n_val=22 n_test=21 best_epoch=13 refit_n=89
+{"grading": 0.8366228070175438}

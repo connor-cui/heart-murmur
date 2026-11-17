@@ -21,11 +21,11 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 **Existing research establishes:** On a 735-patient cohort drawn from all 1,568 CirCor patients (including non-public Challenge data), per-spot MFCC classifiers with max-severity late fusion score 85.6–93.8 UMS on the five attributes. Jointly trained CNNs score 72.6–80.0. Selection details suggest these numbers are optimistic (model and n_mfcc chosen on the reported folds). Separately, frozen general-audio encoders reach about 0.74 weighted accuracy for CirCor murmur *presence* (M2D), below fine-tuned systems.
 
 **Our project would establish:** On the public CirCor v1.0.3 four-spot cohort (598 patients; 568 distinct children), under one pre-declared, child-grouped, nested cross-validation protocol:
-- (H1) whether a single shared multi-spot model with masked attention pooling over frozen encoder embeddings matches or beats a faithful re-implementation of the paper's late-fusion baseline, task by task, on identical patients and folds;
+- (H1) whether a single shared multi-spot model with masked attention pooling over frozen encoder embeddings is **superior or non-inferior (δ = 3 UMS points, provisional)** to class-weighted late fusion (B0-cw), on identical children and folds. The primary endpoint is defined in `evaluation_protocol.md` §1 (proposed default; the student confirms it);
 - (H2) whether a supervised location head, and separately the attention readout used by prior work (PAHNet), identify the annotated most-audible location better than majority (TV) and energy baselines on the same patients;
 - (H3) whether a presence → attribute hierarchy improves the rare attribute classes compared with the flat formulation.
 
-**Why the difference matters:** One model instead of 5 tasks × 4 spots = 20 classifiers gives a structured report with internally consistent outputs: no grade without a murmur, and a location that is predicted, not assumed. If it does *not* beat late fusion, that negative result is also informative. The paper itself found joint CNNs lose, and our test separates "joint training is the problem" from "the representation is the problem."
+**Why the difference matters:** One model instead of 5 tasks × 4 spots = 20 classifiers gives a structured report whose location is predicted, not assumed. Consistency (no grade without a murmur) is enforced by the deterministic report rules and the B→A mapping, **not** by the network itself. If it does *not* beat late fusion, that negative result is also informative. The paper itself found joint CNNs lose. B1 (the same frozen embeddings with per-spot probes and late fusion) vs M gives one piece of evidence on whether pretrained representation or joint multi-spot modelling accounts for any gap. It does not fully separate the two, because B1 and M also differ in classifier type and fusion rule.
 
 **How we will test it:** See `docs/evaluation_protocol.md`. In brief: same outer folds, same eligible patients per task, pooled out-of-fold UMS as the primary metric, stratified bootstrap 95% CIs, paired bootstrap differences against the baseline, and inner-fold-only model selection.
 
@@ -57,6 +57,7 @@ Separates the effect of the representation from the effect of joint multi-spot m
 
 ### Proposed model M — unified multi-spot multitask network (`src/hm/models/multispot.py`)
 - Frozen encoder → one embedding per 10.24 s chunk (at most 2 chunks, starting at the first S1) → mean over chunks → recording embedding. Repeated spots are averaged; missing spots are masked.
+- Per-feature z-score of the embeddings, with statistics fitted on the training patients of each fold (D20).
 - Add a learned location embedding, then a 2-layer MLP projector (d = 64, dropout).
 - Gated attention pooling (Ilse et al. 2018) over the available spots gives the patient vector.
 - Heads:
@@ -65,7 +66,7 @@ Separates the effect of the representation from the effect of joint multi-spot m
   - most-audible-location head: one score per spot, softmax over recorded spots
 - Losses: class-weighted cross-entropy (weights from training-fold counts only), masked for missing labels, equal task weights. Focal loss and uncertainty weighting are optional ablations.
 - Training: AdamW, early stopping on an inner validation fold, at most 200 epochs, 3 seeds.
-- Size: about 50–100 k trainable parameters (deliberately small: 568 children).
+- Size: 63,607 trainable parameters with AST inputs and 153,207 with CNN14 inputs (counted from the code; deliberately small: 568 children).
 
 ### Encoder choice
 - **Chosen: frozen AST** (BSD-3; D9). M2D, the originally preferred encoder with the best published frozen CirCor presence result, was rejected because of its evaluation-only licence.
@@ -87,7 +88,7 @@ Separates the effect of the representation from the effect of joint multi-spot m
 
 ## 5. Ranked experiments (run only in FULL MODE)
 1. B0 late fusion on the primary cohort, all five tasks (priority order: grading, timing, shape, pitch, quality).
-2. Extract M2D (or AST) embeddings for all recordings; cache with hashes.
+2. Extract AST embeddings (and CNN14-8k for ablation 4) for all recordings; cache with hashes.
 3. M (Formulation A), 3 seeds, compared with B0 by paired bootstrap per task.
 4. Location: M's location head vs majority vs energy baseline vs attention argmax.
 5. Ablation 1: attention vs mean pooling.
@@ -96,15 +97,16 @@ Separates the effect of the representation from the effect of joint multi-spot m
 8. B1 (embeddings + per-spot probes + fusion), the representation control.
 9. Formulation B hierarchical model, evaluated conditionally and mapped back to the A label space.
 10. Secondary cohort (all 942, masked spots).
-11. Second encoder (CNN14-8k) only if time remains.
+11. Second encoder: PANNs CNN14-8k (`m_cnn14_8k`). Implemented and verified bit-exact against the authors' code (D17).
+12. Fully automatic system: `b0_auto_s1` and `m_auto_s1`, plus detector agreement with the expert segmentation (D18).
 
-## 6. Ranking of approaches (criteria from the brief)
-| Approach | Novelty | Validity | Data fit | Competitiveness | Compute | Interpretability | Student ownership | Risk |
-|---|---|---|---|---|---|---|---|---|
-| M: frozen encoder + spot attention + multitask (chosen) | medium (open angles 1–4) | high with the nested protocol | good (small head) | unknown; may lose to B0 | CPU OK | location head is testable | high (small, explainable code) | medium |
-| End-to-end CNN multi-output | none (paper did it) | medium | poor | known weak | GPU needed | low | medium | high |
-| Fine-tuned encoder | low–medium | risky (overfit) | poor | unknown | infeasible on CPU | low | low | high |
-| Improved late fusion only | low | high | good | strong | cheap | medium | high | low (fallback contribution) |
+## 6. Approaches considered
+The chosen approach (frozen encoder + spot attention + multitask) was preferred over:
+- an end-to-end CNN, which the paper already showed trails late fusion and which needs a GPU;
+- a fine-tuned encoder, which risks overfitting with 568 children and is infeasible on CPU;
+- improved late fusion alone, which is a low-risk fallback contribution if M does not win.
+
+An earlier self-rated scoring table was removed in critique round 1 as unsupported.
 
 ## 7. Expected precision (planning aid; label counts only, no model outputs)
 `results/tables/precision_analysis_label_counts_only.csv` (`python -m hm.eval.precision_analysis`):

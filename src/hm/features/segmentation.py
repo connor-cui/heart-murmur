@@ -9,9 +9,11 @@ Method:
   1. band-pass 25-150 Hz (S1/S2 energy; below most murmur energy), Hilbert envelope, low-pass 8 Hz,
      downsample to 100 Hz
   2. heart period from the envelope autocorrelation, searched over 0.27-1.5 s (40-220 bpm)
-  3. prominent envelope peaks at least 0.15 s apart = candidate heart sounds
-  4. label alternate peaks S1/S2: choose the parity whose S1->S2 gaps are closest to the expected
-     systole for this heart period (~0.4*sqrt(period), a Bazett-type relation). "Systole is shorter
+  3. prominent envelope peaks at least 0.25*period (0.08-0.15 s) apart = candidate heart sounds
+  4. classify each gap as systole / diastole (closest to the expected systole ~0.4*sqrt(period), a
+     Bazett-type relation, or to period - systole) or as a full cycle (missed sound). Runs of sounds
+     between full-cycle gaps alternate S1/S2, and each run's parity is chosen by its own gaps, or by
+     the spectral cue (S1 has more energy below 60 Hz) when systole ~ diastole. "Systole is shorter
      than diastole" fails at high heart rates, which are common in children.
 Uses only the recording itself, so it is safe before splitting.
 """
@@ -21,6 +23,7 @@ import numpy as np
 from scipy.signal import butter, find_peaks, hilbert, sosfiltfilt
 
 ENV_FS = 100
+SEG_CODE_VERSION = "seg-v2-local-parity"  # part of feature cache keys when alignment="auto"
 
 
 def envelope(x: np.ndarray, fs: int) -> np.ndarray:
@@ -44,26 +47,64 @@ def heart_period(env: np.ndarray) -> float:
 
 
 def detect_s1_s2(x: np.ndarray, fs: int) -> tuple[np.ndarray, np.ndarray, float]:
-    """Return (s1_onsets_s, s2_onsets_s, period_s)."""
+    """Return (s1_onsets_s, s2_onsets_s, period_s).
+
+    Labels are decided LOCALLY (review 3): each gap between neighbouring sounds is classified as
+    systole, diastole or a full cycle (a missed sound), and votes S1/S2 for its two end points.
+    Runs of sounds separated by full-cycle/odd gaps are labelled independently, so one missed or
+    extra sound no longer flips every later label.
+    """
     env = envelope(x, fs)
     period = heart_period(env)
-    peaks, _ = find_peaks(env, distance=max(1, int(0.15 * ENV_FS)), prominence=0.5)
+    min_gap = float(np.clip(0.25 * period, 0.08, 0.15))  # high heart rates have short diastoles
+    peaks, _ = find_peaks(env, distance=max(1, int(min_gap * ENV_FS)), prominence=0.5)
     if len(peaks) < 3:
         return peaks / ENV_FS, np.array([]), period
     t = peaks / ENV_FS
     gaps = np.diff(t)
-    even, odd = gaps[0::2], gaps[1::2]  # gaps that start at peaks 0,2,4,... vs 1,3,5,...
-    sys_expected = float(np.clip(0.4 * np.sqrt(period), 0.2, 0.42))
-    e_err, o_err = np.median(np.abs(even - sys_expected)), np.median(np.abs(odd - sys_expected))
-    s1_parity = 0 if e_err <= o_err else 1
-    if abs(e_err - o_err) < 0.1 * sys_expected:
-        # Interval cue indecisive (systole ~ diastole): fall back to the spectral cue. S1 has relatively
-        # more energy below 60 Hz than S2 (S2 is shorter and higher-pitched).
-        lf = _low_freq_ratio(x, fs, t)
-        s1_parity = 0 if np.mean(lf[0::2]) >= np.mean(lf[1::2]) else 1
+    sys_exp = float(np.clip(0.4 * np.sqrt(period), 0.2, 0.42))
+    dia_exp = max(period - sys_exp, 0.05)
+    lf = _low_freq_ratio(x, fs, t)
+    interval_informative = abs(sys_exp - dia_exp) >= 0.06
+
+    # Split into runs at gaps that are neither systole nor diastole (missed or extra sounds).
+    kind = []
+    for g in gaps:
+        errs = {"sys": abs(g - sys_exp), "dia": abs(g - dia_exp), "cycle": abs(g - period)}
+        k = min(errs, key=errs.get)
+        if k != "cycle" and errs[k] > 0.35 * min(sys_exp, dia_exp) + 0.04:
+            k = "other"
+        kind.append(k)
+    runs, cur = [], [0]
+    for i, k in enumerate(kind):
+        if k in ("cycle", "other"):
+            runs.append(cur)
+            cur = [i + 1]
+        else:
+            cur.append(i + 1)
+    runs.append(cur)
+
+    is_s1 = np.zeros(len(t), bool)
+    for run in runs:
+        idx = np.array(run)
+        if len(idx) == 1:
+            is_s1[idx[0]] = lf[idx[0]] >= np.median(lf)  # isolated sound: spectral cue only
+            continue
+        # Within a run sounds alternate; pick the parity that best explains its gaps (and spectrum).
+        score = 0.0  # > 0 favours "first sound of the run is S1"
+        if interval_informative:
+            for j in range(len(idx) - 1):
+                g = t[idx[j + 1]] - t[idx[j]]
+                vote = abs(g - dia_exp) - abs(g - sys_exp)  # > 0: looks like systole
+                score += vote if j % 2 == 0 else -vote
+        else:
+            score = float(np.mean(lf[idx[0::2]]) - np.mean(lf[idx[1::2]]))
+        first_is_s1 = score >= 0
+        for j, i in enumerate(idx):
+            is_s1[i] = (j % 2 == 0) == first_is_s1
     # Onset = a little before the envelope peak (heart sounds last ~0.1 s; the peak is mid-sound).
     onsets = np.clip(t - 0.03, 0, None)
-    return onsets[s1_parity::2], onsets[1 - s1_parity::2], period
+    return onsets[is_s1], onsets[~is_s1], period
 
 
 def _low_freq_ratio(x, fs, peak_times, half=0.05):

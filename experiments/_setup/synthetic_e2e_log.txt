@@ -1,0 +1,58 @@
+== synthetic_ws-generate
+{'Present': 58, 'Absent': 55, 'Unknown': 7}
+== synthetic_ws-build
+{
+  "n_recordings": 476,
+== synthetic_ws-patients
+{
+== synthetic_ws-splits
+{
+== pos-segmentation
+{
+ "n_recordings": 473,
+== pos-b0_late_fusion
+mode=synthetic cohort=four_spot patients=110 recordings=443 feature_cache=d105355c2aa6ecdb
+{"grading": 0.8160087719298246, "pitch": 0.9011764705882352, "quality": 0.6388218793828891, "shape": 0.5655710354317166, "timing": 0.6945454545454546}
+== pos-b0_class_weighted
+mode=synthetic cohort=four_spot patients=110 recordings=443 feature_cache=d105355c2aa6ecdb
+{"grading": 0.7525, "pitch": 0.9069934640522876, "quality": 0.6515474520804113, "shape": 0.5525558995528036, "timing": 0.7163068181818182}
+== pos-b1_ast_probe
+mode=synthetic cohort=four_spot patients=110 recordings=443 feature_cache=c5d33ff8ef79ee62
+{"grading": 0.7087719298245614, "pitch": 0.91, "quality": 0.8280037400654511, "shape": 0.8582473340213279, "timing": 0.6721590909090909}
+== pos-b0_auto_s1
+mode=synthetic cohort=four_spot patients=110 recordings=443 feature_cache=aa3b4aa3b39f52cf
+{"grading": 0.7359649122807017, "pitch": 0.8539009287925696, "quality": 0.6503880317905564, "shape": 0.5224165806673546, "timing": 0.5360795454545454}
+== pos-m_attention_mtl
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.7960526315789473, "pitch": 0.9575163398692811, "quality": 0.8597475455820477, "shape": 0.9442724458204335, "timing": 0.6732954545454546}
+== pos-m_mean_pool
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.9144736842105262, "pitch": 0.9303835569315446, "quality": 0.7985039738195417, "shape": 0.9025197798417612, "timing": 0.6235795454545454}
+== pos-m_hier_B
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"formulation_B_conditional": null, "B_to_A": null}
+== pos-m_single_task_grading
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['grading']
+{"grading": 0.9111842105263158}
+== pos-m_no_loc_aux
+mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.8168859649122807, "pitch": 0.97140522875817, "quality": 0.873772791023843, "shape": 0.9721362229102166, "timing": 0.6960227272727273}
+== pos-m_cnn14_8k
+mode=synthetic patients=110 emb_cache=8f61ccee0dbdafc8 X=(110, 4, 2048) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.5133333333333333, "pitch": 0.38031991744066046, "quality": 0.40460028050490887, "shape": 0.3329738562091503, "timing": 0.2938636363636363}
+== pos-m_auto_s1
+mode=synthetic patients=110 emb_cache=fc5d6e55b8bbc9a3 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+{"grading": 0.837719298245614, "pitch": 0.97140522875817, "quality": 0.8382421692379616, "shape": 0.9450894392844857, "timing": 0.6775568181818181}
+== pos-location
+{
+== pos-compare
+== synthetic_null-generate
+{'Present': 66, 'Absent': 47, 'Unknown': 7}
+== synthetic_null-build
+{
+  "n_recordings": 465,
+== synthetic_null-patients
+{
+== synthetic_null-splits
+{
+== neg-b0_late_fusion

@@ -1,0 +1,17 @@
+mode=synthetic patients=110 emb_cache=8f61ccee0dbdafc8 X=(110, 4, 2048) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+fold=0 seed=0 n_train=65 n_val=22 n_test=23 best_epoch=44 refit_n=87
+fold=0 seed=1 n_train=65 n_val=22 n_test=23 best_epoch=33 refit_n=87
+fold=0 seed=2 n_train=65 n_val=22 n_test=23 best_epoch=25 refit_n=87
+fold=1 seed=0 n_train=64 n_val=23 n_test=23 best_epoch=23 refit_n=87
+fold=1 seed=1 n_train=64 n_val=23 n_test=23 best_epoch=27 refit_n=87
+fold=1 seed=2 n_train=64 n_val=23 n_test=23 best_epoch=21 refit_n=87
+fold=2 seed=0 n_train=66 n_val=22 n_test=22 best_epoch=48 refit_n=88
+fold=2 seed=1 n_train=66 n_val=22 n_test=22 best_epoch=28 refit_n=88
+fold=2 seed=2 n_train=66 n_val=22 n_test=22 best_epoch=33 refit_n=88
+fold=3 seed=0 n_train=65 n_val=24 n_test=21 best_epoch=10 refit_n=89
+fold=3 seed=1 n_train=65 n_val=24 n_test=21 best_epoch=10 refit_n=89
+fold=3 seed=2 n_train=65 n_val=24 n_test=21 best_epoch=16 refit_n=89
+fold=4 seed=0 n_train=67 n_val=22 n_test=21 best_epoch=29 refit_n=89
+fold=4 seed=1 n_train=67 n_val=22 n_test=21 best_epoch=52 refit_n=89
+fold=4 seed=2 n_train=67 n_val=22 n_test=21 best_epoch=31 refit_n=89
+{"grading": 0.6960087719298246, "pitch": 0.7501909184726523, "quality": 0.6116035530621785, "shape": 0.502125902992776, "timing": 0.4509090909090909}

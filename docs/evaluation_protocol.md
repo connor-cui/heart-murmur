@@ -1,73 +1,105 @@
 # Evaluation protocol (pre-declared)
 
-Declared 2026-11-17, before any scored experiment. Changing a rule here after results exist must be logged in `docs/decisions.md` with the reason. Every result then gets reported both ways.
+**Version 2, 2026-11-17 15:43 EST.** Written before any scored experiment on real data. v1 (02:5x–12:35) is in git history. v2 adds a single primary endpoint, multiplicity control, arm roles, numeric synthetic-control criteria, and the grade-confound reference, following `docs/review/critique_round_1.md`.
 
-## Units and splits
-- **Statistical unit: the child.** `group_id` joins Patient ID with Additional ID, because 140 public records are the same child seen in two campaigns. Recordings and segments are never independent units.
-- **Outer CV:** `data/splits/outer_folds.csv`, 5 folds, StratifiedGroupKFold grouped on `group_id`.
-  - The seed (76) was picked from 0–99 using label counts only, so that every Formulation-A class appears in every test fold of the four-spot cohort (`data/splits/fold_class_counts.csv`).
-  - These are **not** the paper's folds, which were never released.
-- **Inner CV:** `data/splits/inner_folds.csv`, 4 grouped folds inside each outer training set. All choices are made here: n_mfcc, RF vs XGB, and epochs/early stopping. The learning rate is fixed at 1e-3 (no search, decided before results). The structured-report presence confidence threshold is fixed at 0.5. The outer test fold is used once, for the final prediction.
-- **Fitted on outer-training patients only:** scalers, PCA, class weights, encoder adapters, thresholds, temperature. Oversampling, if ever used, happens inside the training fold after splitting.
+> **Student decision needed:** the primary endpoint and margin in §1 are a **proposed default** written by the AI, with reasons. Confirm or change them *before* any FULL run, and record the choice in `docs/decisions.md`. After real results exist, changing them must be logged and reported both ways.
 
-## Cohorts and eligible populations
-- **Primary:** the four-spot cohort (598 patients). Per task, eligible patients have a non-null Formulation-A label (583–584). Denominators are reported per task and never forced to 735.
-- **Secondary:** all 942 patients with spot masking. Reported separately.
-- Ineligible patients (Unknown murmur, no systolic label, unmodelled class) are excluded from that task's metric, with counts reported. A model may still *see* them as inputs if they carry another valid label, e.g. presence = Unknown.
+## 1. Hypotheses and endpoints
 
-## Primary metric
-- **UMS = unweighted mean of per-class recall over the declared class list** (`src/hm/data/labels.py: CLASSES_A`), computed on the **pooled out-of-fold predictions** of all eligible patients.
-  - Code: `hm.eval.metrics.ums`, which raises an error if any declared class has no true examples.
-  - This is not balanced accuracy over a different class set.
-- **Secondary metrics:** macro-F1, accuracy, per-class recall, and the confusion matrix (pooled). Per-fold UMS mean ± SD is reported as a secondary view only.
-- Presence task: UMS over Absent/Present/Unknown, plus Present-vs-Absent recall.
-- Most-audible location: accuracy and per-location recall on Present four-spot patients whose annotated location is AV/PV/TV/MV (n = 120). Coverage is reported, and the comparison is against:
-  - the majority location of the four-spot training folds, recomputed for each outer fold (it is not a fixed class: per-fold majorities alternate between TV and PV)
-  - an RMS-energy baseline (the spot with the highest band-passed RMS)
-  - the attention argmax
+### Primary endpoint (proposed default)
+- **Metric:** the macro-average UMS over the four non-grading attributes (timing, shape, pitch, quality), pooled out-of-fold, four-spot cohort, Formulation A.
+- **Comparison:** M (`m_attention_mtl`) minus B0-cw (`b0_class_weighted`), using the paired child-level bootstrap (2,000 resamples).
+- **Decision rule:**
+  - *Superior* if the 95% CI lower bound > 0.
+  - *Non-inferior* if the lower bound > −δ, with **δ = 3 UMS points** (provisional; revisit with the minimum-detectable-difference table, §5).
+  - Otherwise *not shown*.
+- **Why B0-cw, not B0:** B0-cw differs from M in representation and architecture but not in class weighting, so it is the fair comparator. B0, the paper's rule, is reported alongside as the reproduction.
+- **Why grading is excluded:** in this cohort the grade is strongly tied to how many spots the murmur was heard at (§7). A grading gain cannot be read as a loudness gain, so grading is a secondary endpoint with its own analysis.
 
-## Uncertainty
-- **95% CI:** stratified bootstrap over children (group_id; resampling within each true class of the child's first record), 2,000 resamples (`hm.eval.metrics.bootstrap_metric`). This quantifies uncertainty of a fixed set of OOF predictions, not of retraining.
-- **Model comparisons:** paired stratified bootstrap of the UMS difference on the same patients (`paired_bootstrap_diff`).
-- Seed variability: 3 training seeds for neural models, reported as mean ± SD of pooled UMS. The headline uses a pre-declared ensemble (mean probability over seeds).
-- Rare classes with fewer than 15 patients (Mid timing 12; AV location 9) are flagged as unstable. One patient changes their recall by more than 6 points.
+### Secondary confirmatory family (Holm-corrected, α = 0.05)
+H1 per task: M − B0-cw UMS difference for each of the five attributes. That is five paired tests, and the p-values are Holm-adjusted.
 
-## Arms (updated ~03:20 after review 1, before any scored run)
-| Arm | Config | Role |
-|---|---|---|
-| B0 | `configs/b0_late_fusion.yaml` | Paper reproduction: unweighted RF/XGB, recording label = patient label, max-severity fusion |
-| B0-cw | `configs/b0_class_weighted.yaml` | B0 with inverse-frequency class weights (same formula as M, computed over training *recordings* rather than patients; fairness control) |
-| B1 | `configs/b1_ast_probe.yaml` | The same frozen AST embeddings as M, per-spot logistic probes, the same fusion as B0 (representation control) |
-| B0-audio / M-audio | `configs/b0_audio_only.yaml`, `configs/m_audio_only.yaml` | `alignment: none`: no expert S1 segmentation (audio-only system) |
-| B0-heard | `configs/b0_heard_at_spot.yaml` | B0 with Normal training targets at spots where the murmur was not heard (training-target variant) |
-| M | `configs/m_attention_mtl.yaml` | Proposed: AST frozen + gated attention + multitask (+ location aux), Formulation A |
-| M-mean | `configs/m_mean_pool.yaml` | Ablation 1: mean pooling |
-| M-single | `configs/m_single_task_grading.yaml` | Ablation 2: grading head only (no presence, no location) |
-| M-noloc | `configs/m_no_loc_aux.yaml` | Ablation 3: no location auxiliary loss |
-| M-B | `configs/m_hier_B.yaml` | Formulation B (conditional), also mapped B→A |
+### H2 — location (secondary)
+- **Metric:** accuracy on the 120 four-spot murmur patients with an annotated location.
+- **Comparison:** M's location head vs the training-fold majority, by paired bootstrap.
+- **Explanatory, not tested for significance:** attention argmax and RMS energy.
 
-- The headline claim (H1) needs M to beat **both** B0 and B0-cw on paired bootstrap.
-- Neural training: inner fold 0 picks the early-stopping epoch, then the model is refit on all outer-training patients for that many epochs. Learning rate is fixed at 1e-3; no LR search. Ensemble = mean probability over seeds 0–2.
-- Bootstrap resampling unit = child (`group_id`), stratified by the label of the child's first record.
+### H3 — hierarchy (secondary)
+- **Metric:** the same macro-UMS over four attributes as the primary endpoint.
+- **Comparison:** `m_hier_B` (B→A mapping) minus M, by paired bootstrap.
+- **Also reported:** conditional murmur-class UMS (see §3).
 
-## Matched comparison rules
-- The baseline and every model use identical outer folds, identical eligible patients and the identical metric code.
-- Only one factor changes per ablation.
-- Formulation A and Formulation B results are never mixed in a table. Formulation B outputs mapped to the A label space are labelled "B→A".
-- Annotation-assisted experiments (S1 positions from expert `.tsv`) are labelled as such.
+### Everything else is exploratory
+Exploratory results are reported with CIs, but no claim of "better" is made from them.
 
-## Late-fusion decision rules (declared)
-- **Grading** (ordinal): the patient label is the maximum over spot predictions in the order Normal < Soft < Loud. This is the paper's rule.
-- **Nominal tasks** (timing, shape, pitch, quality): the paper gives no order.
-  - Primary rule: Normal only if every spot predicts Normal; otherwise the murmur class with the highest mean predicted probability across the spots that predicted a murmur.
-  - Sensitivity analysis: plain highest mean probability across all spots.
-- Repeated recordings at one spot are each predicted and treated as separate spot votes.
+## 2. Units and splits
+- **Statistical unit: the child.** `group_id` joins Patient ID with Additional ID, because 140 public records are the same child seen in two campaigns.
+- **Outer CV:** `data/splits/outer_folds.csv`, 5 folds, StratifiedGroupKFold on `group_id`. The seed (76) was chosen from label counts only, so every Formulation-A class appears in every four-spot test fold. These are not the paper's folds, which were never released.
+- **Inner CV:** `data/splits/inner_folds.csv`, 4 grouped folds inside each outer training set. Choices made there:
+  - n_mfcc and RF vs XGB (baselines);
+  - the early-stopping epoch (neural models; inner fold 0, then a refit on all outer-training patients).
+- **Fixed in advance:** learning rate 1e-3, 3 seeds (ensemble = mean probability), and the structured-report presence threshold 0.5.
+- **Fitted on training patients only:** classifiers, class weights, input z-score statistics (D20), and the B1 scaler. The outer test fold is used once.
 
-## Failure handling
-- If a class has no OOF true examples in a cohort, the metric is reported as non-estimable, not dropped silently.
-- A negative result (M < B0) is reported with its paired CI and the error analysis.
+## 3. Metrics
+- **UMS** = unweighted mean of per-class recall over the declared class list (`CLASSES_A`), on pooled out-of-fold predictions (`hm.eval.metrics.ums`; it errors if a class is empty).
+- **Secondary:** macro-F1, accuracy, per-class recall, confusion matrix, and per-fold UMS (mean ± SD; view only).
+- **Murmur-class UMS (characterization, not detection):** for every arm, UMS over the murmur classes only, computed on true-Present patients (Formulation A predictions; a "Normal" prediction counts as a miss). This separates "describes the murmur" from "notices a murmur".
+- **Presence:** UMS over Absent/Present/Unknown.
+- **Location:** see H2. Per-fold majority classes alternate TV/PV, so the majority baseline is not a fixed class.
 
-## Declared secondary analysis: grade vs murmur spread (added before any scored run, after review 2)
-In the four-spot cohort, the grade is almost entirely determined by whether the murmur was heard at all four spots (see data card). For every grading result:
-- report recall for Soft and Loud separately within "heard at < 4 spots" and "heard at all 4 spots" (from CirCor `Murmur locations`; analysis only, never a model input);
-- report how well a trivial rule "Loud iff heard at all four spots" would do. This is an annotation-based reference, not a model, and the comparison makes clear how much of any grading result could come from spread alone.
+## 4. Arms and their roles (14 configs)
+| Role | Arm | Config | Question it answers | Added |
+|---|---|---|---|---|
+| **Confirmatory** | M | `m_attention_mtl` | proposed model | v1 |
+| **Confirmatory** | B0-cw | `b0_class_weighted` | fair late-fusion comparator | review 1 |
+| Reproduction | B0 | `b0_late_fusion` | the paper's method on public data | v1 |
+| Explanatory | B1 | `b1_ast_probe` | representation vs joint multi-spot modelling (same embeddings, per-spot probes) | review 2 |
+| Explanatory | M-mean | `m_mean_pool` | does attention pooling matter? | v1 |
+| Explanatory | M-single | `m_single_task_grading` | does multitask help grading? | v1 |
+| Explanatory | M-noloc | `m_no_loc_aux` | does location supervision help? | v1 |
+| Secondary (H3) | M-B | `m_hier_B` | presence → attribute hierarchy | v1 |
+| Explanatory | M-cnn14 | `m_cnn14_8k` | encoder choice | work block 2 |
+| Robustness | B0-heard | `b0_heard_at_spot` | paper's label-copying assumption | review 2 |
+| Robustness | B0-audio, M-audio | `*_audio_only` | no S1 alignment at all | 03:28 |
+| Robustness | B0-auto, M-auto | `*_auto_s1` | automatic S1 (fully automatic system) | work block 2 |
+
+Exploratory and robustness arms get CIs, and their differences from M are described, not tested. Only one factor changes per explanatory arm.
+
+## 5. Uncertainty
+- **95% CI:** stratified bootstrap over children (resampling within the true class of each child's first record), 2,000 resamples. This covers uncertainty in a fixed set of out-of-fold predictions, not in retraining.
+- **Paired comparisons** use the same resampled children for both models.
+- Seed spread (3 seeds) is reported as mean ± SD of pooled UMS.
+- **Precision planning** (label counts only, `results/tables/precision_analysis_label_counts_only.csv`):
+  - single-model CI half-widths;
+  - the simulated **minimum detectable paired difference** per task and for the primary endpoint;
+  - the CI half-width for location accuracy at n = 120.
+- Classes with < 15 patients (Mid timing 12; AV location 9) are flagged as unstable.
+
+## 6. Comparison and fusion rules
+- Identical folds, identical eligible patients and identical metric code for every arm. Formulation A and B→A results are labelled and never mixed.
+- **Late fusion, grading** (ordinal): the maximum over spot predictions (Normal < Soft < Loud), as in the paper.
+- **Late fusion, nominal tasks:** Normal only if every spot predicts Normal; otherwise the murmur class with the highest mean probability among murmur-predicting spots. Sensitivity rule: argmax of the mean probability. Repeated recordings count as separate votes.
+- Annotation-assisted arms (expert S1) are labelled as such.
+
+## 7. Grade vs murmur spread (declared analysis)
+Four-spot cohort, from `results/tables/data_audit_summary.json`. "Heard at all four" uses CirCor `Murmur locations` and is analysis only, never a model input.
+- **Loud ⇒ heard at all four spots: 46 of 46.**
+- **Heard at all four ⇒ Loud: only 46 of 71** (25 are II/VI).
+- **I/VI ⇒ heard at fewer than four: 46 of 46.**
+- **Reference rule** ("Normal if no murmur, else Loud iff heard at all four", which uses the true murmur status): grading UMS **0.886**. This is not a model, since it uses annotations. A grading result near or below it may reflect spread rather than loudness.
+
+For every grading result, report:
+- recall for Soft and Loud within "heard at < 4" and "heard at all 4" (`hm.eval.grade_spread`);
+- the reference-rule figure.
+
+## 8. Synthetic controls (gate before any FULL run; D16)
+`bash scripts/synthetic_e2e.sh` (resumable) must pass both controls:
+- **Positive control** (`synthetic_ws`, planted signal): for each arm, the macro-UMS over the four non-grading attributes must exceed 0.5. Chance is 0.25–0.5 per task, and the macro chance level is ≈ 0.31.
+- **Negative control** (`synthetic_null`, same labels, no murmur sound): for B0 and M, each attribute's 95% CI must include its chance level 1/K. A CI entirely above chance indicates leakage.
+
+Synthetic numbers are never reported as results. Real-data agreement of the automatic S1 detector (`hm.run_segmentation_check`, including the breakdown by murmur pitch) is reported alongside the auto arms.
+
+## 9. Failure handling
+- A class with no out-of-fold examples is reported as non-estimable.
+- A negative primary result (M not superior and not non-inferior to B0-cw) is reported as such, with its paired CI and the error analysis.

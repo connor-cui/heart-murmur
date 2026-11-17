@@ -14,6 +14,12 @@ PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.audit_report
 bash scripts/smoke_all.sh                                              # <=20 patients, no metrics
 ```
 
+## 0b. Before any FULL run: synthetic positive control (allowed now)
+```bash
+FRESH=1 bash scripts/synthetic_e2e.sh
+```
+All arms must clearly beat chance on synthetic data (`experiments/_setup/synthetic_e2e_log.txt`).
+
 ## 1. Student actions before FULL MODE
 - [ ] Sign the forms and record the dates in `docs/compliance_review.md`.
 - [ ] Read `docs/method_plan.md` and `docs/evaluation_protocol.md`. Change anything you disagree with **before** running FULL experiments, and log the change in `docs/decisions.md`.
@@ -34,6 +40,10 @@ PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b
 # c. Unified model + ablations (minutes each once embeddings are cached)
 for c in m_attention_mtl m_mean_pool m_single_task_grading m_no_loc_aux m_hier_B m_audio_only; do
   PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_multispot --config configs/$c.yaml $FULL; done
+# c2. Encoder and automatic-alignment arms
+for c in m_cnn14_8k m_auto_s1; do PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_multispot --config configs/$c.yaml $FULL; done
+PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_auto_s1.yaml $FULL
+PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_segmentation_check $FULL     # auto-S1 vs expert segmentation
 # d. Location analysis (H2) on the M run
 PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_location_analysis --run experiments/<M_RUN_ID> $FULL
 ```
@@ -50,3 +60,10 @@ Cache reuse: in FULL mode every runner requests the cache for **all 942 patients
 - [x] Review S4 checked: 0 empty mel filters at n_mels=40; no change.
 - [ ] Optional second encoder: PANNs CNN14 at 8 kHz (CC-BY-4.0).
 - [x] PAHNet full text checked: it does evaluate most-audible-site prediction (D13).
+
+## ⚠ Manual clean-up needed (user)
+An early synthetic test run (2026-11-17 09:39–12:26) wrote **synthetic files only** (1,640 files, 44 MB, no patient data) to a folder outside the project: `D:\d\Connor's_Drive\heart-murmur\data\interim\synthetic_ws`. Before this session, `D:\d` did not hold anything else. Claude Code's safety check blocks deleting a drive-root folder automatically. Delete it yourself, for example in PowerShell:
+```powershell
+Remove-Item -Recurse -Force "D:\d"
+```
+The cause is fixed: `HM_WORKSPACE` must now be a Windows path inside `data/interim/` (D19).

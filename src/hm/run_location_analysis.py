@@ -22,7 +22,7 @@ import pandas as pd
 from hm.data.labels import LOCATION_CLASSES, PRESENCE_CLASSES
 from hm.eval import metrics as M
 from hm.eval.location_baselines import energy_prediction, majority_per_fold, rms_energy
-from hm.utils import IS_SYNTHETIC, PROCESSED, SPLITS
+from hm.utils import IS_SYNTHETIC, PROCESSED, SPLITS, WORKSPACE, assert_synthetic_workspace
 
 
 def main():
@@ -30,12 +30,17 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--full-mode", action="store_true")
     ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    ap.add_argument("--user-authorized", action="store_true",
+                    help="class project: real-data runs authorised by the user (docs/compliance_review.md)")
     a = ap.parse_args()
-    full = (a.full_mode and a.i_confirm_isef_forms_signed) or IS_SYNTHETIC
+    full = (a.full_mode and (a.i_confirm_isef_forms_signed or a.user_authorized)) or IS_SYNTHETIC
     run = Path(a.run)
+    assert_synthetic_workspace()
     import yaml
 
     run_mode = yaml.safe_load((run / "config.yaml").read_text()).get("mode")
+    if IS_SYNTHETIC and WORKSPACE not in run.resolve().parents:
+        raise SystemExit("Synthetic mode only analyses runs inside the synthetic workspace.")
     if full and run_mode not in ("full", "synthetic" if IS_SYNTHETIC else "full"):
         raise SystemExit(f"{run} is a {run_mode} run; location metrics need a FULL-mode run.")
     wide = pd.read_csv(run / "predictions_wide.csv")
