@@ -1,0 +1,8 @@
+{
+  "n_patients": 942,
+  "n_recordings": 3163,
+  "n_txt_csv_mismatch": 0,
+  "n_invalid_recordings": 0,
+  "n_all_four": 598,
+  "n_all_four_valid": 598
+}

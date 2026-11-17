@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+soundfile
+librosa
+scikit-learn
+xgboost
+matplotlib
+requests
+tqdm
+# Deep learning (install now, or use Google Colab for training):
+torch
+torchaudio

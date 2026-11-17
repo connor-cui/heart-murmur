@@ -1,0 +1,240 @@
+{
+ "n_patients": 942,
+ "n_groups": 872,
+ "n_with_additional_id": 140,
+ "n_additional_id_in_public_set": 140,
+ "n_four_spot": 598,
+ "n_four_spot_groups": 568,
+ "tasks": {
+  "all/grading/A": {
+   "n": 873,
+   "counts": {
+    "Normal": 695,
+    "Soft": 132,
+    "Loud": 46
+   }
+  },
+  "all/grading/B": {
+   "n": 178,
+   "counts": {
+    "Soft": 132,
+    "Loud": 46
+   }
+  },
+  "all/grading/ineligible": {
+   "murmur_unknown": 68,
+   "no_systolic_label": 1
+  },
+  "all/timing/A": {
+   "n": 872,
+   "counts": {
+    "Normal": 695,
+    "Early": 59,
+    "Mid": 17,
+    "Holo": 101
+   }
+  },
+  "all/timing/B": {
+   "n": 177,
+   "counts": {
+    "Early": 59,
+    "Mid": 17,
+    "Holo": 101
+   }
+  },
+  "all/timing/ineligible": {
+   "murmur_unknown": 68,
+   "no_systolic_label": 1,
+   "unmodelled_value:Late-systolic": 1
+  },
+  "all/shape/A": {
+   "n": 871,
+   "counts": {
+    "Normal": 695,
+    "Decrescendo": 34,
+    "Diamond": 31,
+    "Plateau": 111
+   }
+  },
+  "all/shape/B": {
+   "n": 176,
+   "counts": {
+    "Decrescendo": 34,
+    "Diamond": 31,
+    "Plateau": 111
+   }
+  },
+  "all/shape/ineligible": {
+   "murmur_unknown": 68,
+   "unmodelled_value:Crescendo": 2,
+   "no_systolic_label": 1
+  },
+  "all/pitch/A": {
+   "n": 873,
+   "counts": {
+    "Normal": 695,
+    "Low": 87,
+    "Medium": 49,
+    "High": 42
+   }
+  },
+  "all/pitch/B": {
+   "n": 178,
+   "counts": {
+    "Low": 87,
+    "Medium": 49,
+    "High": 42
+   }
+  },
+  "all/pitch/ineligible": {
+   "murmur_unknown": 68,
+   "no_systolic_label": 1
+  },
+  "all/quality/A": {
+   "n": 869,
+   "counts": {
+    "Normal": 695,
+    "Blowing": 78,
+    "Harsh": 96
+   }
+  },
+  "all/quality/B": {
+   "n": 174,
+   "counts": {
+    "Blowing": 78,
+    "Harsh": 96
+   }
+  },
+  "all/quality/ineligible": {
+   "murmur_unknown": 68,
+   "unmodelled_value:Musical": 4,
+   "no_systolic_label": 1
+  },
+  "all/most_audible": {
+   "PV": 62,
+   "TV": 56,
+   "MV": 42,
+   "AV": 19
+  },
+  "all/presence": {
+   "Absent": 695,
+   "Present": 179,
+   "Unknown": 68
+  },
+  "four_spot/grading/A": {
+   "n": 584,
+   "counts": {
+    "Normal": 465,
+    "Soft": 73,
+    "Loud": 46
+   }
+  },
+  "four_spot/grading/B": {
+   "n": 119,
+   "counts": {
+    "Soft": 73,
+    "Loud": 46
+   }
+  },
+  "four_spot/grading/ineligible": {
+   "murmur_unknown": 13,
+   "no_systolic_label": 1
+  },
+  "four_spot/timing/A": {
+   "n": 583,
+   "counts": {
+    "Normal": 465,
+    "Early": 41,
+    "Mid": 12,
+    "Holo": 65
+   }
+  },
+  "four_spot/timing/B": {
+   "n": 118,
+   "counts": {
+    "Early": 41,
+    "Mid": 12,
+    "Holo": 65
+   }
+  },
+  "four_spot/timing/ineligible": {
+   "murmur_unknown": 13,
+   "no_systolic_label": 1,
+   "unmodelled_value:Late-systolic": 1
+  },
+  "four_spot/shape/A": {
+   "n": 583,
+   "counts": {
+    "Normal": 465,
+    "Decrescendo": 24,
+    "Diamond": 22,
+    "Plateau": 72
+   }
+  },
+  "four_spot/shape/B": {
+   "n": 118,
+   "counts": {
+    "Decrescendo": 24,
+    "Diamond": 22,
+    "Plateau": 72
+   }
+  },
+  "four_spot/shape/ineligible": {
+   "murmur_unknown": 13,
+   "no_systolic_label": 1,
+   "unmodelled_value:Crescendo": 1
+  },
+  "four_spot/pitch/A": {
+   "n": 584,
+   "counts": {
+    "Normal": 465,
+    "Low": 55,
+    "Medium": 33,
+    "High": 31
+   }
+  },
+  "four_spot/pitch/B": {
+   "n": 119,
+   "counts": {
+    "Low": 55,
+    "Medium": 33,
+    "High": 31
+   }
+  },
+  "four_spot/pitch/ineligible": {
+   "murmur_unknown": 13,
+   "no_systolic_label": 1
+  },
+  "four_spot/quality/A": {
+   "n": 583,
+   "counts": {
+    "Normal": 465,
+    "Blowing": 53,
+    "Harsh": 65
+   }
+  },
+  "four_spot/quality/B": {
+   "n": 118,
+   "counts": {
+    "Blowing": 53,
+    "Harsh": 65
+   }
+  },
+  "four_spot/quality/ineligible": {
+   "murmur_unknown": 13,
+   "unmodelled_value:Musical": 1,
+   "no_systolic_label": 1
+  },
+  "four_spot/most_audible": {
+   "TV": 50,
+   "PV": 47,
+   "MV": 14,
+   "AV": 9
+  },
+  "four_spot/presence": {
+   "Absent": 465,
+   "Present": 120,
+   "Unknown": 13
+  }
+ }
+}
