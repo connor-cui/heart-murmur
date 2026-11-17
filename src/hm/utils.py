@@ -7,23 +7,34 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
+# WORKSPACE holds data/, experiments/ and results/. It defaults to the project root (real CirCor).
+# Setting HM_WORKSPACE points the whole pipeline at another folder, e.g. the SYNTHETIC dataset made
+# by scripts/make_synthetic.py, so code can be smoke-tested without touching real patient data.
+WORKSPACE = Path(os.environ.get("HM_WORKSPACE", ROOT)).resolve()
+DATA = WORKSPACE / "data"
 RAW = DATA / "raw"
 CIRCOR_DIR = RAW / "extracted" / "the-circor-digiscope-phonocardiogram-dataset-1.0.3"
 WAV_DIR = CIRCOR_DIR / "training_data"
 INTERIM = DATA / "interim"
 PROCESSED = DATA / "processed"
 SPLITS = DATA / "splits"
-EXPERIMENTS = ROOT / "experiments"
-RESULTS = ROOT / "results"
+EXPERIMENTS = WORKSPACE / "experiments"
+RESULTS = WORKSPACE / "results"
+MODELS_CACHE = ROOT / "models_cache"  # pretrained weights are shared across workspaces
 
-DATASET_VERSION = "circor-1.0.3"
+DATASET_VERSION = os.environ.get("HM_DATASET_VERSION", "circor-1.0.3")
+IS_SYNTHETIC = DATASET_VERSION.startswith("synthetic")
+if IS_SYNTHETIC and WORKSPACE == ROOT:
+    raise RuntimeError("Synthetic mode needs HM_WORKSPACE pointing to a separate folder (never the real data root).")
+if not IS_SYNTHETIC and WORKSPACE != ROOT:
+    raise RuntimeError("HM_WORKSPACE is only for synthetic data; set HM_DATASET_VERSION=synthetic-v1 too.")
 SPOTS = ["AV", "PV", "TV", "MV"]  # the four primary auscultation locations
 FS = 4000  # CirCor native sampling rate (Hz)
 

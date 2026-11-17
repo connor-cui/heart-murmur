@@ -58,3 +58,9 @@ All times are local system time (EST) from `date`.
 - Why stopped early: every task allowed in PREPARATION MODE is done. The next step (feature extraction for all patients, then scored runs) waits on the student's signed ISEF forms. Running it now would break the protocol, and adding work for its own sake would not help.
 - No processes left running. Final commit follows this entry.
 - Resume: read `docs/next_actions.md` (section 1, then 2).
+
+## Work block 2 — 2026-11-17 09:36 → (user: "skip my decisions for now and work"; chose "Prep work only")
+- 09:36–09:55: `HM_WORKSPACE` synthetic workspace (D16), synthetic CirCor-format generator, automatic S1 detector with `alignment: auto` (D18), PANNs CNN14-8k encoder verified bit-exact against the authors' code (D17), `run_segmentation_check`.
+- The first synthetic end-to-end run (09:38) was stopped when the previous Claude session ended (~10:00). It completed 5 of 6 arms.
+- 12:02: resumed. That run showed a generator flaw: attributes were cycled in lockstep, so timing/shape/pitch/grade were collinear. Fixed with independent balanced sequences per attribute; regression test `tests/test_synthetic.py`. Re-ran the full synthetic end-to-end (`FRESH=1 bash scripts/synthetic_e2e.sh`, log `experiments/_setup/synthetic_e2e_log.txt`).
+- Synthetic metrics are positive-control checks only (D16). They are not research results and stay in `data/interim/synthetic_ws/` (git-ignored).

@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 import soundfile as sf
 
-from hm.utils import CIRCOR_DIR, DATASET_VERSION, PROCESSED, SPOTS, WAV_DIR, ROOT
+from hm.utils import CIRCOR_DIR, DATASET_VERSION, PROCESSED, SPOTS, WAV_DIR, WORKSPACE
 
 ATTRS = [
     "Murmur locations", "Most audible location",
@@ -122,9 +122,9 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
             rec = {
                 "patient_id": pid, "recording_id": stem, "location": loc,
                 "repeat_index": rep, "is_primary_spot": loc in SPOTS,
-                "wav_relpath": wav_path.relative_to(ROOT).as_posix(),
-                "hea_relpath": (WAV_DIR / r["hea"]).relative_to(ROOT).as_posix(),
-                "tsv_relpath": (WAV_DIR / r["tsv"]).relative_to(ROOT).as_posix(),
+                "wav_relpath": wav_path.relative_to(WORKSPACE).as_posix(),
+                "hea_relpath": (WAV_DIR / r["hea"]).relative_to(WORKSPACE).as_posix(),
+                "tsv_relpath": (WAV_DIR / r["tsv"]).relative_to(WORKSPACE).as_posix(),
                 "wav_exists": wav_path.exists(), "hea_exists": (WAV_DIR / r["hea"]).exists(),
             }
             hea_line = (WAV_DIR / r["hea"]).read_text().splitlines()[0].split()

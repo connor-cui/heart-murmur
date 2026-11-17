@@ -22,12 +22,14 @@ import yaml
 
 from hm.data.labels import CLASSES_A
 from hm.eval.report import compare, evaluate_predictions
-from hm.utils import EXPERIMENTS, RESULTS
+from hm.utils import EXPERIMENTS, IS_SYNTHETIC, RESULTS
 
 
 def load_run(path: Path, allow_smoke: bool = False) -> tuple[str, pd.DataFrame]:
     cfg = yaml.safe_load((path / "config.yaml").read_text())
-    if cfg.get("mode") != "full":
+    if cfg.get("mode") == "synthetic" and IS_SYNTHETIC:
+        pass  # synthetic positive-control runs may be compared inside the synthetic workspace
+    elif cfg.get("mode") != "full":
         # --allow-smoke exists for unit tests on synthetic folders only; never for real smoke runs.
         if not allow_smoke or EXPERIMENTS.resolve() in path.resolve().parents:
             raise SystemExit(f"{path} is a {cfg.get('mode')} run; comparisons need FULL-mode runs.")

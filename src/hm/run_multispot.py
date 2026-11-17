@@ -27,7 +27,7 @@ from hm.eval.report import evaluate_predictions
 from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
 from hm.features.mfcc import select_recordings
 from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
-from hm.utils import EXPERIMENTS, PROCESSED, SPLITS, SPOTS, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -169,6 +169,9 @@ def main():
     if args.full_mode and not full:
         raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
     mode = "full" if full else "prep-smoke"
+    if IS_SYNTHETIC:
+        # Synthetic data (no patients): run the complete path, metrics included, as a positive control.
+        full, mode = True, "synthetic"
     torch.set_num_threads(cfg.get("threads", 8))
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}"
@@ -197,7 +200,10 @@ def main():
         rec = rec[rec["patient_id"].isin(pids)]
     from hm.features.audio import AudioConfig
 
-    meta, emb, counts, key = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")),
+    from hm.features.embeddings import EmbConfig
+
+    ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if cfg.get("encoder") == "panns_cnn14_8k" else EmbConfig()
+    meta, emb, counts, key = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")), cfg=ecfg,
                                       threads=cfg.get("threads", 8))
     rec_emb = recording_embeddings(meta, emb, counts)
     keep = meta["patient_id"].isin(pids).to_numpy()

@@ -21,7 +21,7 @@ from hm.data.labels import CLASSES_A, TASKS
 from hm.eval.report import evaluate_predictions
 from hm.features.mfcc import load_or_build, select_recordings
 from hm.models.late_fusion import SpotModelConfig, fit_and_predict, fuse, select_config
-from hm.utils import EXPERIMENTS, PROCESSED, ROOT, SPLITS, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -42,6 +42,9 @@ def main():
     if args.full_mode and not full:
         raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
     mode = "full" if full else "prep-smoke"
+    if IS_SYNTHETIC:
+        # Synthetic data (no patients): run the complete path, metrics included, as a positive control.
+        full, mode = True, "synthetic"
     set_seed(cfg.get("seed", 0))
     tasks = args.tasks or cfg.get("tasks", TASKS)
 

@@ -60,3 +60,21 @@ Note: entries are numbered in the order they were written; their timestamps are 
 ### D15 — 2026-11-17 03:34 — Second encoder (PANNs CNN14-8k) deferred
 - `pip install panns-inference` was tried and then uninstalled. On import it tries to fetch files with `wget` into the user's home folder (`~/panns_data`), outside the project. That is not allowed here, and `wget` is missing anyway. The import created an empty `~/panns_data` folder (03:32); it was removed with `rmdir` (empty-only). Nothing else was written outside the project.
 - A clean route for later: vendor the MIT-licensed `Cnn14_8k` class from the PANNs repo into `src/hm/features/`, and download the CC-BY-4.0 checkpoint from Zenodo 3987831 into `models_cache/`. This is only worth doing after H1 has been run with AST.
+
+## Work block 2 (resumed 2026-11-17 09:36 EST after the user's instruction "skip my decisions for now and work"; the user then chose "Prep work only")
+
+### D16 — 09:40 — Synthetic workspace for smoke tests and a positive control
+- Following review 2's compliance point, future smoke tests should not touch real patients. `hm.data.synthetic` writes a CirCor-format dataset with a planted, learnable signal. `HM_WORKSPACE` + `HM_DATASET_VERSION=synthetic-v1` point every pipeline step at it, and `utils.py` refuses to mix synthetic and real paths.
+- On synthetic data the runners run the complete path, metrics included (mode `synthetic`). This exercises code paths the ≤ 20-patient smoke tests never reached: metrics, bootstrap, comparison, location analysis.
+- **Synthetic metrics only show that the code runs and can learn an obvious planted signal. They are never research results and never appear in REPORT tables.**
+
+### D17 — 09:50 — Second encoder: PANNs CNN14-8k, verified bit-exact
+- Re-implemented the CNN14 architecture in `src/hm/features/panns_cnn14.py`. Weights come from Zenodo 10.5281/zenodo.3987831 (CC-BY-4.0; md5 matches the Zenodo record), loaded with `strict=True` and a minimal `weights_only` allowlist (numpy array types only).
+- First version had a bug: an extra 1-D pooling step that belongs to the decision-level PANNs variant. It was caught by comparing against the authors' own `models.Cnn14`, installed temporarily and imported without its package `__init__`, so nothing was written outside the project. After the fix, the difference was exactly 0.0 on three inputs. A fixture from the reference implementation now guards this (`tests/test_panns_cnn14.py`), and the reference package was uninstalled again.
+- Config `m_cnn14_8k.yaml` is ablation 4 (encoder choice).
+
+### D18 — 09:45 — Automatic S1 detector (`alignment: auto`)
+- `hm.features.segmentation`: band-pass envelope, autocorrelation heart period, peak picking, and S1/S2 parity from the expected systole length, with a spectral tie-break.
+- On synthetic recordings: F1 = 1.0 at 75–140 bpm with no or moderate murmur. A known failure is a loud low-pitched murmur, kept as a strict `xfail` test rather than tuned away. Tuning a detector to my own synthetic generator would be circular.
+- Its agreement with the expert segmentation on real CirCor is **not measured**, since that is data analysis and needs FULL mode: `python -m hm.run_segmentation_check`.
+- Configs `b0_auto_s1.yaml` and `m_auto_s1.yaml` give a fully automatic system.

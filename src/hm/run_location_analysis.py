@@ -22,7 +22,7 @@ import pandas as pd
 from hm.data.labels import LOCATION_CLASSES, PRESENCE_CLASSES
 from hm.eval import metrics as M
 from hm.eval.location_baselines import energy_prediction, majority_per_fold, rms_energy
-from hm.utils import PROCESSED, SPLITS
+from hm.utils import IS_SYNTHETIC, PROCESSED, SPLITS
 
 
 def main():
@@ -31,12 +31,12 @@ def main():
     ap.add_argument("--full-mode", action="store_true")
     ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
     a = ap.parse_args()
-    full = a.full_mode and a.i_confirm_isef_forms_signed
+    full = (a.full_mode and a.i_confirm_isef_forms_signed) or IS_SYNTHETIC
     run = Path(a.run)
     import yaml
 
     run_mode = yaml.safe_load((run / "config.yaml").read_text()).get("mode")
-    if full and run_mode != "full":
+    if full and run_mode not in ("full", "synthetic" if IS_SYNTHETIC else "full"):
         raise SystemExit(f"{run} is a {run_mode} run; location metrics need a FULL-mode run.")
     wide = pd.read_csv(run / "predictions_wide.csv")
     pat = pd.read_csv(PROCESSED / "patients.csv").set_index("patient_id")

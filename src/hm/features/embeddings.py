@@ -30,7 +30,7 @@ from scipy.signal import resample_poly
 
 from hm.features.audio import AudioConfig, load_wav, preprocess, s1_onsets
 from hm.features.mfcc import select_recordings
-from hm.utils import DATASET_VERSION, INTERIM, ROOT, sha256_json
+from hm.utils import DATASET_VERSION, INTERIM, MODELS_CACHE, sha256_json
 
 EMB_CODE_VERSION = "emb-v2-chunks"
 
@@ -48,10 +48,18 @@ class EmbConfig:
         return asdict(self)
 
 
+PANNS = "panns_cnn14_8k"
+
+
 def load_encoder(cfg: EmbConfig):
+    if cfg.encoder == PANNS:
+        # Second encoder (D17): PANNs CNN14 trained at 8 kHz; CC-BY-4.0 weights checked by md5.
+        from hm.features.panns_cnn14 import CKPT_MD5, load_cnn14_8k
+
+        return None, load_cnn14_8k(), f"zenodo3987831-md5-{CKPT_MD5}"
     from transformers import ASTFeatureExtractor, ASTModel
 
-    cache = ROOT / "models_cache"
+    cache = MODELS_CACHE
     fe = ASTFeatureExtractor.from_pretrained(cfg.encoder, revision=cfg.revision, cache_dir=cache)
     model = ASTModel.from_pretrained(cfg.encoder, revision=cfg.revision, cache_dir=cache).eval()
     commit = getattr(model.config, "_commit_hash", None)
@@ -64,8 +72,15 @@ def load_encoder(cfg: EmbConfig):
 def windows_for(rec_row, acfg: AudioConfig, cfg: EmbConfig):
     x, fs = load_wav(rec_row["wav_relpath"])
     x, fs = preprocess(x, fs, acfg)
-    on = s1_onsets(rec_row["tsv_relpath"]) if acfg.alignment == "s1" else np.array([])
-    fallback = acfg.alignment == "s1" and len(on) == 0
+    if acfg.alignment == "s1":
+        on = s1_onsets(rec_row["tsv_relpath"])
+    elif acfg.alignment == "auto":
+        from hm.features.segmentation import auto_s1_onsets
+
+        on = auto_s1_onsets(x, fs)
+    else:
+        on = np.array([])
+    fallback = acfg.alignment in ("s1", "auto") and len(on) == 0
     start = int(round(on[0] * fs)) if len(on) else 0
     L = int(round(cfg.chunk_s * fs))
     cands = []
@@ -81,6 +96,9 @@ def windows_for(rec_row, acfg: AudioConfig, cfg: EmbConfig):
 
 @torch.no_grad()
 def embed_segments(segs, fe, model, cfg: EmbConfig) -> np.ndarray:
+    if cfg.encoder == PANNS:
+        # Clip-level CNN14 embedding (2048-d) per chunk; chunks may differ in length, so one at a time.
+        return np.stack([model(torch.tensor(s)[None])["embedding"][0].numpy() for s in segs]).astype("float32")
     inp = fe(segs, sampling_rate=cfg.encoder_fs, return_tensors="pt")
     h = model(**inp).last_hidden_state  # (n, tokens, 768)
     return h.mean(1).numpy().astype("float32")
@@ -134,9 +152,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-patients", type=int, default=20, help="PREPARATION MODE: keep <= 20. 0 = all (FULL MODE).")
     ap.add_argument("--threads", type=int, default=12)
+    ap.add_argument("--encoder", default="ast", choices=["ast", "panns_cnn14_8k"])
     args = ap.parse_args()
     rec = select_recordings(args.max_patients)
-    meta, emb, counts, key = load_or_build(rec, threads=args.threads)
+    ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if args.encoder == "panns_cnn14_8k" else EmbConfig()
+    meta, emb, counts, key = load_or_build(rec, cfg=ecfg, threads=args.threads)
     print("cache", key, "windows", emb.shape, "recordings", len(meta))
 
 

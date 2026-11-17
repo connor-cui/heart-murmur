@@ -17,7 +17,7 @@ import pandas as pd
 import soundfile as sf
 from scipy.signal import butter, resample_poly, sosfiltfilt
 
-from hm.utils import ROOT
+from hm.utils import WORKSPACE
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,8 @@ class AudioConfig:
     filter_order: int = 4
     segment_s: float = 3.0         # representative segment length (paper: 3 s, S1-aligned)
     selection: str = "kmeans"      # "kmeans" (paper) | "medoid" | "first" | "max_energy"
-    alignment: str = "s1"          # "s1" = expert S1 onsets (annotation-assisted) | "none" = audio only
+    alignment: str = "s1"          # "s1" = expert S1 onsets (annotation-assisted) | "auto" = detected S1
+                                   # (hm.features.segmentation, audio only) | "none" = no alignment
     hop_s: float = 1.0             # window step for alignment="none"
 
     def as_dict(self):
@@ -36,7 +37,7 @@ class AudioConfig:
 
 
 def load_wav(relpath: str) -> tuple[np.ndarray, int]:
-    x, fs = sf.read(ROOT / relpath, dtype="float32", always_2d=False)
+    x, fs = sf.read(WORKSPACE / relpath, dtype="float32", always_2d=False)
     return x, fs
 
 
@@ -56,7 +57,7 @@ def preprocess(x: np.ndarray, fs: int, cfg: AudioConfig) -> tuple[np.ndarray, in
 
 
 def s1_onsets(tsv_relpath: str) -> np.ndarray:
-    seg = pd.read_csv(ROOT / tsv_relpath, sep="\t", header=None, names=["start", "end", "label"])
+    seg = pd.read_csv(WORKSPACE / tsv_relpath, sep="\t", header=None, names=["start", "end", "label"])
     return seg.loc[seg["label"] == 1, "start"].to_numpy(dtype=float)
 
 
@@ -132,6 +133,10 @@ def windows_for_recording(x, fs, tsv_relpath, cfg: AudioConfig) -> list[tuple[in
     on a new recording without an expert segmentation."""
     if cfg.alignment == "s1":
         return candidate_segments(x, fs, s1_onsets(tsv_relpath), cfg.segment_s)
+    if cfg.alignment == "auto":
+        from hm.features.segmentation import auto_s1_onsets
+
+        return candidate_segments(x, fs, auto_s1_onsets(x, fs), cfg.segment_s)
     if cfg.alignment == "none":
         L, step = int(round(cfg.segment_s * fs)), int(round(cfg.hop_s * fs))
         return [(a, a + L) for a in range(0, len(x) - L + 1, step)]
