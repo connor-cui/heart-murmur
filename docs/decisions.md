@@ -119,3 +119,22 @@ Note: entries are numbered in the order they were written; their timestamps are 
 ### D23 — 16:20 — Dataset registry; user-authorised FULL mode (class project)
 - `configs/datasets.yaml` + `HM_DATASET=<name>` replace the env-var pair (legacy still accepted). Each dataset has its own workspace and a unique version, which keys the caches. Real datasets other than the project root are refused until deliberately added. Tests: `tests/test_workspace_guards.py`.
 - The user authorised real-data experiments for a class project (`compliance_review.md`, top). Runners accept `--user-authorized`, and the manifest records the authorisation and dataset name.
+
+### D24 — 17:06 — Declared before any real model result: encoder-input filtering arm
+- Research refresh (segmentation_and_encoders.md): the 20–750 Hz band-pass applied before the frozen encoders leaves about 70% of their input mel bands empty (CNN14-8k: 19 of 64 bands centred ≤ 750 Hz; AST ≈ 36 of 128). CNN14's filterbank is also zero below 62.5 Hz.
+- The running FULL run keeps the declared setting (band-pass), so the primary endpoint is unchanged and pre-registered.
+- **Added now, before any real M result exists:** an explanatory arm, M-unfiltered (encoder input high-passed at 20 Hz only), to run after the main run. Interpretation is fixed in advance: it is explanatory, the primary endpoint is not re-chosen from it, and it is reported whichever way it comes out.
+
+### D25 — 17:12 — Protocol amendment A, declared before any real test-fold result was viewed
+Source: `docs/literature/reports/Murmur characterization gaps refresh.md` (refinements 1–4 and others). At this time, the only real-data outputs seen were the inner-fold model-selection scores in the B0-cw training log; no outer-test prediction or metric had been opened.
+1. **Primary endpoint unchanged** (macro-UMS over timing/shape/pitch/quality, M − B0-cw, paired child bootstrap). δ = 3 stays provisional. If the paired minimum detectable difference from `analysis/precision_mdd.py` exceeds 3, a "not shown" verdict is reported as **underpowered for δ = 3**, not as evidence of inferiority.
+2. **Holm per-task family is gated on the primary:** it is tested only if the primary verdict is superior or non-inferior. Explanatory and robustness arms get CIs and no p-values.
+3. **Grading as loudness:** within the "heard at all four spots" stratum (25 Soft vs 46 Loud), grading counts as tracking loudness only if the lower 95% bound of the Soft/Loud macro-recall exceeds 0.5. The 0.886 annotation reference is always reported alongside.
+4. **Negative-control rule replaced:** Holm across the leakage-test family, plus replication on a second null draw. A single CI excluding chance is no longer a failure on its own.
+5. **Reporting:**
+   - Wilson intervals for per-class recall.
+   - Bootstrap CIs are described as conditional on the trained models and this partition.
+   - A 3×5 repeated-partition sensitivity check for M vs B0-cw only, run after the main run: two extra fold seeds chosen by the same label-count rule. "Robust" only if the verdict agrees in all three.
+   - Calibration (Brier score + 5-bin reliability) for presence and location only.
+   - A TRIPOD+AI checklist.
+6. **Additional explanatory arms (declared now):** M-unfiltered (D24) and S1-aligned systole/diastole frame pooling for AST and CNN14. Neither can replace the primary comparison.

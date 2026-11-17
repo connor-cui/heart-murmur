@@ -103,3 +103,18 @@ Synthetic numbers are never reported as results. Real-data agreement of the auto
 ## 9. Failure handling
 - A class with no out-of-fold examples is reported as non-estimable.
 - A negative primary result (M not superior and not non-inferior to B0-cw) is reported as such, with its paired CI and the error analysis.
+
+## Amendment A (pre-results; D25)
+Logged before any real test-fold result was viewed. It changes how results are *interpreted*, not the primary endpoint:
+- the gated Holm family;
+- no p-values for explanatory or robustness arms;
+- the grading-as-loudness test within the "heard at all four" stratum (lower bound > 0.5);
+- the negative-control rule (Holm plus replication);
+- Wilson intervals for per-class recall;
+- the conditional-CI wording;
+- the 3×5 repeated-partition sensitivity check for M vs B0-cw;
+- calibration for presence and location;
+- TRIPOD+AI;
+- two declared explanatory arms (unfiltered encoder input; S1-aligned phase pooling).
+
+See `docs/decisions.md` D24–D25 and `docs/literature/reports/Murmur characterization gaps refresh.md`.

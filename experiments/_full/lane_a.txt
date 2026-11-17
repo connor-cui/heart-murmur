@@ -1,1 +1,3 @@
 == mfcc start 16:35:51
+== mfcc done 16:45:26
+== b0_cw start 16:45:26

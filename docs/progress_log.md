@@ -80,3 +80,4 @@ All times are local system time (EST) from `date`.
 - 16:15: user: "use real data for now … just for a class", then "finish the synthetic data and then add back in the data", then "you're probably going to need to redo the infrastructure or at least edit it for incorporating new data".
 - 16:20–16:31: negative-control replicate (seed 1) → no reproducible signal (D22). Dataset registry + `--user-authorized` (D23). Tests: 64 passed, 1 xfailed, 1 xpassed.
 - Next: FULL real-data run via `scripts/full_run.sh` (resumable, two lanes), started detached so it survives session restarts.
+- 16:35: **FULL real-data run started** (detached; `scripts/full_run.sh`; logs in `experiments/_full/`; resumable). Code frozen at commit 7cd046f / `code_hash b75d398a94b8b265`. **Do not edit `src/` until it finishes.** Post-hoc analysis scripts live in `analysis/`, outside the hashed package. To resume after a restart: `bash scripts/full_run.sh` (finished steps are skipped).
