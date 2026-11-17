@@ -22,3 +22,11 @@ Started 2026-11-17 ~16:50 EST. Updated as research and real results arrive. "Gap
 4. More negative-control seeds (G3) and the declared synthetic gate report.
 5. Apply the research-refresh recommendations (repeated CV? calibration? segmentation benchmark?) as **declared, pre-results** changes or as clearly labelled post-hoc analyses.
 6. User housekeeping: delete `D:\d` (synthetic files only; see `next_actions.md`).
+
+## Update after the research refresh (2026-11-17, evening)
+Full detail: `docs/literature/reports/Murmur characterization gaps refresh.md`.
+- **G4 is permanent:** no public dataset other than CirCor has murmur *attribute* labels. BMD-HS and HLS-CMDS allow exploratory face-validity checks only.
+- **Novelty now rests on the combination only.** Attention pooling for one attribute (Wu 2024, with oracle location selection), detection→grading gating (ST-CAG, Oct 2026), task masking (Zhang 2026) and site readout (PAHNet) are all published separately.
+- **New candidate original finding:** the grade-vs-spread table (46/46, 46/71, reference rule 0.886) has not been published.
+- **Declared before results (D24–D25):** unfiltered-encoder arm, S1-phase pooling arm, gated Holm family, stratum test for grading, Holm-plus-replication negative-control rule, Wilson intervals, 3×5 repeated-partition check, calibration for presence and location, TRIPOD+AI.
+- **Still open:** paired MDD numbers (simulation running), benchmark against the pyPCG LR-HSMM segmenter, re-running the citation search before any submission.
