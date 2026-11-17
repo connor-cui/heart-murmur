@@ -84,6 +84,23 @@ class BootstrapResult:
         return self.__dict__.copy()
 
 
+def _group_stratified_indices(y, groups, rng):
+    """Resample CHILDREN (groups) within strata defined by the label of each child's first record.
+
+    The statistical unit is the child: two records of the same child (two campaigns) are drawn
+    together, so they never count as independent evidence.
+    """
+    groups = np.asarray(groups)
+    uniq, first = np.unique(groups, return_index=True)
+    members = {g: np.flatnonzero(groups == g) for g in uniq}
+    out = []
+    for c in np.unique(y[first]):
+        gs = uniq[y[first] == c]
+        pick = rng.choice(gs, size=len(gs), replace=True)
+        out.extend(np.concatenate([members[g] for g in pick]))
+    return np.asarray(out)
+
+
 def _stratified_indices(y, rng):
     """Resample patients WITHIN each true class, so every class keeps its size.
 
@@ -99,7 +116,8 @@ def _stratified_indices(y, rng):
     return np.concatenate(out)
 
 
-def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0, stratified=True, alpha=0.05):
+def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0, stratified=True, alpha=0.05,
+                     groups=None):
     y_true, y_pred = np.asarray(y_true, dtype=object), np.asarray(y_pred, dtype=object)
     fn = {"ums": lambda t, p: ums(t, p, classes), "macro_f1": lambda t, p: macro_f1(t, p, classes),
           "accuracy": accuracy}[metric]
@@ -107,7 +125,10 @@ def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0,
     point = fn(y_true, y_pred)
     vals, failed = [], 0
     for _ in range(n_boot):
-        idx = _stratified_indices(y_true, rng) if stratified else rng.integers(0, len(y_true), len(y_true))
+        if groups is not None:
+            idx = _group_stratified_indices(y_true, groups, rng)
+        else:
+            idx = _stratified_indices(y_true, rng) if stratified else rng.integers(0, len(y_true), len(y_true))
         try:
             vals.append(fn(y_true[idx], y_pred[idx]))
         except MissingClassError:
@@ -116,7 +137,8 @@ def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0,
     return BootstrapResult(point, float(lo), float(hi), n_boot, failed)
 
 
-def paired_bootstrap_diff(y_true, pred_a, pred_b, classes, metric="ums", n_boot=2000, seed=0, alpha=0.05):
+def paired_bootstrap_diff(y_true, pred_a, pred_b, classes, metric="ums", n_boot=2000, seed=0, alpha=0.05,
+                          groups=None):
     """CI for metric(A) - metric(B) when both models predicted the SAME patients.
 
     The same resampled patient indices are applied to both models, so the patient-to-patient
@@ -130,10 +152,10 @@ def paired_bootstrap_diff(y_true, pred_a, pred_b, classes, metric="ums", n_boot=
     point = fn(y_true, pred_a) - fn(y_true, pred_b)
     diffs = []
     for _ in range(n_boot):
-        idx = _stratified_indices(y_true, rng)
+        idx = _group_stratified_indices(y_true, groups, rng) if groups is not None else _stratified_indices(y_true, rng)
         diffs.append(fn(y_true[idx], pred_a[idx]) - fn(y_true[idx], pred_b[idx]))
     diffs = np.asarray(diffs)
     lo, hi = np.quantile(diffs, [alpha / 2, 1 - alpha / 2])
     return {"diff": float(point), "lo": float(lo), "hi": float(hi),
-            "p_two_sided_approx": float(min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))),
+            "p_two_sided_approx_bootstrap_sign": float(min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))),
             "n_boot": n_boot}

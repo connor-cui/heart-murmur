@@ -1,0 +1,287 @@
+"""Train/evaluate the unified multi-spot model (M) and its ablations under the nested CV protocol.
+
+PREPARATION MODE (default): <= 20 patients, smoke test, no metrics.
+    PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_multispot --config configs/m_attention_mtl.yaml
+FULL MODE (after ISEF forms are signed): add --full-mode --i-confirm-isef-forms-signed
+
+Leakage guards (tested in tests/test_leakage.py):
+  - class weights come from the training patients of the current outer fold only
+  - early stopping uses an inner validation fold drawn from the outer-training patients only
+  - the outer test fold is predicted once, after training ends
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import yaml
+
+from hm.data.labels import CLASSES_A, CLASSES_B, LOCATION_CLASSES, NORMAL, PRESENCE_CLASSES, TASKS
+from hm.eval.report import evaluate_predictions
+from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
+from hm.features.mfcc import select_recordings
+from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
+from hm.utils import EXPERIMENTS, PROCESSED, SPLITS, SPOTS, git_commit, set_seed
+
+SMOKE_MAX_PATIENTS = 20
+
+
+# ----------------------------------------------------------------------------- data assembly
+def patient_tensors(meta: pd.DataFrame, rec_emb: np.ndarray, pids: list[int]):
+    """(P, 4, D) embeddings in AV/PV/TV/MV order + (P, 4) bool mask. Repeats at a spot are averaged."""
+    D = rec_emb.shape[1]
+    X = np.zeros((len(pids), len(SPOTS), D), dtype="float32")
+    M = np.zeros((len(pids), len(SPOTS)), dtype=bool)
+    pos = {p: i for i, p in enumerate(pids)}
+    df = meta.assign(row=np.arange(len(meta)))
+    df = df[df["location"].isin(SPOTS) & df["patient_id"].isin(pos)]
+    for (pid, loc), g in df.groupby(["patient_id", "location"]):
+        X[pos[pid], SPOTS.index(loc)] = rec_emb[g["row"].to_numpy()].mean(0)
+        M[pos[pid], SPOTS.index(loc)] = True
+    return X, M
+
+
+def targets(pat: pd.DataFrame, formulation: str):
+    """Integer targets per task; -1 = label missing / not eligible (masked out of the loss)."""
+    T = {}
+    T["presence"] = pat["Murmur"].map({c: i for i, c in enumerate(PRESENCE_CLASSES)}).fillna(-1).astype(int).to_numpy()
+    classes = CLASSES_A if formulation == "A" else CLASSES_B
+    for t in TASKS:
+        col = pat[f"y_{t}_{formulation}"]
+        T[t] = col.map({c: i for i, c in enumerate(classes[t])}).fillna(-1).astype(int).to_numpy()
+    loc = pat["y_most_audible"].where(pat["most_audible_recorded"])
+    T["location"] = loc.map({c: i for i, c in enumerate(LOCATION_CLASSES)}).fillna(-1).astype(int).to_numpy()
+    return T
+
+
+def class_weights(y: np.ndarray, k: int) -> torch.Tensor:
+    """Inverse-frequency weights from TRAINING labels only; a class absent from training gets 0."""
+    y = y[y >= 0]
+    counts = np.bincount(y, minlength=k).astype(float)
+    w = np.where(counts > 0, len(y) / (k * np.maximum(counts, 1)), 0.0)
+    return torch.tensor(w, dtype=torch.float32)
+
+
+def split_indices(folds: np.ndarray, pids: list, inner: pd.DataFrame, k: int, val_inner_fold: int = 0):
+    """Row indices for outer fold k: (inner-train, inner-validation, outer-test, all outer-training).
+
+    Validation patients come from this outer fold's inner split only, so they are always outer-training
+    patients; the outer test fold is never used for early stopping or refitting.
+    """
+    te = np.flatnonzero(folds == k)
+    tr_all = np.flatnonzero(folds != k)
+    inner_k = inner[(inner["outer_fold"] == k) & (inner["inner_fold"] == val_inner_fold)]
+    va_mask = np.isin(np.array(pids)[tr_all], inner_k["patient_id"].to_numpy())
+    return tr_all[~va_mask], tr_all[va_mask], te, tr_all
+
+
+# ----------------------------------------------------------------------------- training
+def train_one(cfg, X, M, T, tr_idx, va_idx, task_sizes, seed):
+    set_seed(seed)
+    net = MultiSpotNet(X.shape[2], task_sizes, d=cfg["d"], dropout=cfg["dropout"], pooling=cfg["pooling"],
+                       location_head=cfg["location_aux"])
+    opt = torch.optim.AdamW(net.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    weights = {t: class_weights(T[t][tr_idx], k) for t, k in task_sizes.items()}
+    if cfg["location_aux"]:
+        weights["location"] = None  # location softmax is over recorded spots; unweighted
+    loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
+    Xt, Mt = torch.tensor(X), torch.tensor(M)
+    Tt = {k: torch.tensor(v) for k, v in T.items()}
+
+    def total_loss(idx, train: bool):
+        net.train(train)
+        out = net(Xt[idx], Mt[idx])
+        loss = 0.0
+        for t in task_sizes:
+            loss = loss + loss_fn(out[t], Tt[t][idx], weights[t])
+        if cfg["location_aux"]:
+            loss = loss + cfg["location_weight"] * masked_ce(out["location"], Tt["location"][idx])
+        return loss
+
+    best, best_state, bad, best_epoch = np.inf, copy.deepcopy(net.state_dict()), 0, 0
+    rng = np.random.default_rng(seed)
+    for epoch in range(cfg["max_epochs"]):
+        perm = rng.permutation(tr_idx)
+        for b in range(0, len(perm), cfg["batch_size"]):
+            opt.zero_grad()
+            l = total_loss(perm[b : b + cfg["batch_size"]], True)
+            l.backward()
+            opt.step()
+        with torch.no_grad():
+            v = float(total_loss(va_idx, False))
+        if np.isfinite(v) and v < best - 1e-4:
+            best, best_state, bad, best_epoch = v, copy.deepcopy(net.state_dict()), 0, epoch + 1
+        else:
+            bad += 1
+            if bad >= cfg["patience"]:
+                break
+    net.load_state_dict(best_state)
+    return net.eval(), best_epoch
+
+def refit_fixed_epochs(cfg, X, M, T, idx, task_sizes, seed, epochs):
+    """Retrain on ALL outer-training patients for the epoch count chosen by inner early stopping,
+    so the unified model sees as many training patients as the baseline. Never touches the test fold."""
+    set_seed(seed)
+    net = MultiSpotNet(X.shape[2], task_sizes, d=cfg["d"], dropout=cfg["dropout"], pooling=cfg["pooling"],
+                       location_head=cfg["location_aux"])
+    opt = torch.optim.AdamW(net.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    weights = {t: class_weights(T[t][idx], k) for t, k in task_sizes.items()}
+    loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
+    Xt, Mt = torch.tensor(X), torch.tensor(M)
+    Tt = {k: torch.tensor(v) for k, v in T.items()}
+    rng = np.random.default_rng(seed)
+    for _ in range(max(1, epochs)):
+        net.train()
+        perm = rng.permutation(idx)
+        for b in range(0, len(perm), cfg["batch_size"]):
+            bi = perm[b : b + cfg["batch_size"]]
+            out = net(Xt[bi], Mt[bi])
+            loss = sum(loss_fn(out[t], Tt[t][bi], weights[t]) for t in task_sizes)
+            if cfg["location_aux"]:
+                loss = loss + cfg["location_weight"] * masked_ce(out["location"], Tt["location"][bi])
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+    return net.eval()
+
+
+@torch.no_grad()
+def predict(net, X, M, idx):
+    out = net(torch.tensor(X[idx]), torch.tensor(M[idx]))
+    return {k: (torch.softmax(v, -1).numpy() if k != "attention" else v.numpy()) for k, v in out.items()}
+
+
+# ----------------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--full-mode", action="store_true")
+    ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    args = ap.parse_args()
+    cfg = yaml.safe_load(Path(args.config).read_text())
+    full = args.full_mode and args.i_confirm_isef_forms_signed
+    if args.full_mode and not full:
+        raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
+    mode = "full" if full else "prep-smoke"
+    torch.set_num_threads(cfg.get("threads", 8))
+
+    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}"
+    out_dir = EXPERIMENTS / run_id
+    out_dir.mkdir(parents=True)
+    logf = open(out_dir / "log.txt", "w")
+
+    def say(*a):
+        s = " ".join(map(str, a))
+        print(s)
+        logf.write(s + "\n")
+        logf.flush()
+
+    pat = pd.read_csv(PROCESSED / "patients.csv")
+    if cfg["cohort"] == "four_spot":
+        pat = pat[pat["has_all_four_spots"]]
+    if not full:
+        pat = pat[pat["patient_id"].isin(sorted(pat["patient_id"])[:SMOKE_MAX_PATIENTS])]
+    pat = pat.sort_values("patient_id").reset_index(drop=True)
+    pids = pat["patient_id"].tolist()
+    folds = pd.read_csv(SPLITS / "outer_folds.csv").set_index("patient_id").loc[pids, "fold"].to_numpy()
+    inner = pd.read_csv(SPLITS / "inner_folds.csv")
+
+    rec = select_recordings(0)
+    rec = rec[rec["patient_id"].isin(pids)]
+    meta, emb, counts, key = load_emb(rec, threads=cfg.get("threads", 8))
+    X, M = patient_tensors(meta, recording_embeddings(meta, emb, counts), pids)
+    T = targets(pat, cfg["formulation"])
+    tasks = cfg.get("tasks", TASKS)
+    classes = CLASSES_A if cfg["formulation"] == "A" else CLASSES_B
+    task_sizes = {"presence": len(PRESENCE_CLASSES), **{t: len(classes[t]) for t in tasks}}
+    if not cfg.get("presence_head", True):
+        task_sizes.pop("presence")
+    say(f"mode={mode} patients={len(pids)} emb_cache={key} X={X.shape} tasks={list(task_sizes)}")
+
+    rows, seed_rows = [], []
+    for k in sorted(set(folds)):
+        tr, va, te, tr_all = split_indices(folds, pids, inner, k, cfg.get("val_inner_fold", 0))
+        if len(va) == 0 or len(tr) == 0:
+            continue
+        probs = []
+        for s in cfg["seeds"]:
+            net, ep = train_one(cfg, X, M, T, tr, va, task_sizes, seed=s)
+            refit = cfg.get("refit_on_all_training", True)
+            if refit:
+                net = refit_fixed_epochs(cfg, X, M, T, tr_all, task_sizes, s, ep)
+            probs.append(predict(net, X, M, te))
+            for t_ in tasks:  # per-seed predictions, for seed mean +- SD
+                for j, i in enumerate(te):
+                    seed_rows.append({"patient_id": pids[i], "fold": int(k), "seed": s, "task": t_,
+                                      "y_pred": classes[t_][int(probs[-1][t_][j].argmax())]})
+            say(f"fold={k} seed={s} n_train={len(tr)} n_val={len(va)} n_test={len(te)} best_epoch={ep} refit_n={len(tr_all) if refit else len(tr)}")
+        ens = {key_: np.mean([p[key_] for p in probs], 0) for key_ in probs[0]}  # pre-declared seed ensemble
+        for j, i in enumerate(te):
+            r = {"patient_id": pids[i], "fold": int(k)}
+            if "presence" in task_sizes:
+                r["presence_pred"] = PRESENCE_CLASSES[int(ens["presence"][j].argmax())]
+                r["presence_true"] = pat.loc[i, "Murmur"]
+            for t in tasks:
+                r[f"{t}_pred"] = classes[t][int(ens[t][j].argmax())]
+                for c, pv in zip(classes[t], ens[t][j]):
+                    r[f"{t}_p_{c}"] = float(pv)
+            if "location" in ens:
+                r["location_pred"] = SPOTS[int(ens["location"][j].argmax())]
+            r["attention_argmax"] = SPOTS[int(ens["attention"][j].argmax())] if cfg["pooling"] == "attention" else None
+            for s_i, s_name in enumerate(SPOTS):
+                r[f"att_{s_name}"] = float(ens["attention"][j][s_i])
+            rows.append(r)
+    wide = pd.DataFrame(rows)
+    wide.to_csv(out_dir / "predictions_wide.csv", index=False)
+    pd.DataFrame(seed_rows).to_csv(out_dir / "predictions_per_seed.csv", index=False)
+
+    # Long table in the same format as the baseline, eligible patients only.
+    long = []
+    for t in tasks:
+        lab = pat.set_index("patient_id")[f"y_{t}_{cfg['formulation']}"]
+        w = wide[wide["patient_id"].map(lab).notna()]
+        pred = w[f"{t}_pred"]
+        long.append(pd.DataFrame({"patient_id": w["patient_id"], "task": t, "fold": w["fold"],
+                                  "y_true": w["patient_id"].map(lab), "y_pred": pred}))
+    preds = pd.concat(long, ignore_index=True) if long else pd.DataFrame()
+    preds.to_csv(out_dir / "predictions.csv", index=False)
+    preds_b2a = None
+    if cfg["formulation"] == "B" and "presence" in task_sizes:
+        # B->A (declared in evaluation_protocol.md): a patient gets the attribute class only if the
+        # presence head says Present; Absent or Unknown predictions map to Normal. Scored on the
+        # Formulation-A eligible patients with A labels, and kept in a separate file.
+        b2a = []
+        for t in tasks:
+            labA = pat.set_index("patient_id")[f"y_{t}_A"]
+            w = wide[wide["patient_id"].map(labA).notna()]
+            yp = np.where(w["presence_pred"] == "Present", w[f"{t}_pred"], NORMAL)
+            b2a.append(pd.DataFrame({"patient_id": w["patient_id"], "task": t, "fold": w["fold"],
+                                     "y_true": w["patient_id"].map(labA), "y_pred": yp}))
+        preds_b2a = pd.concat(b2a, ignore_index=True)
+        preds_b2a.to_csv(out_dir / "predictions_BtoA.csv", index=False)
+    (out_dir / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode}))
+    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "git_commit": git_commit(),
+                                                       "embedding_cache": key, "n_patients": len(pids),
+                                                       "created": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=2))
+    if full:
+        metrics = evaluate_predictions(preds, classes)
+        if preds_b2a is not None:
+            metrics = {"formulation_B_conditional": metrics,
+                       "B_to_A": evaluate_predictions(preds_b2a, CLASSES_A)}
+        (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
+        say(json.dumps({t: m.get("ums") for t, m in metrics.items()}))
+    else:
+        (out_dir / "metrics.json").write_text(json.dumps({"mode": "prep-smoke", "note":
+            "Preparation mode: smoke test on <=20 patients. No research metrics computed."}, indent=2))
+        say(f"smoke test OK: {len(wide)} patients predicted; no metrics computed (prep mode)")
+    logf.close()
+
+
+if __name__ == "__main__":
+    main()

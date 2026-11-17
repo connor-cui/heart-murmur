@@ -1,0 +1,21 @@
+# Proposed model M: frozen AST embeddings -> gated attention over spots -> multitask heads.
+name: m_single_task_grading
+cohort: four_spot
+formulation: A          # A = Normal + subclasses (comparable to B0); B = conditional
+tasks: [grading]
+presence_head: false
+location_aux: false
+location_weight: 0.5
+pooling: attention      # attention | mean   (ablation 1)
+loss: weighted_ce       # weighted_ce | focal
+d: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+max_epochs: 200
+patience: 20
+seeds: [0, 1, 2]
+val_inner_fold: 0
+threads: 8
+refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count

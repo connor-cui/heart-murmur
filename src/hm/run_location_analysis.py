@@ -1,0 +1,68 @@
+"""H2: most-audible-location analysis for a finished unified-model run.
+
+Compares on the SAME patients (four-spot, Murmur Present, annotated location recorded):
+  - the model's location head
+  - attention argmax (attention-pooling runs only) — an ANALYSIS of agreement, not an explanation
+  - majority location from training folds
+  - band-passed RMS energy (no training)
+and also reports presence UMS from the same run.
+
+PREPARATION MODE (default): validates inputs on the smoke run and computes NO metrics.
+FULL MODE: --full-mode --i-confirm-isef-forms-signed
+    PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_location_analysis --run experiments/<RUN_ID> --full-mode --i-confirm-isef-forms-signed
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+from hm.data.labels import LOCATION_CLASSES, PRESENCE_CLASSES
+from hm.eval import metrics as M
+from hm.eval.location_baselines import energy_prediction, majority_per_fold, rms_energy
+from hm.utils import PROCESSED, SPLITS
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", required=True)
+    ap.add_argument("--full-mode", action="store_true")
+    ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    a = ap.parse_args()
+    full = a.full_mode and a.i_confirm_isef_forms_signed
+    run = Path(a.run)
+    wide = pd.read_csv(run / "predictions_wide.csv")
+    pat = pd.read_csv(PROCESSED / "patients.csv").set_index("patient_id")
+    folds = pd.read_csv(SPLITS / "outer_folds.csv").set_index("patient_id")["fold"]
+
+    w = wide.copy()
+    w["y_loc"] = w["patient_id"].map(pat["y_most_audible"].where(pat["most_audible_recorded"]))
+    w = w[w["y_loc"].notna()]
+    rec = pd.read_csv(PROCESSED / "recordings.csv")
+    rec = rec[rec["patient_id"].isin(w["patient_id"]) & rec["is_primary_spot"]]
+    w["energy_pred"] = w["patient_id"].map(energy_prediction(rms_energy(rec)))
+    w["majority_pred"] = w["patient_id"].map(majority_per_fold(pat.reset_index(), folds))
+    w.to_csv(run / "location_predictions.csv", index=False)
+    if not full:
+        print(f"prep mode: {len(w)} location-eligible patients assembled; no metrics computed")
+        return
+
+    out = {"n": int(len(w)), "class_counts": w["y_loc"].value_counts().to_dict()}
+    for col in ["location_pred", "attention_argmax", "majority_pred", "energy_pred"]:
+        if col not in w or w[col].isna().all():
+            continue
+        y, p = w["y_loc"].tolist(), w[col].tolist()
+        res = M.all_metrics(y, p, LOCATION_CLASSES)
+        res["accuracy_ci95"] = M.bootstrap_metric(y, p, LOCATION_CLASSES, "accuracy",
+                                                  groups=pat.loc[w["patient_id"], "group_id"].to_numpy()).as_dict()
+        out[col] = res
+    if "presence_pred" in wide:
+        out["presence"] = M.all_metrics(wide["presence_true"].tolist(), wide["presence_pred"].tolist(), PRESENCE_CLASSES)
+    (run / "location_metrics.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps({k: v.get("accuracy") if isinstance(v, dict) else v for k, v in out.items()}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

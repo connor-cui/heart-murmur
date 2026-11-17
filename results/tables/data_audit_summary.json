@@ -1,0 +1,92 @@
+{
+ "recordings_by_location": {
+  "MV": 861,
+  "AV": 800,
+  "PV": 766,
+  "TV": 732,
+  "Phc": 4
+ },
+ "repeated_recordings": 43,
+ "patients_with_repeats": 17,
+ "patients_with_Phc": 3,
+ "sample_rates": {
+  "4000": 3163
+ },
+ "duration_s": {
+  "min": 5.15,
+  "median": 21.46,
+  "mean": 22.87,
+  "max": 64.51
+ },
+ "duration_by_campaign_mean": {
+  "CC2014": 28.73,
+  "CC2015": 19.09
+ },
+ "recordings_lt_3s": 0,
+ "recordings_lt_10_24s": 127,
+ "tsv_missing": 0,
+ "tsv_no_s1": 1,
+ "tsv_labelled_frac": {
+  "min": 0.0,
+  "median": 0.523
+ },
+ "clip_frac_gt_1pct": 20,
+ "signal_invalid": 0,
+ "age_groups": {
+  "Child": 664,
+  "Infant": 126,
+  "missing": 74,
+  "Adolescent": 72,
+  "Neonate": 6
+ },
+ "pregnant": 70,
+ "campaign": {
+  "CC2015": 557,
+  "CC2014": 385
+ },
+ "outcome_by_murmur": {
+  "Abnormal": {
+   "Absent": 263,
+   "Present": 150,
+   "Unknown": 43
+  },
+  "Normal": {
+   "Absent": 432,
+   "Present": 29,
+   "Unknown": 25
+  }
+ },
+ "n_spots_by_murmur": {
+  "Absent": {
+   "1": 36,
+   "2": 105,
+   "3": 89,
+   "4": 465
+  },
+  "Present": {
+   "1": 10,
+   "2": 28,
+   "3": 21,
+   "4": 120
+  },
+  "Unknown": {
+   "1": 16,
+   "2": 29,
+   "3": 10,
+   "4": 13
+  }
+ },
+ "diastolic_murmur_patients": 5,
+ "present_without_systolic": 1,
+ "four_spot_most_audible_vs_murmur_locations": {
+  "present": 120,
+  "most_audible_in_murmur_locations": 120
+ },
+ "four_spot_murmur_heard_at_n_spots": {
+  "1": 12,
+  "2": 21,
+  "3": 16,
+  "4": 70,
+  "5": 1
+ }
+}

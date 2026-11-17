@@ -15,3 +15,36 @@ Each entry: date-time, decision, reason, alternatives considered. Newest last.
 
 ### D4 — 2026-11-17 02:41 — Missing labels stay missing
 - Patient tables keep CirCor's missing attribute values as empty. They are never converted to "normal". Task eligibility is computed explicitly per task (see `src/hm/data/labels.py`).
+
+### D5 — 2026-11-17 ~02:55 — Cohort: public four-spot cohort (598), paper's 735 not reproducible
+- arXiv 2608.21499 (checked directly) says the 735 came "From the total of 1,568 patients in the dataset", which includes non-public PhysioNet 2022 validation/test patients. Public v1.0.3 has 942 patients, and 598 of them have all four spots.
+- The primary cohort is the 598. The paper's numbers are context only, never a matched comparison.
+
+### D6 — 2026-11-17 ~02:56 — Group splits by child, not by record
+- 140 public records carry an `Additional ID` naming another public record of the same child (2014 and 2015 campaigns). Folds group on `group_id` (union of the two IDs): 872 groups overall, 568 in the four-spot cohort.
+
+### D7 — 2026-11-17 ~03:00 — Nominal-task fusion rule declared before any result
+- The paper gives no severity order for timing, shape, pitch or quality. Primary rule: Normal only if all spots predict Normal; otherwise the murmur class with the highest mean probability among murmur-predicting spots. Sensitivity rule: argmax of the mean probability. Both are saved in predictions.csv.
+
+### D8 — 2026-11-17 ~03:00 — Model selection moved into inner folds
+- The paper appears to choose model and n_mfcc on the reported folds. We choose RF vs XGB and n_mfcc ∈ {2,3,4,6} by inner 4-fold CV inside each outer training set. This makes the reproduction more conservative than the paper.
+
+### D9 — 2026-11-17 ~03:05 — Encoder: AST (BSD-3) first; M2D rejected
+- M2D had the best published frozen CirCor result, but its LICENSE.pdf (text extracted locally) is an NTT "SOFTWARE LICENSE AGREEMENT FOR EVALUATION". It allows only internal non-commercial use "for testing, analyzing, and evaluating the methods or mechanisms as shown in the research paper", and it is accepted by use. The assistant will not accept a licence agreement for the student, and the terms likely do not cover a new research project.
+- Chosen instead: AST `MIT/ast-finetuned-audioset-10-10-0.4593` (BSD-3, via `transformers`, not gated). Published frozen CirCor presence evidence: W.acc 0.604 vs M2D 0.737 (arXiv 2504.18004), so AST is the weaker but clean option.
+- Planned comparator: PANNs CNN14 at 8 kHz (CC-BY-4.0).
+- The student may revisit M2D after reading its licence with their Adult Sponsor.
+
+### D10 — 2026-11-17 03:25 — Fixes from independent review 1 (all verified in code)
+See `docs/review/review_1_response.md`. Protocol-relevant changes:
+- **Two baseline arms:** B0 (the paper's rule, unweighted) and B0-cw (class-weighted, the same weighting as M). The unified model is compared with both, so a gain cannot come only from class weighting.
+- **Unified model refit:** inner early stopping picks the epoch count, then the model is retrained on all outer-training patients.
+- **Bootstrap unit is the child** (group_id).
+- **Single-task ablation** has no presence or location heads.
+
+### D11 — 2026-11-17 03:25 — Training-label variant "heard_at_spot"
+- In the four-spot cohort, 50 of 120 murmur patients have the murmur annotated at fewer than four spots. B0-heard trains each spot model with Normal targets at spots where the murmur was not heard (CirCor `Murmur locations`).
+- This is a training-target change only: inputs and the evaluation labels are unchanged. It is reported as a separate, labelled variant and is not the paper reproduction.
+
+### D12 — 2026-11-17 03:15 — AST windows: 10.24 s chunks instead of 3 s windows
+- AST pads every input to 10.24 s, so a 3 s window costs a full pass. Smoke timing was 1.1 s per chunk (12 threads), which projects to about 1.6 h for the full dataset with ≤2 chunks per recording. Chunks start at the first annotated S1.

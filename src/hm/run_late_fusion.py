@@ -1,0 +1,122 @@
+"""Run the late-fusion baseline (B0) under the pre-declared nested CV protocol.
+
+PREPARATION MODE (default): at most 20 patients, smoke test only. No research metrics are written.
+    PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_late_fusion.yaml
+
+FULL MODE (only after ISEF Forms 1, 1A, research plan and 1B are signed; see docs/compliance_review.md):
+    PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_late_fusion.yaml --full-mode --i-confirm-isef-forms-signed
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+from hm.data.labels import CLASSES_A, TASKS
+from hm.eval.report import evaluate_predictions
+from hm.features.mfcc import load_or_build, select_recordings
+from hm.models.late_fusion import SpotModelConfig, fit_and_predict, fuse, select_config
+from hm.utils import EXPERIMENTS, PROCESSED, ROOT, SPLITS, git_commit, set_seed
+
+SMOKE_MAX_PATIENTS = 20
+
+
+def parse():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--full-mode", action="store_true")
+    ap.add_argument("--i-confirm-isef-forms-signed", action="store_true")
+    ap.add_argument("--tasks", nargs="*", default=None)
+    return ap.parse_args()
+
+
+def main():
+    args = parse()
+    cfg = yaml.safe_load(Path(args.config).read_text())
+    full = args.full_mode and args.i_confirm_isef_forms_signed
+    if args.full_mode and not full:
+        raise SystemExit("FULL MODE needs --i-confirm-isef-forms-signed (see docs/compliance_review.md).")
+    mode = "full" if full else "prep-smoke"
+    set_seed(cfg.get("seed", 0))
+    tasks = args.tasks or cfg.get("tasks", TASKS)
+
+    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}"
+    out = EXPERIMENTS / run_id
+    out.mkdir(parents=True)
+    log = open(out / "log.txt", "w")
+
+    def say(*a):
+        msg = " ".join(str(x) for x in a)
+        print(msg)
+        log.write(msg + "\n")
+        log.flush()
+
+    pat = pd.read_csv(PROCESSED / "patients.csv")
+    folds = pd.read_csv(SPLITS / "outer_folds.csv").set_index("patient_id")["fold"]
+    inner = pd.read_csv(SPLITS / "inner_folds.csv")
+    cohort = pat[pat["has_all_four_spots"]] if cfg["cohort"] == "four_spot" else pat
+    max_p = 0 if full else SMOKE_MAX_PATIENTS
+    rec = select_recordings(0, four_spot_only=cfg["cohort"] == "four_spot")
+    if max_p:
+        # Smoke subset: the first patients by ID that are in the cohort (no label-based choice).
+        keep = sorted(cohort["patient_id"])[:max_p]
+        rec = rec[rec["patient_id"].isin(keep)]
+        cohort = cohort[cohort["patient_id"].isin(keep)]
+    meta, mats, key = load_or_build(rec, workers=cfg.get("workers", 8))
+    say(f"mode={mode} cohort={cfg['cohort']} patients={cohort['patient_id'].nunique()} recordings={len(meta)} feature_cache={key}")
+
+    heard_at = (cohort.set_index("patient_id")["Murmur locations"]
+                if cfg.get("recording_labels", "patient") == "heard_at_spot" else None)
+    grid = [SpotModelConfig(m, n, cfg.get("seed", 0)) for m in cfg["models"] for n in cfg["n_mfcc_grid"]]
+    all_preds = []
+    for task in tasks:
+        classes = CLASSES_A[task]
+        lab = cohort.set_index("patient_id")[f"y_{task}_A"].dropna()
+        for k in sorted(folds.unique()):
+            test = [p for p in lab.index if folds[p] == k]
+            train = [p for p in lab.index if folds[p] != k]
+            if not test or not train:
+                continue
+            t0 = time.time()
+            best, scores = select_config(meta, mats, lab, train, inner[inner["outer_fold"] == k], classes, task,
+                                         grid, heard_at, class_weight=cfg.get("class_weight"))
+            sp = fit_and_predict(meta, mats, lab, train, test, classes, best, heard_at, cfg.get("class_weight"))
+            fused = fuse(sp, classes, task)
+            alt = fuse(sp, classes, task, rule="meanprob")
+            meanp = sp.groupby("patient_id")[classes].mean()
+            df = pd.DataFrame({"patient_id": fused.index, "task": task, "fold": k,
+                               "y_true": lab.loc[fused.index].values, "y_pred": fused.values,
+                               "y_pred_meanprob_rule": alt.loc[fused.index].values,
+                               "chosen_model": best.model, "chosen_n_mfcc": best.n_mfcc})
+            for c in classes:
+                df[f"p_{c}"] = meanp.loc[fused.index, c].values
+            all_preds.append(df)
+            say(f"task={task} fold={k} n_train={len(train)} n_test={len(test)} chosen={best} "
+                + (f"inner_scores={json.dumps(scores)} " if full else "") + f"sec={time.time() - t0:.1f}")
+    preds = pd.concat(all_preds, ignore_index=True)
+    preds.to_csv(out / "predictions.csv", index=False)
+    (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode, "tasks": tasks}))
+    manifest = {"run_id": run_id, "mode": mode, "git_commit": git_commit(), "feature_cache": key,
+                "n_patients": int(cohort["patient_id"].nunique()), "created": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "splits_meta": json.loads((SPLITS / "splits_meta.json").read_text())}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    if full:
+        metrics = evaluate_predictions(preds, CLASSES_A)
+        (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
+        say(json.dumps({t: m.get("ums") for t, m in metrics.items()}))
+    else:
+        (out / "metrics.json").write_text(json.dumps({
+            "mode": "prep-smoke",
+            "note": "Preparation mode: smoke test on <=20 patients to verify the code runs. "
+                    "No research metrics are computed or reported."}, indent=2))
+        say(f"smoke test OK: {len(preds)} patient-task predictions written; no metrics computed (prep mode)")
+    log.close()
+
+
+if __name__ == "__main__":
+    main()

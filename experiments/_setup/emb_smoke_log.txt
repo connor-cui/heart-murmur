@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  11%|#         | 21/199 [00:00<00:00, 200.73it/s]Loading weights:  26%|##5       | 51/199 [00:00<00:00, 196.05it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 686.66it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+cache fd462275f07135c1 windows (124, 768) recordings 75
+EXIT 0
+03:11:46

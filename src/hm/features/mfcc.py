@@ -21,6 +21,7 @@ import argparse
 import json
 import time
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from dataclasses import asdict, dataclass
 
 import librosa
@@ -80,10 +81,16 @@ def _one(args):
 
 def extract(recordings: pd.DataFrame, acfg: AudioConfig, mcfg: MFCCConfig, workers: int = 8):
     jobs = [(r, acfg, mcfg) for r in recordings.to_dict("records")]
+    res = None
     if workers > 1 and len(jobs) > 20:
-        with ProcessPoolExecutor(workers) as ex:
-            res = list(ex.map(_one, jobs, chunksize=8))
-    else:
+        try:
+            with ProcessPoolExecutor(workers) as ex:
+                res = list(ex.map(_one, jobs, chunksize=8))
+        except BrokenProcessPool:
+            # Seen once on Windows with 8 workers (probably a numba JIT-cache race on first use).
+            # Results are identical either way, so fall back to one process.
+            res = None
+    if res is None:
         res = [_one(j) for j in jobs]
     meta = pd.DataFrame([m for m, _ in res])
     mats = np.stack([x for _, x in res])

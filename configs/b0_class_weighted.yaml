@@ -1,0 +1,12 @@
+# Baseline B0: Nogueira-style late fusion, re-implemented. See docs/method_plan.md section 4.
+name: b0_class_weighted
+cohort: four_spot          # primary cohort (598 public four-spot patients)
+formulation: A             # Normal + paper subclasses
+tasks: [grading, timing, shape, pitch, quality]   # priority order
+models: [rf, xgb]          # selected per outer fold in inner CV
+n_mfcc_grid: [2, 3, 4, 6]  # paper's grid; selected in inner CV
+seed: 0
+workers: 4
+annotation_assisted: true  # S1 positions from expert .tsv segmentation
+recording_labels: patient        # paper rule: recording label = patient label
+class_weight: balanced           # sensitivity arm: same inverse-frequency weights as the unified model

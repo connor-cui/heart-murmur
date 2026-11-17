@@ -1,0 +1,103 @@
+# Method plan
+
+Written 2026-11-17, before any scored experiment, in preparation mode. Sources: `docs/literature/reports/Multi spot murmur characterization.md` and the notes in `docs/literature/research_notes/`. Local counts come from `data/processed/label_audit.json`.
+
+## 0. Novelty status (read this first)
+The original idea, a single model that predicts all five systolic attributes from four spots, **has already been published**. Nogueira et al. (arXiv 2611.03654, v1 26 Aug 2026) do it with late fusion and with a single multi-output CNN. The project therefore cannot claim "first unified four-spot attribute model."
+
+The literature search through 17 Nov 2026 found these angles still apparently open:
+1. Attention across auscultation spots *for attribute prediction*. Published spot attention (PHANet, MICCAI 2026; a 2026 patient-level QA paper) does murmur presence only.
+2. **Most-audible location as an explicit target**, and an honest test of whether attention weights agree with the annotated location. No paper found does this. PHANet's full text was not readable, and its "site prediction" must be checked before claiming this.
+3. A **presence → attribute hierarchy** with missing-label masking, evaluated so it remains comparable with the flat "Normal + subclasses" formulation.
+4. **Frozen pretrained encoders for attributes.** Published CirCor encoder work covers presence only; one audio-LLM attribute paper reports plain accuracy.
+5. **A reproducible public-data benchmark** for the attribute tasks. The paper's 735-patient cohort cannot be rebuilt from public data (see §2), its folds and code are unreleased, and one headline number does not match its own table.
+
+## 1. The four questions
+
+**Existing research establishes:** On a 735-patient cohort drawn from all 1,568 CirCor patients (including non-public Challenge data), per-spot MFCC classifiers with max-severity late fusion score 85.6–93.8 UMS on the five attributes. Jointly trained CNNs score 72.6–80.0. Selection details suggest these numbers are optimistic (model and n_mfcc chosen on the reported folds). Separately, frozen general-audio encoders reach about 0.74 weighted accuracy for CirCor murmur *presence* (M2D), below fine-tuned systems.
+
+**Our project would establish:** On the public CirCor v1.0.3 four-spot cohort (598 patients; 568 distinct children), under one pre-declared, child-grouped, nested cross-validation protocol:
+- (H1) whether a single shared multi-spot model with masked attention pooling over frozen encoder embeddings matches or beats a faithful re-implementation of the paper's late-fusion baseline, task by task, on identical patients and folds;
+- (H2) whether its spot-level outputs identify the annotated most-audible location better than majority (TV) and energy baselines, and whether attention weights add anything beyond a dedicated location head;
+- (H3) whether a presence → attribute hierarchy improves the rare attribute classes compared with the flat formulation.
+
+**Why the difference matters:** One model instead of 5 tasks × 4 spots = 20 classifiers gives a structured report with internally consistent outputs: no grade without a murmur, and a location that is predicted, not assumed. If it does *not* beat late fusion, that negative result is also informative. The paper itself found joint CNNs lose, and our test separates "joint training is the problem" from "the representation is the problem."
+
+**How we will test it:** See `docs/evaluation_protocol.md`. In brief: same outer folds, same eligible patients per task, pooled out-of-fold UMS as the primary metric, stratified bootstrap 95% CIs, paired bootstrap differences against the baseline, and inner-fold-only model selection.
+
+## 2. Cohort decision
+- The paper's 735 cannot be reproduced. The companion paper (arXiv 2608.21499, checked) says "From the total of 1,568 patients in the dataset, 735 met the inclusion criterion", and public v1.0.3 has 942 patients.
+- **Primary cohort:** the 598 public patients with all four spots. Per-task eligible counts are 583–584 (`label_audit.json`).
+- **Secondary cohort (robustness):** all 942 public patients with spot masking. Only the unified model and the late-fusion baseline (max over available spots) can use it.
+- The paper's published numbers are **context only**, never a matched comparison.
+
+## 3. Label decisions (code: `src/hm/data/labels.py`)
+- Formulation A (comparable to the paper): Normal = Murmur Absent; murmur classes as in the paper's Table 1. Grading Soft = I–II/VI, Loud = III/VI.
+  - Not eligible, and never relabelled Normal: Murmur Unknown (13 four-spot patients), Present without a systolic label (1), and values the paper does not model (1 Late-systolic, 1 Crescendo, 1 Musical).
+- Formulation B (conditional): Present patients only, with murmur classes only.
+- Most-audible location: Present patients only, AV/PV/TV/MV. Four-spot counts: TV 50, PV 47, MV 14, AV 9.
+- Known label caveats: a single annotator; attributes describe the murmur at its most-audible spot, not at every recording; grade I/VI is partly confounded with missing sites (less relevant in the four-spot cohort); III/VI means "III or louder."
+
+## 4. Chosen methods
+
+### Baseline B0 — late fusion (faithful re-implementation)
+- Per recording, one representative 3 s S1-aligned segment, found by k-means plus silhouette with the largest cluster's medoid. S1 positions come from the CirCor `.tsv` annotations (**annotation-assisted**, as in the paper).
+- Preprocessing: 20–750 Hz Butterworth band-pass and peak normalisation.
+- Features: MFCC matrix, 25 ms window / 10 ms hop / 300 frames, n_mfcc ∈ {2,3,4,6}, flattened.
+- Classifiers: per spot and per task, RF (400 trees, ≤50 leaves, mtry=65) and XGBoost (≤100 rounds). The recording label is the patient label (paper assumption).
+- Fusion: max-severity. Choice of RF vs XGB and of n_mfcc is made **in inner folds**, unlike the paper.
+- Nominal-task fusion rule, declared in advance because the paper gives none: Normal only if every spot predicts Normal; otherwise the murmur class with the highest mean predicted probability across the spots that predicted a murmur.
+
+### Baseline B1 — same frozen embeddings, per-spot logistic probes, same fusion
+Separates the effect of the representation from the effect of joint multi-spot modelling.
+
+### Proposed model M — unified multi-spot multitask network (`src/hm/models/multispot.py`)
+- Frozen encoder → one embedding per 3 s window → mean over windows → recording embedding. Repeated spots are averaged; missing spots are masked.
+- Add a learned location embedding, then a 2-layer MLP projector (d = 64, dropout).
+- Gated attention pooling (Ilse et al. 2018) over the available spots gives the patient vector.
+- Heads:
+  - presence (Absent / Present / Unknown)
+  - five attribute heads (A: Normal + subclasses; B: subclasses with masked loss)
+  - most-audible-location head: one score per spot, softmax over recorded spots
+- Losses: class-weighted cross-entropy (weights from training-fold counts only), masked for missing labels, equal task weights. Focal loss and uncertainty weighting are optional ablations.
+- Training: AdamW, early stopping on an inner validation fold, at most 200 epochs, 3 seeds.
+- Size: about 50–100 k trainable parameters (deliberately small: 568 children).
+
+### Encoder choice
+- **First: frozen M2D** (NTT). It has the best published frozen CirCor presence result, no CirCor pretraining and no gating.
+  - Its licence (`LICENSE.pdf`) must be read before use. If it is restrictive or the loader fails, fall back to AST (BSD-3, `transformers`).
+- **Cheap comparator:** PANNs CNN14 at 8 kHz, which has the least empty spectrum when upsampling 4 kHz audio.
+- **Rejected for now:**
+  - HeAR: gated, TF-first, no heart-sound evidence.
+  - wav2vec2/HuBERT: speech domain.
+  - CLAP: 48 kHz input, with only preliminary evidence.
+  - OPERA: non-commercial weights, respiratory-only pretraining; possible secondary comparator.
+  - CardioPHON: weights not confirmed downloadable, and PhysioNet-2016 pretraining.
+- Fine-tuning is rejected: CPU only, and 568 children.
+
+### Rejected alternatives
+- End-to-end CNN from scratch: the paper already shows it trails late fusion, and there is no GPU.
+- A large transformer over spots: too many parameters for 568 children.
+- Treating attention as an explanation: rejected a priori. Attention is only compared quantitatively against the annotation.
+- Converting missing labels to Normal: rejected (D4).
+
+## 5. Ranked experiments (run only in FULL MODE)
+1. B0 late fusion on the primary cohort, all five tasks (priority order: grading, timing, shape, pitch, quality).
+2. Extract M2D (or AST) embeddings for all recordings; cache with hashes.
+3. M (Formulation A), 3 seeds, compared with B0 by paired bootstrap per task.
+4. Location: M's location head vs majority vs energy baseline vs attention argmax.
+5. Ablation 1: attention vs mean pooling.
+6. Ablation 2: multitask vs single-task heads.
+7. Ablation 3: with vs without the location auxiliary loss.
+8. B1 (embeddings + per-spot probes + fusion), the representation control.
+9. Formulation B hierarchical model, evaluated conditionally and mapped back to the A label space.
+10. Secondary cohort (all 942, masked spots).
+11. Second encoder (CNN14-8k) only if time remains.
+
+## 6. Ranking of approaches (criteria from the brief)
+| Approach | Novelty | Validity | Data fit | Competitiveness | Compute | Interpretability | Student ownership | Risk |
+|---|---|---|---|---|---|---|---|---|
+| M: frozen encoder + spot attention + multitask (chosen) | medium (open angles 1–4) | high with the nested protocol | good (small head) | unknown; may lose to B0 | CPU OK | location head is testable | high (small, explainable code) | medium |
+| End-to-end CNN multi-output | none (paper did it) | medium | poor | known weak | GPU needed | low | medium | high |
+| Fine-tuned encoder | low–medium | risky (overfit) | poor | unknown | infeasible on CPU | low | low | high |
+| Improved late fusion only | low | high | good | strong | cheap | medium | high | low (fallback contribution) |
