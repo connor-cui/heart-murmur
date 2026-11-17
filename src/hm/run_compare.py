@@ -115,6 +115,32 @@ def main(argv=None):
 
             grade_spread_table(preds).to_csv(out / f"grade_spread_{name}.csv", index=False)
     table = pd.DataFrame(rows)
+    # Protocol v2 §1: primary endpoint + Holm-corrected per-task family, for every run vs the reference.
+    from hm.eval.metrics import holm, paired_bootstrap_macro
+    from hm.eval.report import _groups_for
+
+    primary_tasks = ["timing", "shape", "pitch", "quality"]
+    _, ref_preds = load_run(Path(a.reference), a.allow_smoke)
+    endpoints = {}
+    for path in a.runs:
+        name, preds = load_run(Path(path), a.allow_smoke)
+        tasks = [t for t in primary_tasks if (preds["task"] == t).any() and (ref_preds["task"] == t).any()]
+        if len(tasks) == len(primary_tasks):
+            fa = {t: preds[preds.task == t][["patient_id", "y_true", "y_pred"]] for t in tasks}
+            fb = {t: ref_preds[ref_preds.task == t][["patient_id", "y_true", "y_pred"]] for t in tasks}
+            allp = sorted(set().union(*[set(f["patient_id"]) for f in fa.values()]))
+            groups = dict(zip(allp, _groups_for(allp)))
+            prim = paired_bootstrap_macro(fa, fb, CLASSES_A, groups, n_boot=a.n_boot)
+            prim["verdict_delta3"] = ("superior" if prim["lo"] > 0 else "non-inferior (delta=3 UMS pts)"
+                                      if prim["lo"] > -0.03 else "not shown")
+        else:
+            prim = {"skipped": f"needs all of {primary_tasks}"}
+        per_task_p = {r["task"]: None for r in rows if r["run"] == name}
+        diffs = compare(preds, ref_preds, CLASSES_A, n_boot=a.n_boot)
+        pv = {t: d["p_two_sided_approx_bootstrap_sign"] for t, d in diffs.items() if "p_two_sided_approx_bootstrap_sign" in d}
+        endpoints[name] = {"primary_macro_ums_4tasks_vs_" + ref_name: prim, "per_task_p": pv,
+                           "per_task_p_holm": holm(pv) if pv else {}}
+    (out / "endpoints.json").write_text(json.dumps(endpoints, indent=1))
     table.to_csv(out / "comparison.csv", index=False)
     (out / "metrics_all.json").write_text(json.dumps(all_metrics, indent=1))
     print(table[["run", "task", "n", "ums", "ums_lo", "ums_hi", f"diff_vs_{ref_name}"]].to_string(index=False))

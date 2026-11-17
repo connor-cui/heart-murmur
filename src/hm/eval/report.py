@@ -39,6 +39,14 @@ def evaluate_predictions(preds: pd.DataFrame, classes_by_task: dict, pred_col: s
         res["per_fold_ums"] = per_fold
         res["per_fold_ums_mean_sd"] = [float(np.mean(vals)), float(np.std(vals, ddof=1))] if len(vals) > 1 else None
         res["rare_classes_lt15"] = [c for c, n in res["class_counts"].items() if n < 15]
+        # Characterisation, not detection (protocol v2 §3): recall of each MURMUR class on true-murmur
+        # patients only; predicting "Normal" for a murmur patient counts as a miss.
+        murmur_classes = [c for c in classes if c != "Normal"]
+        if "Normal" in classes and murmur_classes:
+            yt, yp = np.asarray(y, dtype=object), np.asarray(p, dtype=object)
+            rec = {c: float(np.mean(yp[yt == c] == c)) for c in murmur_classes if (yt == c).any()}
+            res["murmur_class_recall"] = rec
+            res["murmur_class_ums"] = float(np.mean(list(rec.values()))) if len(rec) == len(murmur_classes) else None
         out[task] = res
     return out
 

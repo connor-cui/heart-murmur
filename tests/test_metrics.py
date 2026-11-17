@@ -54,3 +54,18 @@ def test_paired_diff_of_identical_models_is_zero():
     p = ["normal"] * 9 + ["soft"] + ["soft"] * 2 + ["normal"] + ["loud"] * 4
     d = M.paired_bootstrap_diff(y, p, p, CLASSES, n_boot=200)
     assert d["diff"] == 0 and d["lo"] == 0 and d["hi"] == 0
+
+
+def test_holm_adjustment():
+    adj = M.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert adj["a"] == pytest.approx(0.03) and adj["c"] == pytest.approx(0.06) and adj["b"] == pytest.approx(0.06)
+
+
+def test_paired_macro_bootstrap_identical_models_is_zero():
+    import pandas as pd
+
+    rows = pd.DataFrame({"patient_id": range(30), "y_true": ["normal", "soft", "loud"] * 10,
+                         "y_pred": ["normal", "soft", "soft"] * 10})
+    fa = {"t1": rows, "t2": rows}
+    r = M.paired_bootstrap_macro(fa, fa, {"t1": CLASSES, "t2": CLASSES}, {p: p for p in range(30)}, n_boot=50)
+    assert r["diff"] == 0 and r["lo"] == 0 and r["hi"] == 0

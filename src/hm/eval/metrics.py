@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+import pandas as pd
 
 
 class MissingClassError(ValueError):
@@ -135,6 +136,56 @@ def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0,
             failed += 1
     lo, hi = np.quantile(vals, [alpha / 2, 1 - alpha / 2])
     return BootstrapResult(point, float(lo), float(hi), n_boot, failed)
+
+
+def holm(pvals: dict) -> dict:
+    """Holm step-down adjusted p-values (controls the family-wise error rate)."""
+    items = sorted(pvals.items(), key=lambda kv: kv[1])
+    m, out, running = len(items), {}, 0.0
+    for i, (k, pv) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * pv))
+        out[k] = running
+    return out
+
+
+def paired_bootstrap_macro(frames_a: dict, frames_b: dict, classes_by_task: dict, groups_of, n_boot=2000, seed=0):
+    """Paired child-level bootstrap of [mean over tasks of UMS(A)] - [same for B].
+
+    frames_*: task -> DataFrame(patient_id, y_true, y_pred) on identical patients for A and B.
+    groups_of: patient_id -> child id. Children are resampled once per replicate and reused for every
+    task, so the correlation between tasks is respected. Replicates where a class vanishes are skipped
+    and counted.
+    """
+    tasks = sorted(frames_a)
+    pids = sorted(set().union(*[set(frames_a[t]["patient_id"]) for t in tasks]))
+    g = pd.Series({p: groups_of[p] for p in pids})
+    children = g.unique()
+    by_child = {c: g.index[g == c].to_numpy() for c in children}
+    idx = {t: (frames_a[t].set_index("patient_id"), frames_b[t].set_index("patient_id")) for t in tasks}
+
+    def macro(sel_pids, which):
+        vals = []
+        for t in tasks:
+            fa, fb = idx[t]
+            f = fa if which == 0 else fb
+            rows = f.reindex(sel_pids).dropna(subset=["y_true"])  # duplicates = children drawn twice
+            vals.append(ums(rows["y_true"].tolist(), rows["y_pred"].tolist(), classes_by_task[t]))
+        return float(np.mean(vals))
+
+    point = macro(pids, 0) - macro(pids, 1)
+    rng = np.random.default_rng(seed)
+    diffs, failed = [], 0
+    for _ in range(n_boot):
+        pick = rng.choice(children, size=len(children), replace=True)
+        sel = np.concatenate([by_child[c] for c in pick])
+        try:
+            diffs.append(macro(sel, 0) - macro(sel, 1))
+        except MissingClassError:
+            failed += 1
+    diffs = np.asarray(diffs)
+    lo, hi = np.quantile(diffs, [0.025, 0.975])
+    return {"diff": point, "lo": float(lo), "hi": float(hi), "n_boot": n_boot, "n_failed": failed,
+            "p_two_sided_approx_bootstrap_sign": float(min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean())))}
 
 
 def paired_bootstrap_diff(y_true, pred_a, pred_b, classes, metric="ums", n_boot=2000, seed=0, alpha=0.05,

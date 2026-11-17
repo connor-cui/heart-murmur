@@ -307,7 +307,8 @@ def main():
             metrics = {"formulation_B_conditional": metrics,
                        "B_to_A": evaluate_predictions(preds_b2a, CLASSES_A)}
         (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
-        say(json.dumps({t: m.get("ums") for t, m in metrics.items()}))
+        flat = metrics.get("B_to_A", metrics)  # B runs nest their metrics one level deeper
+        say(json.dumps({t: m.get("ums") for t, m in flat.items()}))
     else:
         (out_dir / "metrics.json").write_text(json.dumps({"mode": "prep-smoke", "note":
             "Preparation mode: smoke test on <=20 patients. No research metrics computed."}, indent=2))
