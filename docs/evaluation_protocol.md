@@ -22,7 +22,7 @@ Declared 2026-11-17, before any scored experiment. Changing a rule here after re
 - **Secondary metrics:** macro-F1, accuracy, per-class recall, and the confusion matrix (pooled). Per-fold UMS mean ± SD is reported as a secondary view only.
 - Presence task: UMS over Absent/Present/Unknown, plus Present-vs-Absent recall.
 - Most-audible location: accuracy and per-location recall on Present four-spot patients whose annotated location is AV/PV/TV/MV (n = 120). Coverage is reported, and the comparison is against:
-  - the majority class (TV, from training folds only)
+  - the majority location of the four-spot training folds, recomputed for each outer fold (it is not a fixed class: per-fold majorities alternate between TV and PV)
   - an RMS-energy baseline (the spot with the highest band-passed RMS)
   - the attention argmax
 
@@ -32,11 +32,13 @@ Declared 2026-11-17, before any scored experiment. Changing a rule here after re
 - Seed variability: 3 training seeds for neural models, reported as mean ± SD of pooled UMS. The headline uses a pre-declared ensemble (mean probability over seeds).
 - Rare classes with fewer than 15 patients (Mid timing 12; AV location 9) are flagged as unstable. One patient changes their recall by more than 6 points.
 
-## Arms (updated 03:25 after review 1, before any scored run)
+## Arms (updated ~03:20 after review 1, before any scored run)
 | Arm | Config | Role |
 |---|---|---|
 | B0 | `configs/b0_late_fusion.yaml` | Paper reproduction: unweighted RF/XGB, recording label = patient label, max-severity fusion |
-| B0-cw | `configs/b0_class_weighted.yaml` | B0 with the same inverse-frequency class weights as M (fairness control) |
+| B0-cw | `configs/b0_class_weighted.yaml` | B0 with inverse-frequency class weights (same formula as M, computed over training *recordings* rather than patients; fairness control) |
+| B1 | `configs/b1_ast_probe.yaml` | The same frozen AST embeddings as M, per-spot logistic probes, the same fusion as B0 (representation control) |
+| B0-audio / M-audio | `configs/b0_audio_only.yaml`, `configs/m_audio_only.yaml` | `alignment: none`: no expert S1 segmentation (audio-only system) |
 | B0-heard | `configs/b0_heard_at_spot.yaml` | B0 with Normal training targets at spots where the murmur was not heard (training-target variant) |
 | M | `configs/m_attention_mtl.yaml` | Proposed: AST frozen + gated attention + multitask (+ location aux), Formulation A |
 | M-mean | `configs/m_mean_pool.yaml` | Ablation 1: mean pooling |
@@ -64,3 +66,8 @@ Declared 2026-11-17, before any scored experiment. Changing a rule here after re
 ## Failure handling
 - If a class has no OOF true examples in a cohort, the metric is reported as non-estimable, not dropped silently.
 - A negative result (M < B0) is reported with its paired CI and the error analysis.
+
+## Declared secondary analysis: grade vs murmur spread (added before any scored run, after review 2)
+In the four-spot cohort, the grade is almost entirely determined by whether the murmur was heard at all four spots (see data card). For every grading result:
+- report recall for Soft and Loud separately within "heard at < 4 spots" and "heard at all 4 spots" (from CirCor `Murmur locations`; analysis only, never a model input);
+- report how well a trivial rule "Loud iff heard at all four spots" would do. This is an annotation-based reference, not a model, and the comparison makes clear how much of any grading result could come from spread alone.

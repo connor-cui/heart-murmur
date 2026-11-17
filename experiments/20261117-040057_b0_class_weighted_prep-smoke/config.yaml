@@ -1,0 +1,19 @@
+annotation_assisted: true
+class_weight: balanced
+cohort: four_spot
+formulation: A
+mode: prep-smoke
+models:
+- rf
+- xgb
+n_mfcc_grid:
+- 2
+- 3
+- 4
+- 6
+name: b0_class_weighted
+recording_labels: patient
+seed: 0
+tasks:
+- grading
+workers: 4

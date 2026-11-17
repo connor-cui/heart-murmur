@@ -30,7 +30,19 @@ Secondary analysis of a preexisting, public, de-identified dataset (CirCor DigiS
 | Form 2A | none | due by fair; AI log being kept |
 | Dataset licence | ODC-By 1.0 (`LICENSE.txt` in the download) | OK; attribution required |
 
-`docs/run_prompt.md` contains `MODE = full`, but the same file says to use prep-only "if ISEF Forms 1, 1A and 1B are not yet signed." The README says "Get Forms 1, 1A and 1B approved before running experiments." A mode setting in a file is not evidence that signatures exist.
+`docs/run_prompt.md` contains `MODE = full`, but the same file says to use prep-only "if ISEF Forms 1, 1A and 1B are not yet signed." The README at the start of the session said "Get Forms 1, 1A and 1B approved before running experiments" (see git commit e8896a2). A mode setting in a file is not evidence that signatures exist.
+
+## Disclosure: data contact during preparation (raised by independent review 2)
+The student and Adult Sponsor need to judge this; the AI has not decided it. This session did the following with real CirCor data before any forms were signed:
+- Downloaded the dataset (02:37 EST).
+- Built descriptive tables and label counts (02:41 onward).
+- **Trained** RF, XGBoost and small neural models on ≤ 20 real patients purely as smoke tests. The first was at about 02:50 EST; no metrics were computed.
+
+The session brief explicitly allowed smoke tests on ≤ 20 patients. Even so, if your fair or SRC counts *any* model training on real data, or the data analysis itself, as the start of experimentation, then:
+- (a) record 2026-11-17 honestly as the date of first data contact;
+- (b) ask the SRC how to treat it.
+
+From now on, smoke tests can run on synthetic data instead. The unit tests already do this. Do not backdate anything.
 
 ## What preparation mode allows in this session
 - Allowed: literature review; dataset download, hash check and documentation; label and cohort audit (descriptive counts of the public dataset); fold assignments; pipeline code; unit and leakage tests; smoke tests on ≤ 20 patients to prove the code runs.
@@ -39,7 +51,7 @@ Secondary analysis of a preexisting, public, de-identified dataset (CirCor DigiS
 ## To switch to FULL MODE (student action)
 1. With your Adult Sponsor, complete Form 1, Form 1A, the research plan (in your own words) and Form 1B, with dates. Check whether your affiliated or regional fair needs SRC review of the plan first, and whether it has stricter AI rules.
 2. Record below the date each was completed and signed. Never backdate.
-3. Run the FULL-MODE commands in `docs/next_actions.md`. The code is ready; only the `--max-patients` limits change.
+3. Run the FULL-MODE commands in `docs/next_actions.md`. The code is ready. FULL runs need the flags `--full-mode --i-confirm-isef-forms-signed`, and the feature extractors need `--max-patients 0`.
 
 | Form | Date completed/signed | By |
 |---|---|---|

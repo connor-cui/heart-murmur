@@ -28,6 +28,8 @@ class AudioConfig:
     filter_order: int = 4
     segment_s: float = 3.0         # representative segment length (paper: 3 s, S1-aligned)
     selection: str = "kmeans"      # "kmeans" (paper) | "medoid" | "first" | "max_energy"
+    alignment: str = "s1"          # "s1" = expert S1 onsets (annotation-assisted) | "none" = audio only
+    hop_s: float = 1.0             # window step for alignment="none"
 
     def as_dict(self):
         return asdict(self)
@@ -121,6 +123,19 @@ def _kmeans_representative(feats: np.ndarray, k_max: int = 6, seed: int = 0) -> 
     members = np.flatnonzero(best_lab == big)
     d = np.linalg.norm(z[members] - best_km.cluster_centers_[big], axis=1)
     return int(members[np.argmin(d)])
+
+
+def windows_for_recording(x, fs, tsv_relpath, cfg: AudioConfig) -> list[tuple[int, int]]:
+    """Candidate windows: S1-aligned (annotation-assisted) or a plain sliding grid (audio only).
+
+    The "none" option uses no annotation at all, so results from it describe a system that could run
+    on a new recording without an expert segmentation."""
+    if cfg.alignment == "s1":
+        return candidate_segments(x, fs, s1_onsets(tsv_relpath), cfg.segment_s)
+    if cfg.alignment == "none":
+        L, step = int(round(cfg.segment_s * fs)), int(round(cfg.hop_s * fs))
+        return [(a, a + L) for a in range(0, len(x) - L + 1, step)]
+    raise ValueError(cfg.alignment)
 
 
 def fallback_segment(x, fs, seg_s):

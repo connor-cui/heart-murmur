@@ -1,0 +1,4 @@
+{
+  "mode": "prep-smoke",
+  "note": "Preparation mode: smoke test on <=20 patients to verify the code runs. No research metrics are computed or reported."
+}

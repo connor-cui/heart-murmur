@@ -1,0 +1,7 @@
+mode=prep-smoke cohort=four_spot patients=20 recordings=80 feature_cache=59ec6442fdcb18c7
+task=grading fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=18.8
+task=grading fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.2
+task=grading fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=7.5
+task=grading fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=7.2
+task=grading fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=6.7
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)

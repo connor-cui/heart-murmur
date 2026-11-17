@@ -8,3 +8,6 @@ fold=0 seed=0 n_train=13 n_val=4 n_test=3 best_epoch=61 refit_n=17
 smoke test OK: 20 patients predicted; no metrics computed (prep mode)
 fold=0 seed=0 n_train=13 n_val=4 n_test=3 best_epoch=98 refit_n=17
 smoke test OK: 20 patients predicted; no metrics computed (prep mode)
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)
+ALL_SMOKE_DONE

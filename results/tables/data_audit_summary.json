@@ -26,6 +26,29 @@
  "recordings_lt_10_24s": 127,
  "tsv_missing": 0,
  "tsv_no_s1": 1,
+ "s1_window_fallback_recordings": {
+  "all": 5,
+  "four_spot_primary": 2
+ },
+ "four_spot_present_heard_at_lt4_primary_spots": 49,
+ "grade_vs_heard_at_all_four": {
+  "I/VI": {
+   "heard_at_lt4": 46,
+   "heard_at_all_4": 0
+  },
+  "II/VI": {
+   "heard_at_lt4": 2,
+   "heard_at_all_4": 25
+  },
+  "III/VI": {
+   "heard_at_lt4": 0,
+   "heard_at_all_4": 46
+  },
+  "missing": {
+   "heard_at_lt4": 1,
+   "heard_at_all_4": 0
+  }
+ },
  "tsv_labelled_frac": {
   "min": 0.0,
   "median": 0.523

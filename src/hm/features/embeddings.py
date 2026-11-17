@@ -64,8 +64,8 @@ def load_encoder(cfg: EmbConfig):
 def windows_for(rec_row, acfg: AudioConfig, cfg: EmbConfig):
     x, fs = load_wav(rec_row["wav_relpath"])
     x, fs = preprocess(x, fs, acfg)
-    on = s1_onsets(rec_row["tsv_relpath"])
-    fallback = len(on) == 0
+    on = s1_onsets(rec_row["tsv_relpath"]) if acfg.alignment == "s1" else np.array([])
+    fallback = acfg.alignment == "s1" and len(on) == 0
     start = int(round(on[0] * fs)) if len(on) else 0
     L = int(round(cfg.chunk_s * fs))
     cands = []

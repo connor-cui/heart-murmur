@@ -20,27 +20,37 @@ from hm.utils import SPOTS
 
 @dataclass(frozen=True)
 class SpotModelConfig:
-    model: str = "rf"      # "rf" | "xgb"
+    model: str = "rf"      # "rf" | "xgb" | "logreg" (B1: linear probe on frozen embeddings)
     n_mfcc: int = 4        # one of {2,3,4,6}
     seed: int = 0
 
 
-def make_estimator(cfg: SpotModelConfig, n_features: int, n_classes: int):
+def make_estimator(cfg: SpotModelConfig, n_features: int, n_classes: int, n_jobs: int = -1):
     if cfg.model == "rf":
         # Paper: 400 trees, mtry = 65, max 50 terminal nodes. No class balancing in main results.
         return RandomForestClassifier(n_estimators=400, max_features=min(65, n_features), max_leaf_nodes=50,
-                                      n_jobs=-1, random_state=cfg.seed)
+                                      n_jobs=n_jobs, random_state=cfg.seed)
     if cfg.model == "xgb":
         from xgboost import XGBClassifier
 
         # Paper: gbtree, multi:softprob, <=100 rounds. eta/max_depth unstated -> xgboost defaults.
         return XGBClassifier(n_estimators=100, objective="multi:softprob" if n_classes > 2 else "binary:logistic",
-                             tree_method="hist", n_jobs=-1, random_state=cfg.seed, verbosity=0)
+                             tree_method="hist", n_jobs=n_jobs, random_state=cfg.seed, verbosity=0)
+    if cfg.model == "logreg":
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+
+        # The scaler is part of the estimator, so it is fitted on the training recordings only.
+        return make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=3000))
     raise ValueError(cfg.model)
 
 
 def features(mats: np.ndarray, n_mfcc: int) -> np.ndarray:
-    """Flattened (n_mfcc x 300) MFCC matrix, as the paper's mtry=65 implies."""
+    """Flattened (n_mfcc x 300) MFCC matrix, as the paper's mtry=65 implies.
+    2-D input (n_recordings x D frozen embeddings, baseline B1) is used as is."""
+    if mats.ndim == 2:
+        return mats
     return mats[:, :n_mfcc, :].reshape(len(mats), -1)
 
 
@@ -51,7 +61,7 @@ def balanced_sample_weight(y) -> np.ndarray:
     return np.array([w[v] for v in y])
 
 
-def fit_predict_proba(cfg, Xtr, ytr, Xte, classes, class_weight=None) -> np.ndarray:
+def fit_predict_proba(cfg, Xtr, ytr, Xte, classes, class_weight=None, n_jobs=-1) -> np.ndarray:
     """Train on (Xtr, ytr); return probabilities over the FULL declared class list.
 
     A class missing from this training set gets probability 0 (it can't be learned)."""
@@ -61,9 +71,12 @@ def fit_predict_proba(cfg, Xtr, ytr, Xte, classes, class_weight=None) -> np.ndar
         out[:, classes.index(present[0])] = 1.0
         return out
     enc = {c: i for i, c in enumerate(present)}
-    est = make_estimator(cfg, Xtr.shape[1], len(present))
+    est = make_estimator(cfg, Xtr.shape[1], len(present), n_jobs)
     sw = balanced_sample_weight(np.asarray(ytr)) if class_weight == "balanced" else None
-    est.fit(Xtr, np.array([enc[y] for y in ytr]), sample_weight=sw)
+    if cfg.model == "logreg" and sw is not None:
+        est.fit(Xtr, np.array([enc[y] for y in ytr]), logisticregression__sample_weight=sw)
+    else:
+        est.fit(Xtr, np.array([enc[y] for y in ytr]), sample_weight=sw)
     p = est.predict_proba(Xte)
     for i, c in enumerate(present):
         out[:, classes.index(c)] = p[:, i]
@@ -122,7 +135,7 @@ def recording_labels(rec_meta: pd.DataFrame, labels: pd.Series, heard_at: pd.Ser
 
 def fit_and_predict(rec_meta: pd.DataFrame, mats: np.ndarray, labels: pd.Series, train_pids, test_pids,
                     classes, cfg: SpotModelConfig, heard_at: pd.Series | None = None,
-                    class_weight: str | None = None) -> pd.DataFrame:
+                    class_weight: str | None = None, n_jobs: int = -1) -> pd.DataFrame:
     """Train one model per spot on training patients; return per-recording probabilities for test patients.
 
     labels: patient_id -> class (only eligible patients). Recording label = patient label (paper),
@@ -144,7 +157,7 @@ def fit_and_predict(rec_meta: pd.DataFrame, mats: np.ndarray, labels: pd.Series,
             # No training data for this spot (only possible in tiny smoke tests).
             proba = np.full((te.sum(), len(classes)), 1.0 / len(classes))
         else:
-            proba = fit_predict_proba(cfg, X[tr], ytr, X[te], classes, class_weight)
+            proba = fit_predict_proba(cfg, X[tr], ytr, X[te], classes, class_weight, n_jobs)
         part = rec_meta.loc[te, ["patient_id", "recording_id", "location"]].copy()
         part[classes] = proba
         rows.append(part)
@@ -159,22 +172,33 @@ def _selection_score(y_true, y_pred, classes):
 
 
 def select_config(rec_meta, mats, labels, outer_train_pids, inner_folds: pd.DataFrame, classes, task, grid,
-                  heard_at=None, class_weight=None):
+                  heard_at=None, class_weight=None, n_parallel: int = -1):
     """Choose (model, n_mfcc) by pooled inner-fold score, using outer-training patients only."""
     # inner_folds must hold the rows of ONE outer fold (inner_folds.csv lists every patient once per
     # outer fold). Guard against a caller passing the whole table (bug found in review 1).
     assert inner_folds["outer_fold"].nunique() <= 1, "pass inner folds of the current outer fold only"
     inner = inner_folds[inner_folds["patient_id"].isin(outer_train_pids)]
     assert inner["patient_id"].is_unique
-    scores = {}
+    from joblib import Parallel, delayed
+
+    # Every (config, inner fold) pair is independent: run them as parallel single-threaded jobs.
+    # Identical results to the sequential loop (same seeds, same data), just faster.
+    jobs = []
     for cfg in grid:
-        preds, trues = [], []
         for j in sorted(inner["inner_fold"].unique()):
             va = set(inner.loc[inner["inner_fold"] == j, "patient_id"]) & set(labels.index)
             tr = (set(outer_train_pids) - va) & set(labels.index)
-            if not va or not tr:
+            if va and tr:
+                jobs.append((cfg, tr, va))
+    outs = Parallel(n_jobs=n_parallel)(
+        delayed(fit_and_predict)(rec_meta, mats, labels, tr, va, classes, cfg, heard_at, class_weight, 1)
+        for cfg, tr, va in jobs)
+    scores = {}
+    for cfg in grid:
+        preds, trues = [], []
+        for (c, tr, va), sp in zip(jobs, outs):
+            if c != cfg:
                 continue
-            sp = fit_and_predict(rec_meta, mats, labels, tr, va, classes, cfg, heard_at, class_weight)
             fused = fuse(sp, classes, task)
             preds += list(fused.values)
             trues += list(labels.loc[fused.index].values)

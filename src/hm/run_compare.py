@@ -22,18 +22,25 @@ import yaml
 
 from hm.data.labels import CLASSES_A
 from hm.eval.report import compare, evaluate_predictions
-from hm.utils import RESULTS
+from hm.utils import EXPERIMENTS, RESULTS
 
 
 def load_run(path: Path, allow_smoke: bool = False) -> tuple[str, pd.DataFrame]:
     cfg = yaml.safe_load((path / "config.yaml").read_text())
-    if cfg.get("mode") != "full" and not allow_smoke:
-        raise SystemExit(f"{path} is a {cfg.get('mode')} run; comparisons need FULL-mode runs.")
+    if cfg.get("mode") != "full":
+        # --allow-smoke exists for unit tests on synthetic folders only; never for real smoke runs.
+        if not allow_smoke or EXPERIMENTS.resolve() in path.resolve().parents:
+            raise SystemExit(f"{path} is a {cfg.get('mode')} run; comparisons need FULL-mode runs.")
+    if cfg.get("formulation") == "B":
+        # Formulation B is compared in the A label space via the declared B->A mapping.
+        return cfg["name"] + "_BtoA", pd.read_csv(path / "predictions_BtoA.csv")
     return cfg["name"], pd.read_csv(path / "predictions.csv")
 
 
 def confusion_figure(metrics: dict, name: str, out: Path):
     tasks = [t for t in metrics if "confusion_matrix" in metrics[t]]
+    if not tasks:
+        return
     fig, axes = plt.subplots(1, len(tasks), figsize=(3.4 * len(tasks), 3.2))
     for ax, t in zip(np.atleast_1d(axes), tasks):
         cm = np.array(metrics[t]["confusion_matrix"])
@@ -81,6 +88,26 @@ def main(argv=None):
                          **{f"recall_{c}": v for c, v in r["per_class_recall"].items()},
                          f"diff_vs_{ref_name}": diff.get(t, {}).get("diff"),
                          "diff_lo": diff.get(t, {}).get("lo"), "diff_hi": diff.get(t, {}).get("hi")})
+        # Declared sensitivity analyses (evaluation_protocol.md), when the columns/files exist.
+        if "y_pred_meanprob_rule" in preds:
+            alt = evaluate_predictions(preds, CLASSES_A, pred_col="y_pred_meanprob_rule", n_boot=a.n_boot)
+            all_metrics[name + "__meanprob_rule"] = alt
+        seed_file = Path(path) / "predictions_per_seed.csv"
+        if seed_file.exists():
+            ps = pd.read_csv(seed_file)
+            truth = preds.set_index(["patient_id", "task"])["y_true"]
+            ps = ps.join(truth, on=["patient_id", "task"], how="inner")
+            per_seed = {}
+            for (t, sd), d in ps.groupby(["task", "seed"]):
+                from hm.eval.metrics import ums as _ums
+                per_seed.setdefault(t, []).append(_ums(d["y_true"].tolist(), d["y_pred"].tolist(), CLASSES_A[t]))
+            all_metrics[name + "__seed_ums"] = {t: {"values": v, "mean": float(np.mean(v)),
+                                                    "sd": float(np.std(v, ddof=1)) if len(v) > 1 else None}
+                                                for t, v in per_seed.items()}
+        if (preds["task"] == "grading").any():  # declared grade-vs-spread analysis
+            from hm.eval.grade_spread import grade_spread_table
+
+            grade_spread_table(preds).to_csv(out / f"grade_spread_{name}.csv", index=False)
     table = pd.DataFrame(rows)
     table.to_csv(out / "comparison.csv", index=False)
     (out / "metrics_all.json").write_text(json.dumps(all_metrics, indent=1))

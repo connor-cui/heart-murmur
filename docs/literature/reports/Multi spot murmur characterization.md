@@ -74,3 +74,14 @@ Evaluation should match the three tasks where Nogueira's metrics are self-consis
 Nogueira et al. turned this project from a novel task into a sharper question, and their paper is most useful for its negative result. On their data a shared multi-output network lost to simple per-spot classifiers by 6–21 UMS points. That gap, rather than the 93.81 headline, is the real target, and it can only be measured fairly by re-running both approaches on the same public folds. The label semantics also favour the unified design for a reason the paper does not exploit: CirCor attributes describe the murmur at its most audible site, so a model that learns where to listen fits the annotation process better than one that labels every spot identically. If that model's attention agrees with the annotator's most-audible location well above the 42% majority rate, the project has a clinically interpretable result that no published CirCor paper has. The result is worth reporting even if overall UMS only matches late fusion.
 
 The main risk is statistical, not architectural. With 120 murmur patients and classes of 9–14, the project's credibility rests on child-grouped repeated CV, intervals on every per-class number, and selection kept out of the test folds. Those are the safeguards the benchmark paper lacked. A student project that brings that rigour to a smaller public cohort, and publishes its folds and code, would supply the reproducible reference point the field is currently missing.
+
+---
+## Addendum (2026-11-17 03:29, coordinator-verified)
+A follow-up check (`research_notes/Multi spot murmur characterization/phanet_and_citing_check.md`) changes one conclusion of this report. **PAHNet** (Lin, Guan, Soon, Lei, Chui; "Physiology-Aligned Hierarchical Network for Heart Murmur Detection", MICCAI 2026, https://papers.miccai.org/miccai-2026/0784-Paper1443.html) already evaluates "most audible auscultation site prediction" on CirCor (5-fold CV on the public training data). It reads the prediction from a weakly supervised site-weight branch of a presence-detection model and predicts no murmur attributes.
+
+Most-audible-location prediction is therefore **not** an open problem. What remains open:
+- a supervised location head compared against the attention readout and simple baselines;
+- a per-site agreement analysis;
+- integration with five-attribute characterization.
+
+No papers citing arXiv 2611.03654 were found as of 17 Nov 2026 (Semantic Scholar returned an empty list; Google Scholar was not accessible).

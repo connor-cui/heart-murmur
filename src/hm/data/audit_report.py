@@ -28,6 +28,22 @@ def main():
     s["recordings_lt_10_24s"] = int((d < 10.24).sum())
     s["tsv_missing"] = int((~rec["tsv_exists"]).sum())
     s["tsv_no_s1"] = int((rec["tsv_n_s1"] == 0).sum())
+    # Recordings where no full 3 s window starts at an annotated S1 -> centre-window fallback in the
+    # S1-aligned pipeline (hm.features.audio.fallback_segment).
+    from hm.features.audio import s1_onsets
+
+    def no_window(r):
+        on = s1_onsets(r.tsv_relpath)
+        return not any(t >= 0 and t + 3.0 <= r.duration_s for t in on)
+
+    fb = rec[rec.apply(no_window, axis=1)]
+    four_ids = set(pat.loc[pat["has_all_four_spots"], "patient_id"])
+    s["s1_window_fallback_recordings"] = {"all": int(len(fb)),
+                                          "four_spot_primary": int((fb["patient_id"].isin(four_ids) & fb["is_primary_spot"]).sum())}
+    four_present = pat[pat["has_all_four_spots"] & (pat["Murmur"] == "Present")]
+    n_primary = four_present["Murmur locations"].str.split("+").apply(lambda l: sum(x in ["AV", "PV", "TV", "MV"] for x in l))
+    s["four_spot_present_heard_at_lt4_primary_spots"] = int((n_primary < 4).sum())
+    s["grade_vs_heard_at_all_four"] = pd.crosstab(n_primary == 4, four_present["Systolic murmur grading"].fillna("missing")).rename(index={True: "heard_at_all_4", False: "heard_at_lt4"}).to_dict()
     s["tsv_labelled_frac"] = {"min": round(rec["tsv_labelled_frac"].min(), 3), "median": round(rec["tsv_labelled_frac"].median(), 3)}
     s["clip_frac_gt_1pct"] = int((rec["clip_frac"] > 0.01).sum())
     s["signal_invalid"] = int((~rec["signal_valid"]).sum())

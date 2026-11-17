@@ -20,11 +20,14 @@ ISEF rules, from the subagent's reading summarised in `docs/compliance_review.md
 | `src/hm/models/multispot.py` | proposed unified multi-spot network and losses |
 | `src/hm/run_late_fusion.py`, `src/hm/run_multispot.py`, `src/hm/run_location_analysis.py` | experiment runners with the prep-mode guard |
 | `src/hm/eval/metrics.py`, `report.py`, `location_baselines.py`, `structured_report.py` | metrics, bootstrap, comparisons, report rules |
-| `tests/*.py` | unit, leakage and report tests |
+| `tests/*.py` | unit, leakage, comparison and report tests |
+| `src/hm/run_compare.py`, `src/hm/eval/precision_analysis.py`, `src/hm/data/download.py`, `src/hm/data/audit_report.py` | comparison tables and figures, label-count planning aid, verified downloader, audit tables |
+| `configs/b1_ast_probe.yaml`, `configs/*audio_only.yaml` | B1 representation control, audio-only arms |
+| `docs/review/review_1_response.md`, `docs/review/review_2_response.md`, `docs/cinc_readiness.md`, `docs/student_guide.md`, `docs/literature/bibliography.md` | review responses, CinC checklist, pipeline guide, bibliography |
 | `configs/*.yaml`, `scripts/smoke_all.sh` | experiment configs and the smoke-test script |
 | `docs/progress_log.md`, `decisions.md`, `next_actions.md`, `compliance_review.md`, `data_card.md`, `method_plan.md`, `evaluation_protocol.md`, `review/review_1_response.md`, `ai_log.md`, `REPORT.md`, README update | documentation |
 | `docs/literature/research_notes/**`, `docs/literature/reports/*.md` | literature notes and synthesis, written by research subagents |
-| `docs/review/independent_review_1.md` | independent code review, written by a reviewer subagent |
+| `docs/review/independent_review_1.md`, `independent_review_2.md` | independent reviews, written by reviewer subagents |
 
 Pre-existing files written by the student (or earlier), not modified: `src/download_data.py`, `src/check_data.py`, `requirements.txt` (later extended), `docs/run_prompt.md`. The README was updated by the AI; the student's original text is kept in git history (commit e8896a2).
 

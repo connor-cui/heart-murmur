@@ -1,8 +1,0 @@
-{
-  "run_id": "20261117-032358_m_no_loc_aux_prep-smoke",
-  "mode": "prep-smoke",
-  "git_commit": "e8896a21f36cc1f6fef88fdf2d4d98c32c867a54",
-  "embedding_cache": "668cf777acd47f96",
-  "n_patients": 20,
-  "created": "2026-11-17 03:24:23"
-}

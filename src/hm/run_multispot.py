@@ -27,7 +27,7 @@ from hm.eval.report import evaluate_predictions
 from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
 from hm.features.mfcc import select_recordings
 from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
-from hm.utils import EXPERIMENTS, PROCESSED, SPLITS, SPOTS, git_commit, set_seed
+from hm.utils import EXPERIMENTS, PROCESSED, SPLITS, SPOTS, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -193,9 +193,16 @@ def main():
     inner = pd.read_csv(SPLITS / "inner_folds.csv")
 
     rec = select_recordings(0)
-    rec = rec[rec["patient_id"].isin(pids)]
-    meta, emb, counts, key = load_emb(rec, threads=cfg.get("threads", 8))
-    X, M = patient_tensors(meta, recording_embeddings(meta, emb, counts), pids)
+    if not full:  # smoke: never read audio of more than the <=20 smoke patients
+        rec = rec[rec["patient_id"].isin(pids)]
+    from hm.features.audio import AudioConfig
+
+    meta, emb, counts, key = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")),
+                                      threads=cfg.get("threads", 8))
+    rec_emb = recording_embeddings(meta, emb, counts)
+    keep = meta["patient_id"].isin(pids).to_numpy()
+    meta, rec_emb = meta[keep].reset_index(drop=True), rec_emb[keep]
+    X, M = patient_tensors(meta, rec_emb, pids)
     T = targets(pat, cfg["formulation"])
     tasks = cfg.get("tasks", TASKS)
     classes = CLASSES_A if cfg["formulation"] == "A" else CLASSES_B
@@ -213,7 +220,7 @@ def main():
         for s in cfg["seeds"]:
             net, ep = train_one(cfg, X, M, T, tr, va, task_sizes, seed=s)
             refit = cfg.get("refit_on_all_training", True)
-            if refit:
+            if refit and ep > 0:
                 net = refit_fixed_epochs(cfg, X, M, T, tr_all, task_sizes, s, ep)
             probs.append(predict(net, X, M, te))
             for t_ in tasks:  # per-seed predictions, for seed mean +- SD
@@ -266,7 +273,7 @@ def main():
         preds_b2a = pd.concat(b2a, ignore_index=True)
         preds_b2a.to_csv(out_dir / "predictions_BtoA.csv", index=False)
     (out_dir / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode}))
-    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "git_commit": git_commit(),
+    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(),
                                                        "embedding_cache": key, "n_patients": len(pids),
                                                        "created": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=2))
     if full:

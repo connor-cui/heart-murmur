@@ -1,0 +1,17 @@
+mode=prep-smoke patients=20 emb_cache=cb86f186faf959c8 X=(20, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+fold=0 seed=0 n_train=13 n_val=4 n_test=3 best_epoch=9 refit_n=17
+fold=0 seed=1 n_train=13 n_val=4 n_test=3 best_epoch=73 refit_n=17
+fold=0 seed=2 n_train=13 n_val=4 n_test=3 best_epoch=65 refit_n=17
+fold=1 seed=0 n_train=15 n_val=2 n_test=3 best_epoch=94 refit_n=17
+fold=1 seed=1 n_train=15 n_val=2 n_test=3 best_epoch=99 refit_n=17
+fold=1 seed=2 n_train=15 n_val=2 n_test=3 best_epoch=97 refit_n=17
+fold=2 seed=0 n_train=10 n_val=6 n_test=4 best_epoch=49 refit_n=16
+fold=2 seed=1 n_train=10 n_val=6 n_test=4 best_epoch=35 refit_n=16
+fold=2 seed=2 n_train=10 n_val=6 n_test=4 best_epoch=76 refit_n=16
+fold=3 seed=0 n_train=13 n_val=3 n_test=4 best_epoch=93 refit_n=16
+fold=3 seed=1 n_train=13 n_val=3 n_test=4 best_epoch=112 refit_n=16
+fold=3 seed=2 n_train=13 n_val=3 n_test=4 best_epoch=94 refit_n=16
+fold=4 seed=0 n_train=8 n_val=6 n_test=6 best_epoch=63 refit_n=14
+fold=4 seed=1 n_train=8 n_val=6 n_test=6 best_epoch=70 refit_n=14
+fold=4 seed=2 n_train=8 n_val=6 n_test=6 best_epoch=60 refit_n=14
+smoke test OK: 20 patients predicted; no metrics computed (prep mode)

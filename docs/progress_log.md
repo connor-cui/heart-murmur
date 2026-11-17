@@ -33,4 +33,22 @@ All times are local system time (EST) from `date`.
 - Features: MFCC paper-style matrices (k-means S1-aligned 3 s segment), AST frozen embeddings (10.24 s chunks; 1.1 s/chunk on CPU → ~1.6 h full).
 - Models/runners: B0 late fusion (+ class-weighted and heard-at-spot variants), unified MultiSpotNet (+ 4 ablation configs), location analysis, comparison script, structured report.
 - Independent review 1 (fresh subagent) found 2 blocking/major bugs (runner crash; inner CV mixing outer folds) + fairness/protocol gaps; all verified and fixed (`docs/review/review_1_response.md`).
-- Tests: 35 passing. Smoke tests (≤20 patients, no metrics) for all configs: `experiments/*_prep-smoke/`, `experiments/_setup/smoke_all_log.txt`.
+- Tests: 35 passing at that point. Smoke tests (≤20 patients, no metrics) had completed for the five `m_*` configs only. *Correction (review 2):* the B0 smoke runs completed later, at 03:36–03:44 (`experiments/_setup/smoke_rest_log.txt`).
+
+### 03:25–03:45 — novelty check, audio-only variant, speed-up, docs
+- PAHNet (MICCAI 2026) verified from the PDF text: it already evaluates most-audible-site prediction from its weakly supervised site branch (presence only) → H2 reframed (D13); report addendum written.
+- `alignment: none` audio-only option + configs `b0_audio_only`, `m_audio_only` (D14).
+- Planning aid (label counts only): `results/tables/precision_analysis_label_counts_only.csv`; expected 95% CI half-width ≈ 4.7–8.5 UMS points.
+- Baseline inner-CV grid parallelised with joblib (equivalence test added); smoke B0 per task-fold ≈ 45 s → ≈ 8–12 s.
+- PANNs package rejected (writes to home folder; D15); the empty `~/panns_data` it created was removed.
+- Smoke-test run folders (one per config, ≤ 20 patients, no metrics) in `experiments/*_prep-smoke`. Two duplicate folders from a stopped script were deleted.
+- Docs added: `docs/cinc_readiness.md`, `docs/student_guide.md`, `docs/literature/bibliography.md`, draft `REPORT.md`.
+- Independent review 2 (code + claims + prep-mode compliance) launched at 03:34.
+
+### 03:46–04:00 — independent review 2 and fixes
+- Review 2 (`docs/review/independent_review_2.md`): no leakage; 4 major items (H3 compare crash, majority baseline mis-specified, cache non-reuse, missing B1), 1 compliance question, wrong document numbers. All verified, then fixed or disclosed (`docs/review/review_2_response.md`).
+- New: B1 baseline (`configs/b1_ast_probe.yaml`), code hash + dirty flag in manifests, grade-vs-spread analysis (`hm.eval.grade_spread`, run by `run_compare`), seed SD and meanprob sensitivity in `run_compare`.
+- Key data finding confirmed: four-spot grade I/VI = heard at < 4 spots (46/46); III/VI = heard at all 4 (46/46).
+- Incident: a patch script wrote with cp1252, which truncated `docs/data_card.md` (restored from git) and mis-encoded 2 en dashes (repaired). All text files re-verified as UTF-8.
+- Tests: 41 passed (40 at 03:52 + grade-spread test; full suite re-run 04:05). Final smoke batch on the final code started 03:52 (`experiments/_setup/smoke_final_log.txt`).
+- Final smoke batch 03:52–04:04: all 11 configs + location analysis OK; all manifests share code_hash cf3aaa86aa26d93c (= commit below).

@@ -56,8 +56,8 @@ def main():
         with zipfile.ZipFile(ZIP_PATH) as z:
             z.extractall(EXTRACT_TO)
     bad = verify()
-    n = len(SUMS_PATH.read_text().splitlines())
-    print(f"verified {n - 1 - bad}/{n - 1} files against official SHA256SUMS")
+    n = sum(1 for ln in SUMS_PATH.read_text().splitlines() if ln.split(maxsplit=1)[1] != "SHA256SUMS.txt")
+    print(f"verified {n - bad}/{n} files against official SHA256SUMS")
     sys.exit(1 if bad else 0)
 
 

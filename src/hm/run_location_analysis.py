@@ -33,6 +33,11 @@ def main():
     a = ap.parse_args()
     full = a.full_mode and a.i_confirm_isef_forms_signed
     run = Path(a.run)
+    import yaml
+
+    run_mode = yaml.safe_load((run / "config.yaml").read_text()).get("mode")
+    if full and run_mode != "full":
+        raise SystemExit(f"{run} is a {run_mode} run; location metrics need a FULL-mode run.")
     wide = pd.read_csv(run / "predictions_wide.csv")
     pat = pd.read_csv(PROCESSED / "patients.csv").set_index("patient_id")
     folds = pd.read_csv(SPLITS / "outer_folds.csv").set_index("patient_id")["fold"]
@@ -43,7 +48,10 @@ def main():
     rec = pd.read_csv(PROCESSED / "recordings.csv")
     rec = rec[rec["patient_id"].isin(w["patient_id"]) & rec["is_primary_spot"]]
     w["energy_pred"] = w["patient_id"].map(energy_prediction(rms_energy(rec)))
-    w["majority_pred"] = w["patient_id"].map(majority_per_fold(pat.reset_index(), folds))
+    # Majority from the TRAINING folds of the same cohort (four-spot), recomputed per outer fold.
+    cohort = pat.reset_index()
+    cohort = cohort[cohort["has_all_four_spots"] & cohort["most_audible_recorded"]]
+    w["majority_pred"] = w["patient_id"].map(majority_per_fold(cohort, folds))
     w.to_csv(run / "location_predictions.csv", index=False)
     if not full:
         print(f"prep mode: {len(w)} location-eligible patients assembled; no metrics computed")

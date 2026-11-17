@@ -53,6 +53,26 @@ def sha256_json(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
 
 
+def code_hash() -> str:
+    """Hash of every source file under src/hm, so a run records the exact code it ran
+    even when the working tree has uncommitted changes."""
+    h = hashlib.sha256()
+    for f in sorted((ROOT / "src" / "hm").rglob("*.py")):
+        h.update(f.relative_to(ROOT).as_posix().encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def git_dirty() -> bool:
+    import subprocess
+
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain", "--", "src"], cwd=ROOT, text=True)
+        return bool(out.strip())
+    except Exception:
+        return True
+
+
 def git_commit() -> str:
     import subprocess
 

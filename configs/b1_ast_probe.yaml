@@ -1,0 +1,15 @@
+# Baseline B1: frozen AST recording embeddings (same as model M) + per-spot logistic-regression probes
+# + the same max-severity late fusion as B0. Isolates "representation" from "joint multi-spot model".
+name: b1_ast_probe
+cohort: four_spot
+formulation: A
+tasks: [grading, timing, shape, pitch, quality]
+features: ast
+models: [logreg]
+n_mfcc_grid: [0]          # unused for embeddings
+class_weight: balanced    # same inverse-frequency weighting as M (computed per training recording)
+recording_labels: patient
+alignment: s1
+annotation_assisted: true
+seed: 0
+threads: 8

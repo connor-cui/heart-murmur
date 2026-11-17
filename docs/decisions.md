@@ -35,16 +35,28 @@ Each entry: date-time, decision, reason, alternatives considered. Newest last.
 - Planned comparator: PANNs CNN14 at 8 kHz (CC-BY-4.0).
 - The student may revisit M2D after reading its licence with their Adult Sponsor.
 
-### D10 — 2026-11-17 03:25 — Fixes from independent review 1 (all verified in code)
+### D10 — 2026-11-17 03:20 — Fixes from independent review 1 (all verified in code)
 See `docs/review/review_1_response.md`. Protocol-relevant changes:
 - **Two baseline arms:** B0 (the paper's rule, unweighted) and B0-cw (class-weighted, the same weighting as M). The unified model is compared with both, so a gain cannot come only from class weighting.
 - **Unified model refit:** inner early stopping picks the epoch count, then the model is retrained on all outer-training patients.
 - **Bootstrap unit is the child** (group_id).
 - **Single-task ablation** has no presence or location heads.
 
-### D11 — 2026-11-17 03:25 — Training-label variant "heard_at_spot"
-- In the four-spot cohort, 50 of 120 murmur patients have the murmur annotated at fewer than four spots. B0-heard trains each spot model with Normal targets at spots where the murmur was not heard (CirCor `Murmur locations`).
+### D11 — 2026-11-17 03:20 — Training-label variant "heard_at_spot"
+- In the four-spot cohort, 49 of 120 murmur patients have the murmur annotated at fewer than four spots. B0-heard trains each spot model with Normal targets at spots where the murmur was not heard (CirCor `Murmur locations`).
 - This is a training-target change only: inputs and the evaluation labels are unchanged. It is reported as a separate, labelled variant and is not the paper reproduction.
 
 ### D12 — 2026-11-17 03:15 — AST windows: 10.24 s chunks instead of 3 s windows
-- AST pads every input to 10.24 s, so a 3 s window costs a full pass. Smoke timing was 1.1 s per chunk (12 threads), which projects to about 1.6 h for the full dataset with ≤2 chunks per recording. Chunks start at the first annotated S1.
+- AST pads every input to 10.24 s, so a 3 s window costs a full pass. Smoke timing was 1.0–1.2 s per chunk across three smoke caches (12 threads), which projects to about 1.6 h for the full dataset with ≤2 chunks per recording. Chunks start at the first annotated S1.
+
+### D13 — 2026-11-17 03:29 — Novelty revision: most-audible location is not new
+- A verification subagent found that PAHNet (MICCAI 2026) evaluates most-audible-site prediction on CirCor from a weakly supervised site-attention branch, for murmur presence only. The coordinator confirmed this from the PDF text ("most audible auscultation site prediction" is one of four tasks in its Table 2).
+- H2 is reframed: a supervised location head vs the attention readout vs baselines, inside an attribute-characterization model. PAHNet is cited as prior work. "First to predict the most-audible location" must never be claimed.
+
+### D14 — 2026-11-17 03:28 — Annotation-free variants added
+- `alignment: none` (configs `b0_audio_only`, `m_audio_only`) uses no expert S1 segmentation. It lets the student report how much the annotation-assisted setup inflates results, and whether the system could run on new recordings.
+Note: entries are numbered in the order they were written; their timestamps are not strictly increasing because some were written after the event. Times marked ~ in decisions.md before D10 were estimated within a few minutes of the logged clock checks.
+
+### D15 — 2026-11-17 03:34 — Second encoder (PANNs CNN14-8k) deferred
+- `pip install panns-inference` was tried and then uninstalled. On import it tries to fetch files with `wget` into the user's home folder (`~/panns_data`), outside the project. That is not allowed here, and `wget` is missing anyway. The import created an empty `~/panns_data` folder (03:32); it was removed with `rmdir` (empty-only). Nothing else was written outside the project.
+- A clean route for later: vendor the MIT-licensed `Cnn14_8k` class from the PANNs repo into `src/hm/features/`, and download the CC-BY-4.0 checkpoint from Zenodo 3987831 into `models_cache/`. This is only worth doing after H1 has been run with AST.

@@ -1,0 +1,46 @@
+smoke test OK: 20 patients predicted; no metrics computed (prep mode)
+task=grading fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=30.4
+task=grading fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=11.9
+task=grading fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=9.8
+task=grading fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=12.4
+task=grading fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=9.6
+task=timing fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=11.3
+task=timing fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=12.5
+task=timing fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.7
+task=timing fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=4, seed=0) sec=7.9
+task=timing fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=6.3
+task=shape fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=9.9
+task=shape fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=32.0
+task=shape fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=6, seed=0) sec=19.9
+task=shape fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=11.0
+task=shape fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=16.0
+task=pitch fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=24.6
+task=pitch fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=9.5
+task=pitch fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.9
+task=pitch fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=7.5
+task=pitch fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=6.9
+task=quality fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=7.7
+task=quality fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=7.9
+task=quality fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=3, seed=0) sec=7.7
+task=quality fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.5
+task=quality fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=7.0
+smoke test OK: 95 patient-task predictions written; no metrics computed (prep mode)
+task=grading fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=3, seed=0) sec=19.7
+task=grading fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=4, seed=0) sec=8.9
+task=grading fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=4, seed=0) sec=7.7
+task=grading fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=7.8
+task=grading fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=7.2
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)
+task=grading fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=17.9
+task=grading fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.9
+task=grading fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='xgb', n_mfcc=6, seed=0) sec=7.5
+task=grading fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=7.4
+task=grading fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=6.8
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)
+task=grading fold=0 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=21.5
+task=grading fold=1 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=3, seed=0) sec=8.1
+task=grading fold=2 n_train=15 n_test=4 chosen=SpotModelConfig(model='rf', n_mfcc=2, seed=0) sec=8.7
+task=grading fold=3 n_train=16 n_test=3 chosen=SpotModelConfig(model='xgb', n_mfcc=2, seed=0) sec=7.8
+task=grading fold=4 n_train=13 n_test=6 chosen=SpotModelConfig(model='rf', n_mfcc=6, seed=0) sec=7.0
+smoke test OK: 19 patient-task predictions written; no metrics computed (prep mode)
+ALL_SMOKE_DONE

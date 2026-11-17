@@ -6,8 +6,12 @@ Written 2026-11-17, before any scored experiment, in preparation mode. Sources: 
 The original idea, a single model that predicts all five systolic attributes from four spots, **has already been published**. Nogueira et al. (arXiv 2611.03654, v1 26 Aug 2026) do it with late fusion and with a single multi-output CNN. The project therefore cannot claim "first unified four-spot attribute model."
 
 The literature search through 17 Nov 2026 found these angles still apparently open:
-1. Attention across auscultation spots *for attribute prediction*. Published spot attention (PHANet, MICCAI 2026; a 2026 patient-level QA paper) does murmur presence only.
-2. **Most-audible location as an explicit target**, and an honest test of whether attention weights agree with the annotated location. No paper found does this. PHANet's full text was not readable, and its "site prediction" must be checked before claiming this.
+1. Attention across auscultation spots *for attribute prediction*. Published spot attention (PAHNet, MICCAI 2026; a 2026 patient-level QA paper) does murmur presence only.
+2. ~~Most-audible location as a target~~ **Revised 03:29 after verification.** PAHNet (Lin et al., MICCAI 2026; https://papers.miccai.org/miccai-2026/0784-Paper1443.html; full PDF text checked locally) already evaluates "most audible auscultation site prediction" on CirCor. It reads the prediction out of a weakly supervised site-weight branch in a presence-only model. What remains apparently open (moderate confidence):
+   - a **supervised** location head compared head-to-head with the attention readout on the same patients;
+   - a rigorous agreement analysis against majority (TV) and energy baselines, with per-site confusion;
+   - doing this **jointly with attribute characterization**.
+   PAHNet must be cited as prior work for location readout.
 3. A **presence → attribute hierarchy** with missing-label masking, evaluated so it remains comparable with the flat "Normal + subclasses" formulation.
 4. **Frozen pretrained encoders for attributes.** Published CirCor encoder work covers presence only; one audio-LLM attribute paper reports plain accuracy.
 5. **A reproducible public-data benchmark** for the attribute tasks. The paper's 735-patient cohort cannot be rebuilt from public data (see §2), its folds and code are unreleased, and one headline number does not match its own table.
@@ -18,7 +22,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 
 **Our project would establish:** On the public CirCor v1.0.3 four-spot cohort (598 patients; 568 distinct children), under one pre-declared, child-grouped, nested cross-validation protocol:
 - (H1) whether a single shared multi-spot model with masked attention pooling over frozen encoder embeddings matches or beats a faithful re-implementation of the paper's late-fusion baseline, task by task, on identical patients and folds;
-- (H2) whether its spot-level outputs identify the annotated most-audible location better than majority (TV) and energy baselines, and whether attention weights add anything beyond a dedicated location head;
+- (H2) whether a supervised location head, and separately the attention readout used by prior work (PAHNet), identify the annotated most-audible location better than majority (TV) and energy baselines on the same patients;
 - (H3) whether a presence → attribute hierarchy improves the rare attribute classes compared with the flat formulation.
 
 **Why the difference matters:** One model instead of 5 tasks × 4 spots = 20 classifiers gives a structured report with internally consistent outputs: no grade without a murmur, and a location that is predicted, not assumed. If it does *not* beat late fusion, that negative result is also informative. The paper itself found joint CNNs lose, and our test separates "joint training is the problem" from "the representation is the problem."
@@ -36,7 +40,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
   - Not eligible, and never relabelled Normal: Murmur Unknown (13 four-spot patients), Present without a systolic label (1), and values the paper does not model (1 Late-systolic, 1 Crescendo, 1 Musical).
 - Formulation B (conditional): Present patients only, with murmur classes only.
 - Most-audible location: Present patients only, AV/PV/TV/MV. Four-spot counts: TV 50, PV 47, MV 14, AV 9.
-- Known label caveats: a single annotator; attributes describe the murmur at its most-audible spot, not at every recording; grade I/VI is partly confounded with missing sites (less relevant in the four-spot cohort); III/VI means "III or louder."
+- Known label caveats: a single annotator; attributes describe the murmur at its most-audible spot, not at every recording; grade is largely a proxy for how many spots the murmur was heard at (four-spot cohort: all 46 I/VI heard at < 4 spots, all 46 III/VI at 4; see data_card); III/VI means "III or louder."
 
 ## 4. Chosen methods
 
@@ -52,7 +56,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 Separates the effect of the representation from the effect of joint multi-spot modelling.
 
 ### Proposed model M — unified multi-spot multitask network (`src/hm/models/multispot.py`)
-- Frozen encoder → one embedding per 3 s window → mean over windows → recording embedding. Repeated spots are averaged; missing spots are masked.
+- Frozen encoder → one embedding per 10.24 s chunk (at most 2 chunks, starting at the first S1) → mean over chunks → recording embedding. Repeated spots are averaged; missing spots are masked.
 - Add a learned location embedding, then a 2-layer MLP projector (d = 64, dropout).
 - Gated attention pooling (Ilse et al. 2018) over the available spots gives the patient vector.
 - Heads:
@@ -64,7 +68,7 @@ Separates the effect of the representation from the effect of joint multi-spot m
 - Size: about 50–100 k trainable parameters (deliberately small: 568 children).
 
 ### Encoder choice
-- **First: frozen M2D** (NTT). It has the best published frozen CirCor presence result, no CirCor pretraining and no gating.
+- **Chosen: frozen AST** (BSD-3; D9). M2D, the originally preferred encoder with the best published frozen CirCor presence result, was rejected because of its evaluation-only licence.
   - Its licence (`LICENSE.pdf`) must be read before use. If it is restrictive or the loader fails, fall back to AST (BSD-3, `transformers`).
 - **Cheap comparator:** PANNs CNN14 at 8 kHz, which has the least empty spectrum when upsampling 4 kHz audio.
 - **Rejected for now:**
@@ -101,3 +105,9 @@ Separates the effect of the representation from the effect of joint multi-spot m
 | End-to-end CNN multi-output | none (paper did it) | medium | poor | known weak | GPU needed | low | medium | high |
 | Fine-tuned encoder | low–medium | risky (overfit) | poor | unknown | infeasible on CPU | low | low | high |
 | Improved late fusion only | low | high | good | strong | cheap | medium | high | low (fallback contribution) |
+
+## 7. Expected precision (planning aid; label counts only, no model outputs)
+`results/tables/precision_analysis_label_counts_only.csv` (`python -m hm.eval.precision_analysis`):
+- One patient in the rarest class moves UMS by 0.6–2.1 points. The largest effect is timing, where Mid has n = 12 and one patient is worth 2.1 points.
+- For a *hypothetical* classifier with per-class recall 0.6–0.8, the child-level bootstrap gives 95% CI half-widths of about 4.7–8.5 UMS points.
+- **Implication:** a single model's UMS will carry roughly ±5–9 point uncertainty. Claims of improvement must rest on the *paired* bootstrap difference, which is narrower because shared patients cancel. Differences of 1–3 UMS points should be expected to be inconclusive, and the report must say so.

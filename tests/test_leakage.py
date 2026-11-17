@@ -320,3 +320,66 @@ def test_group_bootstrap_keeps_children_together():
 def test_class_weighted_baseline_weights_from_training_targets():
     w = LF.balanced_sample_weight(np.array(["Normal"] * 6 + ["Soft"] * 2))
     assert w[0] * 6 == pytest.approx(w[-1] * 2)
+
+
+def test_audio_only_windows_use_no_annotation(tmp_path):
+    from hm.features.audio import AudioConfig, windows_for_recording
+
+    x = np.zeros(4000 * 10, dtype="float32")
+    w = windows_for_recording(x, 4000, "this/file/does/not/exist.tsv", AudioConfig(alignment="none"))
+    assert w[0] == (0, 12000) and len(w) == 8  # never opened the (missing) .tsv
+    from hm.features.mfcc import MFCCConfig, cache_key
+    assert cache_key(["1_AV"], AudioConfig(alignment="none"), MFCCConfig()) != cache_key(["1_AV"], AudioConfig(), MFCCConfig())
+
+
+def test_parallel_selection_equals_sequential():
+    meta, mats, labels, classes = _synthetic(n_pat=32)
+    train = list(range(28))
+    inner = pd.DataFrame({"outer_fold": 0, "inner_fold": [p % 2 for p in train], "patient_id": train})
+    grid = [LF.SpotModelConfig("rf", n, 0) for n in (2, 3)]
+    a = LF.select_config(meta, mats, labels, train, inner, classes, "grading", grid, n_parallel=1)
+    b = LF.select_config(meta, mats, labels, train, inner, classes, "grading", grid, n_parallel=2)
+    assert a == b
+
+
+def test_b1_logreg_scaler_is_fitted_inside_training():
+    """B1's StandardScaler lives inside the estimator: test-fold embeddings cannot shift it."""
+    rng = np.random.default_rng(0)
+    meta = pd.DataFrame([{"patient_id": p, "recording_id": f"{p}_{s}", "location": s, "repeat_index": 0}
+                         for p in range(30) for s in SPOTS])
+    emb = rng.normal(size=(len(meta), 16)).astype("float32")
+    classes = CLASSES_A["grading"]
+    labels = pd.Series(rng.choice(classes, 30, p=[0.6, 0.2, 0.2]), index=range(30))
+    cfg = LF.SpotModelConfig("logreg", 0, 0)
+    a = LF.fit_and_predict(meta, emb, labels, range(24), range(24, 30), classes, cfg, class_weight="balanced")
+    emb2 = emb.copy()
+    emb2[meta["patient_id"].isin(range(25, 30)).to_numpy()] *= 1000
+    b = LF.fit_and_predict(meta, emb2, labels, range(24), range(24, 30), classes, cfg, class_weight="balanced")
+    first = a["patient_id"] == 24
+    np.testing.assert_allclose(a.loc[first, classes].to_numpy(), b.loc[first, classes].to_numpy(), rtol=1e-6)
+
+
+def test_compare_maps_formulation_b_runs_to_btoa(tmp_path):
+    import yaml
+
+    from hm import run_compare
+
+    d = tmp_path / "hb"
+    d.mkdir()
+    (d / "config.yaml").write_text(yaml.safe_dump({"name": "hb", "mode": "full", "formulation": "B"}))
+    pd.DataFrame({"patient_id": [1], "task": ["grading"], "fold": [0], "y_true": ["Normal"], "y_pred": ["Normal"]}
+                 ).to_csv(d / "predictions_BtoA.csv", index=False)
+    name, df = run_compare.load_run(d)
+    assert name == "hb_BtoA" and df["y_true"].iloc[0] == "Normal"
+
+
+@needs_data
+def test_compare_refuses_real_smoke_runs_even_with_allow_smoke():
+    from hm import run_compare
+    from hm.utils import EXPERIMENTS
+
+    smoke = sorted(EXPERIMENTS.glob("*_prep-smoke"))
+    if not smoke:
+        pytest.skip("no smoke runs present")
+    with pytest.raises(SystemExit):
+        run_compare.load_run(smoke[0], allow_smoke=True)

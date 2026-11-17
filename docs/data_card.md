@@ -27,7 +27,7 @@ Documentation facts (definitions, protocol) come from `docs/literature/research_
 | Phc (other location) | 4 recordings, 3 patients; excluded from the four-spot model |
 | Header length ≠ wav length, NaN, flat or wrong fs | 0 |
 | Recordings with > 1% clipped samples | 20 (kept, flagged in `recordings.csv`) |
-| `.tsv` segmentation missing | 0; 1 recording has no annotated S1 (centre fallback) |
+| `.tsv` segmentation missing | 0. 1 recording has no annotated S1. **5 recordings** (2 primary-spot recordings in the four-spot cohort) have no S1 that starts a full 3 s window, so they use the centre-window fallback. |
 | Fraction of recording with S1–S4 labels | median 0.523; label 0 regions were never expert-checked |
 
 ## Patients
@@ -81,7 +81,7 @@ Patients with all four of AV/PV/TV/MV: **598**. The rest have 3 (120), 2 (162) o
 ## Label quality caveats (from documentation)
 - One annotator labelled all murmurs, with no inter-rater agreement reported.
 - Attributes describe the murmur at its most-audible spot.
-- Grade I/VI partly encodes "not heard at all locations" and is confounded with missing sites. III/VI means "III or louder".
+- **Grade ≈ number of spots where the murmur was heard.** In the four-spot cohort, I/VI: 46 heard at < 4 spots, 0 at all 4. II/VI: 2 and 25. III/VI: 0 and 46 (`results/tables/data_audit_summary.json`). This follows the documented rule that I/VI partly means "not heard at all locations". A model could predict "grade" by detecting how widely the murmur spreads, so grade results are not pure loudness estimates. III/VI means "III or louder".
 - Pitch has no operational definition.
 - Unknown means the annotator could not decide, mostly because of poor quality.
 

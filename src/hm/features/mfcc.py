@@ -28,8 +28,7 @@ import librosa
 import numpy as np
 import pandas as pd
 
-from hm.features.audio import (AudioConfig, candidate_segments, fallback_segment, load_wav, pick_segment,
-                               preprocess, s1_onsets)
+from hm.features.audio import AudioConfig, fallback_segment, load_wav, pick_segment, preprocess, windows_for_recording
 from hm.utils import DATASET_VERSION, INTERIM, PROCESSED, sha256_json
 
 FEATURE_CODE_VERSION = "mfcc-v2-paper-matrix"
@@ -66,7 +65,7 @@ def _one(args):
     r, acfg, mcfg = args
     x, fs = load_wav(r["wav_relpath"])
     x, fs = preprocess(x, fs, acfg)
-    cands = candidate_segments(x, fs, s1_onsets(r["tsv_relpath"]), acfg.segment_s)
+    cands = windows_for_recording(x, fs, r["tsv_relpath"], acfg)
     ab, _ = pick_segment(x, fs, cands, lambda s: _summary(s, fs, mcfg), acfg.selection)
     fallback = ab is None
     if fallback:

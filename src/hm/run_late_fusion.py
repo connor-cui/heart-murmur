@@ -21,7 +21,7 @@ from hm.data.labels import CLASSES_A, TASKS
 from hm.eval.report import evaluate_predictions
 from hm.features.mfcc import load_or_build, select_recordings
 from hm.models.late_fusion import SpotModelConfig, fit_and_predict, fuse, select_config
-from hm.utils import EXPERIMENTS, PROCESSED, ROOT, SPLITS, git_commit, set_seed
+from hm.utils import EXPERIMENTS, PROCESSED, ROOT, SPLITS, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -61,13 +61,27 @@ def main():
     inner = pd.read_csv(SPLITS / "inner_folds.csv")
     cohort = pat[pat["has_all_four_spots"]] if cfg["cohort"] == "four_spot" else pat
     max_p = 0 if full else SMOKE_MAX_PATIENTS
-    rec = select_recordings(0, four_spot_only=cfg["cohort"] == "four_spot")
+    # FULL: one cache over all 942 patients' primary-spot recordings (shared by every run), then
+    # keep only the cohort's rows. SMOKE: only the <=20 smoke patients are ever read.
+    rec = select_recordings(0)
     if max_p:
         # Smoke subset: the first patients by ID that are in the cohort (no label-based choice).
         keep = sorted(cohort["patient_id"])[:max_p]
         rec = rec[rec["patient_id"].isin(keep)]
         cohort = cohort[cohort["patient_id"].isin(keep)]
-    meta, mats, key = load_or_build(rec, workers=cfg.get("workers", 8))
+    from hm.features.audio import AudioConfig
+
+    acfg = AudioConfig(alignment=cfg.get("alignment", "s1"))
+    if cfg.get("features", "mfcc") == "ast":
+        # Baseline B1: the SAME frozen AST recording embeddings as model M, per-spot linear probes.
+        from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
+
+        meta, emb, counts, key = load_emb(rec, acfg=acfg, threads=cfg.get("threads", 8))
+        mats = recording_embeddings(meta, emb, counts)
+    else:
+        meta, mats, key = load_or_build(rec, acfg=acfg, workers=cfg.get("workers", 8))
+    in_cohort = meta["patient_id"].isin(cohort["patient_id"]).to_numpy()
+    meta, mats = meta[in_cohort].reset_index(drop=True), mats[in_cohort]
     say(f"mode={mode} cohort={cfg['cohort']} patients={cohort['patient_id'].nunique()} recordings={len(meta)} feature_cache={key}")
 
     heard_at = (cohort.set_index("patient_id")["Murmur locations"]
@@ -101,7 +115,7 @@ def main():
     preds = pd.concat(all_preds, ignore_index=True)
     preds.to_csv(out / "predictions.csv", index=False)
     (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode, "tasks": tasks}))
-    manifest = {"run_id": run_id, "mode": mode, "git_commit": git_commit(), "feature_cache": key,
+    manifest = {"run_id": run_id, "mode": mode, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(), "feature_cache": key,
                 "n_patients": int(cohort["patient_id"].nunique()), "created": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "splits_meta": json.loads((SPLITS / "splits_meta.json").read_text())}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))

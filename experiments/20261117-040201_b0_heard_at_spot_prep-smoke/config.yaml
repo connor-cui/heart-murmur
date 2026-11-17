@@ -1,0 +1,18 @@
+annotation_assisted: true
+cohort: four_spot
+formulation: A
+mode: prep-smoke
+models:
+- rf
+- xgb
+n_mfcc_grid:
+- 2
+- 3
+- 4
+- 6
+name: b0_heard_at_spot
+recording_labels: heard_at_spot
+seed: 0
+tasks:
+- grading
+workers: 4

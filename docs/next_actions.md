@@ -29,23 +29,24 @@ PYTHONPATH=src .venv/Scripts/python.exe -m hm.features.embeddings --max-patients
 PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_late_fusion.yaml $FULL
 PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_class_weighted.yaml $FULL
 PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_heard_at_spot.yaml $FULL
+PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b1_ast_probe.yaml $FULL       # needs AST cache
+PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_late_fusion --config configs/b0_audio_only.yaml $FULL     # builds audio-only MFCC cache
 # c. Unified model + ablations (minutes each once embeddings are cached)
-for c in m_attention_mtl m_mean_pool m_single_task_grading m_no_loc_aux m_hier_B; do
+for c in m_attention_mtl m_mean_pool m_single_task_grading m_no_loc_aux m_hier_B m_audio_only; do
   PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_multispot --config configs/$c.yaml $FULL; done
 # d. Location analysis (H2) on the M run
 PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_location_analysis --run experiments/<M_RUN_ID> $FULL
 ```
-Caveat: the embedding extractor's cache key includes the recording list. `run_multispot` asks for all primary-spot recordings of the cohort's patients. If the cache built in step (a) used a different recording set, it builds a new cache; that is correct but slow. To reuse one cache, extract once for all 942 patients (step a does this).
+Cache reuse: in FULL mode every runner requests the cache for **all 942 patients' primary-spot recordings** with the same audio config, then keeps its cohort's rows. Step (a) therefore builds exactly the caches the runners reuse. A changed config (e.g. `alignment: none`) builds its own, separate cache, which is intended.
 
 ## 3. After FULL runs
 - [ ] Paired comparisons + confusion figures: `PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_compare --reference experiments/<B0_RUN> --runs experiments/<B0CW_RUN> experiments/<M_RUN> ... --out results/tables/main_comparison` (written and tested on synthetic runs; refuses prep-mode runs).
-- [ ] Confusion-matrix and per-class-recall figures, made from the saved predictions only.
+- [ ] Confusion figures, seed mean ± SD, meanprob-rule sensitivity and the grade-vs-spread table are all produced by `run_compare` (check `metrics_all.json` and `grade_spread_*.csv`).
 - [ ] Error analysis: Soft-grade misses, Decrescendo, Mid timing, confident wrong predictions (use the `p_*` columns).
-- [ ] Sensitivity: the meanprob fusion rule (`y_pred_meanprob_rule` column).
 - [ ] Independent review 2 of the results and claims (fresh subagent, given code and outputs only).
 
 ## 4. Open technical items (allowed now)
-- [ ] `src/hm/data/download.py` replaces `src/download_data.py` (done in this session; verify it on a clean machine).
+- [x] `src/hm/data/download.py` written; `src/download_data.py` delegates to it (verified 10,434/10,434 files locally; a clean-machine check is still worth doing).
 - [x] Review S4 checked: 0 empty mel filters at n_mels=40; no change.
 - [ ] Optional second encoder: PANNs CNN14 at 8 kHz (CC-BY-4.0).
-- [ ] PHANet full text: check whether its "site prediction" overlaps the most-audible-location target (novelty).
+- [x] PAHNet full text checked: it does evaluate most-audible-site prediction (D13).
