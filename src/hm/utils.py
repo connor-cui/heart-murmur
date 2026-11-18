@@ -56,7 +56,12 @@ CIRCOR_DIR = RAW / "extracted" / "the-circor-digiscope-phonocardiogram-dataset-1
 WAV_DIR = CIRCOR_DIR / "training_data"
 INTERIM = DATA / "interim"
 PROCESSED = DATA / "processed"
-SPLITS = DATA / "splits"
+# HM_SPLIT_TAG selects an alternative, pre-declared partition (D25 repeated-partition check, D28).
+# Unset = the primary partition in data/splits/. A tag must be a plain word, e.g. "rep1".
+SPLIT_TAG = os.environ.get("HM_SPLIT_TAG", "")
+if SPLIT_TAG and not SPLIT_TAG.isalnum():
+    raise RuntimeError(f"HM_SPLIT_TAG={SPLIT_TAG!r} must be alphanumeric")
+SPLITS = DATA / ("splits" if not SPLIT_TAG else f"splits_{SPLIT_TAG}")
 EXPERIMENTS = WORKSPACE / "experiments"
 RESULTS = WORKSPACE / "results"
 MODELS_CACHE = ROOT / "models_cache"  # pretrained weights are shared across datasets

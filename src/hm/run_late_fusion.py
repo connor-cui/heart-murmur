@@ -21,7 +21,7 @@ from hm.data.labels import CLASSES_A, TASKS
 from hm.eval.report import evaluate_predictions
 from hm.features.mfcc import load_or_build, select_recordings
 from hm.models.late_fusion import SpotModelConfig, fit_and_predict, fuse, select_config
-from hm.utils import DATASET_NAME, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import DATASET_NAME, SPLIT_TAG, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -51,7 +51,7 @@ def main():
     set_seed(cfg.get("seed", 0))
     tasks = args.tasks or cfg.get("tasks", TASKS)
 
-    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}"
+    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}" + (f"_split-{SPLIT_TAG}" if SPLIT_TAG else "")
     out = EXPERIMENTS / run_id
     out.mkdir(parents=True)
     log = open(out / "log.txt", "w")
@@ -121,7 +121,7 @@ def main():
     preds = pd.concat(all_preds, ignore_index=True)
     preds.to_csv(out / "predictions.csv", index=False)
     (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode, "tasks": tasks}))
-    manifest = {"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(), "feature_cache": key,
+    manifest = {"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "split_tag": SPLIT_TAG or "primary", "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(), "feature_cache": key,
                 "n_patients": int(cohort["patient_id"].nunique()), "created": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "splits_meta": json.loads((SPLITS / "splits_meta.json").read_text())}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))

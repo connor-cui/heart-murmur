@@ -157,3 +157,13 @@ Triggered by M-CNN14's real-data result (primary macro 0.357; even Normal recall
 - **Conclusion:** no code error found (CNN14 is bit-exact against the reference implementation, D17). M-CNN14 is reported as "CNN14-8k is a poor frozen encoder for 4 kHz band-limited heart sounds *as used here*", not as a general verdict on CNN14. The synthetic positive control passed only because its planted signals are strong.
 - **Not done (would be exploratory, declared now):** the D24 M-unfiltered arm (high-pass 20 Hz only) for both encoders, and optionally restricting CNN14 to its populated mel bands. Neither changes the primary endpoint.
 - Also noted: AST sees an even larger empty band (≈ 75% of its 16 kHz range) and still works, so robustness to empty bands differs between encoders; this is an observation, not a tested claim.
+
+### D28 — 2026-11-18 ~11:00 — Repeated-partition check (D25 rule 5), set up before any replicate result
+- **Why now:** the primary result rests on one partition (seed 76). M − B1 has a lower bound of only +0.012, so a different split or seed could change it (gap G2).
+- **Partitions:** the same label-count rule as the primary split (`hm.data.splits`), taking the next two candidate seeds in imbalance order. Rank 1 = seed 6 (imbalance 0.321), rank 2 = seed 45 (0.340); primary rank 0 = seed 76 (0.304). Regenerating rank 0 reproduces `data/splits/` byte for byte. Adjusted Rand index of each replicate vs the primary: 0.001.
+- **Code:** `HM_SPLIT_TAG=rep1|rep2` makes every runner read `data/splits_<tag>/`. Run IDs get the suffix `_split-<tag>`, and manifests record `split_tag`. With the variable unset, behaviour is unchanged (tests pass; new guard test). The code hash therefore differs from `b75d398a…` only by this selection logic.
+- **Arms:** B0-cw, B1 and M with unchanged configs. Embedding and MFCC caches are reused; they do not depend on folds.
+- **Decision rule, fixed now:** each comparison (M − B0-cw primary, M − B1 primary) is computed per partition with the same paired child bootstrap.
+  - "Robust" only if the verdict (superior: lower bound > 0) agrees in all three partitions.
+  - Otherwise it is reported as partition-dependent, with all three CIs shown.
+  - Per-task results are reported descriptively, not re-tested.

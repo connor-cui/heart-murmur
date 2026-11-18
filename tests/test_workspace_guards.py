@@ -76,3 +76,12 @@ def test_every_registry_entry_is_well_formed():
         assert v["kind"] in ("real", "synthetic")
         if v["kind"] == "synthetic":
             assert v["workspace"].startswith("data/interim/"), name
+
+
+def test_split_tag_selects_alternative_partition_and_rejects_paths():
+    ok = _run("import hm.utils as u; print(u.SPLITS.name)", HM_SPLIT_TAG="rep1")
+    assert ok.returncode == 0 and ok.stdout.strip() == "splits_rep1"
+    default = _run("import hm.utils as u; print(u.SPLITS.name)", HM_SPLIT_TAG="")
+    assert default.stdout.strip() == "splits"
+    bad = _run("import hm.utils", HM_SPLIT_TAG="../x")
+    assert bad.returncode != 0 and "alphanumeric" in bad.stderr

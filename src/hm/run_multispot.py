@@ -27,7 +27,7 @@ from hm.eval.report import evaluate_predictions
 from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
 from hm.features.mfcc import select_recordings
 from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
-from hm.utils import DATASET_NAME, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
+from hm.utils import DATASET_NAME, SPLIT_TAG, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
 
@@ -189,7 +189,7 @@ def main():
         full, mode = True, "synthetic"
     torch.set_num_threads(cfg.get("threads", 8))
 
-    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}"
+    run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}" + (f"_split-{SPLIT_TAG}" if SPLIT_TAG else "")
     out_dir = EXPERIMENTS / run_id
     out_dir.mkdir(parents=True)
     logf = open(out_dir / "log.txt", "w")
@@ -298,7 +298,7 @@ def main():
         preds_b2a = pd.concat(b2a, ignore_index=True)
         preds_b2a.to_csv(out_dir / "predictions_BtoA.csv", index=False)
     (out_dir / "config.yaml").write_text(yaml.safe_dump({**cfg, "mode": mode}))
-    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(),
+    (out_dir / "manifest.json").write_text(json.dumps({"run_id": run_id, "mode": mode, "authorization": ("user-authorized (class project)" if args.user_authorized else "isef-forms-signed" if args.i_confirm_isef_forms_signed else "none"), "dataset": DATASET_NAME, "split_tag": SPLIT_TAG or "primary", "git_commit": git_commit(), "src_dirty": git_dirty(), "code_hash": code_hash(),
                                                        "embedding_cache": key, "n_patients": len(pids),
                                                        "created": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=2))
     if full:

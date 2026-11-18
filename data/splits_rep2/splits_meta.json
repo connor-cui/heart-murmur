@@ -1,0 +1,10 @@
+{
+  "seed": 45,
+  "rank": 2,
+  "imbalance_score": 0.33962264150943394,
+  "n_outer": 5,
+  "n_inner": 4,
+  "grouping": "group_id (Patient ID joined with Additional ID)",
+  "candidate_seeds": "0..99",
+  "selection_criterion": "min worst relative deviation of four-spot Formulation-A class counts per fold"
+}

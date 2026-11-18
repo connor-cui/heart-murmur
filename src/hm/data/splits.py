@@ -62,18 +62,19 @@ def imbalance(pat: pd.DataFrame, fold: np.ndarray) -> float:
     return worst
 
 
-def make_outer(pat: pd.DataFrame):
+def make_outer(pat: pd.DataFrame, rank: int = 0):
+    """Candidate seeds ranked by label-count imbalance (ties -> lower seed). rank 0 = the primary partition;
+    ranks 1, 2 are the pre-declared repeated-partition replicates (D25). Label counts only, no model output."""
     strat = strat_label(pat)
-    best = (np.inf, None, None)
+    scored = []
     for seed in CANDIDATE_SEEDS:
         sgkf = StratifiedGroupKFold(n_splits=N_OUTER, shuffle=True, random_state=seed)
         fold = np.full(len(pat), -1)
         for k, (_, te) in enumerate(sgkf.split(pat, strat, groups=pat["group_id"])):
             fold[te] = k
-        score = imbalance(pat, fold)
-        if score < best[0]:
-            best = (score, seed, fold.copy())
-    return best
+        scored.append((imbalance(pat, fold), seed, fold.copy()))
+    scored.sort(key=lambda x: (x[0], x[1]))
+    return scored[rank]
 
 
 def make_inner(pat: pd.DataFrame, outer: np.ndarray, seed: int) -> pd.DataFrame:
@@ -89,8 +90,15 @@ def make_inner(pat: pd.DataFrame, outer: np.ndarray, seed: int) -> pd.DataFrame:
 
 
 def main():
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rank", type=int, default=0, help="0 = primary partition; 1, 2 = repeated-partition replicates")
+    a = ap.parse_args()
+    if a.rank != 0 and SPLITS.name == "splits":
+        raise SystemExit("rank > 0 must be written to an alternative partition: set HM_SPLIT_TAG (e.g. rep1)")
     pat = pd.read_csv(PROCESSED / "patients.csv")
-    score, seed, fold = make_outer(pat)
+    score, seed, fold = make_outer(pat, a.rank)
     SPLITS.mkdir(parents=True, exist_ok=True)
     out = pat[["patient_id", "group_id", "has_all_four_spots", "Murmur"]].copy()
     out["fold"] = fold
@@ -110,7 +118,7 @@ def main():
             tables.append(ct.reset_index().rename(columns={col: "class"}))
     counts = pd.concat(tables)
     counts.to_csv(SPLITS / "fold_class_counts.csv", index=False)
-    meta = {"seed": int(seed), "imbalance_score": float(score), "n_outer": N_OUTER, "n_inner": N_INNER,
+    meta = {"seed": int(seed), "rank": int(a.rank), "imbalance_score": float(score), "n_outer": N_OUTER, "n_inner": N_INNER,
             "grouping": "group_id (Patient ID joined with Additional ID)",
             "candidate_seeds": f"{min(CANDIDATE_SEEDS)}..{max(CANDIDATE_SEEDS)}",
             "selection_criterion": "min worst relative deviation of four-spot Formulation-A class counts per fold"}
