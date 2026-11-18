@@ -1,0 +1,11 @@
+            run    task   n      ums   ums_lo   ums_hi  diff_vs_b1_ast_probe
+   b1_ast_probe grading 584 0.701861 0.657716 0.743531                   NaN
+   b1_ast_probe   pitch 584 0.556891 0.490822 0.622028                   NaN
+   b1_ast_probe quality 583 0.573760 0.513758 0.631914                   NaN
+   b1_ast_probe   shape 583 0.478511 0.407046 0.549080                   NaN
+   b1_ast_probe  timing 583 0.486700 0.414497 0.566384                   NaN
+m_attention_mtl grading 584 0.767126 0.718245 0.813926              0.065264
+m_attention_mtl   pitch 584 0.621554 0.560104 0.682945              0.064663
+m_attention_mtl quality 583 0.649243 0.592246 0.709301              0.075483
+m_attention_mtl   shape 583 0.578918 0.510973 0.644494              0.100407
+m_attention_mtl  timing 583 0.506099 0.424159 0.585877              0.019399

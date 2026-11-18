@@ -1,0 +1,27 @@
+mode=full cohort=four_spot patients=598 recordings=2406 feature_cache=da02e7aead3df4f9
+task=grading fold=0 n_train=467 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7354272778720996} sec=10.0
+task=grading fold=1 n_train=466 n_test=118 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7131514315221259} sec=8.3
+task=grading fold=2 n_train=467 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7038334218534441} sec=10.6
+task=grading fold=3 n_train=468 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.7566065245124841} sec=0.9
+task=grading fold=4 n_train=468 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6986911734041313} sec=0.9
+task=timing fold=0 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.48368076688983563} sec=0.9
+task=timing fold=1 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.48400263331138904} sec=1.0
+task=timing fold=2 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.43867963314358005} sec=1.0
+task=timing fold=3 n_train=467 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5477523894862604} sec=0.9
+task=timing fold=4 n_train=467 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.4407855436081242} sec=1.0
+task=shape fold=0 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.4635564044519902} sec=0.9
+task=shape fold=1 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5000471609130352} sec=1.1
+task=shape fold=2 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5058125825315978} sec=1.1
+task=shape fold=3 n_train=467 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.4605800242171054} sec=3.2
+task=shape fold=4 n_train=467 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.40614462692752296} sec=1.2
+task=pitch fold=0 n_train=467 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5421736684171042} sec=1.0
+task=pitch fold=1 n_train=466 n_test=118 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6024396483736318} sec=1.1
+task=pitch fold=2 n_train=467 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5633409153570443} sec=0.9
+task=pitch fold=3 n_train=468 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5724497276916631} sec=1.0
+task=pitch fold=4 n_train=468 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5361503997794319} sec=1.0
+task=quality fold=0 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5983607790059403} sec=0.7
+task=quality fold=1 n_train=465 n_test=118 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5441329024278333} sec=0.6
+task=quality fold=2 n_train=466 n_test=117 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5590746171391333} sec=0.7
+task=quality fold=3 n_train=467 n_test=116 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.5801017302843231} sec=0.7
+task=quality fold=4 n_train=468 n_test=115 chosen=SpotModelConfig(model='logreg', n_mfcc=0, seed=0) inner_scores={"logreg_m0": 0.6208611901403024} sec=0.9
+{"grading": 0.7018614937633555, "pitch": 0.556891495601173, "quality": 0.5737596953665122, "shape": 0.4785109156076898, "timing": 0.4866998527305373}

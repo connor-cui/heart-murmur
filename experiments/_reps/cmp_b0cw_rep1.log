@@ -1,0 +1,16 @@
+              run    task   n      ums   ums_lo   ums_hi  diff_vs_b0_class_weighted
+b0_class_weighted grading 584 0.638898 0.602574 0.674255                        NaN
+b0_class_weighted   pitch 584 0.501515 0.454332 0.549083                        NaN
+b0_class_weighted quality 583 0.528656 0.481653 0.571533                        NaN
+b0_class_weighted   shape 583 0.420837 0.362141 0.488440                        NaN
+b0_class_weighted  timing 583 0.401856 0.367012 0.435120                        NaN
+  m_attention_mtl grading 584 0.767126 0.718245 0.813926                   0.128228
+  m_attention_mtl   pitch 584 0.621554 0.560104 0.682945                   0.120039
+  m_attention_mtl quality 583 0.649243 0.592246 0.709301                   0.120587
+  m_attention_mtl   shape 583 0.578918 0.510973 0.644494                   0.158081
+  m_attention_mtl  timing 583 0.506099 0.424159 0.585877                   0.104243
+     b1_ast_probe grading 584 0.701861 0.657716 0.743531                   0.062963
+     b1_ast_probe   pitch 584 0.556891 0.490822 0.622028                   0.055376
+     b1_ast_probe quality 583 0.573760 0.513758 0.631914                   0.045104
+     b1_ast_probe   shape 583 0.478511 0.407046 0.549080                   0.057674
+     b1_ast_probe  timing 583 0.486700 0.414497 0.566384                   0.084844

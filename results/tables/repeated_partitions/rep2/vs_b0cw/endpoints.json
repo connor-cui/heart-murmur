@@ -1,0 +1,52 @@
+{
+ "m_attention_mtl": {
+  "primary_macro_ums_4tasks_vs_b0_class_weighted": {
+   "diff": 0.12633232834889807,
+   "lo": 0.07863263605640469,
+   "hi": 0.17682209059981754,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.0,
+   "verdict_delta3": "superior"
+  },
+  "per_task_p": {
+   "grading": 0.0,
+   "pitch": 0.001,
+   "quality": 0.0,
+   "shape": 0.02,
+   "timing": 0.044
+  },
+  "per_task_p_holm": {
+   "grading": 0.0,
+   "quality": 0.0,
+   "pitch": 0.003,
+   "shape": 0.04,
+   "timing": 0.044
+  }
+ },
+ "b1_ast_probe": {
+  "primary_macro_ums_4tasks_vs_b0_class_weighted": {
+   "diff": 0.07156031766987525,
+   "lo": 0.0227372593669192,
+   "hi": 0.11891660596125747,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.007,
+   "verdict_delta3": "superior"
+  },
+  "per_task_p": {
+   "grading": 0.061,
+   "pitch": 0.092,
+   "quality": 0.001,
+   "shape": 0.526,
+   "timing": 0.06
+  },
+  "per_task_p_holm": {
+   "quality": 0.005,
+   "timing": 0.24,
+   "grading": 0.24,
+   "pitch": 0.24,
+   "shape": 0.526
+  }
+ }
+}

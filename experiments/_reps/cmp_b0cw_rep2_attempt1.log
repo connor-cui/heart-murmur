@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_compare.py", line 150, in <module>
+    main()
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_compare.py", line 80, in main
+    ref_name, ref = load_run(Path(a.reference), a.allow_smoke)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_compare.py", line 29, in load_run
+    cfg = yaml.safe_load((path / "config.yaml").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments\\20261118-121825_b0_class_weighted_full_split-rep2\\config.yaml'

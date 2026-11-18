@@ -1,0 +1,2 @@
+mode=full cohort=four_spot patients=598 recordings=2406 feature_cache=75c3a369c397d533
+task=grading fold=0 n_train=468 n_test=116 chosen=SpotModelConfig(model='xgb', n_mfcc=3, seed=0) inner_scores={"rf_m2": 0.6370382296118494, "rf_m3": 0.6293168497811084, "rf_m4": 0.6251796993410482, "rf_m6": 0.6438424109959734, "xgb_m2": 0.6696329254727474, "xgb_m3": 0.6732513058694196, "xgb_m4": 0.6631783853404367, "xgb_m6": 0.6628076029896767} sec=2798.3

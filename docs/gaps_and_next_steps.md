@@ -46,3 +46,7 @@ Full numbers: `REPORT.md`.
 3. M-unfiltered for AST and CNN14 (D24). This needs one new AST extraction (about 5 h) and one CNN14 extraction (about 20 min).
 4. Calibration (presence, location), Wilson intervals, more null seeds, the TRIPOD+AI checklist.
 5. Small code fixes from review 4: stamp the commit at run start, and document that M's trunk trains on Unknown and ineligible patients.
+
+## Update 2026-11-18 evening
+- **G2 answered for partitions:** all three primary verdicts held on two extra partitions (D28; `REPORT.md` §3). Still open: per-seed paired CIs for M, and external validation (G4, permanent).
+- Next steps are now items 3–5 of the list above (M-unfiltered, calibration, review-4 code fixes), plus the student's sign-off.

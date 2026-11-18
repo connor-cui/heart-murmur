@@ -1,0 +1,65 @@
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\src\hm\models\late_fusion.py", line 160, in fit_and_predict
+    proba = fit_predict_proba(cfg, X[tr], ytr, X[te], classes, class_weight, n_jobs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\src\hm\models\late_fusion.py", line 79, in fit_predict_proba
+    est.fit(Xtr, np.array([enc[y] for y in ytr]), sample_weight=sw)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\sklearn.py", line 1857, in fit
+    self._Booster = train(
+                    ^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\core.py", line 569, in inner_f
+    return func(**kwargs)
+           ^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\training.py", line 200, in train
+    bst.update(dtrain, iteration=i, fobj=obj)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\core.py", line 2223, in update
+    _check_call(
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\xgboost\_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [13:05:57] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 104171248 bytes.
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_late_fusion.py", line 142, in <module>
+    main()
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_late_fusion.py", line 106, in main
+    best, scores = select_config(meta, mats, lab, train, inner[inner["outer_fold"] == k], classes, task,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\src\hm\models\late_fusion.py", line 193, in select_config
+    outs = Parallel(n_jobs=n_parallel)(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+xgboost._c_api.XGBoostError: [13:05:57] C:\actions-runner\_work\xgboost\xgboost\src\common\io.h:362: bad_malloc: Failed to allocate 104171248 bytes.
+mode=full cohort=four_spot patients=598 recordings=2406 feature_cache=75c3a369c397d533
+task=grading fold=0 n_train=468 n_test=116 chosen=SpotModelConfig(model='xgb', n_mfcc=3, seed=0) inner_scores={"rf_m2": 0.6370382296118494, "rf_m3": 0.6293168497811084, "rf_m4": 0.6251796993410482, "rf_m6": 0.6438424109959734, "xgb_m2": 0.6696329254727474, "xgb_m3": 0.6732513058694196, "xgb_m4": 0.6631783853404367, "xgb_m6": 0.6628076029896767} sec=2798.3

@@ -1,0 +1,27 @@
+{
+ "m_attention_mtl": {
+  "primary_macro_ums_4tasks_vs_b1_ast_probe": {
+   "diff": 0.06498797875248963,
+   "lo": 0.020526988963513494,
+   "hi": 0.10622497220336666,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.007,
+   "verdict_delta3": "superior"
+  },
+  "per_task_p": {
+   "grading": 0.027,
+   "pitch": 0.069,
+   "quality": 0.018,
+   "shape": 0.024,
+   "timing": 0.681
+  },
+  "per_task_p_holm": {
+   "quality": 0.09,
+   "shape": 0.096,
+   "grading": 0.096,
+   "pitch": 0.138,
+   "timing": 0.681
+  }
+ }
+}

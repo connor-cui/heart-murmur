@@ -1,0 +1,23 @@
+{
+  "run_id": "20261118-102706_b1_ast_probe_full_split-rep1",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "rep1",
+  "git_commit": "bf53117697d63cc931f9afa9bb207cf25e393b3d",
+  "src_dirty": false,
+  "code_hash": "c1bff5dc8aa77583",
+  "feature_cache": "da02e7aead3df4f9",
+  "n_patients": 598,
+  "created": "2026-11-18 10:28:14",
+  "splits_meta": {
+    "seed": 6,
+    "rank": 1,
+    "imbalance_score": 0.3207547169811321,
+    "n_outer": 5,
+    "n_inner": 4,
+    "grouping": "group_id (Patient ID joined with Additional ID)",
+    "candidate_seeds": "0..99",
+    "selection_criterion": "min worst relative deviation of four-spot Formulation-A class counts per fold"
+  }
+}

@@ -11,6 +11,7 @@ Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2
   - B1 uses the same AST features as M, with per-spot probes and late fusion. It scores 0.526 on the primary endpoint, against 0.456 for B0-cw and 0.590 for M.
   - M − B1 = **+0.064, CI +0.012 to +0.114** (`results/tables/m_vs_b1_prelim/endpoints.json`).
   - Per task, after Holm, M beats B1 only on pitch (+0.135) and grading (+0.087).
+  - All three primary verdicts (M − B0-cw, B1 − B0-cw, M − B1) held on two more fold partitions (§3, D28).
 - **Attention is not what helps, except for grading.**
   - M-mean (mean pooling instead of attention) scores 0.596 on the primary endpoint, against 0.590 for M.
   - On grading, M-mean scores 0.730 against M's 0.800.
@@ -96,6 +97,17 @@ Sources: `results/tables/main_comparison_prelim/comparison.csv`, `results/tables
 
 **Seed variability (M):** the three single seeds score 0.569, 0.580 and 0.579 on the primary endpoint, against 0.590 for the ensemble. Per-task SDs are 0.003 to 0.025 (`results/tables/main_comparison_prelim/metrics_all.json`, `m_attention_mtl__seed_ums`). Each single seed's point estimate is 0.043 to 0.054 above B1. Paired CIs were not computed per seed; this matters because the M − B1 lower bound is only +0.012.
 
+### Repeated-partition check (D28, rule fixed before replicate results)
+The same arms were rerun on two more partitions, chosen by the same label-count-only rule (seeds 6 and 45; adjusted Rand index vs the primary partition 0.001). Primary-endpoint paired differences [95% CI]:
+
+| Comparison | Primary (seed 76) | rep1 (seed 6) | rep2 (seed 45) | Verdict |
+|---|---|---|---|---|
+| M − B0-cw | +0.134 [+0.092, +0.180] | +0.126 [+0.086, +0.167] | +0.126 [+0.079, +0.177] | **robust** |
+| B1 − B0-cw | +0.070 [+0.029, +0.116] | +0.061 [+0.016, +0.106] | +0.072 [+0.023, +0.119] | **robust** |
+| M − B1 | +0.064 [+0.012, +0.114] | +0.065 [+0.021, +0.106] | +0.055 [+0.015, +0.097] | **robust** |
+
+Source: `results/tables/repeated_partitions/summary.json` (`analysis/repeated_partitions_summary.py`). "Robust" means the CI lower bound is above 0 in all three partitions. Every rerun used the same configs; the code differs only by the partition selector (code_hash `c1bff5dc8aa77583`). On rep2, B0-cw ran with joblib capped at 2 workers after an out-of-memory failure. This still covers only partition variability: M's three training seeds and one dataset remain.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 
@@ -164,7 +176,7 @@ Caveats, all reflected above:
 ## 9. Limitations
 - One dataset, one annotator, one country. No other public dataset has murmur attribute labels, so there is no external validation.
 - Pitch has no operational definition in the labels.
-- CIs are conditional on one partition and these trained models. The declared 3×5 repeated-partition check (D25) has not been run.
+- CIs are conditional on these trained models. The verdicts held on three partitions (§3, D28), but each partition is still one cross-validation run.
 - Rare classes are tiny (Mid timing 12, AV location 9). Single-task differences below about 8 to 10 points are not interpretable (D26).
 - Grade is entangled with spread in this cohort (§5).
 - Not yet done, although declared: calibration for presence and location, Wilson intervals, M-unfiltered, S1-phase pooling, more negative-control seeds, the TRIPOD+AI checklist.
