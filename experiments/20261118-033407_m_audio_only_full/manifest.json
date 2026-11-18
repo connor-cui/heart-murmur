@@ -1,0 +1,12 @@
+{
+  "run_id": "20261118-033407_m_audio_only_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "git_commit": "2e5763f8d406a0737430a4a0086d74826f221e95",
+  "src_dirty": false,
+  "code_hash": "b75d398a94b8b265",
+  "embedding_cache": "60e455f3d9ecd03e",
+  "n_patients": 598,
+  "created": "2026-11-18 05:28:51"
+}

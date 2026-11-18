@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   3%|▎         | 5/199 [00:00<00:16, 11.55it/s]Loading weights:   4%|▎         | 7/199 [00:00<00:17, 11.11it/s]Loading weights:   9%|▉         | 18/199 [00:00<00:05, 31.24it/s]Loading weights:  15%|█▍        | 29/199 [00:00<00:03, 48.61it/s]Loading weights:  19%|█▉        | 38/199 [00:00<00:02, 57.82it/s]Loading weights:  24%|██▍       | 48/199 [00:01<00:02, 60.89it/s]Loading weights:  31%|███       | 62/199 [00:01<00:01, 79.83it/s]Loading weights: 100%|██████████| 199/199 [00:01<00:00, 151.03it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
+ERROR: The process "2180" not found.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_late_fusion.py", line 142, in <module>
+    main()
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_late_fusion.py", line 106, in main
+    best, scores = select_config(meta, mats, lab, train, inner[inner["outer_fold"] == k], classes, task,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\src\hm\models\late_fusion.py", line 193, in select_config
+    outs = Parallel(n_jobs=n_parallel)(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
+
+Detailed tracebacks of the workers should have been printed to stderr in the executor process if faulthandler was not disabled.
+mode=full cohort=four_spot patients=598 recordings=2406 feature_cache=da02e7aead3df4f9

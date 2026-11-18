@@ -1,1 +1,15 @@
 == emb_ast start 16:35:51
+== emb_ast done 21:57:30
+== m_attention_mtl start 21:57:30
+== m_attention_mtl done 22:06:34
+== m_mean_pool start 22:06:35
+== m_mean_pool done 22:17:12
+== m_hier_B start 22:17:12
+== m_hier_B done 22:35:21
+== m_single_task_grading start 22:35:21
+== m_single_task_grading done 22:49:15
+== m_no_loc_aux start 22:49:15
+== m_no_loc_aux done 22:55:38
+== b1 start 22:55:38
+FAILED: b1 (see experiments/_full/b1.log)
+FULL_RUN_LANES_DONE 2026-11-17 23:00:03

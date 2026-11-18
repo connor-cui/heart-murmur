@@ -1,0 +1,71 @@
+{
+ "tolerance_s": 0.06,
+ "synthetic": false,
+ "overall": {
+  "n_recordings": 3159,
+  "precision": 0.5886414664903269,
+  "recall": 0.5954636673356046,
+  "f1": 0.5920329139180401,
+  "median_recording_f1": 0.6990291262135924
+ },
+ "by_location": {
+  "AV": {
+   "n_recordings": 800,
+   "precision": 0.5669524091043453,
+   "recall": 0.5722810681784276,
+   "f1": 0.5696042764867475,
+   "median_recording_f1": 0.631578947368421
+  },
+  "MV": {
+   "n_recordings": 861,
+   "precision": 0.5450892329511878,
+   "recall": 0.5495710200190658,
+   "f1": 0.5473209517593307,
+   "median_recording_f1": 0.64
+  },
+  "PV": {
+   "n_recordings": 766,
+   "precision": 0.6501301052155222,
+   "recall": 0.666067806432918,
+   "f1": 0.658002461855552,
+   "median_recording_f1": 0.7999999999999999
+  },
+  "TV": {
+   "n_recordings": 732,
+   "precision": 0.5852965549899373,
+   "recall": 0.5873129009265858,
+   "f1": 0.5863029943670323,
+   "median_recording_f1": 0.715633423180593
+  }
+ },
+ "by_murmur_pitch": {
+  "High": {
+   "n_recordings": 145,
+   "precision": 0.6205305651672434,
+   "recall": 0.5596393897364771,
+   "f1": 0.588514129443938,
+   "median_recording_f1": 0.6428571428571429
+  },
+  "Low": {
+   "n_recordings": 296,
+   "precision": 0.5609949302915083,
+   "recall": 0.5647527910685806,
+   "f1": 0.5628675886186616,
+   "median_recording_f1": 0.6220238095238095
+  },
+  "Medium": {
+   "n_recordings": 169,
+   "precision": 0.49254862338974487,
+   "recall": 0.4797047970479705,
+   "f1": 0.4860418743768694,
+   "median_recording_f1": 0.5142857142857143
+  },
+  "no murmur": {
+   "n_recordings": 2549,
+   "precision": 0.597691452237604,
+   "recall": 0.6104735419685872,
+   "f1": 0.6040148814137343,
+   "median_recording_f1": 0.711111111111111
+  }
+ }
+}

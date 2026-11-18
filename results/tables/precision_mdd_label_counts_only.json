@@ -1,0 +1,32 @@
+{
+ "grading": {
+  "n": 584,
+  "base_recall_assumed": 0.6,
+  "mdd_ums_power0.8": 0.08
+ },
+ "timing": {
+  "n": 583,
+  "base_recall_assumed": 0.6,
+  "mdd_ums_power0.8": 0.1
+ },
+ "shape": {
+  "n": 583,
+  "base_recall_assumed": 0.6,
+  "mdd_ums_power0.8": 0.1
+ },
+ "pitch": {
+  "n": 584,
+  "base_recall_assumed": 0.6,
+  "mdd_ums_power0.8": 0.1
+ },
+ "quality": {
+  "n": 583,
+  "base_recall_assumed": 0.6,
+  "mdd_ums_power0.8": 0.08
+ },
+ "primary_macro_4tasks_mdd_power0.8": 0.06,
+ "primary_macro_assumptions": "base recall 0.6, rho 0.6 shared-correctness between models",
+ "location_acc_0.4_ci_halfwidth": 0.088,
+ "location_acc_0.6_ci_halfwidth": 0.088,
+ "location_n": 120
+}

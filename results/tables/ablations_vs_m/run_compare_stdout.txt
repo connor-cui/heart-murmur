@@ -1,0 +1,26 @@
+            run    task   n      ums   ums_lo   ums_hi  diff_vs_m_attention_mtl
+m_attention_mtl grading 584 0.799619 0.750965 0.844935                      NaN
+m_attention_mtl   pitch 584 0.681623 0.626020 0.736321                      NaN
+m_attention_mtl quality 583 0.621218 0.566751 0.675153                      NaN
+m_attention_mtl   shape 583 0.534282 0.467945 0.600953                      NaN
+m_attention_mtl  timing 583 0.523616 0.444896 0.609043                      NaN
+      m_auto_s1 grading 584 0.773843 0.725514 0.819370                -0.025776
+      m_auto_s1   pitch 584 0.667840 0.606644 0.728467                -0.013783
+      m_auto_s1 quality 583 0.648253 0.589644 0.705317                 0.027035
+      m_auto_s1   shape 583 0.519318 0.454601 0.586337                -0.014964
+      m_auto_s1  timing 583 0.519232 0.437456 0.602431                -0.004384
+   m_audio_only grading 584 0.751199 0.703122 0.796784                -0.048420
+   m_audio_only   pitch 584 0.634751 0.576057 0.692815                -0.046872
+   m_audio_only quality 583 0.613385 0.560057 0.668087                -0.007833
+   m_audio_only   shape 583 0.532704 0.471248 0.594070                -0.001578
+   m_audio_only  timing 583 0.521791 0.437391 0.606964                -0.001825
+    m_mean_pool grading 584 0.730254 0.676062 0.778196                -0.069365
+    m_mean_pool   pitch 584 0.663783 0.606506 0.726147                -0.017840
+    m_mean_pool quality 583 0.644831 0.591480 0.700814                 0.023613
+    m_mean_pool   shape 583 0.554706 0.483286 0.630267                 0.020424
+    m_mean_pool  timing 583 0.519224 0.442755 0.600671                -0.004392
+   m_no_loc_aux grading 584 0.768560 0.721007 0.815620                -0.031059
+   m_no_loc_aux   pitch 584 0.659629 0.598985 0.718324                -0.021994
+   m_no_loc_aux quality 583 0.619230 0.567059 0.674831                -0.001988
+   m_no_loc_aux   shape 583 0.544827 0.476525 0.615213                 0.010545
+   m_no_loc_aux  timing 583 0.517518 0.433853 0.596852                -0.006098

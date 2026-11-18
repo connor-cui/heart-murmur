@@ -1,100 +1,188 @@
-# Research session report — 2026-11-17
+# Research session report: real-data results
+
+Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2026-11-18 06:49 EST). Every number here comes from a file named next to it. This is a technical record of what was run and measured. It is **not** the student's conclusions, abstract or poster, which must be the student's own words (`docs/compliance_review.md`, `docs/ai_log.md`). It is a research model, not a clinical diagnostic tool.
 
 ## Outcome first
-- **No model performance results exist yet, by design.** The session ran in **preparation mode**: nothing in the project shows that ISEF Forms 1, 1A, the research plan and 1B are signed, and ISEF says forms are "filled out and signed before any research takes place." Code was smoke-tested on ≤ 20 real patients, and no metric was computed. Whether that smoke training counts as starting experimentation is a question for the student and the SRC (`docs/compliance_review.md`, disclosure section).
-- **The paper's 735-patient cohort cannot be reproduced from public data.** Its companion paper (arXiv 2608.21499, checked) takes the 735 "From the total of 1,568 patients in the dataset", which includes non-public Challenge patients. Public CirCor v1.0.3 has 942 records and **598 four-spot patients** (568 distinct children). The published UMS values are context only.
-- **One headline number in the paper is inconsistent with its own table.** Grading recalls 99.84/90/90 average 93.28, but the reported UMS is 93.81 (Table 8, checked).
-- **Grade is largely a proxy for murmur spread in this cohort.** All 46 four-spot grade I/VI murmurs were heard at fewer than four spots, and all 46 III/VI at all four (`results/tables/data_audit_summary.json`). Any "grading" model may partly learn *how many spots carry the murmur*. Grading results, the paper's included, must be read this way.
-- **The novelty claim was narrowed twice by checked sources.**
-  - Five-attribute four-spot prediction exists (Nogueira et al.).
-  - Most-audible-site readout from a site branch exists for presence detection (PAHNet, MICCAI 2026).
-  - Still apparently open: spot attention and a *supervised* location head inside an attribute model; location head vs attention readout vs simple baselines; a presence → attribute hierarchy; frozen encoders for attributes; a reproducible public-data benchmark.
-- **A leakage-tested pipeline is ready** for when the forms are signed: 41 passing tests, two independent reviews (no leakage found in the second; all correctness and leakage findings fixed), and eight configured experimental arms.
+- **Primary endpoint (pre-declared):** macro UMS over timing, shape, pitch and quality, M − B0-cw, paired child-level bootstrap.
+  - Result: **+0.134, 95% CI +0.092 to +0.180** (2,000 resamples, 0 failed; `results/tables/main_comparison_prelim/endpoints.json`).
+  - Verdict by the protocol rule: *superior* (CI lower bound > 0).
+  - After Holm correction, every per-task difference stays positive. Shape is the weakest: +0.089, CI +0.012 to +0.163, Holm p = 0.026.
+- **The gain splits roughly in half.** Representation accounts for one half, the joint multi-spot model for the other.
+  - B1 uses the same AST features as M, with per-spot probes and late fusion. It scores 0.526 on the primary endpoint, against 0.456 for B0-cw and 0.590 for M.
+  - M − B1 = **+0.064, CI +0.012 to +0.114** (`results/tables/m_vs_b1_prelim/endpoints.json`).
+  - Per task, after Holm, M beats B1 only on pitch (+0.135) and grading (+0.087).
+- **Attention is not what helps, except for grading.**
+  - M-mean (mean pooling instead of attention) scores 0.596 on the primary endpoint, against 0.590 for M.
+  - On grading, M-mean scores 0.730 against M's 0.800.
+- **The pre-declared grading-vs-spread test (D25 rule 3) passes for M, B1 and M-mean, and fails for B0-cw.**
+  - The test asks whether grading tracks loudness and not just how many spots carry the murmur. It uses only murmurs heard at all four spots: 25 Soft and 46 Loud.
+  - M's Soft/Loud macro recall there is 0.767, CI 0.660 to 0.869, which is above the 0.5 that a spread-only rule gets in this stratum.
+  - B0-cw scores 0.538, CI 0.475 to 0.617 (`results/tables/grade_stratum_test.json`).
+- **Most-audible location (n = 120).** M's location head is right 59.2% of the time (CI 50.0 to 68.0%). The baselines:
+  - attention argmax: 48.3%;
+  - training-fold majority: 31.7%;
+  - RMS energy: 38.3%.
 
-## 1. Research question
-Can one multi-spot, multi-task model over frozen audio embeddings characterize systolic murmurs as well as task-specific late-fusion classifiers, on identical public-data children and folds?
+  (`experiments/20261117-215827_m_attention_mtl_full/location_metrics.json`)
+- **M barely depends on expert heartbeat annotation.** Point estimates on the primary endpoint:
+  - M with expert S1 alignment 0.590, with the automatic S1 detector 0.589, with no alignment 0.576.
+  - B0 falls from 0.456 to 0.421 and 0.404.
+  - The paired CIs are in §6.
+- **M-CNN14 (second encoder) is weak, 0.357, and the cause is understood** (D27).
+  - More than half of CNN14's input mel bands are empty for 4 kHz band-passed heart sounds, far from what the encoder was trained on.
+  - Its features carry little murmur information: an inner-fold presence probe reaches 0.61, against 0.81 for AST.
+  - No code error was found.
 
-## 2. Hypotheses (pre-declared in `docs/method_plan.md` and `docs/evaluation_protocol.md`)
-- **H1:** model M vs late-fusion baselines B0 (paper rule) and B0-cw (class-weighted), by paired child-level bootstrap. B1 (the same embeddings with per-spot probes) separates representation from joint modelling.
-- **H2:** location head vs attention readout vs training-fold majority vs an RMS-energy baseline.
-- **H3:** presence → attribute hierarchy (B→A) vs flat prediction.
+## 1. Question and design
+- **Question:** can one multi-spot, multi-task model over frozen audio embeddings characterise systolic murmurs (timing, shape, pitch, quality, grading, plus most-audible location) better than per-spot late-fusion classifiers? Both are compared on identical public-data children and folds.
+- **Data:** CirCor DigiScope v1.0.3, four-spot cohort.
+  - 598 patients (568 distinct children); 584 or 583 per task after excluding Unknown and unmodelled classes.
+  - Class counts are in `docs/data_card.md`. The rarest class is Mid timing, n = 12.
+- **Splits:** 5 outer folds grouped by child, with 4 inner folds made only from each outer-training set. The fold seed was chosen from label counts only.
+  - Every choice (model type, n_mfcc, epochs) is made in inner folds.
+  - Independent review 4 checked this (`docs/review/independent_review_4_real_results.md`).
+- **Metric:** UMS, the mean per-class recall over a fixed class list, on pooled out-of-fold predictions.
+  - CIs come from a child-level stratified bootstrap. They are conditional on these trained models and this partition; they do not measure retraining variance.
+- **Pre-registration:** the protocol (`docs/evaluation_protocol.md`, with Amendment A in D25) was fixed before any outer-test result was viewed. δ = 3 is a provisional *non-inferiority* margin. **The student has not yet signed off the primary endpoint or δ.**
+- **Authorisation:** the user authorised real-data runs for a class project on 2026-11-17 (`docs/compliance_review.md`). These runs predate any ISEF forms. If the project goes to ISEF, this must be disclosed, never backdated.
 
-## 3. Work completed (start 02:36:46 EST; times from `date`)
-| Stage | Status | Evidence |
+## 2. Arms (all FULL mode, code_hash `b75d398a94b8b265`, `src/` unchanged during the run)
+| Arm | What it is | Run directory |
 |---|---|---|
-| 0 Environment | done | Python 3.12, torch 2.15 CPU; no CUDA GPU (`docs/progress_log.md`) |
-| Compliance | prep mode | `docs/compliance_review.md` |
-| 1 Literature | done (6 research subagents + 1 report writer) | `docs/literature/` |
-| 2 Data audit | done | 10,434/10,434 files SHA256-verified; `docs/data_card.md` |
-| 3 Splits, features, tests | done | `data/splits/`, `src/hm/features/`, `tests/` |
-| 4–6 Baselines, model, evaluation | code + ≤ 20-patient smoke tests | `src/hm/`, `configs/`, `experiments/*_prep-smoke` |
-| Reviews | 2 independent reviews + responses | `docs/review/` |
+| B0 | Paper-style: S1-aligned 3 s segment, MFCC, RF/XGB per spot, max-severity late fusion | `experiments/20261117-185319_b0_late_fusion_full` |
+| **B0-cw** (reference) | B0 with class weighting | `experiments/20261117-164557_b0_class_weighted_full` |
+| B0-heard | B0 trained on recording labels from "Murmur locations" | `experiments/20261117-210442_b0_heard_at_spot_full` |
+| B0-auto-S1 / B0-audio-only | B0 with the automatic S1 detector / no alignment | `…230346_b0_auto_s1_full`, `…052957_b0_audio_only_full` |
+| B1 | AST features, per-spot logistic probes, late fusion | `experiments/20261117-230106_b1_ast_probe_full` |
+| **M** | AST (frozen, ≤ 2 × 10.24 s per spot) → spot-tagged MLP → gated attention → multi-task heads + location head; 3-seed ensemble | `experiments/20261117-215827_m_attention_mtl_full` |
+| M-mean | M with mean pooling | `…220657_m_mean_pool_full` |
+| M-no-loc-aux | M without the location head | `…224942_m_no_loc_aux_full` |
+| M single-task grading | grading head only | `…223602_m_single_task_grading_full` |
+| M-hier-B | presence → conditional attributes, mapped back to Formulation A | `…221735_m_hier_B_full` |
+| M-auto-S1 / M-audio-only | M with the automatic S1 detector / no alignment | `…011513_m_auto_s1_full`, `…033407_m_audio_only_full` |
+| M-CNN14 | M with PANNs CNN14-8k instead of AST | `…011214_m_cnn14_8k_full` |
 
-## 4. Data and cohort (from files)
-Four-spot cohort, Formulation A (Normal + paper classes):
+## 3. Main results (UMS; each run's `metrics.json`)
+| Arm | Grading | Pitch | Quality | Shape | Timing | **Primary (4 tasks)** |
+|---|---|---|---|---|---|---|
+| B0 | 0.632 | 0.504 | 0.547 | 0.406 | 0.395 | 0.463 |
+| B0-cw | 0.635 | 0.478 | 0.515 | 0.445 | 0.387 | **0.456** |
+| B0-heard | 0.635 | 0.486 | 0.502 | 0.422 | 0.408 | 0.454 |
+| B1 | 0.712 | 0.547 | 0.588 | 0.507 | 0.462 | 0.526 |
+| **M** | **0.800** | **0.682** | 0.621 | 0.534 | **0.524** | **0.590** |
+| M-mean | 0.730 | 0.664 | 0.645 | 0.555 | 0.519 | 0.596 |
+| M-no-loc-aux | 0.769 | 0.660 | 0.619 | 0.545 | 0.518 | 0.585 |
+| M single-task grading | 0.755 | — | — | — | — | — |
+| M-hier-B (→ A) | 0.720 | 0.636 | 0.623 | 0.495 | 0.511 | 0.566 |
 
-| Task | n | Classes |
+Chance UMS is 1/k: grading 0.33, pitch 0.25, quality 0.33, shape 0.25, timing 0.25.
+
+**Paired differences** (child-level bootstrap, 2,000 resamples):
+
+| Comparison | Primary | Grading | Pitch | Quality | Shape | Timing |
+|---|---|---|---|---|---|---|
+| M − B0-cw | **+0.134** [+0.092, +0.180] | +0.164 [+0.118, +0.210] | +0.204 [+0.132, +0.270] | +0.107 [+0.057, +0.162] | +0.089 [+0.012, +0.163] | +0.137 [+0.057, +0.224] |
+| M − B1 | **+0.064** [+0.012, +0.114] | +0.087 [+0.031, +0.142] | +0.135 [+0.062, +0.205] | +0.033 [−0.031, +0.098] | +0.027 [−0.061, +0.118] | +0.061 [−0.043, +0.158] |
+| M-mean − B1 | +0.069 [+0.024, +0.113] | +0.018 [−0.042, +0.072] | +0.117 [+0.045, +0.188] | +0.057 [−0.005, +0.120] | +0.047 [−0.044, +0.137] | +0.057 [−0.037, +0.145] |
+
+Sources: `results/tables/main_comparison_prelim/comparison.csv`, `results/tables/m_vs_b1_prelim/comparison.csv`.
+
+**Per-class recall: where the gain comes from** (M vs B0-cw):
+- Grading Soft: 0.08 → 0.55.
+- Pitch Low: 0.00 → 0.42.
+- Timing: Early 0.02 → 0.39, Mid 0.00 → 0.33.
+- Normal recall rises from about 0.87 to about 0.92.
+- B0's collapse onto one sub-class per task is a genuine weakness of copying the patient label to every spot and fusing by maximum severity, not a code error (review 4, finding 3). Training on heard-at-spot labels (B0-heard) does not fix it.
+
+**Seed variability (M):** the three single seeds score 0.569, 0.580 and 0.579 on the primary endpoint, against 0.590 for the ensemble. Per-task SDs are 0.003 to 0.025 (`results/tables/main_comparison_prelim/metrics_all.json`, `m_attention_mtl__seed_ums`). Each single seed's point estimate is 0.043 to 0.054 above B1. Paired CIs were not computed per seed; this matters because the M − B1 lower bound is only +0.012.
+
+## 4. Most-audible location (H2)
+Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
+
+| Predictor | Accuracy [95% CI] | UMS |
 |---|---|---|
-| Grading | 584 | 465 Normal / 73 Soft / 46 Loud |
-| Timing | 583 | 465 Normal / 41 Early / 12 Mid / 65 Holo |
-| Shape | 583 | 465 Normal / 24 Decrescendo / 22 Diamond / 72 Plateau |
-| Pitch | 584 | 465 Normal / 55 Low / 33 Medium / 31 High |
-| Quality | 583 | 465 Normal / 53 Blowing / 65 Harsh |
+| M location head | **0.592** [0.500, 0.680] | 0.544 |
+| Attention argmax | 0.483 [0.395, 0.570] | 0.432 |
+| RMS energy (no training) | 0.383 [0.294, 0.468] | 0.389 |
+| Training-fold majority | 0.317 [0.241, 0.395] | 0.194 |
 
-- Unknown-murmur, unlabeled and unmodelled-class patients are excluded, never relabelled Normal.
-- 140 records are repeat children, and the folds group them.
-- 49 of 120 four-spot murmurs were not heard at every spot, so the paper's practice of copying the patient label to every recording mislabels recordings. Variant B0-heard tests this.
+Attention weights agree with the annotated spot less often than the supervised head does. They should not be presented as an explanation of the model.
 
-## 5. Methods implemented (none scored)
-- **B0:** k-means S1-aligned 3 s segment, 20–750 Hz filter, 25/10 ms MFCC × 300 frames, RF/XGB, max-severity fusion. Model and n_mfcc are chosen in inner folds; the paper appears to choose them on its reported folds.
-- **M:** frozen AST (BSD-3) embeddings of 10.24 s chunks → masked gated attention over spots → presence, five attribute heads and a location head. Class-weighted masked losses, inner early stopping then a refit, and a 3-seed ensemble.
-- **M2D was rejected:** its licence is an NTT evaluation-only agreement.
-- **Variants:** audio-only (`alignment: none`) arms quantify dependence on expert segmentation.
+## 5. Grading and murmur spread (pre-declared, D25 rule 3)
+In this cohort, every Loud murmur was heard at all four spots, and a spread-only rule scores 0.886 grading UMS. Within the all-four stratum (25 Soft, 46 Loud):
 
-## 6. Uncertainty planning (label counts only)
-- One rarest-class patient moves UMS by 0.6–2.1 points.
-- For a hypothetical recall of 0.6–0.8, the child-level 95% CI half-width is about 4.7–8.5 points (`results/tables/precision_analysis_label_counts_only.csv`).
-- Differences of a few points will be inconclusive. Claims must rest on paired differences.
+| Arm | Soft recall | Loud recall | Macro [95% CI] | Passes (lower bound > 0.5) |
+|---|---|---|---|---|
+| M | 0.60 | 0.93 | 0.767 [0.660, 0.869] | yes |
+| B1 | 0.52 | 0.96 | 0.738 [0.630, 0.839] | yes |
+| M-mean | 0.56 | 0.85 | 0.704 [0.590, 0.815] | yes |
+| M-audio-only | 0.44 | 0.89 | 0.666 [0.559, 0.769] | yes |
+| B0-cw | 0.12 | 0.96 | 0.538 [0.475, 0.617] | no |
 
-## 7. Failures and corrections
-- **Review 1** found a runner crash and an inner CV that mixed outer folds, plus fairness gaps: only M was class-weighted, the single-task ablation was still multitask, and the bootstrap unit was records. All fixed.
-- **Review 2** found:
-  - the H3 comparison could not run;
-  - a mis-specified majority baseline;
-  - cache non-reuse;
-  - the missing B1 baseline;
-  - several wrong document numbers.
-  All fixed (`docs/review/review_2_response.md`).
-- **The first AST design was too slow** (3 s windows padded to 10.24 s), so it was redesigned as chunks.
-- **The literature report's "location target is open" claim was wrong**; it was corrected after reading PAHNet.
-- **An encoding bug in a patch script** truncated one document. It was restored from git and every file was re-verified as UTF-8.
+Source: `results/tables/grade_stratum_test.json` (`analysis/grade_stratum_test.py`, 4,000 child resamples). M's overall grading UMS (0.800) is still below the spread-only reference rule (0.886).
 
-## 8. Limitations
-- Single annotator.
-- Grade ≈ spread confound.
-- Annotation-assisted S1 alignment, except in the audio-only arms.
-- Public cohort only; no external validation.
-- AST expects 16 kHz audio, so the band above 2 kHz is empty after upsampling.
-- CPU only.
-- Very small rare classes (Mid timing n = 12; AV location n = 9).
+## 6. Dependence on expert annotation and other ablations
+Point estimates are in §3. Paired CIs against M (or against B0-cw for the B0 variants) are in `results/tables/ablations_vs_m/` and `results/tables/b0_variants_vs_b0cw/`. Per D25 rule 2, these are explanatory arms, so they get CIs only, with no p-values.
 
-## 9. Three highest-value next experiments (FULL mode, after the forms)
-1. H1: B0, B0-cw and B1 vs M on all five tasks.
-2. H2: location head vs attention vs majority vs energy.
-3. Grade-confound control: grading performance stratified by the number of spots where the murmur was heard, plus the audio-only arms.
+| Arm − its reference | Primary | Grading | Pitch | Quality | Shape | Timing |
+|---|---|---|---|---|---|---|
+| M-auto-S1 − M | −0.002 [−0.036, +0.031] | −0.026 [−0.061, +0.007] | −0.014 [−0.066, +0.042] | +0.027 [−0.014, +0.068] | −0.015 [−0.042, +0.007] | −0.004 [−0.099, +0.085] |
+| M-audio-only − M | −0.015 [−0.047, +0.015] | **−0.048** [−0.092, −0.011] | −0.047 [−0.103, +0.005] | −0.008 [−0.041, +0.025] | −0.002 [−0.038, +0.040] | −0.002 [−0.080, +0.076] |
+| M-mean − M | +0.005 [−0.031, +0.040] | **−0.069** [−0.115, −0.028] | −0.018 [−0.069, +0.035] | +0.024 [−0.008, +0.057] | +0.020 [−0.037, +0.077] | −0.004 [−0.088, +0.080] |
+| M-no-loc-aux − M | −0.005 [−0.032, +0.022] | **−0.031** [−0.061, −0.003] | −0.022 [−0.060, +0.018] | −0.002 [−0.024, +0.019] | +0.011 [−0.028, +0.050] | −0.006 [−0.098, +0.086] |
+| B0-auto-S1 − B0-cw | **−0.035** [−0.066, −0.004] | **−0.079** [−0.143, −0.025] | +0.000 [−0.051, +0.056] | −0.037 [−0.078, +0.002] | −0.076 [−0.164, +0.009] | −0.025 [−0.056, +0.004] |
+| B0-audio-only − B0-cw | **−0.052** [−0.085, −0.020] | **−0.081** [−0.141, −0.030] | **−0.073** [−0.130, −0.013] | −0.038 [−0.084, +0.006] | **−0.101** [−0.190, −0.016] | +0.002 [−0.042, +0.057] |
+| B0-heard − B0-cw | −0.002 [−0.028, +0.023] | −0.000 [−0.039, +0.035] | +0.008 [−0.041, +0.051] | −0.013 [−0.042, +0.015] | −0.024 [−0.082, +0.034] | +0.021 [−0.018, +0.077] |
 
-## 10. Reproduction
+Bold marks a CI that excludes 0. What the table shows:
+- Removing expert S1 alignment leaves M's primary endpoint within ±0.05 (the CIs include 0). For B0, the primary endpoint drops by 0.035 to 0.052, and those CIs exclude 0.
+- Attention, the location head and S1 alignment each matter for M's **grading** only.
+- Heard-at-spot labels do not change B0.
+
+The automatic S1 detector agrees with expert S1 marks at F1 0.592 pooled, median 0.699 per recording, over 3,159 recordings (`experiments/_full/segcheck.log`).
+
+## 7. Second encoder (M-CNN14): diagnosis
+UMS: grading 0.501, pitch 0.366, quality 0.423, shape 0.350, timing 0.289. Even Normal recall is only 0.57 to 0.71. Full diagnosis in `docs/decisions.md` D27:
+- The CNN14 embeddings are 69% zeros, and 991 of 2,048 features never vary.
+- An inner-fold presence probe reaches 0.61 balanced accuracy with CNN14 under every normalisation tried, against 0.81 with AST.
+- 34 to 37 of the 64 mel bands receive below −80 dB, where the network's input normalisation expects about −35 dB.
+- This is the band-pass (flagged before results in D24) plus CirCor's 4 kHz sampling.
+- It is reported as a mismatch between this encoder and this input, not as a general verdict on CNN14. The declared M-unfiltered arm (D24) has not been run.
+
+## 8. Independent review of the real results
+Review 4 (`docs/review/independent_review_4_real_results.md`), verdict *trust with caveats*:
+- No leakage path was found in either pipeline.
+- UMS recomputed from `predictions.csv` matches `metrics.json` for every task in every run checked.
+- M and B0-cw use identical patients, labels and folds.
+
+Caveats, all reflected above:
+- (a) M differs from B0 in encoder, amount of audio (about 7×) and joint training at once. B1 separates the first two from the third.
+- (b) M's shared trunk also trains on Unknown and task-ineligible patients, which B0 does not. They are excluded from evaluation only.
+- (c) M is a 3-seed ensemble.
+- (d) Manifests stamp the git commit at the end of a run (cosmetic; `src/` was unchanged).
+
+## 9. Limitations
+- One dataset, one annotator, one country. No other public dataset has murmur attribute labels, so there is no external validation.
+- Pitch has no operational definition in the labels.
+- CIs are conditional on one partition and these trained models. The declared 3×5 repeated-partition check (D25) has not been run.
+- Rare classes are tiny (Mid timing 12, AV location 9). Single-task differences below about 8 to 10 points are not interpretable (D26).
+- Grade is entangled with spread in this cohort (§5).
+- Not yet done, although declared: calibration for presence and location, Wilson intervals, M-unfiltered, S1-phase pooling, more negative-control seeds, the TRIPOD+AI checklist.
+- CPU only. M's AST extraction took 5.4 h.
+
+## 10. Failures during the run (all logged in `docs/progress_log.md`)
+- **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`scripts/full_run_resume_b.sh`).
+- **First comparison attempt:** stopped by a session time limit, not an error, and re-run.
+- **M-CNN14:** see §7.
+
+## 11. Reproduction
 ```bash
-uv venv --python 3.12 .venv && uv pip install --python .venv/Scripts/python.exe -r requirements.txt
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.download
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.build_tables
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.make_patients
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.splits
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.data.audit_report
-PYTHONPATH=src .venv/Scripts/python.exe -m hm.eval.precision_analysis
-.venv/Scripts/python.exe -m pytest -q tests
-bash scripts/smoke_all.sh
+bash scripts/full_run.sh            # resumable; .done markers in experiments/_full/
+bash scripts/full_run_resume_b.sh   # the sequential resume used after the B1 out-of-memory failure
+HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_compare --reference experiments/20261117-164557_b0_class_weighted_full --runs experiments/20261117-215827_m_attention_mtl_full --out results/tables/main_comparison_prelim
+HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_location_analysis --run experiments/20261117-215827_m_attention_mtl_full --full-mode --user-authorized
+HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe analysis/grade_stratum_test.py experiments/20261117-215827_m_attention_mtl_full
 ```
-- FULL-mode commands: `docs/next_actions.md`.
-- CinC 2027 (Auckland, September 2027; deadline not announced): `docs/cinc_readiness.md`. Not ready to submit.
-- AI assistance: `docs/ai_log.md`. The research plan, abstract, poster and conclusions must be the student's own.
+- Earlier preparation-phase report: git history (commit `2e5763f`).
+- Literature and novelty: `docs/literature/`. Novelty rests on the combination of methods only (`docs/gaps_and_next_steps.md`).
+- CinC 2027 readiness: `docs/cinc_readiness.md`.

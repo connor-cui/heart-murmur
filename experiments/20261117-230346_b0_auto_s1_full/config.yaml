@@ -1,0 +1,23 @@
+alignment: auto
+annotation_assisted: false
+cohort: four_spot
+formulation: A
+mode: full
+models:
+- rf
+- xgb
+n_mfcc_grid:
+- 2
+- 3
+- 4
+- 6
+name: b0_auto_s1
+recording_labels: patient
+seed: 0
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

@@ -1,0 +1,21 @@
+alignment: s1
+annotation_assisted: true
+class_weight: balanced
+cohort: four_spot
+features: ast
+formulation: A
+mode: full
+models:
+- logreg
+n_mfcc_grid:
+- 0
+name: b1_ast_probe
+recording_labels: patient
+seed: 0
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+threads: 8

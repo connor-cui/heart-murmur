@@ -1,0 +1,67 @@
+{
+ "20261117-215827_m_attention_mtl_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.6,
+  "recall_loud": 0.9347826086956522,
+  "macro": 0.7673913043478261,
+  "ci95": [
+   0.6599897959183673,
+   0.8688888888888888
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": true
+ },
+ "20261117-220657_m_mean_pool_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.56,
+  "recall_loud": 0.8478260869565217,
+  "macro": 0.7039130434782609,
+  "ci95": [
+   0.5895533596837944,
+   0.8147826086956522
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": true
+ },
+ "20261117-230106_b1_ast_probe_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.52,
+  "recall_loud": 0.9565217391304348,
+  "macro": 0.7382608695652174,
+  "ci95": [
+   0.6299948979591837,
+   0.8387234042553191
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": true
+ },
+ "20261117-164557_b0_class_weighted_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.12,
+  "recall_loud": 0.9565217391304348,
+  "macro": 0.5382608695652173,
+  "ci95": [
+   0.47478260869565214,
+   0.6167573995771671
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": false
+ },
+ "20261118-033407_m_audio_only_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.44,
+  "recall_loud": 0.8913043478260869,
+  "macro": 0.6656521739130434,
+  "ci95": [
+   0.5585987185571903,
+   0.7689795918367347
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": true
+ }
+}

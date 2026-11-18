@@ -1,0 +1,15 @@
+== b1 start 23:00:51
+== b1 done 23:03:32
+== b0_auto start 23:03:32
+== b0_auto done 00:50:45
+== emb_cnn14 start 00:50:45
+== emb_cnn14 done 01:12:04
+== m_cnn14_8k start 01:12:04
+== m_cnn14_8k done 01:15:04
+== m_auto_s1 start 01:15:04
+== m_auto_s1 done 03:33:56
+== m_audio_only start 03:33:56
+== m_audio_only done 05:29:46
+== b0_audio start 05:29:46
+== b0_audio done 06:49:37
+RESUME_DONE 2026-11-18 06:49:37

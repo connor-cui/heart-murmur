@@ -1,0 +1,21 @@
+              run    task   n      ums   ums_lo   ums_hi  diff_vs_b0_class_weighted
+b0_class_weighted grading 584 0.635127 0.605291 0.666152                        NaN
+b0_class_weighted   pitch 584 0.478104 0.445270 0.512428                        NaN
+b0_class_weighted quality 583 0.514705 0.467749 0.559186                        NaN
+b0_class_weighted   shape 583 0.445059 0.377962 0.521253                        NaN
+b0_class_weighted  timing 583 0.386825 0.353695 0.419280                        NaN
+       b0_auto_s1 grading 584 0.555899 0.501705 0.606363                  -0.079228
+       b0_auto_s1   pitch 584 0.478201 0.436045 0.521456                   0.000098
+       b0_auto_s1 quality 583 0.477254 0.434928 0.519295                  -0.037451
+       b0_auto_s1   shape 583 0.368642 0.315466 0.429096                  -0.076417
+       b0_auto_s1  timing 583 0.361787 0.329989 0.395775                  -0.025039
+    b0_audio_only grading 584 0.554387 0.496983 0.603172                  -0.080739
+    b0_audio_only   pitch 584 0.405474 0.359888 0.453857                  -0.072630
+    b0_audio_only quality 583 0.476981 0.431346 0.523823                  -0.037723
+    b0_audio_only   shape 583 0.344524 0.297647 0.403858                  -0.100536
+    b0_audio_only  timing 583 0.388617 0.344682 0.447046                   0.001791
+ b0_heard_at_spot grading 584 0.634815 0.595083 0.672445                  -0.000312
+ b0_heard_at_spot   pitch 584 0.486119 0.450180 0.518848                   0.008016
+ b0_heard_at_spot quality 583 0.502178 0.460420 0.542487                  -0.012527
+ b0_heard_at_spot   shape 583 0.421544 0.360248 0.485384                  -0.023515
+ b0_heard_at_spot  timing 583 0.407847 0.361991 0.464083                   0.021022

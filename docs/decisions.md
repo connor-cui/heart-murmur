@@ -138,3 +138,22 @@ Source: `docs/literature/reports/Murmur characterization gaps refresh.md` (refin
    - Calibration (Brier score + 5-bin reliability) for presence and location only.
    - A TRIPOD+AI checklist.
 6. **Additional explanatory arms (declared now):** M-unfiltered (D24) and S1-aligned systole/diastole frame pooling for AST and CNN14. Neither can replace the primary comparison.
+
+### D26 — 18:49 — Minimum detectable differences computed (before any real test-fold result was viewed)
+- The first MDD run was wrong: its correlated-model construction diluted the intended difference to 0.4·δ, so every MDD came out null. Fixed and sanity-checked: achieved accuracy 0.59 and 0.70 against targets 0.6 and 0.7. Script: `analysis/precision_mdd.py`; output: `results/tables/precision_mdd_label_counts_only.json`.
+- Assumptions: base recall 0.6, and the two models share 60% of their correct/incorrect outcomes. Power 0.8, paired child bootstrap.
+  - **Primary macro endpoint:** MDD ≈ 0.04–0.06 (power 0.37 at 0.03, 0.70 at 0.04, 0.97 at 0.06).
+  - **Single tasks:** grading and quality 0.08; timing, shape and pitch 0.10.
+  - **Location accuracy (n = 120):** 95% CI half-width ≈ ±0.088.
+- **Consequence (applying D25 rule 1):** δ = 3 is below the detectable range. A "not shown" primary verdict will be reported as *underpowered for δ = 3*, and per-task differences under about 8–10 points are not interpretable.
+- **Student option:** revise δ to 5 before viewing results; it would be logged as a further pre-results amendment. This AI does not change δ unilaterally.
+
+### D27 — 2026-11-18 ~10:00 — Why M-CNN14 is weak: encoder–input mismatch, not a pipeline bug (post-hoc diagnosis)
+Triggered by M-CNN14's real-data result (primary macro 0.357; even Normal recall only 0.57–0.71, where every other arm is ≈ 0.9). Checks, all with scripts in the session scratchpad (diagnostic only, no outer-test data used except where stated):
+1. **Embeddings** (`data/interim/emb/emb_28c96780d7e01e2a.npz`): no NaNs, recording order matches the AST cache, but 68.6% of values are exactly 0, 991 of 2,048 features never vary, median feature SD 2×10⁻⁵ (AST: 0 dead, median SD 0.19).
+2. **z-score (D20) blow-up:** features dead in a training fold but active in a test recording reach |z| up to 5×10⁵ (eps 1e-6). This affects only 1–3% of test recordings per fold, so it is real but cannot explain the whole drop.
+3. **Signal content (inner folds only):** a logistic presence probe on patient-mean features gives balanced accuracy **0.61 ± 0.03 for CNN14** under three preprocessings (z-score; dropping features active in < 10% of training patients; log1p + z-score), vs **0.81 ± 0.03 for AST**. So normalisation is not the cause: the CNN14 features carry little murmur information.
+4. **Input mismatch:** for 12 random real recordings, 34–37 of CNN14's 64 mel bands average below −80 dB (the top bands ≈ −95 dB), while the checkpoint's `bn0` expects about −32 to −39 dB (SD ≈ 19) there. More than half of the encoder's input is far outside what it was trained on. This is the band-pass (D24, known before results) plus CirCor's 4 kHz sampling (nothing above 2 kHz can exist).
+- **Conclusion:** no code error found (CNN14 is bit-exact against the reference implementation, D17). M-CNN14 is reported as "CNN14-8k is a poor frozen encoder for 4 kHz band-limited heart sounds *as used here*", not as a general verdict on CNN14. The synthetic positive control passed only because its planted signals are strong.
+- **Not done (would be exploratory, declared now):** the D24 M-unfiltered arm (high-pass 20 Hz only) for both encoders, and optionally restricting CNN14 to its populated mel bands. Neither changes the primary endpoint.
+- Also noted: AST sees an even larger empty band (≈ 75% of its 16 kHz range) and still works, so robustness to empty bands differs between encoders; this is an observation, not a tested claim.

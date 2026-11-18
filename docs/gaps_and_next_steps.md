@@ -30,3 +30,19 @@ Full detail: `docs/literature/reports/Murmur characterization gaps refresh.md`.
 - **New candidate original finding:** the grade-vs-spread table (46/46, 46/71, reference rule 0.886) has not been published.
 - **Declared before results (D24–D25):** unfiltered-encoder arm, S1-phase pooling arm, gated Holm family, stratum test for grading, Holm-plus-replication negative-control rule, Wilson intervals, 3×5 repeated-partition check, calibration for presence and location, TRIPOD+AI.
 - **Still open:** paired MDD numbers (simulation running), benchmark against the pyPCG LR-HSMM segmenter, re-running the citation search before any submission.
+
+## Update after the real-data run (2026-11-18)
+Full numbers: `REPORT.md`.
+- **G1 closed:** the primary endpoint is measured, M − B0-cw = +0.134 [+0.092, +0.180]. M − B1 = +0.064 [+0.012, +0.114], so the gain splits roughly half representation, half joint model.
+- **G2 still open, and now matters most:** the M − B1 lower bound (+0.012) is small enough that partition and seed variability could move it. Run the declared 3×5 repeated-partition check for M vs B0-cw, and extend it to M vs B1.
+- **G5 partly answered:** the automatic S1 detector matches expert marks at F1 0.59 (median 0.70 per recording), yet M loses almost nothing without expert alignment (0.590 → 0.589 auto, 0.576 none). A per-pitch breakdown of the detector is still to do.
+- **G7 tested** (D25 rule 3): M's grading tracks loudness within the all-four-spots stratum (0.767 [0.660, 0.869] > 0.5); B0-cw's does not.
+- **New G10: M-CNN14 is weak, 0.357**, from encoder–input mismatch (D27). The declared M-unfiltered arm (D24) is the direct test.
+- **G8 still open:** the student has not signed off the primary endpoint or δ, and results are now visible. Any change to them would be post-hoc and must be labelled so.
+
+### Next steps, in order
+1. Student: read `REPORT.md`, sign off or annotate the endpoint (G8), and delete `D:\d`.
+2. Repeated-partition check (G2): two extra fold seeds by the label-count rule, M, B1 and B0-cw only. That is about 3 × (2 h B0-cw + 10 min M + 3 min B1) of CPU; the embeddings are reused.
+3. M-unfiltered for AST and CNN14 (D24). This needs one new AST extraction (about 5 h) and one CNN14 extraction (about 20 min).
+4. Calibration (presence, location), Wilson intervals, more null seeds, the TRIPOD+AI checklist.
+5. Small code fixes from review 4: stamp the commit at run start, and document that M's trunk trains on Unknown and ineligible patients.

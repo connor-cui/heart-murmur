@@ -1,0 +1,102 @@
+{
+ "m_auto_s1": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": -0.0015239388831903566,
+   "lo": -0.03552179992571347,
+   "hi": 0.03140250406923418,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.909,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.115,
+   "pitch": 0.625,
+   "quality": 0.196,
+   "shape": 0.21,
+   "timing": 0.924
+  },
+  "per_task_p_holm": {
+   "grading": 0.5750000000000001,
+   "quality": 0.784,
+   "shape": 0.784,
+   "pitch": 1.0,
+   "timing": 1.0
+  }
+ },
+ "m_audio_only": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": -0.014527123335023262,
+   "lo": -0.04665878207201977,
+   "hi": 0.0153153240234647,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.338,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.018,
+   "pitch": 0.085,
+   "quality": 0.657,
+   "shape": 0.908,
+   "timing": 0.968
+  },
+  "per_task_p_holm": {
+   "grading": 0.09,
+   "pitch": 0.34,
+   "quality": 1.0,
+   "shape": 1.0,
+   "timing": 1.0
+  }
+ },
+ "m_mean_pool": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.0054514905441740424,
+   "lo": -0.03117669314595367,
+   "hi": 0.04040820040904664,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.75,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.001,
+   "pitch": 0.519,
+   "quality": 0.148,
+   "shape": 0.484,
+   "timing": 0.914
+  },
+  "per_task_p_holm": {
+   "grading": 0.005,
+   "quality": 0.592,
+   "shape": 1.0,
+   "pitch": 1.0,
+   "timing": 1.0
+  }
+ },
+ "m_no_loc_aux": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": -0.0048837407483381945,
+   "lo": -0.032464524700770395,
+   "hi": 0.02220649011212799,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.707,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.026,
+   "pitch": 0.262,
+   "quality": 0.921,
+   "shape": 0.599,
+   "timing": 0.899
+  },
+  "per_task_p_holm": {
+   "grading": 0.13,
+   "pitch": 1.0,
+   "shape": 1.0,
+   "timing": 1.0,
+   "quality": 1.0
+  }
+ }
+}

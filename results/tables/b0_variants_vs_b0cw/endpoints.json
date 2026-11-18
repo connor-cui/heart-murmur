@@ -1,0 +1,77 @@
+{
+ "b0_auto_s1": {
+  "primary_macro_ums_4tasks_vs_b0_class_weighted": {
+   "diff": -0.03470231455466305,
+   "lo": -0.06572389936916,
+   "hi": -0.00392350165377133,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.022,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.005,
+   "pitch": 0.996,
+   "quality": 0.06,
+   "shape": 0.077,
+   "timing": 0.095
+  },
+  "per_task_p_holm": {
+   "grading": 0.025,
+   "quality": 0.24,
+   "shape": 0.24,
+   "timing": 0.24,
+   "pitch": 0.996
+  }
+ },
+ "b0_audio_only": {
+  "primary_macro_ums_4tasks_vs_b0_class_weighted": {
+   "diff": -0.05227432323763487,
+   "lo": -0.08476135250712573,
+   "hi": -0.01981831916837871,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.001,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.001,
+   "pitch": 0.015,
+   "quality": 0.099,
+   "shape": 0.026,
+   "timing": 0.984
+  },
+  "per_task_p_holm": {
+   "grading": 0.005,
+   "pitch": 0.06,
+   "shape": 0.078,
+   "quality": 0.198,
+   "timing": 0.984
+  }
+ },
+ "b0_heard_at_spot": {
+  "primary_macro_ums_4tasks_vs_b0_class_weighted": {
+   "diff": -0.0017510979844948538,
+   "lo": -0.0276435675652531,
+   "hi": 0.022676542135561386,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.918,
+   "verdict_delta3": "non-inferior (delta=3 UMS pts)"
+  },
+  "per_task_p": {
+   "grading": 0.97,
+   "pitch": 0.718,
+   "quality": 0.407,
+   "shape": 0.417,
+   "timing": 0.387
+  },
+  "per_task_p_holm": {
+   "timing": 1.0,
+   "quality": 1.0,
+   "shape": 1.0,
+   "pitch": 1.0,
+   "grading": 1.0
+  }
+ }
+}
