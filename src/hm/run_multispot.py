@@ -245,8 +245,8 @@ def main():
 
     from hm.features.embeddings import EmbConfig
 
-    feats = cfg.get("features", "ast")  # "ast" (default) | "cycle" | "ast+cycle" (D29)
-    if feats not in ("ast", "cycle", "ast+cycle"):
+    feats = cfg.get("features", "ast")  # "ast" (default) | "cycle" | "ast+cycle" (D29) | "cnn" | "cnn+ast" (D31)
+    if feats not in ("ast", "cycle", "ast+cycle", "cnn", "cnn+ast"):
         raise SystemExit(f"unknown features: {feats}")
     keys = []
     if "ast" in feats:
@@ -267,10 +267,27 @@ def main():
         else:  # concatenate per recording, matched by recording_id
             pos = pd.Series(np.arange(len(cmeta)), index=cmeta["recording_id"])
             rec_emb = np.concatenate([rec_emb, cX[pos.loc[meta["recording_id"]].to_numpy()]], axis=1).astype("float32")
+    fold_X = None  # D31: per-outer-fold inputs (CNN trained without that fold's children)
+    if "cnn" in feats:
+        from hm.features.cnn_encoder import fold_embeddings
+
+        nmeta, E, key_n = fold_embeddings(rec, log=say)
+        keys.append(key_n)
+        base_meta = meta if "ast" in feats else nmeta
+        pos = pd.Series(np.arange(len(nmeta)), index=nmeta["recording_id"])
+        rows_n = pos.loc[base_meta["recording_id"]].to_numpy()
+        keep = base_meta["patient_id"].isin(pids).to_numpy()
+        fold_X = {}
+        for k_ in range(E.shape[0]):
+            r_k = E[k_][rows_n] if feats == "cnn" else np.concatenate([rec_emb, E[k_][rows_n]], axis=1).astype("float32")
+            fold_X[k_], M = patient_tensors(base_meta[keep].reset_index(drop=True), r_k[keep], pids)
+        meta, rec_emb = base_meta, (E[0][rows_n] if feats == "cnn" else rec_emb)
     key = "+".join(keys)
     keep = meta["patient_id"].isin(pids).to_numpy()
     meta, rec_emb = meta[keep].reset_index(drop=True), rec_emb[keep]
     X, M = patient_tensors(meta, rec_emb, pids)
+    if fold_X is not None:
+        X = fold_X[0]  # shape for logging; every fold uses its own fold_X[k] below
     T = targets(pat, cfg["formulation"])
     tasks = cfg.get("tasks", TASKS)
     classes = CLASSES_A if cfg["formulation"] == "A" else CLASSES_B
@@ -285,6 +302,8 @@ def main():
         if len(va) == 0 or len(tr) == 0:
             continue
         probs = []
+        if fold_X is not None:
+            X = fold_X[int(k)]  # D31: embeddings from the CNN trained without fold k's children
         for s in cfg["seeds"]:
             # Per-feature standardisation fitted on the patients each model is trained on (D20).
             X_tr = zscore_inputs(X, M, tr) if cfg.get("input_norm", "zscore") == "zscore" else X

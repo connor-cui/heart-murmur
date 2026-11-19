@@ -220,3 +220,29 @@ Source: methodology review, recommendation 3. CirCor defines grade I/VI by "not 
   - **Explanatory:** M-cycle-aud − M = +0.021 [−0.025, +0.067]; the audibility head adds nothing on top of the cycle features (D29: +0.023).
   - **Reading:** the extra per-spot supervision is learnable but does not improve the patient-level attribute heads.
   - **Deferred:** recommendation 2 (a from-scratch 4 kHz CNN) remains untested. The review ranked it highest-variance, and Nogueira's CNNs lost to trees on attributes. Estimated several hours of CPU per partition.
+
+### D31 — 2026-11-19 ~00:40 — Methodology change 3: small heart-sound CNN trained from scratch at 4 kHz (declared before any result)
+Source: methodology review, recommendation 2. The 2022 Challenge murmur leaders were small log-mel CNNs trained from scratch (HearHeart 0.780, CAU_UMN 0.767), and Elola's 33k-parameter ResNets beat a 312k version. Risk: Nogueira's CNNs lost to trees on attributes.
+- **Design (two stages, so the multi-spot back end that held up stays unchanged):**
+  1. **Recording-level CNN, trained per outer fold:**
+     - Input: log-mel spectrograms of the 4 kHz recording (high-pass 20 Hz; 64 mel bands, 25–2,000 Hz; 64 ms window, 16 ms hop). Training uses random 4 s crops with light SpecAugment (time and frequency masks only; no time-stretch or reversal, which would change timing and shape).
+     - Training data: every primary-spot recording of the outer fold's training patients (all cohorts, up to ~754 patients; child-grouped).
+     - Per-recording targets:
+       - *murmur audible at this spot* (from *Murmur locations*; Absent → 0; Unknown → masked);
+       - for audible recordings only, the patient's Formulation-B attribute classes (timing, shape, pitch, quality, grading). This fixes the "copy the patient label to every spot" problem.
+     - Losses: class-weighted, with weights from training recordings only. Early stopping is on inner fold 0 of the same outer-training set, and that model is used (no refit, to bound CPU time).
+     - Embedding: the penultimate layer averaged over 4 s windows with a 2 s hop, for every recording.
+  2. **Back end:** M's configuration with features "cnn" (CNN embedding only) or "cnn+ast". The embeddings for outer fold k come from the CNN trained without fold k's children.
+- **Arms:**
+  - **M-cnn+AST:** the candidate, run on all three partitions.
+  - **M-cnn:** explanatory, primary partition.
+- **Decision rule, fixed now:** M-cnn+AST − M on the primary macro endpoint, paired child bootstrap. It counts as **adopted** only if the lower bound is > 0 in all three partitions. M-cnn alone is explanatory (CIs only). Synthetic positive control first.
+- **Budget, fixed now:** one CNN seed per fold; at most 30 epochs (patience 5). If one fold's training exceeds 45 min on this CPU, the architecture is shrunk before any real result is seen, and that change is logged.
+- **D31 amendment (2026-11-19 ~00:50, before any CNN result; only CPU timings were looked at, no losses or metrics):**
+  - The declared 2-D time-frequency CNN measured 1.3 s per batch of 32 (about 1.7 min per epoch), compute-bound, with 4 threads fastest. That would exceed the 45-min-per-fold budget.
+  - Halving its channels gained only 10%.
+  - **Changed to a 1-D CNN over time with the 64 mel bands as input channels:**
+    - channels 64/64/96/128, kernels 5/5/5/3, max-pool 2 between blocks;
+    - 0.13 M parameters;
+    - 0.32 s per batch, 0.4 min per epoch, about 1 min to embed all recordings.
+  - The original budget (30 epochs, patience 5, 2 s embedding hop) is kept. Nothing else changes.
