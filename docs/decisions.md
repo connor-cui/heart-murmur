@@ -211,3 +211,12 @@ Source: methodology review, recommendation 3. CirCor defines grade I/VI by "not 
   - The test is M-aud − M on the primary macro endpoint with the paired child bootstrap. It counts as **adopted** only if the lower bound is > 0 in all three partitions.
   - Secondary readouts (rule-decoded grading vs the grading head; audibility-argmax location vs the location head) are reported with CIs on the primary partition, without p-values.
   - The Soft-vs-Loud stratum test (D25 rule 3) is reported for both grading readouts.
+- **D30 result (2026-11-19 00:20), applying the declared rule: NOT adopted. No effect.**
+  - Primary endpoint, M-aud − M: **−0.005 [−0.029, +0.018]** primary partition, **+0.022 [−0.006, +0.051]** rep1, **−0.007 [−0.024, +0.009]** rep2 (`results/tables/audibility_arms/`).
+  - **Secondary readouts** (primary partition; `experiments/20261118-233937_m_aud_full/audibility_readouts.json`, `location_metrics.json`):
+    - **Grading:** decoding grade by CirCor's own rule is **worse** than the grading head, −0.042 [−0.086, −0.004] (UMS 0.742 vs 0.784). Within the all-four stratum, Soft/Loud macro recall is 0.650 for the rule vs 0.707 for the head.
+    - **Per-spot audibility** is predicted fairly well: AUROC 0.80, balanced accuracy 0.74 over 480 spot entries of murmur patients.
+    - **Most-audible spot:** the audibility argmax reaches 0.567 [0.479, 0.653] accuracy, close to the location head (0.600) and far above majority (0.317) and energy (0.383).
+  - **Explanatory:** M-cycle-aud − M = +0.021 [−0.025, +0.067]; the audibility head adds nothing on top of the cycle features (D29: +0.023).
+  - **Reading:** the extra per-spot supervision is learnable but does not improve the patient-level attribute heads.
+  - **Deferred:** recommendation 2 (a from-scratch 4 kHz CNN) remains untested. The review ranked it highest-variance, and Nogueira's CNNs lost to trees on attributes. Estimated several hours of CPU per partition.

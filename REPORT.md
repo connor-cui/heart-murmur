@@ -123,6 +123,19 @@ Recommended by the methodology review (`docs/literature/reports/Murmur methodolo
 
 Sources: `results/tables/cycle_arms/`.
 
+### Methodology change 2: per-spot audibility supervision (D30, declared before results)
+A per-spot "murmur heard here" head is trained from *Murmur locations* (training targets only).
+
+| M-aud − M | Primary | rep1 | rep2 |
+|---|---|---|---|
+| Primary endpoint | −0.005 [−0.029, +0.018] | +0.022 [−0.006, +0.051] | −0.007 [−0.024, +0.009] |
+
+**Verdict: not adopted (no effect).** On the primary partition:
+- The head learns audibility (AUROC 0.80) and reads out the most-audible spot about as well as the location head (0.567 vs 0.600).
+- Decoding grade by CirCor's own definition is worse than the learned grading head: −0.042, CI −0.086 to −0.004.
+
+Sources: `results/tables/audibility_arms/`; `experiments/20261118-233937_m_aud_full/audibility_readouts.json`.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 

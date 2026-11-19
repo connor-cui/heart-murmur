@@ -1,0 +1,33 @@
+{
+ "run": "20261118-233937_m_aud_full",
+ "grading_rule_minus_head": {
+  "ums_rule": 0.7418351510649153,
+  "ums_head": 0.7842214921409526,
+  "diff": -0.04238634107603734,
+  "ci95": [
+   -0.08569015859218372,
+   -0.004172392943519838
+  ],
+  "n": 584
+ },
+ "stratum_all4_grading_pred": {
+  "Soft": 0.48,
+  "Loud": 0.9347826086956522,
+  "macro": 0.7073913043478262,
+  "n_soft": 25,
+  "n_loud": 46
+ },
+ "stratum_all4_grading_rule_pred": {
+  "Soft": 0.56,
+  "Loud": 0.7391304347826086,
+  "macro": 0.6495652173913044,
+  "n_soft": 25,
+  "n_loud": 46
+ },
+ "audibility_present_patients": {
+  "n_entries": 480,
+  "positives": 386,
+  "balanced_accuracy_p05": 0.7407672803439533,
+  "auroc": 0.8036600154338001
+ }
+}

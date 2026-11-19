@@ -1,0 +1,10 @@
+{
+ "n": 120,
+ "class_counts": null,
+ "location_pred": 0.6,
+ "attention_argmax": 0.4666666666666667,
+ "audibility_argmax": 0.5666666666666667,
+ "majority_pred": 0.31666666666666665,
+ "energy_pred": 0.38333333333333336,
+ "presence": 0.8210702341137124
+}

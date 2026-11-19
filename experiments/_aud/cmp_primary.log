@@ -1,0 +1,16 @@
+            run    task   n      ums   ums_lo   ums_hi  diff_vs_m_attention_mtl
+m_attention_mtl grading 584 0.799619 0.750965 0.844935                      NaN
+m_attention_mtl   pitch 584 0.681623 0.626020 0.736321                      NaN
+m_attention_mtl quality 583 0.621218 0.566751 0.675153                      NaN
+m_attention_mtl   shape 583 0.534282 0.467945 0.600953                      NaN
+m_attention_mtl  timing 583 0.523616 0.444896 0.609043                      NaN
+          m_aud grading 584 0.784221 0.734793 0.829572                -0.015397
+          m_aud   pitch 584 0.688807 0.624405 0.752911                 0.007185
+          m_aud quality 583 0.629214 0.574789 0.681960                 0.007996
+          m_aud   shape 583 0.532260 0.463853 0.599065                -0.002022
+          m_aud  timing 583 0.490698 0.424241 0.558333                -0.032917
+    m_cycle_aud grading 584 0.796221 0.750809 0.839698                -0.003398
+    m_cycle_aud   pitch 584 0.673949 0.613687 0.733864                -0.007674
+    m_cycle_aud quality 583 0.647589 0.592499 0.702703                 0.026370
+    m_cycle_aud   shape 583 0.545656 0.474724 0.619841                 0.011374
+    m_cycle_aud  timing 583 0.577423 0.492684 0.669435                 0.053808

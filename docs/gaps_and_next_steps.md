@@ -50,3 +50,10 @@ Full numbers: `REPORT.md`.
 ## Update 2026-11-18 evening
 - **G2 answered for partitions:** all three primary verdicts held on two extra partitions (D28; `REPORT.md` §3). Still open: per-seed paired CIs for M, and external validation (G4, permanent).
 - Next steps are now items 3–5 of the list above (M-unfiltered, calibration, review-4 code fixes), plus the student's sign-off.
+
+## Update 2026-11-19 — methodology changes tested
+- Methodology review: `docs/literature/reports/Murmur methodology overhaul options.md`.
+- **Change 1, cycle-synchronous front end (D29):** positive in all three partitions (+0.023 / +0.047 / +0.024), not significant; shape gains most. Not adopted.
+- **Change 2, audibility supervision (D30):** no effect. Not adopted.
+- **Untested:** a from-scratch 4 kHz CNN (review recommendation 2), the highest-variance option.
+- **Main limit now is statistical power, not modelling.** Gains of 0.02–0.05 are below the detectable range (≈ 0.04–0.06) with 598 patients and tiny rare classes. More data, which no public source provides with attribute labels, would help more than further model changes.
