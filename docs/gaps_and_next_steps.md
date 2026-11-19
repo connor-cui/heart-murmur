@@ -55,5 +55,5 @@ Full numbers: `REPORT.md`.
 - Methodology review: `docs/literature/reports/Murmur methodology overhaul options.md`.
 - **Change 1, cycle-synchronous front end (D29):** positive in all three partitions (+0.023 / +0.047 / +0.024), not significant; shape gains most. Not adopted.
 - **Change 2, audibility supervision (D30):** no effect. Not adopted.
-- **Untested:** a from-scratch 4 kHz CNN (review recommendation 2), the highest-variance option.
+- **Change 3, from-scratch 4 kHz CNN (D31):** no gain (−0.001 / −0.008 / −0.024); alone it is close to frozen AST (0.564 vs 0.590). Not adopted.
 - **Main limit now is statistical power, not modelling.** Gains of 0.02–0.05 are below the detectable range (≈ 0.04–0.06) with 598 patients and tiny rare classes. More data, which no public source provides with attribute labels, would help more than further model changes.

@@ -246,3 +246,9 @@ Source: methodology review, recommendation 2. The 2022 Challenge murmur leaders 
     - 0.13 M parameters;
     - 0.32 s per batch, 0.4 min per epoch, about 1 min to embed all recordings.
   - The original budget (30 epochs, patience 5, 2 s embedding hop) is kept. Nothing else changes.
+- **D31 result (2026-11-19 01:55), applying the declared rule: NOT adopted. No gain.**
+  - Primary endpoint, M-cnn+AST − M: **−0.001 [−0.033, +0.031]** primary, **−0.008 [−0.034, +0.018]** rep1, **−0.024 [−0.057, +0.007]** rep2 (`results/tables/cnn_arms/`).
+  - Pitch moved both ways (+0.023, +0.048, −0.039). Grading is slightly lower in all three (−0.028, −0.010, −0.031).
+  - **Explanatory, primary partition:** M-cnn (CNN embeddings only, 64-d, 0.13 M-parameter CNN trained from scratch per fold) − M = −0.026 [−0.080, +0.021]. Its primary macro of 0.564 is close to frozen AST (0.590) and above B1 (0.526) and B0-cw (0.456). Grading is lower: −0.077 [−0.129, −0.026].
+  - CNN training stopped early: best epoch 3–19, about 1–6 min per fold (cache manifests in `data/interim/cnn/`).
+  - **Reading:** a from-scratch CNN learns a representation about as good as frozen AST from about 750 children, but adding it to AST does not help the attribute heads.

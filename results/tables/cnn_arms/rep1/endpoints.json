@@ -1,0 +1,27 @@
+{
+ "m_cnn_ast": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": -0.007607593554928349,
+   "lo": -0.03368478584497612,
+   "hi": 0.017844532995101612,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.533,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.464,
+   "pitch": 0.076,
+   "quality": 0.822,
+   "shape": 0.28,
+   "timing": 0.081
+  },
+  "per_task_p_holm": {
+   "pitch": 0.38,
+   "timing": 0.38,
+   "shape": 0.8400000000000001,
+   "grading": 0.928,
+   "quality": 0.928
+  }
+ }
+}

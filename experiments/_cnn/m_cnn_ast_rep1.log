@@ -1,0 +1,118 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   7%|7         | 14/199 [00:00<00:01, 138.50it/s]Loading weights:  15%|#4        | 29/199 [00:00<00:01, 135.51it/s]Loading weights:  22%|##1       | 43/199 [00:00<00:01, 132.92it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 596.00it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+fold 0: train recordings 1885, val 639, test 635
+  epoch 1 val_loss=5.1868 sec=5
+  epoch 2 val_loss=5.1077 sec=3
+  epoch 3 val_loss=4.6912 sec=3
+  epoch 4 val_loss=4.5088 sec=3
+  epoch 5 val_loss=4.7809 sec=3
+  epoch 6 val_loss=4.5011 sec=3
+  epoch 7 val_loss=4.5173 sec=3
+  epoch 8 val_loss=4.3969 sec=3
+  epoch 9 val_loss=4.4671 sec=3
+  epoch 10 val_loss=4.3922 sec=3
+  epoch 11 val_loss=4.4002 sec=3
+  epoch 12 val_loss=4.3131 sec=3
+  epoch 13 val_loss=4.3576 sec=3
+  epoch 14 val_loss=4.4196 sec=3
+  epoch 15 val_loss=4.3944 sec=3
+  epoch 16 val_loss=4.3610 sec=3
+  epoch 17 val_loss=4.1883 sec=3
+  epoch 18 val_loss=4.1924 sec=3
+  epoch 19 val_loss=4.0770 sec=3
+  epoch 20 val_loss=4.3014 sec=3
+  epoch 21 val_loss=4.2140 sec=3
+  epoch 22 val_loss=4.3077 sec=3
+  epoch 23 val_loss=4.5652 sec=3
+  epoch 24 val_loss=4.2812 sec=3
+fold 0 done: best_epoch=19 minutes=1.5
+fold 1: train recordings 1889, val 633, test 637
+  epoch 1 val_loss=5.0223 sec=3
+  epoch 2 val_loss=4.6486 sec=3
+  epoch 3 val_loss=4.5624 sec=3
+  epoch 4 val_loss=4.4833 sec=3
+  epoch 5 val_loss=4.3679 sec=3
+  epoch 6 val_loss=4.5986 sec=3
+  epoch 7 val_loss=4.5121 sec=3
+  epoch 8 val_loss=4.0270 sec=3
+  epoch 9 val_loss=3.9302 sec=3
+  epoch 10 val_loss=4.4163 sec=3
+  epoch 11 val_loss=4.1851 sec=3
+  epoch 12 val_loss=3.9169 sec=3
+  epoch 13 val_loss=4.2609 sec=3
+  epoch 14 val_loss=4.1573 sec=3
+  epoch 15 val_loss=4.0976 sec=3
+  epoch 16 val_loss=4.0703 sec=3
+  epoch 17 val_loss=4.2478 sec=3
+fold 1 done: best_epoch=12 minutes=1.0
+fold 2: train recordings 1902, val 634, test 623
+  epoch 1 val_loss=5.4048 sec=3
+  epoch 2 val_loss=4.6242 sec=3
+  epoch 3 val_loss=5.3894 sec=3
+  epoch 4 val_loss=4.5291 sec=3
+  epoch 5 val_loss=4.5067 sec=3
+  epoch 6 val_loss=4.5391 sec=3
+  epoch 7 val_loss=4.4609 sec=3
+  epoch 8 val_loss=4.6185 sec=2
+  epoch 9 val_loss=4.4597 sec=3
+  epoch 10 val_loss=4.5627 sec=2
+  epoch 11 val_loss=4.2832 sec=2
+  epoch 12 val_loss=4.7159 sec=3
+  epoch 13 val_loss=4.3392 sec=3
+  epoch 14 val_loss=4.6306 sec=3
+  epoch 15 val_loss=4.5290 sec=3
+  epoch 16 val_loss=4.3557 sec=3
+fold 2 done: best_epoch=11 minutes=0.9
+fold 3: train recordings 1899, val 627, test 633
+  epoch 1 val_loss=5.3924 sec=3
+  epoch 2 val_loss=5.2352 sec=2
+  epoch 3 val_loss=5.4102 sec=3
+  epoch 4 val_loss=4.7083 sec=3
+  epoch 5 val_loss=4.4948 sec=3
+  epoch 6 val_loss=4.7290 sec=3
+  epoch 7 val_loss=4.6131 sec=3
+  epoch 8 val_loss=4.6784 sec=3
+  epoch 9 val_loss=4.6651 sec=3
+  epoch 10 val_loss=4.7797 sec=3
+fold 3 done: best_epoch=5 minutes=0.7
+fold 4: train recordings 1889, val 639, test 631
+  epoch 1 val_loss=8.4599 sec=3
+  epoch 2 val_loss=4.4229 sec=3
+  epoch 3 val_loss=4.4009 sec=3
+  epoch 4 val_loss=4.2451 sec=3
+  epoch 5 val_loss=4.5818 sec=3
+  epoch 6 val_loss=4.2775 sec=3
+  epoch 7 val_loss=4.0523 sec=3
+  epoch 8 val_loss=4.0339 sec=3
+  epoch 9 val_loss=4.4164 sec=3
+  epoch 10 val_loss=4.1605 sec=3
+  epoch 11 val_loss=4.2131 sec=3
+  epoch 12 val_loss=4.0762 sec=3
+  epoch 13 val_loss=4.5020 sec=3
+fold 4 done: best_epoch=8 minutes=0.8
+mode=full patients=598 emb_cache=da02e7aead3df4f9+315b4291c7293118 X=(598, 4, 832) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+fold=0 seed=0 n_train=359 n_val=119 n_test=120 best_epoch=11 refit_n=478
+fold=0 seed=1 n_train=359 n_val=119 n_test=120 best_epoch=7 refit_n=478
+fold=0 seed=2 n_train=359 n_val=119 n_test=120 best_epoch=10 refit_n=478
+fold=1 seed=0 n_train=358 n_val=120 n_test=120 best_epoch=8 refit_n=478
+fold=1 seed=1 n_train=358 n_val=120 n_test=120 best_epoch=7 refit_n=478
+fold=1 seed=2 n_train=358 n_val=120 n_test=120 best_epoch=6 refit_n=478
+fold=2 seed=0 n_train=359 n_val=120 n_test=119 best_epoch=13 refit_n=479
+fold=2 seed=1 n_train=359 n_val=120 n_test=119 best_epoch=15 refit_n=479
+fold=2 seed=2 n_train=359 n_val=120 n_test=119 best_epoch=11 refit_n=479
+fold=3 seed=0 n_train=359 n_val=119 n_test=120 best_epoch=7 refit_n=478
+fold=3 seed=1 n_train=359 n_val=119 n_test=120 best_epoch=6 refit_n=478
+fold=3 seed=2 n_train=359 n_val=119 n_test=120 best_epoch=7 refit_n=478
+fold=4 seed=0 n_train=359 n_val=120 n_test=119 best_epoch=5 refit_n=479
+fold=4 seed=1 n_train=359 n_val=120 n_test=119 best_epoch=6 refit_n=479
+fold=4 seed=2 n_train=359 n_val=120 n_test=119 best_epoch=4 refit_n=479
+{"grading": 0.7575417181672824, "pitch": 0.6693059628543498, "quality": 0.6470923004094032, "shape": 0.5500305474095797, "timing": 0.45895468942282475}

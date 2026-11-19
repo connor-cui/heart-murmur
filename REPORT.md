@@ -136,6 +136,23 @@ A per-spot "murmur heard here" head is trained from *Murmur locations* (training
 
 Sources: `results/tables/audibility_arms/`; `experiments/20261118-233937_m_aud_full/audibility_readouts.json`.
 
+### Methodology change 3: small 4 kHz CNN trained from scratch per fold (D31, declared before results)
+A 1-D log-mel CNN (0.13 M parameters) is trained per outer fold on recording-level targets (audibility, plus attributes only where the murmur is heard). Its embeddings feed the unchanged back end.
+
+| M-cnn+AST − M | Primary | rep1 | rep2 |
+|---|---|---|---|
+| Primary endpoint | −0.001 [−0.033, +0.031] | −0.008 [−0.034, +0.018] | −0.024 [−0.057, +0.007] |
+
+**Verdict: not adopted (no gain).** On its own, the CNN reaches 0.564 primary macro: close to frozen AST (0.590), above B1 (0.526) and B0-cw (0.456), and weaker on grading (−0.077). Source: `results/tables/cnn_arms/`.
+
+### Summary of the methodology review
+Three broad changes recommended by the research were each declared before results and tested on three partitions against M:
+- **Cycle-synchronous front end:** consistently positive (+0.023 / +0.047 / +0.024), not significant; best for shape.
+- **Per-spot audibility supervision:** no effect.
+- **From-scratch CNN:** no gain.
+
+M remains the reference model. The remaining limit is statistical power with 598 patients (paired MDD ≈ 0.04–0.06), not the absence of tested alternatives.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 

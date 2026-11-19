@@ -1,0 +1,11 @@
+            run    task   n      ums   ums_lo   ums_hi  diff_vs_m_attention_mtl
+m_attention_mtl grading 584 0.767126 0.718245 0.813926                      NaN
+m_attention_mtl   pitch 584 0.621554 0.560104 0.682945                      NaN
+m_attention_mtl quality 583 0.649243 0.592246 0.709301                      NaN
+m_attention_mtl   shape 583 0.578918 0.510973 0.644494                      NaN
+m_attention_mtl  timing 583 0.506099 0.424159 0.585877                      NaN
+      m_cnn_ast grading 584 0.757542 0.708754 0.802391                -0.009584
+      m_cnn_ast   pitch 584 0.669306 0.605914 0.732778                 0.047752
+      m_cnn_ast quality 583 0.647092 0.593424 0.701518                -0.002151
+      m_cnn_ast   shape 583 0.550031 0.478440 0.620015                -0.028888
+      m_cnn_ast  timing 583 0.458955 0.390682 0.528063                -0.047144
