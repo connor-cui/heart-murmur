@@ -63,7 +63,7 @@ def main():
         return
 
     out = {"n": int(len(w)), "class_counts": w["y_loc"].value_counts().to_dict()}
-    for col in ["location_pred", "attention_argmax", "majority_pred", "energy_pred"]:
+    for col in ["location_pred", "attention_argmax", "audibility_argmax", "majority_pred", "energy_pred"]:
         if col not in w or w[col].isna().all():
             continue
         y, p = w["y_loc"].tolist(), w[col].tolist()

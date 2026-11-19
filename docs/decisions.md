@@ -194,3 +194,20 @@ Source: `docs/literature/reports/Murmur methodology overhaul options.md` (recomm
     - The automatic-segmentation arms are equal to M on the primary endpoint (+0.005) and lose pitch.
   - Sources: `results/tables/cycle_arms/{primary,rep1,rep2}/`.
   - **Status:** M stays the reference model. Cycle features are a documented, consistently positive but unconfirmed improvement, strongest for shape.
+
+### D30 — 2026-11-18 ~23:40 — Methodology change 2: per-spot audibility supervision (declared before any result)
+Source: methodology review, recommendation 3. CirCor defines grade I/VI by "not heard … in all auscultation locations" (D29 correction). Elola et al. (JBHI 2023) gained 6.7 UMS from site-level labels plus a patient rule, and PAHNet reads the site out of site-level branches. Recommendation 2 (a from-scratch CNN) was ranked higher-variance and several hours of CPU, so it is deferred until this result is in.
+- **What is adopted:** a per-spot binary head on the spot vectors h_s ("murmur audible at this spot").
+  - Training targets come from *Murmur locations*: Present → 1 if the spot is listed, else 0; Absent → 0 at all four; Unknown → masked.
+  - The loss is masked BCE with pos_weight = negatives/positives in the training entries, and weight 0.5 (same as the location head).
+  - The labels are used **only as training targets on training patients**, never as inputs; test patients' labels are never read by the model.
+- **What is improved:**
+  - (a) Grade is decoded by CirCor's own rule as a declared secondary readout. If the grading head says Normal → Normal; if fewer than 4 spots have p(audible) > 0.5 → Soft; otherwise the grading head's choice between Soft and Loud.
+  - (b) The most-audible spot is read as the argmax of p(audible) (secondary, compared with the location head).
+- **Arms:**
+  - **M-aud** = M + audibility head (AST features; otherwise identical to M). This is the candidate.
+  - **M-cycle-aud** = cycle+AST features + audibility head (explanatory, primary partition only).
+- **Decision rule, fixed now:**
+  - The test is M-aud − M on the primary macro endpoint with the paired child bootstrap. It counts as **adopted** only if the lower bound is > 0 in all three partitions.
+  - Secondary readouts (rule-decoded grading vs the grading head; audibility-argmax location vs the location head) are reported with CIs on the primary partition, without p-values.
+  - The Soft-vs-Loud stratum test (D25 rule 3) is reported for both grading readouts.

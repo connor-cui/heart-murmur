@@ -7,6 +7,7 @@ Input per patient: a (4, D) tensor of recording embeddings in fixed spot order A
     pooling over recorded spots: gated attention (Ilse et al. 2018) or masked mean (ablation)
     patient vector z -> presence head (3) + one head per attribute task
     location head: one score per recorded spot from h_s (softmax over recorded spots)
+    audibility head (optional, D30): one logit per spot from h_s, 'murmur heard at this spot'
 
 Kept deliberately small (~0.1M trainable parameters) because there are only ~570 children.
 """
@@ -42,7 +43,8 @@ class MeanPool(nn.Module):
 
 class MultiSpotNet(nn.Module):
     def __init__(self, in_dim: int, task_classes: dict[str, int], n_spots: int = 4, d: int = 64,
-                 dropout: float = 0.3, pooling: str = "attention", location_head: bool = True):
+                 dropout: float = 0.3, pooling: str = "attention", location_head: bool = True,
+                 audibility_head: bool = False):
         super().__init__()
         self.in_norm = nn.LayerNorm(in_dim)  # per-vector normalisation: no dataset statistics involved
         self.spot_emb = nn.Parameter(torch.zeros(n_spots, in_dim))
@@ -51,6 +53,7 @@ class MultiSpotNet(nn.Module):
         self.pool = GatedAttentionPool(d) if pooling == "attention" else MeanPool()
         self.heads = nn.ModuleDict({t: nn.Linear(d, k) for t, k in task_classes.items()})
         self.loc_head = nn.Linear(d, 1) if location_head else None
+        self.aud_head = nn.Linear(d, 1) if audibility_head else None
         self.drop = nn.Dropout(dropout)
 
     def forward(self, X, mask):
@@ -60,6 +63,8 @@ class MultiSpotNet(nn.Module):
         out = {t: head(z) for t, head in self.heads.items()}
         if self.loc_head is not None:
             out["location"] = self.loc_head(H).squeeze(-1).masked_fill(~mask, NEG)
+        if self.aud_head is not None:
+            out["audible"] = self.aud_head(H).squeeze(-1)  # (B, S) logits; masked in the loss
         out["attention"] = att
         return out
 
@@ -87,3 +92,11 @@ def focal_ce(logits, target, weight=None, gamma: float = 2.0):
         loss = loss * weight[t]
         return loss.sum() / weight[t].sum()
     return loss.mean()
+
+
+def masked_bce(logits, target, mask, pos_weight=None):
+    """BCE over (patient, spot) entries with a known label (target >= 0) at a recorded spot (D30)."""
+    keep = (target >= 0) & mask
+    if keep.sum() == 0:
+        return logits.sum() * 0.0
+    return F.binary_cross_entropy_with_logits(logits[keep], target[keep].float(), pos_weight=pos_weight)

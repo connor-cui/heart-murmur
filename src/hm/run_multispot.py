@@ -26,7 +26,7 @@ from hm.data.labels import CLASSES_A, CLASSES_B, LOCATION_CLASSES, NORMAL, PRESE
 from hm.eval.report import evaluate_predictions
 from hm.features.embeddings import load_or_build as load_emb, recording_embeddings
 from hm.features.mfcc import select_recordings
-from hm.models.multispot import MultiSpotNet, focal_ce, masked_ce
+from hm.models.multispot import MultiSpotNet, focal_ce, masked_bce, masked_ce
 from hm.utils import DATASET_NAME, SPLIT_TAG, EXPERIMENTS, IS_SYNTHETIC, PROCESSED, SPLITS, SPOTS, assert_synthetic_workspace, code_hash, git_commit, git_dirty, set_seed
 
 SMOKE_MAX_PATIENTS = 20
@@ -57,7 +57,21 @@ def targets(pat: pd.DataFrame, formulation: str):
         T[t] = col.map({c: i for i, c in enumerate(classes[t])}).fillna(-1).astype(int).to_numpy()
     loc = pat["y_most_audible"].where(pat["most_audible_recorded"])
     T["location"] = loc.map({c: i for i, c in enumerate(LOCATION_CLASSES)}).fillna(-1).astype(int).to_numpy()
+    T["audible"] = audibility_targets(pat)
     return T
+
+
+def audibility_targets(pat: pd.DataFrame) -> np.ndarray:
+    """(P, 4) per-spot targets from "Murmur locations" (D30): Present -> 1 if listed else 0; Absent -> 0;
+    Unknown or unlisted -> -1 (masked). Used only as a TRAINING target, never as a model input."""
+    A = np.full((len(pat), len(SPOTS)), -1, dtype=int)
+    for i, (mur, locs) in enumerate(zip(pat["Murmur"], pat["Murmur locations"])):
+        if mur == "Absent":
+            A[i] = 0
+        elif mur == "Present" and isinstance(locs, str):
+            heard = set(locs.split("+"))
+            A[i] = [int(s in heard) for s in SPOTS]
+    return A
 
 
 def class_weights(y: np.ndarray, k: int) -> torch.Tensor:
@@ -97,7 +111,7 @@ def split_indices(folds: np.ndarray, pids: list, inner: pd.DataFrame, k: int, va
 def train_one(cfg, X, M, T, tr_idx, va_idx, task_sizes, seed):
     set_seed(seed)
     net = MultiSpotNet(X.shape[2], task_sizes, d=cfg["d"], dropout=cfg["dropout"], pooling=cfg["pooling"],
-                       location_head=cfg["location_aux"])
+                       location_head=cfg["location_aux"], audibility_head=cfg.get("audibility_aux", False))
     opt = torch.optim.AdamW(net.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     weights = {t: class_weights(T[t][tr_idx], k) for t, k in task_sizes.items()}
     if cfg["location_aux"]:
@@ -105,6 +119,7 @@ def train_one(cfg, X, M, T, tr_idx, va_idx, task_sizes, seed):
     loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
     Xt, Mt = torch.tensor(X), torch.tensor(M)
     Tt = {k: torch.tensor(v) for k, v in T.items()}
+    aud_pw = audibility_pos_weight(T, M, tr_idx)
 
     def total_loss(idx, train: bool):
         net.train(train)
@@ -114,6 +129,8 @@ def train_one(cfg, X, M, T, tr_idx, va_idx, task_sizes, seed):
             loss = loss + loss_fn(out[t], Tt[t][idx], weights[t])
         if cfg["location_aux"]:
             loss = loss + cfg["location_weight"] * masked_ce(out["location"], Tt["location"][idx])
+        if cfg.get("audibility_aux", False):
+            loss = loss + cfg.get("audibility_weight", 0.5) * masked_bce(out["audible"], Tt["audible"][idx], Mt[idx], aud_pw)
         return loss
 
     best, best_state, bad, best_epoch = np.inf, copy.deepcopy(net.state_dict()), 0, 0
@@ -141,12 +158,13 @@ def refit_fixed_epochs(cfg, X, M, T, idx, task_sizes, seed, epochs):
     so the unified model sees as many training patients as the baseline. Never touches the test fold."""
     set_seed(seed)
     net = MultiSpotNet(X.shape[2], task_sizes, d=cfg["d"], dropout=cfg["dropout"], pooling=cfg["pooling"],
-                       location_head=cfg["location_aux"])
+                       location_head=cfg["location_aux"], audibility_head=cfg.get("audibility_aux", False))
     opt = torch.optim.AdamW(net.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     weights = {t: class_weights(T[t][idx], k) for t, k in task_sizes.items()}
     loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
     Xt, Mt = torch.tensor(X), torch.tensor(M)
     Tt = {k: torch.tensor(v) for k, v in T.items()}
+    aud_pw = audibility_pos_weight(T, M, idx)
     rng = np.random.default_rng(seed)
     for _ in range(max(1, epochs)):
         net.train()
@@ -157,16 +175,26 @@ def refit_fixed_epochs(cfg, X, M, T, idx, task_sizes, seed, epochs):
             loss = sum(loss_fn(out[t], Tt[t][bi], weights[t]) for t in task_sizes)
             if cfg["location_aux"]:
                 loss = loss + cfg["location_weight"] * masked_ce(out["location"], Tt["location"][bi])
+            if cfg.get("audibility_aux", False):
+                loss = loss + cfg.get("audibility_weight", 0.5) * masked_bce(out["audible"], Tt["audible"][bi], Mt[bi], aud_pw)
             opt.zero_grad()
             loss.backward()
             opt.step()
     return net.eval()
 
 
+def audibility_pos_weight(T, M, idx):
+    """negatives/positives among known, recorded (patient, spot) TRAINING entries (D30)."""
+    a = T["audible"][idx][M[idx]]
+    a = a[a >= 0]
+    return torch.tensor(float((a == 0).sum()) / max(1, int((a == 1).sum())))
+
+
 @torch.no_grad()
 def predict(net, X, M, idx):
     out = net(torch.tensor(X[idx]), torch.tensor(M[idx]))
-    return {k: (torch.softmax(v, -1).numpy() if k != "attention" else v.numpy()) for k, v in out.items()}
+    conv = {"attention": lambda v: v, "audible": torch.sigmoid}
+    return {k: conv.get(k, lambda v: torch.softmax(v, -1))(v).numpy() for k, v in out.items()}
 
 
 # ----------------------------------------------------------------------------- main
@@ -287,6 +315,19 @@ def main():
             r["attention_argmax"] = SPOTS[int(ens["attention"][j].argmax())] if cfg["pooling"] == "attention" else None
             for s_i, s_name in enumerate(SPOTS):
                 r[f"att_{s_name}"] = float(ens["attention"][j][s_i])
+            if "audible" in ens:
+                pa = ens["audible"][j] * M[i]  # unrecorded spots count as not heard
+                for s_i, s_name in enumerate(SPOTS):
+                    r[f"aud_p_{s_name}"] = float(pa[s_i])
+                r["audibility_argmax"] = SPOTS[int(pa.argmax())]
+                if "grading" in tasks:  # D30 secondary readout: CirCor grade definition
+                    g, gc = ens["grading"][j], classes["grading"]
+                    if gc[int(g.argmax())] == NORMAL:
+                        r["grading_rule_pred"] = NORMAL
+                    elif int((pa > 0.5).sum()) < len(SPOTS):
+                        r["grading_rule_pred"] = "Soft"
+                    else:
+                        r["grading_rule_pred"] = "Soft" if g[gc.index("Soft")] >= g[gc.index("Loud")] else "Loud"
             rows.append(r)
     wide = pd.DataFrame(rows)
     wide.to_csv(out_dir / "predictions_wide.csv", index=False)
