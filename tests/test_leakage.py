@@ -400,3 +400,30 @@ def test_input_zscore_uses_only_fit_patients():
     b = zscore_inputs(X2, M, fit)
     np.testing.assert_allclose(a[:6], b[:6], rtol=1e-6)
     assert np.all(a[3, 2] == 0)  # missing spot stays zero
+
+
+def test_audibility_head_ignores_test_patient_labels():
+    """D30: per-spot audibility targets of test patients must not influence training."""
+    from hm.run_multispot import predict, train_one
+
+    rng = np.random.default_rng(1)
+    P = 30
+    X = rng.normal(size=(P, 4, 16)).astype("float32")
+    M = np.ones((P, 4), dtype=bool)
+    T = {"presence": rng.integers(0, 3, P), "grading": rng.integers(0, 3, P), "location": rng.integers(0, 4, P),
+         "audible": rng.integers(0, 2, (P, 4))}
+    cfg = {"d": 8, "dropout": 0.1, "pooling": "attention", "location_aux": True, "location_weight": 0.5,
+           "audibility_aux": True, "audibility_weight": 0.5,
+           "lr": 1e-2, "weight_decay": 0.0, "loss": "weighted_ce", "max_epochs": 5, "patience": 3, "batch_size": 8}
+    tr, va, te = np.arange(0, 20), np.arange(20, 25), np.arange(25, 30)
+    sizes = {"presence": 3, "grading": 3}
+    prev = torch.are_deterministic_algorithms_enabled()
+    torch.use_deterministic_algorithms(True)
+    n1, _ = train_one(cfg, X, M, T, tr, va, sizes, seed=0)
+    T2 = {k: v.copy() for k, v in T.items()}
+    T2["audible"][te] = 1 - T2["audible"][te]  # flip every test patient's per-spot labels
+    n2, _ = train_one(cfg, X, M, T2, tr, va, sizes, seed=0)
+    p1, p2 = predict(n1, X, M, te), predict(n2, X, M, te)
+    torch.use_deterministic_algorithms(prev)
+    np.testing.assert_allclose(p1["audible"], p2["audible"], rtol=1e-5, atol=1e-6)
+    np.testing.assert_allclose(p1["grading"], p2["grading"], rtol=1e-5, atol=1e-6)

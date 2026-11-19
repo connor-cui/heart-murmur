@@ -119,7 +119,7 @@ def train_one(cfg, X, M, T, tr_idx, va_idx, task_sizes, seed):
     loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
     Xt, Mt = torch.tensor(X), torch.tensor(M)
     Tt = {k: torch.tensor(v) for k, v in T.items()}
-    aud_pw = audibility_pos_weight(T, M, tr_idx)
+    aud_pw = audibility_pos_weight(T, M, tr_idx) if cfg.get("audibility_aux", False) else None
 
     def total_loss(idx, train: bool):
         net.train(train)
@@ -164,7 +164,7 @@ def refit_fixed_epochs(cfg, X, M, T, idx, task_sizes, seed, epochs):
     loss_fn = focal_ce if cfg["loss"] == "focal" else masked_ce
     Xt, Mt = torch.tensor(X), torch.tensor(M)
     Tt = {k: torch.tensor(v) for k, v in T.items()}
-    aud_pw = audibility_pos_weight(T, M, idx)
+    aud_pw = audibility_pos_weight(T, M, idx) if cfg.get("audibility_aux", False) else None
     rng = np.random.default_rng(seed)
     for _ in range(max(1, epochs)):
         net.train()
