@@ -167,3 +167,20 @@ Triggered by M-CNN14's real-data result (primary macro 0.357; even Normal recall
   - "Robust" only if the verdict (superior: lower bound > 0) agrees in all three partitions.
   - Otherwise it is reported as partition-dependent, with all three CIs shown.
   - Per-task results are reported descriptively, not re-tested.
+
+### D29 — 2026-11-18 ~22:40 — Methodology change 1: cardiac-cycle-synchronous front end (declared before any result)
+Source: `docs/literature/reports/Murmur methodology overhaul options.md` (recommendation 1). The research found the multi-spot back end holds up, but mean-pooled frozen AST discards where the murmur sits in the cardiac cycle. Timing (0.524) and shape (0.534) are the weakest heads. McDonald et al. (CUED, 2022 Challenge murmur winner) and Nogueira (S1-aligned segments beat random ones) support cycle-aligned representations, but no published attribute ablation exists.
+- **What is adopted:** per-heartbeat, time-normalised phase bins. Each heartbeat (S1 → systole → S2 → diastole) is cut into S1 3, systole 12, S2 3 and diastole 8 bins. For each bin, log band energy is taken in 8 bands from 25 to 2,000 Hz. The input is the unfiltered 4 kHz recording (high-pass 20 Hz only), not the 20–750 Hz band.
+- **What is improved:**
+  - Each bin is expressed twice: as absolute dB (recording peak-normalised), and relative to that beat's own S1/S2 energy, a murmur-to-heart-sound ratio that targets grading.
+  - The features are summarised across beats by median and IQR. They feed the **existing** multi-spot fusion back end (spot tags, attention, masked multi-task heads), which the research says to keep, instead of a per-beat classifier.
+- **Arms** (same configs as M otherwise):
+  - **M-cycle:** cycle features only, expert segmentation.
+  - **M-cycle+AST:** cycle features concatenated with the existing AST embedding, expert segmentation. This is the candidate replacement.
+  - **M-cycle-auto** and **M-cycle+AST-auto:** the same with the automatic S1/S2 detector (`hm.features.segmentation`), with S1 = 100 ms and S2 = 80 ms from their onsets.
+  - The expert arms are annotation-assisted exactly as M is: M already uses expert S1 for chunk alignment.
+- **Decision rule, fixed now:**
+  - The test is M-cycle+AST − M on the primary macro endpoint (timing, shape, pitch, quality), with the paired child bootstrap, on all three partitions (primary, rep1, rep2). It counts as **adopted** only if the lower bound is > 0 in all three partitions.
+  - Per-task differences, and timing and shape specifically, are reported with CIs and no p-values.
+  - M-cycle alone and the auto arms are explanatory.
+  - Synthetic positive control first: every arm must run end to end on the synthetic workspace.

@@ -217,10 +217,29 @@ def main():
 
     from hm.features.embeddings import EmbConfig
 
-    ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if cfg.get("encoder") == "panns_cnn14_8k" else EmbConfig()
-    meta, emb, counts, key = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")), cfg=ecfg,
-                                      threads=cfg.get("threads", 8))
-    rec_emb = recording_embeddings(meta, emb, counts)
+    feats = cfg.get("features", "ast")  # "ast" (default) | "cycle" | "ast+cycle" (D29)
+    if feats not in ("ast", "cycle", "ast+cycle"):
+        raise SystemExit(f"unknown features: {feats}")
+    keys = []
+    if "ast" in feats:
+        ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if cfg.get("encoder") == "panns_cnn14_8k" else EmbConfig()
+        meta, emb, counts, key_e = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")), cfg=ecfg,
+                                            threads=cfg.get("threads", 8))
+        rec_emb = recording_embeddings(meta, emb, counts)
+        keys.append(key_e)
+    if "cycle" in feats:
+        from hm.features.cycle import CycleConfig, load_or_build as load_cycle
+
+        cmeta, cX, key_c = load_cycle(rec, CycleConfig(segmentation=cfg.get("cycle_segmentation", "expert")),
+                                      workers=cfg.get("cycle_workers", 2))
+        keys.append(key_c)
+        say(f"cycle features: dim={cX.shape[1]} recordings_without_beats={int((cmeta['n_beats'] == 0).sum())}")
+        if feats == "cycle":
+            meta, rec_emb = cmeta, cX
+        else:  # concatenate per recording, matched by recording_id
+            pos = pd.Series(np.arange(len(cmeta)), index=cmeta["recording_id"])
+            rec_emb = np.concatenate([rec_emb, cX[pos.loc[meta["recording_id"]].to_numpy()]], axis=1).astype("float32")
+    key = "+".join(keys)
     keep = meta["patient_id"].isin(pids).to_numpy()
     meta, rec_emb = meta[keep].reset_index(drop=True), rec_emb[keep]
     X, M = patient_tensors(meta, rec_emb, pids)
