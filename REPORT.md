@@ -108,6 +108,21 @@ The same arms were rerun on two more partitions, chosen by the same label-count-
 
 Source: `results/tables/repeated_partitions/summary.json` (`analysis/repeated_partitions_summary.py`). "Robust" means the CI lower bound is above 0 in all three partitions. Every rerun used the same configs; the code differs only by the partition selector (code_hash `c1bff5dc8aa77583`). On rep2, B0-cw ran with joblib capped at 2 workers after an out-of-memory failure. This still covers only partition variability: M's three training seeds and one dataset remain.
 
+### Methodology change 1: cardiac-cycle-synchronous front end (D29, declared before results)
+Recommended by the methodology review (`docs/literature/reports/Murmur methodology overhaul options.md`). Per-beat, time-normalised S1/systole/S2/diastole bins of band energy (8 bands, 25–2,000 Hz, unfiltered 4 kHz input) are fed to the unchanged multi-spot back end.
+
+| M-cycle+AST − M | Primary | rep1 | rep2 |
+|---|---|---|---|
+| Primary endpoint | +0.023 [−0.021, +0.067] | +0.047 [−0.004, +0.095] | +0.024 [−0.027, +0.070] |
+| Shape | +0.053 [−0.008, +0.122] | +0.012 [−0.060, +0.088] | +0.074 [+0.001, +0.149] |
+| Timing | +0.011 [−0.099, +0.120] | +0.079 [−0.044, +0.205] | +0.038 [−0.079, +0.157] |
+
+**Verdict by the declared rule: not adopted.** All three point estimates are positive, but no lower bound clears 0. The effect is below the minimum detectable difference (≈ 0.04–0.06, D26). Explanatory arms on the primary partition:
+- Cycle features alone (M-cycle, no AST) score 0.036 above M on the primary endpoint, with CI −0.014 to +0.081. Quality and shape improve, and pitch gets worse.
+- With automatic segmentation, the arms match M (+0.005).
+
+Sources: `results/tables/cycle_arms/`.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 
@@ -130,6 +145,8 @@ In this cohort, every Loud murmur was heard at all four spots, and a spread-only
 | M-mean | 0.56 | 0.85 | 0.704 [0.590, 0.815] | yes |
 | M-audio-only | 0.44 | 0.89 | 0.666 [0.559, 0.769] | yes |
 | B0-cw | 0.12 | 0.96 | 0.538 [0.475, 0.617] | no |
+
+**Correction (methodology review):** CirCor's own annotation rule defines grade I/VI as a murmur "not heard/present or not recorded in all auscultation locations" (PhysioNet v1.0.3 page; Oliveira et al. 2022). So the Soft-vs-spread link is partly built into the labels, not a finding. Only the Soft-vs-Loud contrast within the all-four stratum (this table) tests loudness.
 
 Source: `results/tables/grade_stratum_test.json` (`analysis/grade_stratum_test.py`, 4,000 child resamples). M's overall grading UMS (0.800) is still below the spread-only reference rule (0.886).
 

@@ -184,3 +184,13 @@ Source: `docs/literature/reports/Murmur methodology overhaul options.md` (recomm
   - Per-task differences, and timing and shape specifically, are reported with CIs and no p-values.
   - M-cycle alone and the auto arms are explanatory.
   - Synthetic positive control first: every arm must run end to end on the synthetic workspace.
+- **D29 result (2026-11-18 23:24), applying the rule exactly as declared: NOT adopted.**
+  - Primary-endpoint difference, M-cycle+AST − M: **+0.023 [−0.021, +0.067]** primary, **+0.047 [−0.004, +0.095]** rep1, **+0.024 [−0.027, +0.070]** rep2. All three point estimates are positive, but no lower bound is above 0. The effect is below the paired MDD of ≈ 0.04–0.06 (D26), so this is reported as *not shown / underpowered*, not as no effect.
+  - **Shape** gains in every partition: +0.053, +0.012, +0.074; the rep2 CI is +0.001 to +0.149.
+  - **Quality** (+0.031, +0.026, +0.011) and **timing** (+0.011, +0.079, +0.038) are positive, with wide CIs.
+  - **Pitch** is mixed: −0.003, +0.071, −0.028.
+  - Explanatory, primary partition only:
+    - **M-cycle** (cycle features alone, no AST, 835-d) scores +0.036 [−0.014, +0.081] against M. Quality is +0.062 [+0.016, +0.109] and shape +0.074 [+0.000, +0.148]; pitch is −0.049.
+    - The automatic-segmentation arms are equal to M on the primary endpoint (+0.005) and lose pitch.
+  - Sources: `results/tables/cycle_arms/{primary,rep1,rep2}/`.
+  - **Status:** M stays the reference model. Cycle features are a documented, consistently positive but unconfirmed improvement, strongest for shape.

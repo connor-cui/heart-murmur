@@ -1,0 +1,27 @@
+{
+ "m_cycle_ast": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.023801283631513126,
+   "lo": -0.02712608668261276,
+   "hi": 0.07047324175390925,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.351,
+   "verdict_delta3": "non-inferior (delta=3 UMS pts)"
+  },
+  "per_task_p": {
+   "grading": 0.309,
+   "pitch": 0.371,
+   "quality": 0.636,
+   "shape": 0.048,
+   "timing": 0.491
+  },
+  "per_task_p_holm": {
+   "shape": 0.24,
+   "grading": 1.0,
+   "pitch": 1.0,
+   "timing": 1.0,
+   "quality": 1.0
+  }
+ }
+}

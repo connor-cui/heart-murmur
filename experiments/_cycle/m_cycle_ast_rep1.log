@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  15%|#5        | 30/199 [00:00<00:00, 297.80it/s]Loading weights:  34%|###3      | 67/199 [00:00<00:00, 252.72it/s]Loading weights:  47%|####6     | 93/199 [00:00<00:00, 145.56it/s]Loading weights:  56%|#####6    | 112/199 [00:00<00:00, 155.12it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 300.44it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+cycle features: dim=835 recordings_without_beats=1
+mode=full patients=598 emb_cache=da02e7aead3df4f9+fefd1bf6d6e44cff X=(598, 4, 1603) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+fold=0 seed=0 n_train=359 n_val=119 n_test=120 best_epoch=6 refit_n=478
+fold=0 seed=1 n_train=359 n_val=119 n_test=120 best_epoch=7 refit_n=478
+fold=0 seed=2 n_train=359 n_val=119 n_test=120 best_epoch=7 refit_n=478
+fold=1 seed=0 n_train=358 n_val=120 n_test=120 best_epoch=6 refit_n=478
+fold=1 seed=1 n_train=358 n_val=120 n_test=120 best_epoch=5 refit_n=478
+fold=1 seed=2 n_train=358 n_val=120 n_test=120 best_epoch=6 refit_n=478
+fold=2 seed=0 n_train=359 n_val=120 n_test=119 best_epoch=5 refit_n=479
+fold=2 seed=1 n_train=359 n_val=120 n_test=119 best_epoch=5 refit_n=479
+fold=2 seed=2 n_train=359 n_val=120 n_test=119 best_epoch=6 refit_n=479
+fold=3 seed=0 n_train=359 n_val=119 n_test=120 best_epoch=4 refit_n=478
+fold=3 seed=1 n_train=359 n_val=119 n_test=120 best_epoch=4 refit_n=478
+fold=3 seed=2 n_train=359 n_val=119 n_test=120 best_epoch=4 refit_n=478
+fold=4 seed=0 n_train=359 n_val=120 n_test=119 best_epoch=7 refit_n=479
+fold=4 seed=1 n_train=359 n_val=120 n_test=119 best_epoch=4 refit_n=479
+fold=4 seed=2 n_train=359 n_val=120 n_test=119 best_epoch=4 refit_n=479
+{"grading": 0.8133169385258764, "pitch": 0.6926686217008797, "quality": 0.6752792213534757, "shape": 0.5908296676441838, "timing": 0.5846037846234542}

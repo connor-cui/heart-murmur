@@ -1,0 +1,26 @@
+             run    task   n      ums   ums_lo   ums_hi  diff_vs_m_attention_mtl
+ m_attention_mtl grading 584 0.799619 0.750965 0.844935                      NaN
+ m_attention_mtl   pitch 584 0.681623 0.626020 0.736321                      NaN
+ m_attention_mtl quality 583 0.621218 0.566751 0.675153                      NaN
+ m_attention_mtl   shape 583 0.534282 0.467945 0.600953                      NaN
+ m_attention_mtl  timing 583 0.523616 0.444896 0.609043                      NaN
+     m_cycle_ast grading 584 0.809202 0.763505 0.851207                 0.009583
+     m_cycle_ast   pitch 584 0.678152 0.612511 0.740818                -0.003470
+     m_cycle_ast quality 583 0.652000 0.595325 0.711373                 0.030782
+     m_cycle_ast   shape 583 0.586948 0.521534 0.653310                 0.052666
+     m_cycle_ast  timing 583 0.534469 0.457290 0.625836                 0.010854
+         m_cycle grading 584 0.818335 0.775741 0.859945                 0.018716
+         m_cycle   pitch 584 0.633089 0.573844 0.692817                -0.048534
+         m_cycle quality 583 0.682730 0.624235 0.738208                 0.061511
+         m_cycle   shape 583 0.608600 0.545485 0.675707                 0.074318
+         m_cycle  timing 583 0.578351 0.491367 0.663328                 0.054735
+    m_cycle_auto grading 584 0.763729 0.711717 0.815063                -0.035890
+    m_cycle_auto   pitch 584 0.592033 0.535409 0.651806                -0.089589
+    m_cycle_auto quality 583 0.629557 0.572018 0.687613                 0.008339
+    m_cycle_auto   shape 583 0.585325 0.528977 0.642833                 0.051043
+    m_cycle_auto  timing 583 0.572145 0.484408 0.655684                 0.048530
+m_cycle_ast_auto grading 584 0.766861 0.715125 0.813769                -0.032758
+m_cycle_ast_auto   pitch 584 0.650342 0.589299 0.711953                -0.031281
+m_cycle_ast_auto quality 583 0.639814 0.583108 0.694834                 0.018595
+m_cycle_ast_auto   shape 583 0.554904 0.493555 0.619194                 0.020622
+m_cycle_ast_auto  timing 583 0.536563 0.454174 0.626169                 0.012947

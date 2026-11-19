@@ -1,0 +1,102 @@
+{
+ "m_cycle_ast": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.022707714574099813,
+   "lo": -0.02069611110755355,
+   "hi": 0.06732986840986467,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.345,
+   "verdict_delta3": "non-inferior (delta=3 UMS pts)"
+  },
+  "per_task_p": {
+   "grading": 0.707,
+   "pitch": 0.914,
+   "quality": 0.116,
+   "shape": 0.098,
+   "timing": 0.808
+  },
+  "per_task_p_holm": {
+   "shape": 0.49,
+   "quality": 0.49,
+   "grading": 1.0,
+   "timing": 1.0,
+   "pitch": 1.0
+  }
+ },
+ "m_cycle": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.03550769484370364,
+   "lo": -0.014384801644944892,
+   "hi": 0.08058738525949231,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.169,
+   "verdict_delta3": "non-inferior (delta=3 UMS pts)"
+  },
+  "per_task_p": {
+   "grading": 0.403,
+   "pitch": 0.16,
+   "quality": 0.007,
+   "shape": 0.049,
+   "timing": 0.329
+  },
+  "per_task_p_holm": {
+   "quality": 0.035,
+   "shape": 0.196,
+   "pitch": 0.48,
+   "timing": 0.658,
+   "grading": 0.658
+  }
+ },
+ "m_cycle_auto": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.004580435649466419,
+   "lo": -0.04322178779561545,
+   "hi": 0.05135311270296313,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.87,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.227,
+   "pitch": 0.011,
+   "quality": 0.759,
+   "shape": 0.159,
+   "timing": 0.388
+  },
+  "per_task_p_holm": {
+   "pitch": 0.05499999999999999,
+   "shape": 0.636,
+   "grading": 0.681,
+   "timing": 0.776,
+   "quality": 0.776
+  }
+ },
+ "m_cycle_ast_auto": {
+  "primary_macro_ums_4tasks_vs_m_attention_mtl": {
+   "diff": 0.005220857601847428,
+   "lo": -0.033737240059022545,
+   "hi": 0.047099029548735995,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.824,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.139,
+   "pitch": 0.284,
+   "quality": 0.433,
+   "shape": 0.541,
+   "timing": 0.786
+  },
+  "per_task_p_holm": {
+   "grading": 0.6950000000000001,
+   "pitch": 1.0,
+   "quality": 1.0,
+   "shape": 1.0,
+   "timing": 1.0
+  }
+ }
+}
