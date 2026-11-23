@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   8%|8         | 16/199 [00:00<00:01, 157.07it/s]Loading weights:  16%|#6        | 32/199 [00:00<00:01, 119.01it/s]Loading weights:  25%|##5       | 50/199 [00:00<00:01, 141.50it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 523.20it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+mode=full patients=598 emb_cache=da02e7aead3df4f9 X=(598, 4, 768) tasks=['outcome']
+fold=0 seed=0 n_train=358 n_val=120 n_test=120 best_epoch=3 refit_n=478
+fold=0 seed=1 n_train=358 n_val=120 n_test=120 best_epoch=3 refit_n=478
+fold=0 seed=2 n_train=358 n_val=120 n_test=120 best_epoch=3 refit_n=478
+fold=1 seed=0 n_train=358 n_val=121 n_test=119 best_epoch=3 refit_n=479
+fold=1 seed=1 n_train=358 n_val=121 n_test=119 best_epoch=3 refit_n=479
+fold=1 seed=2 n_train=358 n_val=121 n_test=119 best_epoch=4 refit_n=479
+fold=2 seed=0 n_train=359 n_val=119 n_test=120 best_epoch=2 refit_n=478
+fold=2 seed=1 n_train=359 n_val=119 n_test=120 best_epoch=3 refit_n=478
+fold=2 seed=2 n_train=359 n_val=119 n_test=120 best_epoch=2 refit_n=478
+fold=3 seed=0 n_train=357 n_val=121 n_test=120 best_epoch=3 refit_n=478
+fold=3 seed=1 n_train=357 n_val=121 n_test=120 best_epoch=3 refit_n=478
+fold=3 seed=2 n_train=357 n_val=121 n_test=120 best_epoch=4 refit_n=478
+fold=4 seed=0 n_train=360 n_val=119 n_test=119 best_epoch=1 refit_n=479
+fold=4 seed=1 n_train=360 n_val=119 n_test=119 best_epoch=1 refit_n=479
+fold=4 seed=2 n_train=360 n_val=119 n_test=119 best_epoch=1 refit_n=479
+{"outcome": 0.621642333724898}

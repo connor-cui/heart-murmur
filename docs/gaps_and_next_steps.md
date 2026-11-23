@@ -57,3 +57,4 @@ Full numbers: `REPORT.md`.
 - **Change 2, audibility supervision (D30):** no effect. Not adopted.
 - **Change 3, from-scratch 4 kHz CNN (D31):** no gain (−0.001 / −0.008 / −0.024); alone it is close to frozen AST (0.564 vs 0.590). Not adopted.
 - **Main limit now is statistical power, not modelling.** Gains of 0.02–0.05 are below the detectable range (≈ 0.04–0.06) with 598 patients and tiny rare classes. More data, which no public source provides with attribute labels, would help more than further model changes.
+- **Clinical outcome (D32):** predicting CirCor's Outcome from sound does not beat "murmur heard → abnormal" (≈ 0.64). 185 of 465 no-murmur children are Abnormal and are mostly missed. Sound-based triage, as built here, cannot replace an echocardiogram; non-audio data (age, symptoms, examination) would be needed to go further.

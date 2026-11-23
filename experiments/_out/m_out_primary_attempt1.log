@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Connor's_Drive\heart-murmur\src\hm\run_multispot.py", line 22, in <module>
+    import torch
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\torch\__init__.py", line 319, in <module>
+    _load_dll_libraries()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\torch\__init__.py", line 302, in _load_dll_libraries
+    raise err
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process. Error loading "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\torch\lib\c10.dll" or one of its dependencies.

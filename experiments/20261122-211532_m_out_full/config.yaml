@@ -1,0 +1,31 @@
+batch_size: 32
+cohort: four_spot
+d: 64
+dropout: 0.3
+formulation: A
+input_norm: zscore
+location_aux: true
+location_weight: 0.5
+loss: weighted_ce
+lr: 0.001
+max_epochs: 200
+mode: full
+name: m_out
+patience: 20
+pooling: attention
+presence_head: true
+refit_on_all_training: true
+seeds:
+- 0
+- 1
+- 2
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+- outcome
+threads: 8
+val_inner_fold: 0
+weight_decay: 0.01

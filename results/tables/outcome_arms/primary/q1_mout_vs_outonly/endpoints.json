@@ -1,0 +1,13 @@
+{
+ "m_out": {
+  "primary_macro_ums_4tasks_vs_out_only": {
+   "skipped": "needs all of ['timing', 'shape', 'pitch', 'quality']"
+  },
+  "per_task_p": {
+   "outcome": 0.576
+  },
+  "per_task_p_holm": {
+   "outcome": 0.576
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "n": 598,
+ "class_counts": {
+  "Normal": 303,
+  "Abnormal": 295
+ },
+ "arms": {
+  "m_out": {
+   "ums": 0.6125412541254125,
+   "ums_ci95": [
+    0.5753952512790207,
+    0.6484795352553708
+   ],
+   "sensitivity_abnormal": 0.4,
+   "specificity": 0.8250825082508251,
+   "abnormal_recall_among_no_murmur": 0.13513513513513514,
+   "n_abnormal_no_murmur": 185
+  },
+  "out_only": {
+   "ums": 0.621642333724898,
+   "ums_ci95": [
+    0.5803633909888208,
+    0.6592832080730288
+   ],
+   "sensitivity_abnormal": 0.46440677966101696,
+   "specificity": 0.7788778877887789,
+   "abnormal_recall_among_no_murmur": 0.24864864864864866,
+   "n_abnormal_no_murmur": 185
+  },
+  "murmur_rule": {
+   "ums": 0.6407730603568831,
+   "ums_ci95": [
+    0.6049996236199398,
+    0.6747431763752412
+   ],
+   "sensitivity_abnormal": 0.4135593220338983,
+   "specificity": 0.8679867986798679,
+   "abnormal_recall_among_no_murmur": 0.1891891891891892,
+   "n_abnormal_no_murmur": 185
+  }
+ },
+ "paired_vs_rule": {
+  "m_out": {
+   "diff": -0.02823180623147059,
+   "ci95": [
+    -0.056808423640354024,
+    0.0014228684225697347
+   ]
+  },
+  "out_only": {
+   "diff": -0.019130726631985118,
+   "ci95": [
+    -0.05256747944531303,
+    0.014436226262186283
+   ]
+  }
+ }
+}

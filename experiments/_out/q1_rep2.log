@@ -1,0 +1,8 @@
+     run    task   n      ums   ums_lo   ums_hi  diff_vs_out_only
+out_only outcome 598 0.598451 0.557643 0.637553               NaN
+   m_out grading 584 0.805883 0.760176 0.847225               NaN
+   m_out outcome 598 0.628019 0.589905 0.664874          0.029569
+   m_out   pitch 584 0.635337 0.568984 0.698499               NaN
+   m_out quality 583 0.675561 0.618109 0.732940               NaN
+   m_out   shape 583 0.557360 0.481558 0.633634               NaN
+   m_out  timing 583 0.545773 0.466968 0.625345               NaN

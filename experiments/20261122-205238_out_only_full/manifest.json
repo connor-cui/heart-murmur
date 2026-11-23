@@ -1,0 +1,13 @@
+{
+  "run_id": "20261122-205238_out_only_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "primary",
+  "git_commit": "37e71aa5b7aa60733ea14a31bef55db4561fa6ac",
+  "src_dirty": false,
+  "code_hash": "377a5be375298f80",
+  "embedding_cache": "da02e7aead3df4f9",
+  "n_patients": 598,
+  "created": "2026-11-22 20:53:07"
+}

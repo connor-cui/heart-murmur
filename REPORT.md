@@ -153,6 +153,23 @@ Three broad changes recommended by the research were each declared before result
 
 M remains the reference model. The remaining limit is statistical power with 598 patients (paired MDD ≈ 0.04–0.06), not the absence of tested alternatives.
 
+### Clinical outcome (D32, declared before results)
+CirCor's **Outcome** label (Normal/Abnormal, the expert's overall clinical judgement) asks the triage question directly. Four-spot cohort: 295 Abnormal and 303 Normal. Among them, 185 of 465 children *without* a murmur are Abnormal.
+
+| Outcome UMS (balanced accuracy) | Primary | rep1 | rep2 |
+|---|---|---|---|
+| Murmur rule: "Abnormal if a murmur is predicted" | 0.641 | 0.642 | 0.642 |
+| M-out: M + Outcome head | 0.613 | 0.623 | 0.628 |
+| Out-only: Outcome head alone | 0.622 | 0.591 | 0.598 |
+
+Paired tests:
+- **M-out − Out-only:** −0.009 / +0.031 / +0.030. Not shown: the lower bound is not above 0 in all three partitions.
+- **M-out − rule:** −0.028 / −0.020 / −0.014, so no model beats the rule. The Out-only model is worse than the rule on two partitions.
+- **Murmur description:** unaffected (M-out − M: −0.004 / +0.006 / +0.005).
+- **Abnormal children without a murmur:** only 13–25% are flagged by any model.
+
+**Verdict:** with these representations, the sound predicts the clinical outcome no better than "was a murmur heard". Sources: `results/tables/outcome_arms/`.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 

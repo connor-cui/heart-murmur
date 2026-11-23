@@ -268,3 +268,13 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   3. **Side check:** M-out − M on the primary murmur endpoint, CIs only. Is the murmur description harmed?
 - Explanatory, not a test: the outcome recall within the no-murmur patients (can sound alone flag abnormal hearts without a murmur?).
 - The synthetic data has no Outcome variation (all Normal), so the synthetic run only checks that the code runs end to end. It is not a positive control for this task.
+- **D32 result (2026-11-22 21:25), applying the declared rules:**
+  - Sources: `results/tables/outcome_arms/{primary,rep1,rep2}/`. The primary-partition m_out run first failed on a transient Windows DLL lock (`c10.dll` in use) and was rerun unchanged; attempt-1 logs are kept as `experiments/_out/*_attempt1.log`.
+  - **Q1, does learning murmur characteristics help predict Outcome? Not shown.** M-out − Out-only on Outcome UMS: −0.009 [−0.041, +0.021], +0.031 [+0.000, +0.064], +0.030 [−0.003, +0.064]. The last two point estimates are positive, but the lower bound is not above 0 in all three partitions.
+  - **Q2, does the model beat "murmur heard → abnormal"? No.**
+    - M-out − rule: −0.028 [−0.057, +0.001], −0.020 [−0.050, +0.009], −0.014 [−0.046, +0.017].
+    - Out-only − rule: −0.019, −0.051, −0.044; the last two CIs exclude 0, so the outcome-only model is *worse* than the rule.
+    - Outcome UMS: rule 0.641–0.642; M-out 0.613–0.628; Out-only 0.591–0.622.
+  - **Q3, is the murmur description harmed? No.** M-out − M on the murmur primary endpoint: −0.004, +0.006, +0.005, all CIs including 0.
+  - **Explanatory:** among the 185 abnormal-outcome children without a murmur, M-out flags 13.5–21.1% and Out-only 19.5–24.9%. These children are largely undetectable from these sound representations.
+  - **Reading:** with these methods, CirCor's Outcome is predicted no better than by murmur presence alone (balanced accuracy ≈ 0.64). This is consistent with the 2022 Challenge, where the outcome task was much harder than murmur detection.
