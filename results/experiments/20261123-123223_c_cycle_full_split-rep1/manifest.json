@@ -1,0 +1,14 @@
+{
+  "run_id": "20261123-123223_c_cycle_full_split-rep1",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "rep1",
+  "git_commit": "a415c8bcca5dfb90b7a4d4fa09b93eee0ea3d564",
+  "src_dirty": false,
+  "code_hash": "9c64625c120bd960",
+  "feature_cache": "fefd1bf6d6e44cff",
+  "n_patients": 598,
+  "n_pipelines": 60,
+  "created": "2026-11-23 15:24:00"
+}

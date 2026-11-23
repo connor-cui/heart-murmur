@@ -3,6 +3,11 @@
 Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2026-11-18 06:49 EST). Every number here comes from a file named next to it. This is a technical record of what was run and measured. It is **not** the student's conclusions, abstract or poster, which must be the student's own words (`docs/compliance_review.md`, `docs/ai_log.md`). It is a research model, not a clinical diagnostic tool.
 
 ## Outcome first
+- **Main model changed on 2026-11-23 (D34; §3, "Methodology change 4").**
+  - Course-methods model C uses the project's own cycle features with scikit-learn pipelines and no pretrained network. It met the declared adoption rule in all three partitions and replaced M as the main model.
+  - C − M on the primary endpoint: +0.045 [−0.003, +0.090], +0.042 [−0.012, +0.092], +0.040 [−0.011, +0.091]. So C is non-inferior to M; it is not shown to be better.
+  - Weaker spots: quality (−0.000 / −0.056 / −0.045) and most-audible location (0.525 vs 0.592).
+  - The bullets below describe M, the model the original comparisons were built around.
 - **Primary endpoint (pre-declared):** macro UMS over timing, shape, pitch and quality, M − B0-cw, paired child-level bootstrap.
   - Result: **+0.134, 95% CI +0.092 to +0.180** (2,000 resamples, 0 failed; `results/tables/main_comparison_prelim/endpoints.json`).
   - Verdict by the protocol rule: *superior* (CI lower bound > 0).
@@ -62,6 +67,7 @@ Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2
 | M-hier-B | presence → conditional attributes, mapped back to Formulation A | `…221735_m_hier_B_full` |
 | M-auto-S1 / M-audio-only | M with the automatic S1 detector / no alignment | `…011513_m_auto_s1_full`, `…033407_m_audio_only_full` |
 | M-CNN14 | M with PANNs CNN14-8k instead of AST | `…011214_m_cnn14_8k_full` |
+| **C-cycle** (D34, main model from 2026-11-23) | Cycle features (expert segmentation), 4 spots concatenated → nested choice among 60 scikit-learn pipelines per task; code_hash `9c64625c120bd960` | `results/experiments/20261123-003546_c_cycle_full` (rep1 `…123223_c_cycle_full_split-rep1`, rep2 `…153411_c_cycle_full_split-rep2`) |
 
 ## 3. Main results (UMS; each run's `metrics.json`)
 | Arm | Grading | Pitch | Quality | Shape | Timing | **Primary (4 tasks)** |
@@ -145,13 +151,67 @@ A 1-D log-mel CNN (0.13 M parameters) is trained per outer fold on recording-lev
 
 **Verdict: not adopted (no gain).** On its own, the CNN reaches 0.564 primary macro: close to frozen AST (0.590), above B1 (0.526) and B0-cw (0.456), and weaker on grading (−0.077). Source: `results/tables/cnn_arms/`.
 
+### Methodology change 4: course-methods model C (D34, declared before results)
+The user asked for introductory machine-learning methods from their course wherever these do not make the results worse. C removes the pretrained AST transformer and the attention network:
+- **Features:** the project's own cycle features (D29, 835 numbers per recording). The four spots are concatenated, giving 3,340 numbers per child. No pretrained weights are used.
+- **Classifiers:** 60 scikit-learn pipelines from 13 course families: L2 and L1 logistic regression, PCA → LR, PLS-DA → LR, LDA, linear and RBF SVM, PCA → KNN, PCA → naive Bayes, decision tree, random forest, gradient boosting and a one-layer MLP. Each pipeline starts with a StandardScaler.
+- **Selection:** per task and per outer fold by 4-fold inner CV (macro recall); the winner is refitted on the outer-training children. There is no seed ensemble.
+- **Code:** about 570 lines without blank lines or comments (`features/cycle.py` 178, `models/course_methods.py` 179, `run_course.py` 212). Code hash `9c64625c120bd960` on all three partitions.
+
+| C-cycle − reference | Primary (seed 76) | rep1 (seed 6) | rep2 (seed 45) |
+|---|---|---|---|
+| C − M, primary endpoint | +0.045 [−0.003, +0.090] | +0.042 [−0.012, +0.092] | +0.040 [−0.011, +0.091] |
+| C − B0-cw, primary endpoint | +0.179 [+0.144, +0.213] | +0.167 [+0.126, +0.208] | +0.167 [+0.119, +0.214] |
+| C − M, grading | +0.006 [−0.040, +0.051] | +0.015 [−0.041, +0.067] | −0.004 [−0.061, +0.054] |
+| C − M, timing | +0.061 [−0.042, +0.174] | +0.106 [−0.015, +0.237] | +0.050 [−0.061, +0.161] |
+| C − M, shape | +0.062 [−0.037, +0.160] | −0.000 [−0.086, +0.082] | +0.098 [+0.004, +0.196] |
+| C − M, pitch | +0.057 [−0.016, +0.133] | +0.117 [+0.041, +0.194] | +0.059 [−0.026, +0.142] |
+| C − M, quality | −0.000 [−0.056, +0.059] | −0.056 [−0.119, +0.006] | −0.045 [−0.100, +0.009] |
+| C primary endpoint (M) | 0.635 (0.590) | 0.631 (0.589) | 0.638 |
+
+**Verdict by the declared rule: adopted. C-cycle replaces M as the main model.** Rule checks, from `results/tables/course_arms/decision.json`:
+- **(a) Non-inferior to M in all three partitions:** passes; the lowest lower bound is −0.012, against a margin of −0.03.
+- **(b) Better than B0-cw in all three:** passes.
+- **(c) No task clearly worse than M in two or more partitions:** passes, but quality is closest to failing. Its upper bounds are +0.059, +0.006 and +0.009. On rep1, C confuses Blowing and Harsh more than M does (Harsh recall 0.554 vs 0.677).
+
+What the rule does and does not show:
+- C is **non-inferior** to M. It is **not shown to be better**: the primary-endpoint lower bound is below 0 in all three partitions.
+- Two single-task differences have a lower bound above 0: pitch on rep1 (Holm-adjusted p = 0.02 across the five tasks) and shape on rep2.
+
+Descriptive results (primary partition; no test attached, D34):
+- **Family point estimates** on the primary endpoint (`results/tables/course_arms/families.csv`, figure `results/figures/course_arms/families.png`):
+
+  | Family | Primary endpoint | Family | Primary endpoint |
+  |---|---|---|---|
+  | LDA | 0.635 | MLP | 0.568 |
+  | L1 LR | 0.614 | RBF SVM | 0.561 |
+  | PCA → LR | 0.610 | random forest | 0.548 |
+  | PLS-DA → LR | 0.601 | naive Bayes | 0.545 |
+  | linear SVM | 0.599 | gradient boosting | 0.497 |
+  | L2 LR | 0.597 | decision tree | 0.486 |
+  |  |  | KNN | 0.470 |
+
+  The six linear families all lie between 0.597 and 0.635.
+- **Selection counts** over 15 outer folds (`selection.csv`):
+  - pitch: PLS-DA 12 times;
+  - grading: PCA → LR 7 times;
+  - quality: LDA 7 times;
+  - timing and shape: L1 LR 5–6 times.
+
+  Trees, forests, boosting, naive Bayes, KNN and RBF SVM were never selected.
+- **Training vs validation** (`results/figures/course_arms/hyperparameter_curves.png`): most families reach training macro recall near 1.0 while inner-validation recall stays at 0.5–0.6, so they overfit 3,340 features from about 350 children. The strongest penalties and the fewest PLS components validate best.
+- **Fit cost** (`cost.csv`, mean seconds per inner fit): under 1 s for most families, 85 s for RBF SVM and 258 s for LDA. Shrinkage LDA on all 3,340 features builds a 3,340 × 3,340 covariance matrix, which is what ran out of memory when two workers ran at once (`docs/progress_log.md`).
+
+Location and grade spread for C are in §4 and §5. Sources: `results/tables/course_arms/` (`primary/`, `rep1/`, `rep2/`, `decision.json`).
+
 ### Summary of the methodology review
-Three broad changes recommended by the research were each declared before results and tested on three partitions against M:
+Four broad changes were each declared before results and tested on three partitions against M:
 - **Cycle-synchronous front end:** consistently positive (+0.023 / +0.047 / +0.024), not significant; best for shape.
 - **Per-spot audibility supervision:** no effect.
 - **From-scratch CNN:** no gain.
+- **Course-methods model C** (cycle features, scikit-learn pipelines, no pretrained network): non-inferior to M in all three partitions (+0.045 / +0.042 / +0.040). **Adopted as the main model** under the D34 rule.
 
-M remains the reference model. The remaining limit is statistical power with 598 patients (paired MDD ≈ 0.04–0.06), not the absence of tested alternatives.
+M is kept as the reference for the AST and attention results above. The remaining limit is statistical power with 598 patients (paired MDD ≈ 0.04–0.06), not the absence of tested alternatives.
 
 ### Clinical outcome (D32, declared before results)
 CirCor's **Outcome** label (Normal/Abnormal, the expert's overall clinical judgement) asks the triage question directly. Four-spot cohort: 295 Abnormal and 303 Normal. Among them, 185 of 465 children *without* a murmur are Abnormal.
@@ -179,14 +239,16 @@ Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 
 | Attention argmax | 0.483 [0.395, 0.570] | 0.432 |
 | RMS energy (no training) | 0.383 [0.294, 0.468] | 0.389 |
 | Training-fold majority | 0.317 [0.241, 0.395] | 0.194 |
+| C: L2 logistic regression over the four spots (D34) | 0.525 [0.438, 0.613] | — |
 
-Attention weights agree with the annotated spot less often than the supervised head does. They should not be presented as an explanation of the model.
+C's location predictor scores 0.067 below M's location head, with overlapping CIs; no paired test was declared (`results/tables/course_arms/location.json`). Attention weights agree with the annotated spot less often than the supervised head does. They should not be presented as an explanation of the model.
 
 ## 5. Grading and murmur spread (pre-declared, D25 rule 3)
 In this cohort, every Loud murmur was heard at all four spots, and a spread-only rule scores 0.886 grading UMS. Within the all-four stratum (25 Soft, 46 Loud):
 
 | Arm | Soft recall | Loud recall | Macro [95% CI] | Passes (lower bound > 0.5) |
 |---|---|---|---|---|
+| C-cycle (D34) | 0.68 | 0.89 | 0.786 [0.680, 0.879] | yes |
 | M | 0.60 | 0.93 | 0.767 [0.660, 0.869] | yes |
 | B1 | 0.52 | 0.96 | 0.738 [0.630, 0.839] | yes |
 | M-mean | 0.56 | 0.85 | 0.704 [0.590, 0.815] | yes |
@@ -245,6 +307,7 @@ Caveats, all reflected above:
 - Grade is entangled with spread in this cohort (§5).
 - Not yet done, although declared: calibration for presence and location, Wilson intervals, M-unfiltered, S1-phase pooling, more negative-control seeds, the TRIPOD+AI checklist.
 - CPU only. M's AST extraction took 5.4 h.
+- C, the main model since D34, uses the expert heart-sound segmentation. Its run with automatic segmentation (C-cycle-auto) was dropped to save time (D34 scope note), so how much C depends on expert annotation is untested. In the D29 arms, cycle features with automatic segmentation scored only level with M (+0.005), against +0.036 with expert segmentation.
 
 ## 10. Failures during the run (all logged in `docs/progress_log.md`)
 - **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`code/scripts/full_run_resume_b.sh`).

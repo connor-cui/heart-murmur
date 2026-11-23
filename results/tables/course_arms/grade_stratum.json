@@ -1,0 +1,15 @@
+{
+ "20261123-003546_c_cycle_full": {
+  "n_soft": 25,
+  "n_loud": 46,
+  "recall_soft": 0.68,
+  "recall_loud": 0.8913043478260869,
+  "macro": 0.7856521739130435,
+  "ci95": [
+   0.68,
+   0.8787234042553191
+  ],
+  "n_boot": 4000,
+  "tracks_loudness_rule3": true
+ }
+}

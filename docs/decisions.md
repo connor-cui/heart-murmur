@@ -356,3 +356,10 @@ Why: the murmur model describes the sound, but the clinical question is whether 
     3. Random forests use 300 trees instead of 500.
   - The grids and every other setting are unchanged. The timing scripts used random data of the same shape for the amended settings.
 - **D34 scope note (2026-11-23 12:30, before any replicate result):** C-ast and C-cycle-auto were dropped on the user's instruction to do only what is necessary. They were explanatory, with no adoption consequence, and each takes about 10 h on this laptop. The paired per-family CIs were also dropped; the family point estimates remain. The adoption rule (a)–(c) is unchanged.
+- **D34 result (2026-11-23 18:21, rule applied as declared; `results/tables/course_arms/decision.json`):**
+  - **(a) passes.** C − M on the primary endpoint: +0.045 [−0.003, +0.090], +0.042 [−0.012, +0.092], +0.040 [−0.011, +0.091].
+  - **(b) passes.** C − B0-cw: +0.179 [+0.144, +0.213], +0.167 [+0.126, +0.208], +0.167 [+0.119, +0.214].
+  - **(c) passes.** No task has an upper bound below 0 in any partition. Quality is nearest: upper bounds +0.059, +0.006 and +0.009.
+  - **Decision: C-cycle is adopted as the project's main model.** M stays in the report as the reference for the AST, attention and earlier arms.
+  - C is non-inferior to M, not shown to be better.
+  - The rule did not cover location (C 0.525 vs M 0.592) or the dependence on expert segmentation, which went untested once C-cycle-auto was dropped. Both are reported (REPORT §3, §4, §9).

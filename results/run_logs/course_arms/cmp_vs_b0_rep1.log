@@ -1,0 +1,11 @@
+              run    task   n      ums   ums_lo   ums_hi  diff_vs_b0_class_weighted
+b0_class_weighted grading 584 0.638898 0.602574 0.674255                        NaN
+b0_class_weighted   pitch 584 0.501515 0.454332 0.549083                        NaN
+b0_class_weighted quality 583 0.528656 0.481653 0.571533                        NaN
+b0_class_weighted   shape 583 0.420837 0.362141 0.488440                        NaN
+b0_class_weighted  timing 583 0.401856 0.367012 0.435120                        NaN
+          c_cycle grading 584 0.782182 0.723390 0.834701                   0.143283
+          c_cycle   pitch 584 0.738416 0.679856 0.800643                   0.236901
+          c_cycle quality 583 0.593488 0.534296 0.652933                   0.064832
+          c_cycle   shape 583 0.578548 0.511603 0.645163                   0.157710
+          c_cycle  timing 583 0.612052 0.531553 0.704541                   0.210196

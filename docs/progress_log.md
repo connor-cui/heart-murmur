@@ -152,3 +152,11 @@ All times are local system time (EST) from `date`.
 - 12:31: the replicates were relaunched with 1 worker (`COURSE_WORKERS=1`, `out3.txt`). The same configs, menu and method; only the process count changed.
   - A diagnostic re-run of the launcher accidentally started a second copy at 12:32. It was killed within about 2 minutes, before any fit finished, and its empty run folder was deleted.
   - The step log `c_cycle_rep1.log` may be truncated by that overlap; the run folder's own `log.txt` is the record.
+- 15:24 and 18:09: both replicate C-cycle runs finished with 1 worker.
+  - Stage 1 took 2.4 h on rep1, against 10.4 h for the primary run with 4 workers. A single worker avoided the paging.
+  - The rule-critical comparisons and readouts finished at 18:21 (`COURSE_DONE` in `out3.txt`).
+  - `out3.txt` once showed "FAILED: c_cycle_rep1". That line was written by the duplicate copy killed at 12:33. The real job later overwrote the start of the file, leaving the fragment `_rep1.log)`. The real rep1 run did not fail; its `.done` marker was written at 15:24.
+- 18:21: the D34 rule was applied as declared (`results/tables/course_arms/decision.json`).
+  - (a), (b) and (c) all pass, so C-cycle is adopted as the main model.
+  - C − M on the primary endpoint is +0.045, +0.042 and +0.040, with every lower bound above −0.03 and below 0: C is non-inferior to M, not shown to be better.
+  - The result is recorded in REPORT.md §3 ("Methodology change 4"), §4, §5 and §9, in `docs/decisions.md` (D34 result) and in README.md.

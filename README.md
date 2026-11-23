@@ -6,6 +6,8 @@ A model that listens to a child's heart at the four standard chest spots (aortic
 
 **Status (2026-11-18): real-data results exist.** Every declared experiment arm has been run on the public CirCor data (class project, authorised by the user; see `docs/compliance_review.md`). A repeated-partition robustness check is in progress. Start with `REPORT.md` (every number traced to a saved file), then `docs/gaps_and_next_steps.md`.
 
+**Main model (since 2026-11-23, D34):** course-methods model C. It uses the project's own heartbeat-cycle features and scikit-learn pipelines (logistic regression, LDA, PCA/PLS, SVM, trees, MLP and others), chosen per attribute by nested cross-validation, with no pretrained network. On all three fold partitions it is non-inferior to the earlier AST-attention model M (+0.040 to +0.045 on the primary endpoint), but not shown to be better. To reproduce it, run `bash code/scripts/course_arms.sh` (about 3 h per partition on CPU with one worker).
+
 ## Data
 [CirCor DigiScope Phonocardiogram Dataset v1.0.3](https://physionet.org/content/circor-heart-sound/1.0.3/) (PhysioNet, ODC-By 1.0, DOI 10.13026/tshs-mw03). The public release has 942 patient records (872 distinct children) and 3,163 recordings. Of these, 598 patients have all four spots. See `docs/data_card.md`.
 

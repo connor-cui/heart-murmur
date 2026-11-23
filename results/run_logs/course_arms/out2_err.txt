@@ -1,0 +1,4 @@
+      2 [main] bash 5959 dofork: child -1 - forked process 26636 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+code/scripts/course_arms.sh: fork: retry: Resource temporarily unavailable
+1239441 [main] bash 5959 dofork: child -1 - forked process 3024 died unexpectedly, retry 0, exit code 0xC000026B, errno 11
+code/scripts/course_arms.sh: fork: retry: Resource temporarily unavailable
