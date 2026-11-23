@@ -10,7 +10,7 @@
 **Determination (2026-11-17 02:58 EST): PREPARATION MODE.**
 This is a decision about what this AI-assisted session may do. It is not a ruling on the project's eligibility. The student and Adult Sponsor decide eligibility with their affiliated fair's SRC.
 
-Full notes with verbatim quotes and URLs: `docs/literature/research_notes/ISEF and CinC requirements/isef_cinc_requirements.md` (researched by a subagent). The two rules this decision rests on were re-checked directly by the coordinating session on 2026-11-17:
+Full notes with verbatim quotes and URLs: `agents/literature/research_notes/ISEF and CinC requirements/isef_cinc_requirements.md` (researched by a subagent). The two rules this decision rests on were re-checked directly by the coordinating session on 2026-11-17:
 
 | Rule | Source (checked) | Quote |
 |---|---|---|

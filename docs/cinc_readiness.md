@@ -2,7 +2,7 @@
 
 Status 2026-11-17: **not ready to submit. Nothing has been submitted, and nothing should be until scored results exist and have been reviewed.** A possible submission is not evidence that the work is scientifically ready.
 
-Sources: `docs/literature/research_notes/ISEF and CinC requirements/isef_cinc_requirements.md` (subagent; quotes and URLs, accessed 2026-11-17). Re-checked by the coordinator: Auckland hosts CinC in September 2027 (Auckland Unlimited news item, https://aucklandunlimited.com/news/auckland-wins-computing-in-cardiology-conference). The exact dates 19–22 Sept 2027 come from the subagent's reading of cinc.org; cinc.org itself did not render for the coordinator.
+Sources: `agents/literature/research_notes/ISEF and CinC requirements/isef_cinc_requirements.md` (subagent; quotes and URLs, accessed 2026-11-17). Re-checked by the coordinator: Auckland hosts CinC in September 2027 (Auckland Unlimited news item, https://aucklandunlimited.com/news/auckland-wins-computing-in-cardiology-conference). The exact dates 19–22 Sept 2027 come from the subagent's reading of cinc.org; cinc.org itself did not render for the coordinator.
 
 ## Facts (verify again when the 2027 call opens)
 | Item | Status |

@@ -24,7 +24,7 @@ Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2
   - training-fold majority: 31.7%;
   - RMS energy: 38.3%.
 
-  (`experiments/20261117-215827_m_attention_mtl_full/location_metrics.json`)
+  (`results/experiments/20261117-215827_m_attention_mtl_full/location_metrics.json`)
 - **M barely depends on expert heartbeat annotation.** Point estimates on the primary endpoint:
   - M with expert S1 alignment 0.590, with the automatic S1 detector 0.589, with no alignment 0.576.
   - B0 falls from 0.456 to 0.421 and 0.404.
@@ -41,21 +41,21 @@ Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2
   - Class counts are in `docs/data_card.md`. The rarest class is Mid timing, n = 12.
 - **Splits:** 5 outer folds grouped by child, with 4 inner folds made only from each outer-training set. The fold seed was chosen from label counts only.
   - Every choice (model type, n_mfcc, epochs) is made in inner folds.
-  - Independent review 4 checked this (`docs/review/independent_review_4_real_results.md`).
+  - Independent review 4 checked this (`agents/reviews/independent_review_4_real_results.md`).
 - **Metric:** UMS, the mean per-class recall over a fixed class list, on pooled out-of-fold predictions.
   - CIs come from a child-level stratified bootstrap. They are conditional on these trained models and this partition; they do not measure retraining variance.
 - **Pre-registration:** the protocol (`docs/evaluation_protocol.md`, with Amendment A in D25) was fixed before any outer-test result was viewed. δ = 3 is a provisional *non-inferiority* margin. **The student has not yet signed off the primary endpoint or δ.**
 - **Authorisation:** the user authorised real-data runs for a class project on 2026-11-17 (`docs/compliance_review.md`). These runs predate any ISEF forms. If the project goes to ISEF, this must be disclosed, never backdated.
 
-## 2. Arms (all FULL mode, code_hash `b75d398a94b8b265`, `src/` unchanged during the run)
+## 2. Arms (all FULL mode, code_hash `b75d398a94b8b265`, `code/src/` unchanged during the run)
 | Arm | What it is | Run directory |
 |---|---|---|
-| B0 | Paper-style: S1-aligned 3 s segment, MFCC, RF/XGB per spot, max-severity late fusion | `experiments/20261117-185319_b0_late_fusion_full` |
-| **B0-cw** (reference) | B0 with class weighting | `experiments/20261117-164557_b0_class_weighted_full` |
-| B0-heard | B0 trained on recording labels from "Murmur locations" | `experiments/20261117-210442_b0_heard_at_spot_full` |
+| B0 | Paper-style: S1-aligned 3 s segment, MFCC, RF/XGB per spot, max-severity late fusion | `results/experiments/20261117-185319_b0_late_fusion_full` |
+| **B0-cw** (reference) | B0 with class weighting | `results/experiments/20261117-164557_b0_class_weighted_full` |
+| B0-heard | B0 trained on recording labels from "Murmur locations" | `results/experiments/20261117-210442_b0_heard_at_spot_full` |
 | B0-auto-S1 / B0-audio-only | B0 with the automatic S1 detector / no alignment | `…230346_b0_auto_s1_full`, `…052957_b0_audio_only_full` |
-| B1 | AST features, per-spot logistic probes, late fusion | `experiments/20261117-230106_b1_ast_probe_full` |
-| **M** | AST (frozen, ≤ 2 × 10.24 s per spot) → spot-tagged MLP → gated attention → multi-task heads + location head; 3-seed ensemble | `experiments/20261117-215827_m_attention_mtl_full` |
+| B1 | AST features, per-spot logistic probes, late fusion | `results/experiments/20261117-230106_b1_ast_probe_full` |
+| **M** | AST (frozen, ≤ 2 × 10.24 s per spot) → spot-tagged MLP → gated attention → multi-task heads + location head; 3-seed ensemble | `results/experiments/20261117-215827_m_attention_mtl_full` |
 | M-mean | M with mean pooling | `…220657_m_mean_pool_full` |
 | M-no-loc-aux | M without the location head | `…224942_m_no_loc_aux_full` |
 | M single-task grading | grading head only | `…223602_m_single_task_grading_full` |
@@ -106,10 +106,10 @@ The same arms were rerun on two more partitions, chosen by the same label-count-
 | B1 − B0-cw | +0.070 [+0.029, +0.116] | +0.061 [+0.016, +0.106] | +0.072 [+0.023, +0.119] | **robust** |
 | M − B1 | +0.064 [+0.012, +0.114] | +0.065 [+0.021, +0.106] | +0.055 [+0.015, +0.097] | **robust** |
 
-Source: `results/tables/repeated_partitions/summary.json` (`analysis/repeated_partitions_summary.py`). "Robust" means the CI lower bound is above 0 in all three partitions. Every rerun used the same configs; the code differs only by the partition selector (code_hash `c1bff5dc8aa77583`). On rep2, B0-cw ran with joblib capped at 2 workers after an out-of-memory failure. This still covers only partition variability: M's three training seeds and one dataset remain.
+Source: `results/tables/repeated_partitions/summary.json` (`code/analysis/repeated_partitions_summary.py`). "Robust" means the CI lower bound is above 0 in all three partitions. Every rerun used the same configs; the code differs only by the partition selector (code_hash `c1bff5dc8aa77583`). On rep2, B0-cw ran with joblib capped at 2 workers after an out-of-memory failure. This still covers only partition variability: M's three training seeds and one dataset remain.
 
 ### Methodology change 1: cardiac-cycle-synchronous front end (D29, declared before results)
-Recommended by the methodology review (`docs/literature/reports/Murmur methodology overhaul options.md`). Per-beat, time-normalised S1/systole/S2/diastole bins of band energy (8 bands, 25–2,000 Hz, unfiltered 4 kHz input) are fed to the unchanged multi-spot back end.
+Recommended by the methodology review (`agents/literature/reports/Murmur methodology overhaul options.md`). Per-beat, time-normalised S1/systole/S2/diastole bins of band energy (8 bands, 25–2,000 Hz, unfiltered 4 kHz input) are fed to the unchanged multi-spot back end.
 
 | M-cycle+AST − M | Primary | rep1 | rep2 |
 |---|---|---|---|
@@ -134,7 +134,7 @@ A per-spot "murmur heard here" head is trained from *Murmur locations* (training
 - The head learns audibility (AUROC 0.80) and reads out the most-audible spot about as well as the location head (0.567 vs 0.600).
 - Decoding grade by CirCor's own definition is worse than the learned grading head: −0.042, CI −0.086 to −0.004.
 
-Sources: `results/tables/audibility_arms/`; `experiments/20261118-233937_m_aud_full/audibility_readouts.json`.
+Sources: `results/tables/audibility_arms/`; `results/experiments/20261118-233937_m_aud_full/audibility_readouts.json`.
 
 ### Methodology change 3: small 4 kHz CNN trained from scratch per fold (D31, declared before results)
 A 1-D log-mel CNN (0.13 M parameters) is trained per outer fold on recording-level targets (audibility, plus attributes only where the murmur is heard). Its embeddings feed the unchanged back end.
@@ -195,7 +195,7 @@ In this cohort, every Loud murmur was heard at all four spots, and a spread-only
 
 **Correction (methodology review):** CirCor's own annotation rule defines grade I/VI as a murmur "not heard/present or not recorded in all auscultation locations" (PhysioNet v1.0.3 page; Oliveira et al. 2022). So the Soft-vs-spread link is partly built into the labels, not a finding. Only the Soft-vs-Loud contrast within the all-four stratum (this table) tests loudness.
 
-Source: `results/tables/grade_stratum_test.json` (`analysis/grade_stratum_test.py`, 4,000 child resamples). M's overall grading UMS (0.800) is still below the spread-only reference rule (0.886).
+Source: `results/tables/grade_stratum_test.json` (`code/analysis/grade_stratum_test.py`, 4,000 child resamples). M's overall grading UMS (0.800) is still below the spread-only reference rule (0.886).
 
 ## 6. Dependence on expert annotation and other ablations
 Point estimates are in §3. Paired CIs against M (or against B0-cw for the B0 variants) are in `results/tables/ablations_vs_m/` and `results/tables/b0_variants_vs_b0cw/`. Per D25 rule 2, these are explanatory arms, so they get CIs only, with no p-values.
@@ -215,7 +215,7 @@ Bold marks a CI that excludes 0. What the table shows:
 - Attention, the location head and S1 alignment each matter for M's **grading** only.
 - Heard-at-spot labels do not change B0.
 
-The automatic S1 detector agrees with expert S1 marks at F1 0.592 pooled, median 0.699 per recording, over 3,159 recordings (`experiments/_full/segcheck.log`).
+The automatic S1 detector agrees with expert S1 marks at F1 0.592 pooled, median 0.699 per recording, over 3,159 recordings (`results/run_logs/full_run/segcheck.log`).
 
 ## 7. Second encoder (M-CNN14): diagnosis
 UMS: grading 0.501, pitch 0.366, quality 0.423, shape 0.350, timing 0.289. Even Normal recall is only 0.57 to 0.71. Full diagnosis in `docs/decisions.md` D27:
@@ -226,7 +226,7 @@ UMS: grading 0.501, pitch 0.366, quality 0.423, shape 0.350, timing 0.289. Even 
 - It is reported as a mismatch between this encoder and this input, not as a general verdict on CNN14. The declared M-unfiltered arm (D24) has not been run.
 
 ## 8. Independent review of the real results
-Review 4 (`docs/review/independent_review_4_real_results.md`), verdict *trust with caveats*:
+Review 4 (`agents/reviews/independent_review_4_real_results.md`), verdict *trust with caveats*:
 - No leakage path was found in either pipeline.
 - UMS recomputed from `predictions.csv` matches `metrics.json` for every task in every run checked.
 - M and B0-cw use identical patients, labels and folds.
@@ -235,7 +235,7 @@ Caveats, all reflected above:
 - (a) M differs from B0 in encoder, amount of audio (about 7×) and joint training at once. B1 separates the first two from the third.
 - (b) M's shared trunk also trains on Unknown and task-ineligible patients, which B0 does not. They are excluded from evaluation only.
 - (c) M is a 3-seed ensemble.
-- (d) Manifests stamp the git commit at the end of a run (cosmetic; `src/` was unchanged).
+- (d) Manifests stamp the git commit at the end of a run (cosmetic; `code/src/` was unchanged).
 
 ## 9. Limitations
 - One dataset, one annotator, one country. No other public dataset has murmur attribute labels, so there is no external validation.
@@ -247,18 +247,18 @@ Caveats, all reflected above:
 - CPU only. M's AST extraction took 5.4 h.
 
 ## 10. Failures during the run (all logged in `docs/progress_log.md`)
-- **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`scripts/full_run_resume_b.sh`).
+- **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`code/scripts/full_run_resume_b.sh`).
 - **First comparison attempt:** stopped by a session time limit, not an error, and re-run.
 - **M-CNN14:** see §7.
 
 ## 11. Reproduction
 ```bash
-bash scripts/full_run.sh            # resumable; .done markers in experiments/_full/
-bash scripts/full_run_resume_b.sh   # the sequential resume used after the B1 out-of-memory failure
-HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_compare --reference experiments/20261117-164557_b0_class_weighted_full --runs experiments/20261117-215827_m_attention_mtl_full --out results/tables/main_comparison_prelim
-HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe -m hm.run_location_analysis --run experiments/20261117-215827_m_attention_mtl_full --full-mode --user-authorized
-HM_DATASET=circor PYTHONPATH=src .venv/Scripts/python.exe analysis/grade_stratum_test.py experiments/20261117-215827_m_attention_mtl_full
+bash code/scripts/full_run.sh            # resumable; .done markers in results/run_logs/full_run/
+bash code/scripts/full_run_resume_b.sh   # the sequential resume used after the B1 out-of-memory failure
+HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.run_compare --reference results/experiments/20261117-164557_b0_class_weighted_full --runs results/experiments/20261117-215827_m_attention_mtl_full --out results/tables/main_comparison_prelim
+HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.run_location_analysis --run results/experiments/20261117-215827_m_attention_mtl_full --full-mode --user-authorized
+HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe code/analysis/grade_stratum_test.py results/experiments/20261117-215827_m_attention_mtl_full
 ```
 - Earlier preparation-phase report: git history (commit `2e5763f`).
-- Literature and novelty: `docs/literature/`. Novelty rests on the combination of methods only (`docs/gaps_and_next_steps.md`).
+- Literature and novelty: `agents/literature/`. Novelty rests on the combination of methods only (`docs/gaps_and_next_steps.md`).
 - CinC 2027 readiness: `docs/cinc_readiness.md`.

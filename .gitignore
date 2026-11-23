@@ -16,8 +16,8 @@ data/interim/
 *.pth
 *.ckpt
 *.onnx
-models_cache/
-experiments/**/checkpoints/
+data/external/models_cache/
+results/experiments/**/checkpoints/
 
 # Processed tables and splits ARE committed (small, needed to reproduce exactly)
 !data/processed/

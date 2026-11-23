@@ -1,6 +1,6 @@
 # Method plan
 
-Written 2026-11-17, before any scored experiment, in preparation mode. Sources: `docs/literature/reports/Multi spot murmur characterization.md` and the notes in `docs/literature/research_notes/`. Local counts come from `data/processed/label_audit.json`.
+Written 2026-11-17, before any scored experiment, in preparation mode. Sources: `agents/literature/reports/Multi spot murmur characterization.md` and the notes in `agents/literature/research_notes/`. Local counts come from `data/processed/label_audit.json`.
 
 ## 0. Novelty status (read this first)
 The original idea, a single model that predicts all five systolic attributes from four spots, **has already been published**. Nogueira et al. (arXiv 2611.03654, v1 26 Aug 2026) do it with late fusion and with a single multi-output CNN. The project therefore cannot claim "first unified four-spot attribute model."
@@ -35,7 +35,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 - **Secondary cohort (robustness):** all 942 public patients with spot masking. Only the unified model and the late-fusion baseline (max over available spots) can use it.
 - The paper's published numbers are **context only**, never a matched comparison.
 
-## 3. Label decisions (code: `src/hm/data/labels.py`)
+## 3. Label decisions (code: `code/src/hm/data/labels.py`)
 - Formulation A (comparable to the paper): Normal = Murmur Absent; murmur classes as in the paper's Table 1. Grading Soft = I–II/VI, Loud = III/VI.
   - Not eligible, and never relabelled Normal: Murmur Unknown (13 four-spot patients), Present without a systolic label (1), and values the paper does not model (1 Late-systolic, 1 Crescendo, 1 Musical).
 - Formulation B (conditional): Present patients only, with murmur classes only.
@@ -55,7 +55,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 ### Baseline B1 — same frozen embeddings, per-spot logistic probes, same fusion
 Separates the effect of the representation from the effect of joint multi-spot modelling.
 
-### Proposed model M — unified multi-spot multitask network (`src/hm/models/multispot.py`)
+### Proposed model M — unified multi-spot multitask network (`code/src/hm/models/multispot.py`)
 - Frozen encoder → one embedding per 10.24 s chunk (at most 2 chunks, starting at the first S1) → mean over chunks → recording embedding. Repeated spots are averaged; missing spots are masked.
 - Per-feature z-score of the embeddings, with statistics fitted on the training patients of each fold (D20).
 - Add a learned location embedding, then a 2-layer MLP projector (d = 64, dropout).

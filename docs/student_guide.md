@@ -14,7 +14,7 @@ This file explains *what the code does and why*, in the order the data flows. It
   - **Missing is not Normal.** A child whose murmur status is Unknown is *left out* of the attribute tasks, not counted as Normal. Ask yourself why: a classifier that learns "noisy recording → Normal" would look accurate for the wrong reason.
 
 ## 2. Why "children", not "patients"
-140 public records are the same child recorded in 2014 *and* 2015 (CirCor's `Additional ID`). If one record were in training and the other in testing, the model could partly *recognise the child* rather than the murmur. That is leakage. `group_id` joins the two records, and every split keeps a child on one side. A judge may ask about this. The Nogueira et al. paper does not mention it (`docs/literature/research_notes/.../nogueira_2026_extraction.md`).
+140 public records are the same child recorded in 2014 *and* 2015 (CirCor's `Additional ID`). If one record were in training and the other in testing, the model could partly *recognise the child* rather than the murmur. That is leakage. `group_id` joins the two records, and every split keeps a child on one side. A judge may ask about this. The Nogueira et al. paper does not mention it (`agents/literature/research_notes/.../nogueira_2026_extraction.md`).
 
 ## 3. Cross-validation, inside and out
 - **Outer 5 folds** (`data/splits/outer_folds.csv`): each child is tested exactly once. All reported numbers come from these out-of-fold predictions, pooled.
@@ -49,7 +49,7 @@ This file explains *what the code does and why*, in the order the data flows. It
 - **One main question.** Many arms means many chances to find a "win" by luck. The protocol names one primary comparison (M vs B0-cw on the four non-grading attributes). Per-task tests are Holm-corrected, and everything else is labelled exploratory.
 
 ## 7. Things that went wrong (and why that's fine to say)
-- **Synthetic controls.** Before using real data, the whole pipeline runs on made-up recordings (`scripts/synthetic_e2e.sh`). In the *positive* control the murmurs are planted, so every model should find them. In the *negative* control there is no murmur sound, so every model should be at chance. These caught real problems: a second audio encoder (CNN14) was stuck near chance until its inputs were standardised (D20).
+- **Synthetic controls.** Before using real data, the whole pipeline runs on made-up recordings (`code/scripts/synthetic_e2e.sh`). In the *positive* control the murmurs are planted, so every model should find them. In the *negative* control there is no murmur sound, so every model should be at chance. These caught real problems: a second audio encoder (CNN14) was stuck near chance until its inputs were standardised (D20).
 - **Automatic heartbeat finder.** Instead of the experts' marks, `alignment: auto` finds S1 itself. It works well except when there is a loud, **low-pitched** murmur, because then the murmur covers the S1 sound. So the "fully automatic" results may be worse for low-pitched murmurs specifically. The segmentation check reports this per pitch.
 - **Grade and spread.** In this data every Loud murmur was heard at all four spots, and every grade I murmur at fewer. A model could "predict grade" by noticing *how many spots* carry the murmur rather than how loud it is. A rule that only counts spots already scores 0.886 UMS (`evaluation_protocol.md` §7). Read grading results with that in mind.
 
@@ -67,7 +67,7 @@ This file explains *what the code does and why*, in the order the data flows. It
 | Question | Where |
 |---|---|
 | Why not 735 patients like the paper? | `data_card.md` → Discrepancies |
-| How do you know there's no leakage? | No test can *prove* there is none. The evidence is: the leakage tests (`tests/test_leakage.py`), three independent code reviews (`docs/review/`), and the **negative control**, synthetic data with labels but no murmur sound, where every score must be at chance. |
+| How do you know there's no leakage? | No test can *prove* there is none. The evidence is: the leakage tests (`code/tests/test_leakage.py`), three independent code reviews (`agents/reviews/`), and the **negative control**, synthetic data with labels but no murmur sound, where every score must be at chance. |
 | Did you tune on the test set? | `evaluation_protocol.md` → Inner CV; `run_*` code |
 | Is attention an explanation? | No. It is *compared* with the annotated spot and with simple baselines (`run_location_analysis.py`) |
 | What did the AI do vs you? | `ai_log.md` |

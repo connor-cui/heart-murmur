@@ -14,7 +14,7 @@ Each entry: date-time, decision, reason, alternatives considered. Newest last.
 - `data/raw/circor-1.0.3.zip` and `data/raw/extracted/...` are never modified. Every file was verified against PhysioNet's official SHA256SUMS. `data/` is git-ignored.
 
 ### D4 — 2026-11-17 02:41 — Missing labels stay missing
-- Patient tables keep CirCor's missing attribute values as empty. They are never converted to "normal". Task eligibility is computed explicitly per task (see `src/hm/data/labels.py`).
+- Patient tables keep CirCor's missing attribute values as empty. They are never converted to "normal". Task eligibility is computed explicitly per task (see `code/src/hm/data/labels.py`).
 
 ### D5 — 2026-11-17 ~02:55 — Cohort: public four-spot cohort (598), paper's 735 not reproducible
 - arXiv 2608.21499 (checked directly) says the 735 came "From the total of 1,568 patients in the dataset", which includes non-public PhysioNet 2022 validation/test patients. Public v1.0.3 has 942 patients, and 598 of them have all four spots.
@@ -36,7 +36,7 @@ Each entry: date-time, decision, reason, alternatives considered. Newest last.
 - The student may revisit M2D after reading its licence with their Adult Sponsor.
 
 ### D10 — 2026-11-17 03:20 — Fixes from independent review 1 (all verified in code)
-See `docs/review/review_1_response.md`. Protocol-relevant changes:
+See `agents/reviews/review_1_response.md`. Protocol-relevant changes:
 - **Two baseline arms:** B0 (the paper's rule, unweighted) and B0-cw (class-weighted, the same weighting as M). The unified model is compared with both, so a gain cannot come only from class weighting.
 - **Unified model refit:** inner early stopping picks the epoch count, then the model is retrained on all outer-training patients.
 - **Bootstrap unit is the child** (group_id).
@@ -59,7 +59,7 @@ Note: entries are numbered in the order they were written; their timestamps are 
 
 ### D15 — 2026-11-17 03:34 — Second encoder (PANNs CNN14-8k) deferred *(superseded by D17)*
 - `pip install panns-inference` was tried and then uninstalled. On import it tries to fetch files with `wget` into the user's home folder (`~/panns_data`), outside the project. That is not allowed here, and `wget` is missing anyway. The import created an empty `~/panns_data` folder (03:32); it was removed with `rmdir` (empty-only). Nothing else was written outside the project.
-- A clean route for later: vendor the MIT-licensed `Cnn14_8k` class from the PANNs repo into `src/hm/features/`, and download the CC-BY-4.0 checkpoint from Zenodo 3987831 into `models_cache/`. This is only worth doing after H1 has been run with AST.
+- A clean route for later: vendor the MIT-licensed `Cnn14_8k` class from the PANNs repo into `code/src/hm/features/`, and download the CC-BY-4.0 checkpoint from Zenodo 3987831 into `data/external/models_cache/`. This is only worth doing after H1 has been run with AST.
 
 ## Work block 2 (resumed 2026-11-17 09:36 EST after the user's instruction "skip my decisions for now and work"; the user then chose "Prep work only")
 
@@ -69,8 +69,8 @@ Note: entries are numbered in the order they were written; their timestamps are 
 - **Synthetic metrics only show that the code runs and can learn an obvious planted signal. They are never research results and never appear in REPORT tables.**
 
 ### D17 — 09:50 — Second encoder: PANNs CNN14-8k, verified bit-exact
-- Re-implemented the CNN14 architecture in `src/hm/features/panns_cnn14.py`. Weights come from Zenodo 10.5281/zenodo.3987831 (CC-BY-4.0; md5 matches the Zenodo record), loaded with `strict=True` and a minimal `weights_only` allowlist (numpy array types only).
-- First version had a bug: an extra 1-D pooling step that belongs to the decision-level PANNs variant. It was caught by comparing against the authors' own `models.Cnn14`, installed temporarily and imported without its package `__init__`, so nothing was written outside the project. After the fix, the difference was exactly 0.0 on three inputs. A fixture from the reference implementation now guards this (`tests/test_panns_cnn14.py`), and the reference package was uninstalled again.
+- Re-implemented the CNN14 architecture in `code/src/hm/features/panns_cnn14.py`. Weights come from Zenodo 10.5281/zenodo.3987831 (CC-BY-4.0; md5 matches the Zenodo record), loaded with `strict=True` and a minimal `weights_only` allowlist (numpy array types only).
+- First version had a bug: an extra 1-D pooling step that belongs to the decision-level PANNs variant. It was caught by comparing against the authors' own `models.Cnn14`, installed temporarily and imported without its package `__init__`, so nothing was written outside the project. After the fix, the difference was exactly 0.0 on three inputs. A fixture from the reference implementation now guards this (`code/tests/test_panns_cnn14.py`), and the reference package was uninstalled again.
 - Config `m_cnn14_8k.yaml` is ablation 4 (encoder choice).
 
 ### D18 — 09:45 — Automatic S1 detector (`alignment: auto`)
@@ -81,7 +81,7 @@ Note: entries are numbered in the order they were written; their timestamps are 
 
 ### D19 — 2026-11-17 12:35 — Review 3: synthetic data had escaped the project; guards and fixes
 - My first synthetic runs wrote to `D:\d\Connor's_Drive\heart-murmur\data\interim\synthetic_ws`, outside the project. A Git-Bash `/d/...` path became `D:\d\...` in Windows Python. The runs were stopped and the root cause fixed. The removal of `D:\d` (synthetic files only) was blocked by Claude Code's drive-root safety check and is left to the user.
-- Synthetic mode now validates the data, not just the env var; the generator refuses real-data folders; and the negative control was added. Details: `docs/review/review_3_response.md`.
+- Synthetic mode now validates the data, not just the env var; the generator refuses real-data folders; and the negative control was added. Details: `agents/reviews/review_3_response.md`.
 
 ## Work block 3 (resumed 2026-11-17 15:31 EST; user: "continue … and do a critiquing and refinement round")
 
@@ -92,7 +92,7 @@ Note: entries are numbered in the order they were written; their timestamps are 
   - They are sparse (70% zeros) with tiny variance.
   - Rescaling did not help, because the model's per-vector LayerNorm is scale-invariant.
   - Per-feature z-scoring with training-fold statistics raised CNN14 pitch UMS from 0.37 to 0.60 and shape from 0.29 to 0.44, and kept AST's pitch and shape (1.00, 0.97).
-  - *Correction 15:44 (critique round 1):* "left AST unchanged" was wrong. In the full synthetic arm, AST's timing rose from 0.673 to 0.763 and quality from 0.860 to 0.950 (`experiments/_setup/synthetic_e2e/*.log`, before vs after). The change helps both encoders on synthetic data.
+  - *Correction 15:44 (critique round 1):* "left AST unchanged" was wrong. In the full synthetic arm, AST's timing rose from 0.673 to 0.763 and quality from 0.860 to 0.950 (`results/run_logs/setup/synthetic_e2e/*.log`, before vs after). The change helps both encoders on synthetic data.
 - **Decision:** `input_norm: zscore` is the default for all `m_*` configs. `zscore_inputs()` uses only the recorded spots of the patients the model is trained on: the inner-training set, then all outer-training patients for the refit. Missing spots stay 0. Leakage test: `test_input_zscore_uses_only_fit_patients`.
 - **Not claimed:** CNN14 stays weaker than AST on the synthetic signal. One plausible reason is that its clip-level max+mean pooling over 10 s dilutes short systolic events. This is a hypothesis about the encoder, not a result; the real comparison is ablation 4 in FULL mode.
 
@@ -117,7 +117,7 @@ Note: entries are numbered in the order they were written; their timestamps are 
 - **Conclusion:** the seed-0 flags were not reproducible, so there is no evidence of a systematic leak. Caveat: two strong p-values in one run is unusual. The negative control should be run on more seeds before a publication-grade claim (`next_actions.md`).
 
 ### D23 — 16:20 — Dataset registry; user-authorised FULL mode (class project)
-- `configs/datasets.yaml` + `HM_DATASET=<name>` replace the env-var pair (legacy still accepted). Each dataset has its own workspace and a unique version, which keys the caches. Real datasets other than the project root are refused until deliberately added. Tests: `tests/test_workspace_guards.py`.
+- `code/configs/datasets.yaml` + `HM_DATASET=<name>` replace the env-var pair (legacy still accepted). Each dataset has its own workspace and a unique version, which keys the caches. Real datasets other than the project root are refused until deliberately added. Tests: `code/tests/test_workspace_guards.py`.
 - The user authorised real-data experiments for a class project (`compliance_review.md`, top). Runners accept `--user-authorized`, and the manifest records the authorisation and dataset name.
 
 ### D24 — 17:06 — Declared before any real model result: encoder-input filtering arm
@@ -126,8 +126,8 @@ Note: entries are numbered in the order they were written; their timestamps are 
 - **Added now, before any real M result exists:** an explanatory arm, M-unfiltered (encoder input high-passed at 20 Hz only), to run after the main run. Interpretation is fixed in advance: it is explanatory, the primary endpoint is not re-chosen from it, and it is reported whichever way it comes out.
 
 ### D25 — 17:12 — Protocol amendment A, declared before any real test-fold result was viewed
-Source: `docs/literature/reports/Murmur characterization gaps refresh.md` (refinements 1–4 and others). At this time, the only real-data outputs seen were the inner-fold model-selection scores in the B0-cw training log; no outer-test prediction or metric had been opened.
-1. **Primary endpoint unchanged** (macro-UMS over timing/shape/pitch/quality, M − B0-cw, paired child bootstrap). δ = 3 stays provisional. If the paired minimum detectable difference from `analysis/precision_mdd.py` exceeds 3, a "not shown" verdict is reported as **underpowered for δ = 3**, not as evidence of inferiority.
+Source: `agents/literature/reports/Murmur characterization gaps refresh.md` (refinements 1–4 and others). At this time, the only real-data outputs seen were the inner-fold model-selection scores in the B0-cw training log; no outer-test prediction or metric had been opened.
+1. **Primary endpoint unchanged** (macro-UMS over timing/shape/pitch/quality, M − B0-cw, paired child bootstrap). δ = 3 stays provisional. If the paired minimum detectable difference from `code/analysis/precision_mdd.py` exceeds 3, a "not shown" verdict is reported as **underpowered for δ = 3**, not as evidence of inferiority.
 2. **Holm per-task family is gated on the primary:** it is tested only if the primary verdict is superior or non-inferior. Explanatory and robustness arms get CIs and no p-values.
 3. **Grading as loudness:** within the "heard at all four spots" stratum (25 Soft vs 46 Loud), grading counts as tracking loudness only if the lower 95% bound of the Soft/Loud macro-recall exceeds 0.5. The 0.886 annotation reference is always reported alongside.
 4. **Negative-control rule replaced:** Holm across the leakage-test family, plus replication on a second null draw. A single CI excluding chance is no longer a failure on its own.
@@ -140,7 +140,7 @@ Source: `docs/literature/reports/Murmur characterization gaps refresh.md` (refin
 6. **Additional explanatory arms (declared now):** M-unfiltered (D24) and S1-aligned systole/diastole frame pooling for AST and CNN14. Neither can replace the primary comparison.
 
 ### D26 — 18:49 — Minimum detectable differences computed (before any real test-fold result was viewed)
-- The first MDD run was wrong: its correlated-model construction diluted the intended difference to 0.4·δ, so every MDD came out null. Fixed and sanity-checked: achieved accuracy 0.59 and 0.70 against targets 0.6 and 0.7. Script: `analysis/precision_mdd.py`; output: `results/tables/precision_mdd_label_counts_only.json`.
+- The first MDD run was wrong: its correlated-model construction diluted the intended difference to 0.4·δ, so every MDD came out null. Fixed and sanity-checked: achieved accuracy 0.59 and 0.70 against targets 0.6 and 0.7. Script: `code/analysis/precision_mdd.py`; output: `results/tables/precision_mdd_label_counts_only.json`.
 - Assumptions: base recall 0.6, and the two models share 60% of their correct/incorrect outcomes. Power 0.8, paired child bootstrap.
   - **Primary macro endpoint:** MDD ≈ 0.04–0.06 (power 0.37 at 0.03, 0.70 at 0.04, 0.97 at 0.06).
   - **Single tasks:** grading and quality 0.08; timing, shape and pitch 0.10.
@@ -169,7 +169,7 @@ Triggered by M-CNN14's real-data result (primary macro 0.357; even Normal recall
   - Per-task results are reported descriptively, not re-tested.
 
 ### D29 — 2026-11-18 ~22:40 — Methodology change 1: cardiac-cycle-synchronous front end (declared before any result)
-Source: `docs/literature/reports/Murmur methodology overhaul options.md` (recommendation 1). The research found the multi-spot back end holds up, but mean-pooled frozen AST discards where the murmur sits in the cardiac cycle. Timing (0.524) and shape (0.534) are the weakest heads. McDonald et al. (CUED, 2022 Challenge murmur winner) and Nogueira (S1-aligned segments beat random ones) support cycle-aligned representations, but no published attribute ablation exists.
+Source: `agents/literature/reports/Murmur methodology overhaul options.md` (recommendation 1). The research found the multi-spot back end holds up, but mean-pooled frozen AST discards where the murmur sits in the cardiac cycle. Timing (0.524) and shape (0.534) are the weakest heads. McDonald et al. (CUED, 2022 Challenge murmur winner) and Nogueira (S1-aligned segments beat random ones) support cycle-aligned representations, but no published attribute ablation exists.
 - **What is adopted:** per-heartbeat, time-normalised phase bins. Each heartbeat (S1 → systole → S2 → diastole) is cut into S1 3, systole 12, S2 3 and diastole 8 bins. For each bin, log band energy is taken in 8 bands from 25 to 2,000 Hz. The input is the unfiltered 4 kHz recording (high-pass 20 Hz only), not the 20–750 Hz band.
 - **What is improved:**
   - Each bin is expressed twice: as absolute dB (recording peak-normalised), and relative to that beat's own S1/S2 energy, a murmur-to-heart-sound ratio that targets grading.
@@ -213,7 +213,7 @@ Source: methodology review, recommendation 3. CirCor defines grade I/VI by "not 
   - The Soft-vs-Loud stratum test (D25 rule 3) is reported for both grading readouts.
 - **D30 result (2026-11-19 00:20), applying the declared rule: NOT adopted. No effect.**
   - Primary endpoint, M-aud − M: **−0.005 [−0.029, +0.018]** primary partition, **+0.022 [−0.006, +0.051]** rep1, **−0.007 [−0.024, +0.009]** rep2 (`results/tables/audibility_arms/`).
-  - **Secondary readouts** (primary partition; `experiments/20261118-233937_m_aud_full/audibility_readouts.json`, `location_metrics.json`):
+  - **Secondary readouts** (primary partition; `results/experiments/20261118-233937_m_aud_full/audibility_readouts.json`, `location_metrics.json`):
     - **Grading:** decoding grade by CirCor's own rule is **worse** than the grading head, −0.042 [−0.086, −0.004] (UMS 0.742 vs 0.784). Within the all-four stratum, Soft/Loud macro recall is 0.650 for the rule vs 0.707 for the head.
     - **Per-spot audibility** is predicted fairly well: AUROC 0.80, balanced accuracy 0.74 over 480 spot entries of murmur patients.
     - **Most-audible spot:** the audibility argmax reaches 0.567 [0.479, 0.653] accuracy, close to the location head (0.600) and far above majority (0.317) and energy (0.383).
@@ -269,7 +269,7 @@ Why: the murmur model describes the sound, but the clinical question is whether 
 - Explanatory, not a test: the outcome recall within the no-murmur patients (can sound alone flag abnormal hearts without a murmur?).
 - The synthetic data has no Outcome variation (all Normal), so the synthetic run only checks that the code runs end to end. It is not a positive control for this task.
 - **D32 result (2026-11-22 21:25), applying the declared rules:**
-  - Sources: `results/tables/outcome_arms/{primary,rep1,rep2}/`. The primary-partition m_out run first failed on a transient Windows DLL lock (`c10.dll` in use) and was rerun unchanged; attempt-1 logs are kept as `experiments/_out/*_attempt1.log`.
+  - Sources: `results/tables/outcome_arms/{primary,rep1,rep2}/`. The primary-partition m_out run first failed on a transient Windows DLL lock (`c10.dll` in use) and was rerun unchanged; attempt-1 logs are kept as `results/run_logs/outcome_arms/*_attempt1.log`.
   - **Q1, does learning murmur characteristics help predict Outcome? Not shown.** M-out − Out-only on Outcome UMS: −0.009 [−0.041, +0.021], +0.031 [+0.000, +0.064], +0.030 [−0.003, +0.064]. The last two point estimates are positive, but the lower bound is not above 0 in all three partitions.
   - **Q2, does the model beat "murmur heard → abnormal"? No.**
     - M-out − rule: −0.028 [−0.057, +0.001], −0.020 [−0.050, +0.009], −0.014 [−0.046, +0.017].
@@ -278,3 +278,27 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - **Q3, is the murmur description harmed? No.** M-out − M on the murmur primary endpoint: −0.004, +0.006, +0.005, all CIs including 0.
   - **Explanatory:** among the 185 abnormal-outcome children without a murmur, M-out flags 13.5–21.1% and Out-only 19.5–24.9%. These children are largely undetectable from these sound representations.
   - **Reading:** with these methods, CirCor's Outcome is predicted no better than by murmur presence alone (balanced accuracy ≈ 0.64). This is consistent with the 2022 Challenge, where the outcome task was much harder than murmur detection.
+
+### D33 — 2026-11-22 — Project layout reorganised (no change to methods or results)
+- **Why:** the user asked for code to be kept apart from data and from AI-agent work, so everything is easier to find. The layout follows Wilson et al. 2017 ("Good enough practices in scientific computing": separate `data/`, `src/`, `results/`, `doc/`), Noble 2009 and Cookiecutter Data Science v2, plus a separate `agents/` folder.
+- **Moves:**
+
+  | Old | New |
+  |---|---|
+  | `src/`, `configs/`, `scripts/`, `analysis/`, `tests/`, `notebooks/` | `code/…` |
+  | `experiments/<run>` | `results/experiments/<run>` |
+  | `experiments/_full`, `_reps`, `_cycle`, `_aud`, `_cnn`, `_out`, `_setup` | `results/run_logs/full_run`, `repeated_partitions`, `cycle_arms`, `audibility_arms`, `cnn_arms`, `outcome_arms`, `setup` |
+  | `docs/literature/`, `docs/review/` | `agents/literature/`, `agents/reviews/` |
+  | `models_cache/` | `data/external/models_cache/` |
+  | synthetic workspaces `…/experiments` | `…/results/experiments` |
+
+- **Code changes, paths only:**
+  - `utils.py`: `ROOT` is now `parents[3]` and a `CODE` path is added. The registry, experiments folder and model cache paths are updated. `code_hash` still hashes paths relative to `code/` ("src/hm/…"), so it reflects only content changes.
+  - `run_compare` result-folder guard, `check_data.py`, the analysis scripts and the tests updated.
+  - Every script now changes to the project root from `code/scripts/`.
+  - 417 path references rewritten in docs, scripts, configs and docstrings.
+- **Not changed:** files inside `results/experiments/` and `results/run_logs/` are historical records and keep the old paths.
+- **Checks:**
+  - Tests: 79 passed, 1 xfailed, 1 xpassed.
+  - A synthetic M run reproduces the earlier synthetic scores exactly: 0.814 / 1.000 / 0.950 / 0.972 / 0.763.
+  - A real M vs B0-cw comparison reproduces the primary difference of +0.134.

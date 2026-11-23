@@ -5,7 +5,7 @@ Started 2026-11-17 ~16:50 EST. Updated as research and real results arrive. "Gap
 ## Gaps (things the project cannot yet support)
 | # | Gap | Why it matters | Status / plan |
 |---|---|---|---|
-| G1 | **No real-data results yet** | No scientific outcome until the primary endpoint is measured | FULL run in progress (`experiments/_full/`; code frozen at `b75d398a94b8b265`) |
+| G1 | **No real-data results yet** | No scientific outcome until the primary endpoint is measured | FULL run in progress (`results/run_logs/full_run/`; code frozen at `b75d398a94b8b265`) |
 | G2 | **Training variability not measured** | Child bootstrap covers one set of out-of-fold predictions, not re-training; a model can win on one CV split and lose on another | Methodology strand researching repeated CV (e.g. 3×5) |
 | G3 | **Negative control rests on 2 seeds** | Seed 0 had two strong p-values that did not replicate in seed 1 (D22); this is reassuring but thin | Run 3+ more null seeds after the real run |
 | G4 | **No external validation** | All numbers come from one dataset, one annotator and one country | Literature strand searching for public datasets with attribute labels |
@@ -24,7 +24,7 @@ Started 2026-11-17 ~16:50 EST. Updated as research and real results arrive. "Gap
 6. User housekeeping: delete `D:\d` (synthetic files only; see `next_actions.md`).
 
 ## Update after the research refresh (2026-11-17, evening)
-Full detail: `docs/literature/reports/Murmur characterization gaps refresh.md`.
+Full detail: `agents/literature/reports/Murmur characterization gaps refresh.md`.
 - **G4 is permanent:** no public dataset other than CirCor has murmur *attribute* labels. BMD-HS and HLS-CMDS allow exploratory face-validity checks only.
 - **Novelty now rests on the combination only.** Attention pooling for one attribute (Wu 2024, with oracle location selection), detection→grading gating (ST-CAG, Oct 2026), task masking (Zhang 2026) and site readout (PAHNet) are all published separately.
 - **New candidate original finding:** the grade-vs-spread table (46/46, 46/71, reference rule 0.886) has not been published.
@@ -52,7 +52,7 @@ Full numbers: `REPORT.md`.
 - Next steps are now items 3–5 of the list above (M-unfiltered, calibration, review-4 code fixes), plus the student's sign-off.
 
 ## Update 2026-11-19 — methodology changes tested
-- Methodology review: `docs/literature/reports/Murmur methodology overhaul options.md`.
+- Methodology review: `agents/literature/reports/Murmur methodology overhaul options.md`.
 - **Change 1, cycle-synchronous front end (D29):** positive in all three partitions (+0.023 / +0.047 / +0.024), not significant; shape gains most. Not adopted.
 - **Change 2, audibility supervision (D30):** no effect. Not adopted.
 - **Change 3, from-scratch 4 kHz CNN (D31):** no gain (−0.001 / −0.008 / −0.024); alone it is close to frozen AST (0.564 vs 0.590). Not adopted.

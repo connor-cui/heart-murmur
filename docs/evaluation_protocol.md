@@ -1,6 +1,6 @@
 # Evaluation protocol (pre-declared)
 
-**Version 2, 2026-11-17 15:43 EST.** Written before any scored experiment on real data. v1 (02:5x–12:35) is in git history. v2 adds a single primary endpoint, multiplicity control, arm roles, numeric synthetic-control criteria, and the grade-confound reference, following `docs/review/critique_round_1.md`.
+**Version 2, 2026-11-17 15:43 EST.** Written before any scored experiment on real data. v1 (02:5x–12:35) is in git history. v2 adds a single primary endpoint, multiplicity control, arm roles, numeric synthetic-control criteria, and the grade-confound reference, following `agents/reviews/critique_round_1.md`.
 
 > **Student decision needed:** the primary endpoint and margin in §1 are a **proposed default** written by the AI, with reasons. Confirm or change them *before* any FULL run, and record the choice in `docs/decisions.md`. After real results exist, changing them must be logged and reported both ways.
 
@@ -94,7 +94,7 @@ For every grading result, report:
 - the reference-rule figure.
 
 ## 8. Synthetic controls (gate before any FULL run; D16)
-`bash scripts/synthetic_e2e.sh` (resumable) must pass both controls:
+`bash code/scripts/synthetic_e2e.sh` (resumable) must pass both controls:
 - **Positive control** (`synthetic_ws`, planted signal): for each arm, the macro-UMS over the four non-grading attributes must exceed 0.5. Chance is 0.25–0.5 per task, and the macro chance level is ≈ 0.31.
 - **Negative control** (`synthetic_null`, same labels, no murmur sound): for B0 and M, each attribute's 95% CI must include its chance level 1/K. A CI entirely above chance indicates leakage.
 
@@ -117,4 +117,4 @@ Logged before any real test-fold result was viewed. It changes how results are *
 - TRIPOD+AI;
 - two declared explanatory arms (unfiltered encoder input; S1-aligned phase pooling).
 
-See `docs/decisions.md` D24–D25 and `docs/literature/reports/Murmur characterization gaps refresh.md`.
+See `docs/decisions.md` D24–D25 and `agents/literature/reports/Murmur characterization gaps refresh.md`.

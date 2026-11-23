@@ -13,7 +13,7 @@ Project: a model that listens to a child's heart, recorded at four chest spots (
 - the most audible spot
 - for systolic murmurs: timing, shape, grade, pitch and quality
 
-Data: CirCor DigiScope v1.0.3 (PhysioNet, open access, ODC-By). README.md, src/download_data.py and src/check_data.py already exist; read them first.
+Data: CirCor DigiScope v1.0.3 (PhysioNet, open access, ODC-By). README.md, code/src/download_data.py and code/src/check_data.py already exist; read them first.
 
 Baseline to beat: Nogueira et al., arXiv 2611.03654, "Towards Automatic Heart Murmur Characterization from Multi-spot Phonocardiograms."
 - Setup: 735 patients with all four spots, patient-level stratified 5-fold CV. The metric is UMS (macro-averaged recall).
@@ -34,13 +34,13 @@ data/raw/        untouched download (git-ignored)
 data/interim/    cached features and embeddings
 data/processed/  patients.csv, recordings.csv
 data/splits/     fold assignments
-src/hm/          package code: data/, features/, models/, eval/, utils.py
-configs/         one YAML file per experiment
-experiments/     one folder per run: copy of config, log.txt, metrics.json
+code/src/hm/          package code: data/, features/, models/, eval/, utils.py
+code/configs/         one YAML file per experiment
+results/experiments/     one folder per run: copy of config, log.txt, metrics.json
 results/         tables/ and figures/ used in the report
-tests/
-notebooks/
-The existing scripts may move into src/hm/, as long as they still work and README.md shows the new commands.
+code/tests/
+code/notebooks/
+The existing scripts may move into code/src/hm/, as long as they still work and README.md shows the new commands.
 </folder_layout>
 
 <stages>
@@ -53,13 +53,13 @@ Stage 0: Setup (about 10 minutes)
 - Done when the imports work.
 
 Stage 1: Literature and method choice (about 60–90 minutes)
-Use the deep-research skill, with its research_notes/ and reports/ folders placed under docs/literature/. Cover:
+Use the deep-research skill, with its research_notes/ and reports/ folders placed under agents/literature/. Cover:
 (a) arXiv 2611.03654 in full: exact protocol, features, splits, numbers and future work.
 (b) Novelty check: work since August 2026 that may already do multi-spot attention or multi-task murmur characterization. If someone has, say so at the top of method_plan.md and propose the nearest open angle.
 (c) The top murmur methods from the PhysioNet 2022 Challenge, and how they combined the chest spots.
 (d) Pretrained audio or heart-sound encoders that run on this machine (for example BEATs, PANNs, AST, CLAP, OPERA; verify availability and licenses), plus evidence on frozen vs. fine-tuned encoders on CirCor.
 (e) Attention-based multiple-instance pooling and multi-task losses for small, imbalanced data.
-Done when docs/literature/ holds a report with linked sources, and docs/method_plan.md states the chosen method, the rejected alternatives with reasons, and a ranked list of experiments.
+Done when agents/literature/ holds a report with linked sources, and docs/method_plan.md states the chosen method, the rejected alternatives with reasons, and a ranked list of experiments.
 
 Stage 2: Data acquisition and audit (about 45 minutes)
 - Download CirCor, verify the files against PhysioNet's SHA256SUMS, and extract them untouched into data/raw/.
@@ -111,7 +111,7 @@ Subagents: delegate work that is genuinely independent and large enough to be wo
 
 Keep sequential steps and quick checks yourself, and never have two agents edit the same file. Give each subagent a self-contained brief: goal, files, what "done" means, and where to write its output. Check a subagent's claims against the files before relying on them.
 
-Long jobs: run them in the background, logging to experiments/<run>/log.txt, and keep working on independent tasks meanwhile.
+Long jobs: run them in the background, logging to results/experiments/<run>/log.txt, and keep working on independent tasks meanwhile.
 
 Decisions: the student is away, so don't stop to ask questions. Make the reasonable choice, record it with its reason in docs/decisions.md, and continue. If a stage is blocked, document why and move on to the next work that doesn't depend on it.
 
@@ -124,7 +124,7 @@ Approvals:
 - Not allowed: creating accounts, using paid APIs or services, pushing to any git remote, and changing anything outside D:\Connor's_Drive\heart-murmur.
 
 Honesty:
-- Every number in any document must come from a file in results/ or experiments/ produced by code in src/. Never type a metric from memory.
+- Every number in any document must come from a file in results/ or results/experiments/ produced by code in src/. Never type a metric from memory.
 - Cite papers with links, and mark anything you couldn't verify.
 - If the proposed model loses to the baseline, report that plainly; it is still a result.
 

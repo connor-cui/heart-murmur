@@ -7,31 +7,31 @@ ISEF rules, from the subagent's reading summarised in `docs/compliance_review.md
 ## Files written by the AI (all AI-generated unless noted)
 | File | What it is |
 |---|---|
-| `src/hm/utils.py` | paths, seeds, hashing |
-| `src/hm/data/build_tables.py` | builds patients_raw.csv / recordings.csv from raw files, wav/tsv audit |
-| `src/hm/data/labels.py` | task label maps, two formulations, eligibility |
-| `src/hm/data/make_patients.py` | patients.csv, child grouping (Additional ID), label audit |
-| `src/hm/data/splits.py` | grouped stratified outer/inner folds |
-| `src/hm/data/audit_report.py` | descriptive dataset tables |
-| `src/hm/features/audio.py` | filtering, S1-aligned windows, k-means segment selection |
-| `src/hm/features/mfcc.py` | MFCC matrices with hash-keyed cache |
-| `src/hm/features/embeddings.py` | frozen AST embeddings with hash-keyed cache |
-| `src/hm/models/late_fusion.py` | baseline B0 and variants |
-| `src/hm/models/multispot.py` | proposed unified multi-spot network and losses |
-| `src/hm/run_late_fusion.py`, `src/hm/run_multispot.py`, `src/hm/run_location_analysis.py` | experiment runners with the prep-mode guard |
-| `src/hm/eval/metrics.py`, `report.py`, `location_baselines.py`, `structured_report.py` | metrics, bootstrap, comparisons, report rules |
-| `tests/*.py` | unit, leakage, comparison and report tests |
-| `src/hm/run_compare.py`, `src/hm/eval/precision_analysis.py`, `src/hm/data/download.py`, `src/hm/data/audit_report.py` | comparison tables and figures, label-count planning aid, verified downloader, audit tables |
-| `configs/b1_ast_probe.yaml`, `configs/*audio_only.yaml` | B1 representation control, audio-only arms |
-| `src/hm/data/synthetic.py`, `src/hm/features/segmentation.py`, `src/hm/features/panns_cnn14.py`, `src/hm/run_segmentation_check.py`, `scripts/synthetic_e2e.sh`, `configs/*auto_s1.yaml`, `configs/m_cnn14_8k.yaml`, `tests/test_synthetic.py`, `tests/test_segmentation.py`, `tests/test_panns_cnn14.py`, `tests/test_workspace_guards.py`, `tests/fixtures/cnn14_8k_reference.npz` | Work block 2: synthetic positive/negative controls, automatic S1 detector, second encoder (CNN14 architecture re-implemented from the PANNs paper/code, MIT licence; fixture produced by the authors' code) |
-| `docs/review/independent_review_3.md`, `docs/review/review_3_response.md` | third independent review and response |
-| `docs/review/review_1_response.md`, `docs/review/review_2_response.md`, `docs/cinc_readiness.md`, `docs/student_guide.md`, `docs/literature/bibliography.md` | review responses, CinC checklist, pipeline guide, bibliography |
-| `configs/*.yaml`, `scripts/smoke_all.sh` | experiment configs and the smoke-test script |
+| `code/src/hm/utils.py` | paths, seeds, hashing |
+| `code/src/hm/data/build_tables.py` | builds patients_raw.csv / recordings.csv from raw files, wav/tsv audit |
+| `code/src/hm/data/labels.py` | task label maps, two formulations, eligibility |
+| `code/src/hm/data/make_patients.py` | patients.csv, child grouping (Additional ID), label audit |
+| `code/src/hm/data/splits.py` | grouped stratified outer/inner folds |
+| `code/src/hm/data/audit_report.py` | descriptive dataset tables |
+| `code/src/hm/features/audio.py` | filtering, S1-aligned windows, k-means segment selection |
+| `code/src/hm/features/mfcc.py` | MFCC matrices with hash-keyed cache |
+| `code/src/hm/features/embeddings.py` | frozen AST embeddings with hash-keyed cache |
+| `code/src/hm/models/late_fusion.py` | baseline B0 and variants |
+| `code/src/hm/models/multispot.py` | proposed unified multi-spot network and losses |
+| `code/src/hm/run_late_fusion.py`, `code/src/hm/run_multispot.py`, `code/src/hm/run_location_analysis.py` | experiment runners with the prep-mode guard |
+| `code/src/hm/eval/metrics.py`, `report.py`, `location_baselines.py`, `structured_report.py` | metrics, bootstrap, comparisons, report rules |
+| `code/tests/*.py` | unit, leakage, comparison and report tests |
+| `code/src/hm/run_compare.py`, `code/src/hm/eval/precision_analysis.py`, `code/src/hm/data/download.py`, `code/src/hm/data/audit_report.py` | comparison tables and figures, label-count planning aid, verified downloader, audit tables |
+| `code/configs/b1_ast_probe.yaml`, `code/configs/*audio_only.yaml` | B1 representation control, audio-only arms |
+| `code/src/hm/data/synthetic.py`, `code/src/hm/features/segmentation.py`, `code/src/hm/features/panns_cnn14.py`, `code/src/hm/run_segmentation_check.py`, `code/scripts/synthetic_e2e.sh`, `code/configs/*auto_s1.yaml`, `code/configs/m_cnn14_8k.yaml`, `code/tests/test_synthetic.py`, `code/tests/test_segmentation.py`, `code/tests/test_panns_cnn14.py`, `code/tests/test_workspace_guards.py`, `code/tests/fixtures/cnn14_8k_reference.npz` | Work block 2: synthetic positive/negative controls, automatic S1 detector, second encoder (CNN14 architecture re-implemented from the PANNs paper/code, MIT licence; fixture produced by the authors' code) |
+| `agents/reviews/independent_review_3.md`, `agents/reviews/review_3_response.md` | third independent review and response |
+| `agents/reviews/review_1_response.md`, `agents/reviews/review_2_response.md`, `docs/cinc_readiness.md`, `docs/student_guide.md`, `agents/literature/bibliography.md` | review responses, CinC checklist, pipeline guide, bibliography |
+| `code/configs/*.yaml`, `code/scripts/smoke_all.sh` | experiment configs and the smoke-test script |
 | `docs/progress_log.md`, `decisions.md`, `next_actions.md`, `compliance_review.md`, `data_card.md`, `method_plan.md`, `evaluation_protocol.md`, `review/review_1_response.md`, `ai_log.md`, `REPORT.md`, README update | documentation |
-| `docs/literature/research_notes/**`, `docs/literature/reports/*.md` | literature notes and synthesis, written by research subagents |
-| `docs/review/independent_review_1.md`, `independent_review_2.md` | independent reviews, written by reviewer subagents |
+| `agents/literature/research_notes/**`, `agents/literature/reports/*.md` | literature notes and synthesis, written by research subagents |
+| `agents/reviews/independent_review_1.md`, `independent_review_2.md` | independent reviews, written by reviewer subagents |
 
-Pre-existing files written by the student (or earlier), not modified: `src/download_data.py`, `src/check_data.py`, `requirements.txt` (later extended), `docs/run_prompt.md`. The README was updated by the AI; the student's original text is kept in git history (commit e8896a2).
+Pre-existing files written by the student (or earlier), not modified: `code/src/download_data.py`, `code/src/check_data.py`, `requirements.txt` (later extended), `docs/run_prompt.md`. The README was updated by the AI; the student's original text is kept in git history (commit e8896a2).
 
 ## Sources researched by AI subagents
 - The Nogueira et al. paper (arXiv 2611.03654) and its companion (arXiv 2608.21499)
@@ -59,8 +59,8 @@ D1–D12 in `docs/decisions.md`. The most consequential:
 ## Analyses generated by the model
 - Descriptive dataset counts only: `data/processed/label_audit.json` and `results/tables/data_audit_summary.json`.
 - *(2026-11-17, preparation phase)* No model performance numbers existed then.
-- *(2026-11-17 16:35 to 2026-11-18, FULL run, user-authorised for a class project)* The AI ran every experiment arm, the paired comparisons, the location analysis, the grade-stratum test (`analysis/grade_stratum_test.py`) and the CNN14 diagnosis (D27). It wrote `REPORT.md` as a technical record of those outputs. All these numbers were produced by AI-written code run by the AI. The interpretation and conclusions you present must be your own.
-- Independent review 4 of the real results was done by an AI subagent (`docs/review/independent_review_4_real_results.md`).
+- *(2026-11-17 16:35 to 2026-11-18, FULL run, user-authorised for a class project)* The AI ran every experiment arm, the paired comparisons, the location analysis, the grade-stratum test (`code/analysis/grade_stratum_test.py`) and the CNN14 diagnosis (D27). It wrote `REPORT.md` as a technical record of those outputs. All these numbers were produced by AI-written code run by the AI. The interpretation and conclusions you present must be your own.
+- Independent review 4 of the real results was done by an AI subagent (`agents/reviews/independent_review_4_real_results.md`).
 
 ## Human decisions needed
 1. Complete and sign Forms 1, 1A, the research plan (in your own words) and 1B with your Adult Sponsor. Record the dates in `compliance_review.md`.
