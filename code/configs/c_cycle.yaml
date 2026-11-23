@@ -1,0 +1,10 @@
+# Course-methods model C (D34): cycle-synchronous features (D29, expert segmentation) of the four spots,
+# concatenated, -> introductory ML pipelines chosen per task and outer fold by inner CV.
+name: c_cycle
+cohort: four_spot
+formulation: A
+tasks: [grading, timing, shape, pitch, quality]
+features: cycle
+cycle_segmentation: expert
+seed: 0
+workers: 4

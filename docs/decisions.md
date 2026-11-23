@@ -302,3 +302,56 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - Tests: 79 passed, 1 xfailed, 1 xpassed.
   - A synthetic M run reproduces the earlier synthetic scores exactly: 0.814 / 1.000 / 0.950 / 0.972 / 0.763.
   - A real M vs B0-cw comparison reproduces the primary difference of +0.134.
+
+### D34 — 2026-11-23 ~00:10 — Course-methods model C: introductory ML methods in place of the pretrained transformer (declared before any C result)
+- **Why:** the user asked for the project to rely on introductory machine-learning methods from their course (CS4320) wherever these do not make the results worse, and to be more original. M's back end already uses course methods: z-scoring, an MLP with ReLU, dropout, L2 weight decay, class-weighted cross-entropy and early stopping. The parts that are not course methods are the frozen AST transformer and gated attention. C removes both.
+- **Model C:**
+  - **Features:** the project's own cycle-synchronous features (D29). Per beat, band energy (8 bands, 25–2,000 Hz) is binned over time-normalised S1, systole, S2 and diastole; each recording is summarised by the median, the IQR and 3 scalars, giving 835 numbers. No pretrained network is involved, and nothing is fitted at this stage.
+  - **Multi-spot fusion:** the four spots' vectors are concatenated in AV/PV/TV/MV order, giving 3,340 numbers per child ("early fusion"). This lets a linear model weight a feature differently at each spot.
+  - **Pipelines:** each starts with a StandardScaler fitted on the training children of that fit. Any PCA, PLS or LDA projection is also fitted inside the pipeline.
+  - **Families and grid** (60 pipelines, `hm.models.course_methods.menu()`):
+
+    | Family | Grid |
+    |---|---|
+    | L2 logistic regression | C ∈ {0.0003, 0.001, 0.003, 0.01, 0.03, 0.1} |
+    | L1 logistic regression | C ∈ {0.01, 0.03, 0.1, 0.3} |
+    | PCA → L2 logistic regression | k ∈ {8, 16, 32, 64} × C ∈ {0.01, 0.1, 1} |
+    | PLS-DA projection → logistic regression | k ∈ {2, 4, 8, 16} |
+    | LDA, equal priors | shrinkage LDA on all features, or PCA k ∈ {16, 32, 64} → LDA |
+    | Linear SVM, hinge loss | C ∈ {0.0001, 0.001, 0.01, 0.1} |
+    | RBF SVM | C ∈ {0.3, 1, 3, 10}, gamma "scale" |
+    | PCA → KNN, distance-weighted | k ∈ {16, 32} × neighbours ∈ {5, 15, 31} |
+    | PCA → Gaussian naive Bayes, equal priors | k ∈ {8, 16, 32} |
+    | Decision tree | depth ∈ {3, 5, 8} |
+    | Random forest, 500 trees | max_features ∈ {sqrt, 0.05} × min leaf ∈ {1, 5} |
+    | Gradient boosting (histogram trees, 100 rounds, 15 leaves) | learning rate ∈ {0.05, 0.1} |
+    | MLP: one hidden layer of 64 ReLU units, Adam, 200 epochs | L2 alpha ∈ {0.01, 0.1, 1, 10} |
+
+  - **Class imbalance:** families that accept weights use inverse-frequency weights from their own training labels. LDA and naive Bayes use equal class priors (Bayes' rule with a flat prior). KNN uses neither.
+  - **Selection (nested, as for B0):** separately for each task and each outer fold, every pipeline is scored by 4-fold inner CV on that fold's training children (inner folds from `inner_folds.csv`). The score is pooled inner out-of-fold macro recall, which is UMS. The best pipeline is refitted on all outer-training children and predicts the outer test fold once; on ties, the earlier menu entry wins.
+    - The best pipeline *within each family* is also refitted, so every family gets an honestly nested result from the same run (explanatory).
+    - Training-set macro recall is saved next to validation recall, giving the training-vs-validation view.
+  - **Most-audible location:** L2 logistic regression over the four spots, C chosen in inner CV by accuracy, trained on outer-training children with a recorded location.
+  - Tasks are single-task: one pipeline per attribute, with no shared representation. There is no seed ensemble.
+- **Arms:**
+  - **C-cycle** (candidate) on all three partitions.
+  - Explanatory, primary partition only: **C-ast** (the same pipelines on frozen AST embeddings, which isolates the classifier and fusion from the representation) and **C-cycle-auto** (automatic segmentation, no expert annotation).
+- **Adoption rule, fixed now:** C-cycle replaces M as the project's main model only if all three hold:
+  - **(a)** C − M on the primary endpoint has a lower 95% bound > −0.03 (δ = 3, the protocol's non-inferiority margin) in all three partitions;
+  - **(b)** C − B0-cw has a lower bound > 0 in all three partitions;
+  - **(c)** no single task (grading, timing, shape, pitch or quality) has C − M upper bound < 0 in two or more partitions (unadjusted CIs, which is the stricter choice for adoption).
+
+  Otherwise M stays the main model and C is reported as the course-methods comparison, with the gap stated. Location (n = 120) and the D25 grade-stratum test are reported for C but are not part of the rule.
+- **Not a test:** the family table, hyperparameter curves, selection counts and fit times are descriptive and carry no adoption consequence.
+- **Code:** `code/src/hm/models/course_methods.py`, `code/src/hm/run_course.py`, configs `c_cycle`, `c_ast` and `c_cycle_auto`, `code/scripts/course_arms.sh`, `code/analysis/course_readouts.py`, and the test `code/tests/test_course_methods.py`. The test covers every pipeline, scaler fitting on training rows only, a planted-signal positive control, and a check that scrambling outer-test labels leaves outer-test predictions unchanged.
+- **D34 amendment (2026-11-23 ~00:25, before any C result; only CPU timings were looked at, no scores of any kind):**
+  - One fit of each pipeline on a real-size inner training set (349 children × 3,340 features) took:
+    - about 1 s for most pipelines;
+    - about 300 s for gradient boosting on the raw features;
+    - about 37 s for L1 logistic regression;
+    - 10 to 21 s for each random forest.
+  - At that rate, one run needs about 125 inner folds × 880 s, more than a day on this laptop. Three changes, fixed now:
+    1. Gradient boosting runs on 64 PCA components (`PCA(64) → HistGradientBoosting`); about 3 s per fit.
+    2. L1 logistic regression uses saga with `tol = 1e-2` and `max_iter = 1000`; about 1–2 s per fit.
+    3. Random forests use 300 trees instead of 500.
+  - The grids and every other setting are unchanged. The timing scripts used random data of the same shape for the amended settings.

@@ -1,0 +1,9 @@
+# Explanatory arm (D34): frozen AST embeddings (as in M and B1) of the four spots,
+# concatenated, -> introductory ML pipelines chosen per task and outer fold by inner CV.
+name: c_ast
+cohort: four_spot
+formulation: A
+tasks: [grading, timing, shape, pitch, quality]
+features: ast
+seed: 0
+workers: 4

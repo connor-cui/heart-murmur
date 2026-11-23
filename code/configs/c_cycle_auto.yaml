@@ -1,0 +1,10 @@
+# Explanatory arm of C (D34): cycle-synchronous features (D29, automatic segmentation, no expert annotation) of the four spots,
+# concatenated, -> introductory ML pipelines chosen per task and outer fold by inner CV.
+name: c_cycle_auto
+cohort: four_spot
+formulation: A
+tasks: [grading, timing, shape, pitch, quality]
+features: cycle
+cycle_segmentation: auto
+seed: 0
+workers: 4

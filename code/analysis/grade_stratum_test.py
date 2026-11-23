@@ -6,7 +6,7 @@ child-level stratified bootstrap. Grading "tracks loudness" only if the lower 95
 the value of the spread-only reference rule in this stratum (it calls every all-four murmur Loud).
 
 Outside the hashed `src/hm` package, so it does not change code_hash. Usage:
-  HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe code/analysis/grade_stratum_test.py RUN_DIR [RUN_DIR ...]
+  HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe code/analysis/grade_stratum_test.py RUN_DIR [RUN_DIR ...] [--out FILE]
 """
 import json
 import sys
@@ -21,8 +21,14 @@ from hm.utils import PROCESSED, ROOT
 pat = pd.read_csv(PROCESSED / "patients.csv")
 sp = spread(pat)
 groups = pat.set_index("patient_id")["group_id"]
+args = sys.argv[1:]
+dest = ROOT / "results" / "tables" / "grade_stratum_test.json"
+if "--out" in args:  # D34: later readouts write their own file and leave the D25 one untouched
+    i = args.index("--out")
+    dest = Path(args[i + 1])
+    args = args[:i] + args[i + 2:]
 out = {}
-for run in sys.argv[1:]:
+for run in args:
     run = Path(run)
     p = pd.read_csv(run / "predictions.csv")
     g = p[(p.task == "grading") & p.y_true.isin(["Soft", "Loud"])].copy()
@@ -49,6 +55,6 @@ for run in sys.argv[1:]:
                      "macro": macro(g), "ci95": [float(lo), float(hi)], "n_boot": 4000,
                      "tracks_loudness_rule3": bool(lo > 0.5)}
     print(run.name, json.dumps(out[run.name]))
-dest = ROOT / "results" / "tables" / "grade_stratum_test.json"
+dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, indent=1), encoding="utf-8")
 print("wrote", dest)

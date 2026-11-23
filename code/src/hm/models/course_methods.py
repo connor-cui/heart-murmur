@@ -1,0 +1,221 @@
+"""Course-methods model C (D34): introductory machine-learning pipelines on per-child feature vectors.
+
+Every pipeline starts with a StandardScaler (zero mean, unit variance), so scaling is part of the
+estimator and is fitted only on the patients the pipeline is trained on. Dimensionality reduction
+(PCA, PLS, LDA) is also inside the pipeline, for the same reason. Nothing here ever sees test patients:
+the runner (`hm.run_course`) passes training rows only to `fit`.
+
+Families (the course topic each one demonstrates):
+  lr_l2     logistic regression, L2 penalty (regularisation strength C)
+  lr_l1     logistic regression, L1 penalty (sparse weights)
+  pca_lr    PCA (unsupervised projection) -> logistic regression
+  pls_lr    PLS-DA projection (supervised, maximises covariance with the one-hot labels) -> logistic regression
+  lda       linear discriminant analysis (shrinkage, equal priors), alone or after PCA
+  svm_lin   linear SVM (hinge loss, margin vs errors traded by C)
+  svm_rbf   kernel SVM (RBF kernel)
+  knn       PCA -> k-nearest neighbours (distance-weighted)
+  nb        PCA -> Gaussian naive Bayes with equal priors (PCA scores are uncorrelated on the training set)
+  tree      decision tree
+  rf        random forest (bootstrap + random feature subsets)
+  gb        PCA(64) -> gradient boosting (histogram trees, sequential)
+  mlp       multilayer perceptron (one ReLU hidden layer, L2 penalty, Adam)
+
+Class imbalance: every family that accepts class or sample weights is trained with inverse-frequency
+("balanced") weights from its own training labels; LDA and naive Bayes use equal class priors instead.
+KNN has neither, which is part of what the comparison shows.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.cross_decomposition import PLSRegression
+from sklearn.decomposition import PCA
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC, LinearSVC
+from sklearn.tree import DecisionTreeClassifier
+
+
+class PLSProjector(TransformerMixin, BaseEstimator):
+    """PLS-DA projection: PLS regression of one-hot class labels on X; transform() returns the X scores.
+
+    The supervised counterpart of PCA: components maximise covariance between X and the labels.
+    """
+
+    def __init__(self, n_components: int = 4):
+        self.n_components = n_components
+
+    def fit(self, X, y):
+        classes = np.unique(y)
+        Y = (np.asarray(y)[:, None] == classes[None, :]).astype(float)
+        k = int(min(self.n_components, X.shape[1], X.shape[0] - 1))
+        self.pls_ = PLSRegression(n_components=k, scale=False).fit(X, Y)
+        return self
+
+    def transform(self, X):
+        return self.pls_.transform(X)
+
+
+def _pca(k, seed):
+    return PCA(n_components=k, svd_solver="randomized", random_state=seed)
+
+
+@dataclass(frozen=True)
+class CourseConfig:
+    family: str
+    params: tuple = field(default_factory=tuple)  # sorted (name, value) pairs, hashable
+
+    @property
+    def p(self) -> dict:
+        return dict(self.params)
+
+    @property
+    def label(self) -> str:
+        return self.family + ("[" + ",".join(f"{k}={v}" for k, v in self.params) + "]" if self.params else "")
+
+
+def _cfg(family, **params):
+    return CourseConfig(family, tuple(sorted(params.items())))
+
+
+def menu() -> list[CourseConfig]:
+    """The declared D34 grid. Order matters only for ties (an earlier entry wins)."""
+    m = []
+    m += [_cfg("lr_l2", C=c) for c in (0.0003, 0.001, 0.003, 0.01, 0.03, 0.1)]
+    m += [_cfg("lr_l1", C=c) for c in (0.01, 0.03, 0.1, 0.3)]
+    m += [_cfg("pca_lr", k=k, C=c) for k in (8, 16, 32, 64) for c in (0.01, 0.1, 1.0)]
+    m += [_cfg("pls_lr", k=k) for k in (2, 4, 8, 16)]
+    m += [_cfg("lda", k=0)] + [_cfg("lda", k=k) for k in (16, 32, 64)]  # k=0: shrinkage LDA on all features
+    m += [_cfg("svm_lin", C=c) for c in (0.0001, 0.001, 0.01, 0.1)]
+    m += [_cfg("svm_rbf", C=c) for c in (0.3, 1.0, 3.0, 10.0)]
+    m += [_cfg("knn", k=k, n=n) for k in (16, 32) for n in (5, 15, 31)]
+    m += [_cfg("nb", k=k) for k in (8, 16, 32)]
+    m += [_cfg("tree", depth=d) for d in (3, 5, 8)]
+    m += [_cfg("rf", max_features=f, leaf=l) for f in ("sqrt", 0.05) for l in (1, 5)]
+    m += [_cfg("gb", lr=r) for r in (0.05, 0.1)]
+    m += [_cfg("mlp", alpha=a) for a in (0.01, 0.1, 1.0, 10.0)]
+    return m
+
+
+FAMILIES = ["lr_l2", "lr_l1", "pca_lr", "pls_lr", "lda", "svm_lin", "svm_rbf", "knn", "nb", "tree", "rf", "gb", "mlp"]
+# Families whose `fit` takes balanced sample weights (the others use priors or nothing).
+_WEIGHTED = {"mlp"}
+
+
+def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int = 1, n_samples: int | None = None,
+                  n_features: int | None = None) -> Pipeline:
+    f, p = cfg.family, dict(cfg.p)
+    if n_samples is not None:  # only binds on tiny smoke/test sets; real sets have >= 350 children, >= 768 features
+        if "k" in p and p["k"]:
+            p["k"] = min(p["k"], n_samples - 1, n_features or p["k"])
+        if "n" in p:
+            p["n"] = min(p["n"], n_samples)
+    steps = [("scale", StandardScaler())]
+    if f == "lr_l2":
+        clf = LogisticRegression(C=p["C"], l1_ratio=0.0, solver="lbfgs", max_iter=3000, class_weight="balanced")
+    elif f == "lr_l1":
+        clf = LogisticRegression(C=p["C"], l1_ratio=1.0, solver="saga", max_iter=1000, tol=1e-2,
+                                 class_weight="balanced", random_state=seed)
+    elif f == "pca_lr":
+        steps.append(("reduce", _pca(p["k"], seed)))
+        clf = LogisticRegression(C=p["C"], l1_ratio=0.0, max_iter=3000, class_weight="balanced")
+    elif f == "pls_lr":
+        steps.append(("reduce", PLSProjector(p["k"])))
+        clf = LogisticRegression(C=1.0, l1_ratio=0.0, max_iter=3000, class_weight="balanced")
+    elif f == "lda":
+        priors = np.full(n_classes, 1.0 / n_classes)
+        if p["k"] == 0:
+            clf = LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto", priors=priors)
+        else:
+            steps.append(("reduce", _pca(p["k"], seed)))
+            clf = LinearDiscriminantAnalysis(solver="svd", priors=priors)
+    elif f == "svm_lin":
+        clf = LinearSVC(C=p["C"], loss="hinge", class_weight="balanced", max_iter=20000, random_state=seed)
+    elif f == "svm_rbf":
+        clf = SVC(C=p["C"], kernel="rbf", gamma="scale", class_weight="balanced")
+    elif f == "knn":
+        steps.append(("reduce", _pca(p["k"], seed)))
+        clf = KNeighborsClassifier(n_neighbors=p["n"], weights="distance")
+    elif f == "nb":
+        steps.append(("reduce", _pca(p["k"], seed)))
+        clf = GaussianNB(priors=np.full(n_classes, 1.0 / n_classes))
+    elif f == "tree":
+        clf = DecisionTreeClassifier(max_depth=p["depth"], class_weight="balanced", random_state=seed)
+    elif f == "rf":
+        clf = RandomForestClassifier(n_estimators=300, max_features=p["max_features"], min_samples_leaf=p["leaf"],
+                                     class_weight="balanced_subsample", n_jobs=n_jobs, random_state=seed)
+    elif f == "gb":  # on 64 PCA components (D34 amendment: 3,340 raw features took ~5 min per fit)
+        steps.append(("reduce", _pca(min(64, (n_samples or 10**9) - 1, n_features or 64), seed)))
+        clf = HistGradientBoostingClassifier(learning_rate=p["lr"], max_iter=100, max_leaf_nodes=15,
+                                             early_stopping=False, class_weight="balanced", random_state=seed)
+    elif f == "mlp":
+        clf = MLPClassifier(hidden_layer_sizes=(64,), alpha=p["alpha"], learning_rate_init=1e-3, batch_size=32,
+                            max_iter=200, early_stopping=False, random_state=seed)
+    else:
+        raise ValueError(f)
+    steps.append(("clf", clf))
+    return Pipeline(steps)
+
+
+def balanced_weights(y: np.ndarray) -> np.ndarray:
+    vals, counts = np.unique(y, return_counts=True)
+    w = {v: len(y) / (len(vals) * c) for v, c in zip(vals, counts)}
+    return np.array([w[v] for v in y])
+
+
+def fit_predict(cfg: CourseConfig, Xtr, ytr, Xte_list, seed: int = 0, n_jobs: int = 1):
+    """Fit on (Xtr, ytr) (integer labels) and return integer predictions for each array in Xte_list.
+
+    A training set with a single class predicts that class everywhere."""
+    ytr = np.asarray(ytr)
+    present = np.unique(ytr)
+    if len(present) == 1:
+        return [np.full(len(X), present[0]) for X in Xte_list]
+    pipe = make_pipeline(cfg, len(present), seed, n_jobs, n_samples=len(ytr), n_features=Xtr.shape[1])
+    import warnings
+
+    from sklearn.exceptions import ConvergenceWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", ConvergenceWarning)
+        if cfg.family in _WEIGHTED:
+            pipe.fit(Xtr, ytr, clf__sample_weight=balanced_weights(ytr))
+        else:
+            pipe.fit(Xtr, ytr)
+    return [pipe.predict(X) for X in Xte_list]
+
+
+def macro_recall(y_true, y_pred, n_classes: int) -> float:
+    """Mean recall over the classes present in y_true (the inner-CV selection score; UMS when all are present)."""
+    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
+    rec = [np.mean(y_pred[y_true == c] == c) for c in range(n_classes) if (y_true == c).any()]
+    return float(np.mean(rec))
+
+
+# ----------------------------------------------------------------------------- worker units (joblib)
+# Kept here, not in hm.run_course, so worker processes import only scikit-learn (not PyTorch).
+def inner_unit(Xf, y, tr_rows, va_rows, configs, seed):
+    """One inner fold: fit every config on tr_rows, predict va_rows. Returns per-config validation
+    predictions, training macro recall (for the training-vs-validation view) and fit seconds."""
+    import time
+
+    out = []
+    k = int(y[tr_rows].max()) + 1  # class count from the training rows only
+    for ci, c in configs:
+        t0 = time.time()
+        p_va, p_tr = fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[va_rows], Xf[tr_rows]], seed=seed)
+        out.append((ci, p_va, macro_recall(y[tr_rows], p_tr, k), time.time() - t0))
+    return out
+
+
+def refit_unit(Xf, y, tr_rows, te_rows, cfgs, seed):
+    """Refit each config on all outer-training rows; predict the outer-test rows once."""
+    return {c.label: fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[te_rows]], seed=seed)[0] for c in cfgs}
