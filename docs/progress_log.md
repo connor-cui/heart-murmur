@@ -145,3 +145,10 @@ All times are local system time (EST) from `date`.
   - 11:00: the C-ast run (started 10:57, stage 1 unfinished, no results) was stopped and kept as `…_c_ast_full_stopped`.
   - The script was reordered to run the rule-critical comparisons and replicate partitions before the slow explanatory arms, with 2 workers. This changes no method.
   - Relaunched 11:04 (`results/run_logs/course_arms/out2.txt`).
+- 11:39–12:28: both replicate C-cycle runs failed with out-of-memory errors. Shrinkage LDA needs several 3,340 × 3,340 matrices, about 2 GB of commit was left, and the user's own Jupyter kernels and editor also hold memory. The per-family paired comparison also ran out of memory while reading a CSV. Attempt-1 logs are kept as `*_attempt1_oom.log`, and the partial run folders as `*_failed_oom`.
+- 12:30: on the user's instruction ("only do what's best for the project and necessary"), two things were marked SKIPPED in their `.done` files, because they cannot change the D34 decision:
+  - the explanatory arms C-ast and C-cycle-auto;
+  - the per-family paired comparison. Family point estimates stay in each `families/<name>/metrics.json`.
+- 12:31: the replicates were relaunched with 1 worker (`COURSE_WORKERS=1`, `out3.txt`). The same configs, menu and method; only the process count changed.
+  - A diagnostic re-run of the launcher accidentally started a second copy at 12:32. It was killed within about 2 minutes, before any fit finished, and its empty run folder was deleted.
+  - The step log `c_cycle_rep1.log` may be truncated by that overlap; the run folder's own `log.txt` is the record.

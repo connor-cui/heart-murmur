@@ -1,0 +1,91 @@
+cycle features: dim=835 recordings_without_beats=1
+mode=full patients=598 features=fefd1bf6d6e44cff X=(598, 3340) missing_spots=0 workers=2 tasks=['grading', 'timing', 'shape', 'pitch', 'quality']+location
+stage 1: 120 inner folds x up to 60 pipelines
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\src\hm\models\course_methods.py", line 214, in inner_unit
+    p_va, p_tr = fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[va_rows], Xf[tr_rows]], seed=seed)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\src\hm\models\course_methods.py", line 192, in fit_predict
+    pipe.fit(Xtr, ytr)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\pipeline.py", line 645, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params["fit"])
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\discriminant_analysis.py", line 715, in fit
+    self._solve_lstsq(
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\discriminant_analysis.py", line 493, in _solve_lstsq
+    self.covariance_ = _class_cov(
+                       ^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\discriminant_analysis.py", line 173, in _class_cov
+    cov += priors[idx] * np.atleast_2d(_cov(Xg, shrinkage, covariance_estimator))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\discriminant_analysis.py", line 75, in _cov
+    s = ledoit_wolf(X)[0]
+        ^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\covariance\_shrunk_covariance.py", line 462, in ledoit_wolf
+    ).fit(X)
+      ^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\covariance\_shrunk_covariance.py", line 607, in fit
+    covariance, shrinkage = _ledoit_wolf(
+                            ^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\covariance\_shrunk_covariance.py", line 38, in _ledoit_wolf
+    emp_cov = empirical_covariance(X, assume_centered=assume_centered)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 191, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\covariance\_empirical_covariance.py", line 105, in empirical_covariance
+    covariance = np.dot(X.T, X) / X.shape[0]
+                 ~~~~~~~~~~~~~~~^~~~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 42.6 MiB for an array with shape (3340, 3340) and data type float32
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Connor's_Drive\heart-murmur\code\src\hm\run_course.py", line 245, in <module>
+    main()
+  File "D:\Connor's_Drive\heart-murmur\code\src\hm\run_course.py", line 193, in main
+    scores, choices, test_pred = nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\src\hm\run_course.py", line 81, in nested_select
+    res = Parallel(n_jobs=workers, verbose=0)(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 2098, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1704, in _get_outputs
+    yield from self._retrieve()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1806, in _retrieve
+    self._raise_error_fast()
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 1885, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 780, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\joblib\parallel.py", line 795, in _return_or_raise
+    raise self._result
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 42.6 MiB for an array with shape (3340, 3340) and data type float32

@@ -355,3 +355,4 @@ Why: the murmur model describes the sound, but the clinical question is whether 
     2. L1 logistic regression uses saga with `tol = 1e-2` and `max_iter = 1000`; about 1–2 s per fit.
     3. Random forests use 300 trees instead of 500.
   - The grids and every other setting are unchanged. The timing scripts used random data of the same shape for the amended settings.
+- **D34 scope note (2026-11-23 12:30, before any replicate result):** C-ast and C-cycle-auto were dropped on the user's instruction to do only what is necessary. They were explanatory, with no adoption consequence, and each takes about 10 h on this laptop. The paired per-family CIs were also dropped; the family point estimates remain. The adoption rule (a)–(c) is unchanged.
