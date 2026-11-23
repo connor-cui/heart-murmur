@@ -58,6 +58,8 @@ def targets(pat: pd.DataFrame, formulation: str):
     loc = pat["y_most_audible"].where(pat["most_audible_recorded"])
     T["location"] = loc.map({c: i for i, c in enumerate(LOCATION_CLASSES)}).fillna(-1).astype(int).to_numpy()
     T["audible"] = audibility_targets(pat)
+    if "y_outcome_A" in pat:  # D32: clinical outcome target
+        T["outcome"] = pat["y_outcome_A"].map({c: i for i, c in enumerate(classes["outcome"])}).fillna(-1).astype(int).to_numpy()
     return T
 
 
@@ -234,6 +236,7 @@ def main():
     if not full:
         pat = pat[pat["patient_id"].isin(sorted(pat["patient_id"])[:SMOKE_MAX_PATIENTS])]
     pat = pat.sort_values("patient_id").reset_index(drop=True)
+    pat["y_outcome_A"] = pat["y_outcome_B"] = pat["Outcome"]  # D32 (used only if 'outcome' is in tasks)
     pids = pat["patient_id"].tolist()
     folds = pd.read_csv(SPLITS / "outer_folds.csv").set_index("patient_id").loc[pids, "fold"].to_numpy()
     inner = pd.read_csv(SPLITS / "inner_folds.csv")

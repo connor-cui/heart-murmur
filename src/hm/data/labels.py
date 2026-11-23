@@ -36,6 +36,10 @@ VALUE_MAP = {
 NORMAL = "Normal"
 CLASSES_A = {t: [NORMAL] + list(dict.fromkeys(VALUE_MAP[t].values())) for t in TASKS}
 CLASSES_B = {t: list(dict.fromkeys(VALUE_MAP[t].values())) for t in TASKS}
+# D32: CirCor's clinical Outcome label (expert's overall judgement); not one of the murmur TASKS.
+OUTCOME_CLASSES = ["Normal", "Abnormal"]
+CLASSES_A["outcome"] = OUTCOME_CLASSES
+CLASSES_B["outcome"] = OUTCOME_CLASSES
 
 # Severity order used ONLY for grading's late fusion (Normal < Soft < Loud), which is ordinal.
 # For the nominal tasks the paper gives no order; see hm.models.late_fusion for the declared rule.

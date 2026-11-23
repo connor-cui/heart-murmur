@@ -252,3 +252,19 @@ Source: methodology review, recommendation 2. The 2022 Challenge murmur leaders 
   - **Explanatory, primary partition:** M-cnn (CNN embeddings only, 64-d, 0.13 M-parameter CNN trained from scratch per fold) − M = −0.026 [−0.080, +0.021]. Its primary macro of 0.564 is close to frozen AST (0.590) and above B1 (0.526) and B0-cw (0.456). Grading is lower: −0.077 [−0.129, −0.026].
   - CNN training stopped early: best epoch 3–19, about 1–6 min per fold (cache manifests in `data/interim/cnn/`).
   - **Reading:** a from-scratch CNN learns a representation about as good as frozen AST from about 750 children, but adding it to AST does not help the attribute heads.
+
+### D32 — 2026-11-22 — Clinical-outcome task from CirCor's own Outcome label (declared before any result)
+Why: the murmur model describes the sound, but the clinical question is whether the heart is abnormal. CirCor's **Outcome** field (Normal/Abnormal, the expert's overall clinical judgement) is already in the public data, so no new dataset or licence is needed. Four-spot cohort label counts (looked at before this decision; no model output): Abnormal 295 / Normal 303. Among them, 185 of 465 no-murmur patients are Abnormal and 103 of 120 murmur patients are Abnormal. So murmur status alone cannot be a complete triage.
+- **Arms:**
+  - **M-out** = M + an Outcome head (2 classes) trained jointly with all murmur tasks. Otherwise identical to M (AST features, attention, location head).
+  - **Out-only** = the same back end with **only** the Outcome head (no presence, attribute or location heads).
+  - **Murmur rule** (no training): Abnormal if M's presence head predicts Present or Unknown, else Normal. This is the "a murmur was heard" triage.
+- **Metric:**
+  - Outcome UMS (= balanced accuracy over Normal/Abnormal) on all 598 four-spot patients, with Abnormal sensitivity and specificity reported.
+  - Patient-level, child-grouped, same folds, paired child bootstrap.
+- **Questions and rules, fixed now:**
+  1. **Does learning murmur characteristics help predict an abnormal heart?** M-out − Out-only on Outcome UMS. "Helps" only if the lower bound is > 0 in all three partitions.
+  2. **Does the model beat murmur-only triage?** M-out − murmur rule on Outcome UMS, with the same rule.
+  3. **Side check:** M-out − M on the primary murmur endpoint, CIs only. Is the murmur description harmed?
+- Explanatory, not a test: the outcome recall within the no-murmur patients (can sound alone flag abnormal hearts without a murmur?).
+- The synthetic data has no Outcome variation (all Normal), so the synthetic run only checks that the code runs end to end. It is not a positive control for this task.
