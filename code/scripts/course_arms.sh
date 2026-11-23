@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 PY=.venv/Scripts/python.exe
 export PYTHONPATH=code/src HF_HUB_DISABLE_TELEMETRY=1 HM_DATASET=circor OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 AUTH="--full-mode --user-authorized"
-W=${COURSE_WORKERS:-4}
+W=${COURSE_WORKERS:-2}  # 4 workers paged on this 5.8 GB laptop (c_cycle primary took 10 h)
 LOG=results/run_logs/course_arms; mkdir -p "$LOG"
 step() {
   local name="$1"; shift
@@ -20,20 +20,18 @@ step() {
 run_dir() { ls -d results/experiments/*_"$1"_full$2 2>/dev/null | grep -v _failed_ | tail -1; }
 fams() { local d="$1"; ls -d "$d"/families/* 2>/dev/null | tr '\n' ' '; }
 
-# ---- primary partition
+# ---- primary partition: candidate, then its comparisons (needed for the D34 rule)
 unset HM_SPLIT_TAG
-for c in c_cycle c_ast c_cycle_auto; do
-  step "${c}_primary" $PY -W ignore -m hm.run_course --config code/configs/$c.yaml $AUTH --workers $W
-done
 M=results/experiments/20261117-215827_m_attention_mtl_full
 B0=results/experiments/20261117-164557_b0_class_weighted_full
+step c_cycle_primary $PY -W ignore -m hm.run_course --config code/configs/c_cycle.yaml $AUTH --workers $W
 C=$(run_dir c_cycle "")
-RUNS=""; for c in c_cycle c_ast c_cycle_auto; do d=$(run_dir $c ""); [ -n "$d" ] && RUNS="$RUNS $d"; done
-step cmp_vs_m_primary   $PY -W ignore -m hm.run_compare --reference $M  --runs $RUNS --out results/tables/course_arms/primary/vs_m
-step cmp_vs_b0_primary  $PY -W ignore -m hm.run_compare --reference $B0 --runs $C    --out results/tables/course_arms/primary/vs_b0cw
-step loc_primary        $PY -W ignore -m hm.run_location_analysis --run $C $AUTH
+step cmp_vs_m_primary     $PY -W ignore -m hm.run_compare --reference $M  --runs $C --out results/tables/course_arms/primary/vs_m
+step cmp_vs_b0_primary    $PY -W ignore -m hm.run_compare --reference $B0 --runs $C --out results/tables/course_arms/primary/vs_b0cw
+step loc_primary          $PY -W ignore -m hm.run_location_analysis --run $C $AUTH
+step cmp_families_primary $PY -W ignore -m hm.run_compare --reference $M --runs $(fams $C) --out results/tables/course_arms/primary/families_vs_m
 
-# ---- replicate partitions: C-cycle only
+# ---- replicate partitions: C-cycle only (the rule needs all three)
 for tag in rep1 rep2; do
   export HM_SPLIT_TAG=$tag
   step "c_cycle_$tag" $PY -W ignore -m hm.run_course --config code/configs/c_cycle.yaml $AUTH --workers $W
@@ -42,8 +40,12 @@ for tag in rep1 rep2; do
   step "cmp_vs_b0_$tag" $PY -W ignore -m hm.run_compare --reference "$BR" --runs "$CR" --out results/tables/course_arms/$tag/vs_b0cw
 done
 unset HM_SPLIT_TAG
-
-# ---- explanatory: every family of C-cycle against M (primary partition), then the readouts
-step cmp_families_primary $PY -W ignore -m hm.run_compare --reference $M --runs $(fams $C) --out results/tables/course_arms/primary/families_vs_m
 step readouts $PY -W ignore code/analysis/course_readouts.py
+
+# ---- explanatory arms (primary partition), last: each takes many hours on this laptop
+for c in c_ast c_cycle_auto; do
+  step "${c}_primary" $PY -W ignore -m hm.run_course --config code/configs/$c.yaml $AUTH --workers $W
+done
+RUNS=""; for c in c_ast c_cycle_auto; do d=$(run_dir $c ""); [ -n "$d" ] && RUNS="$RUNS $d"; done
+step cmp_explanatory_primary $PY -W ignore -m hm.run_compare --reference $M --runs $RUNS --out results/tables/course_arms/primary/explanatory_vs_m
 echo "COURSE_DONE $(date '+%F %T')"

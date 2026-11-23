@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   8%|7         | 15/199 [00:00<00:01, 126.25it/s]Loading weights:  14%|#4        | 28/199 [00:00<00:02, 60.19it/s] Loading weights:  21%|##        | 41/199 [00:00<00:02, 57.94it/s]Loading weights:  26%|##6       | 52/199 [00:00<00:02, 68.97it/s]Loading weights:  31%|###1      | 62/199 [00:00<00:01, 71.32it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 212.92it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+mode=full patients=598 features=da02e7aead3df4f9 X=(598, 3072) missing_spots=0 workers=4 tasks=['grading', 'timing', 'shape', 'pitch', 'quality']+location
+stage 1: 120 inner folds x up to 60 pipelines

@@ -1,0 +1,15 @@
+cohort: four_spot
+cycle_segmentation: expert
+features: cycle
+formulation: A
+mode: full
+name: c_cycle__pca_lr
+seed: 0
+selection: pca_lr
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

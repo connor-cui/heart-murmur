@@ -1,0 +1,15 @@
+cohort: four_spot
+cycle_segmentation: expert
+features: cycle
+formulation: A
+mode: full
+name: c_cycle
+seed: 0
+selection: overall
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

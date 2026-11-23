@@ -125,3 +125,23 @@ All times are local system time (EST) from `date`.
 - 00:55–01:55: D31 runs (`code/scripts/cnn_arms.sh`, 15 per-fold CNN trainings of about 1–6 min each). **Not adopted, no gain:** M-cnn+AST − M = −0.001 / −0.008 / −0.024. CNN alone 0.564 primary macro (vs M 0.590, B1 0.526). All three recommended methodology changes are now tested; M stays the reference (REPORT.md §3 summary).
 - 2026-11-22 20:52–21:25: D32 Outcome runs (`code/scripts/outcome_arms.sh`). The primary m_out run hit a transient Windows DLL lock and was rerun unchanged. **Results:** the murmur rule (≈ 0.64 balanced accuracy) is not beaten by M-out (0.61–0.63) or Out-only (0.59–0.62). Murmur tasks are not harmed. Abnormal children without a murmur are mostly missed (13–25%). Details in D32 and REPORT.md §3.
 - 2026-11-22 21:30–21:55: **Project layout reorganised (D33)**: `code/`, `data/`, `results/`, `docs/`, `agents/`. Paths fixed in code, scripts and docs. Tests pass, and the synthetic run and the real comparison reproduce earlier numbers exactly.
+
+## 2026-11-22/23 — health check and course-methods model C (D34)
+- User: "double check everything is working thus far, and try to make things original… use introductory machine learning methods that will still produce the same results". They pasted their CS4320 course list as the methods to prefer, where they don't worsen results.
+- **Health check:**
+  - Full test suite passes (79 passed, 1 xfailed, 1 xpassed before D34; 143 passed after the new tests).
+  - All 48 numbers in REPORT.md §3's main table match each run's `metrics.json`.
+  - The partition summary matches `results/tables/repeated_partitions/summary.json`.
+  - The D32 "FAILED" lines from the outcome job are the attempt-1 DLL-lock failures, already rerun.
+- **D34 declared and committed before any C result** (`d952a27`): course pipelines on the project's own cycle features, nested selection, adoption rule (a)–(c). Timing amendment, made after CPU timing only:
+  - gradient boosting moved to 64 PCA components;
+  - L1 tolerance set to 1e-2;
+  - random forest cut to 300 trees.
+- **Synthetic positive control:** C-cycle 0.73 primary macro on planted-signal data, against chance at 0.25–0.33.
+- **Run history:**
+  - 2026-11-23 00:35: `course_arms.sh` launched detached with 4 workers.
+  - An earlier prep-mode smoke test was stopped by hand. Its 4 joblib workers kept running as orphans until they were found and killed; the smoke folder was deleted.
+  - C-cycle on the primary partition took 10.4 h, against about 45 min estimated. Shrinkage LDA averaged 258 s per fit (10 s in the timing test) and the RBF SVM 85 s: the 5.8 GB laptop was paging, with about 1 GB free.
+  - 11:00: the C-ast run (started 10:57, stage 1 unfinished, no results) was stopped and kept as `…_c_ast_full_stopped`.
+  - The script was reordered to run the rule-critical comparisons and replicate partitions before the slow explanatory arms, with 2 workers. This changes no method.
+  - Relaunched 11:04 (`results/run_logs/course_arms/out2.txt`).

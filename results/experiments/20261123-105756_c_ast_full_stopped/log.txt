@@ -1,0 +1,2 @@
+mode=full patients=598 features=da02e7aead3df4f9 X=(598, 3072) missing_spots=0 workers=4 tasks=['grading', 'timing', 'shape', 'pitch', 'quality']+location
+stage 1: 120 inner folds x up to 60 pipelines
