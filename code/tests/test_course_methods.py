@@ -46,6 +46,30 @@ def test_planted_signal_is_learned_by_linear_and_tree_families():
         assert macro_recall(y[200:], p, 3) > 0.7, fam
 
 
+@pytest.mark.parametrize("k,d", [(2, 300), (3, 300), (4, 50)])
+def test_shrinkage_lda_matches_sklearn_lsqr(k, d):
+    """The low-memory ShrinkageLDA is the same model as sklearn's lsqr solver with Ledoit-Wolf shrinkage,
+    including when features outnumber samples and one feature is constant within a class."""
+    from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+    from hm.models.course_methods import ShrinkageLDA
+
+    rng = np.random.default_rng(k + d)
+    y = rng.integers(0, k, 120)
+    X = rng.normal(size=(120, d)) + 0.8 * np.eye(k)[y] @ rng.normal(size=(k, d))
+    X[y == 0, 5] = 1.0  # constant within class 0
+    pri = np.full(k, 1.0 / k)
+    a = LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto", priors=pri).fit(X, y)
+    b = ShrinkageLDA(priors=pri).fit(X, y)
+    Xt = rng.normal(size=(200, d))
+    da = a.decision_function(Xt)
+    db = b.decision_function(Xt)
+    if k == 2:
+        db = db[:, 1] - db[:, 0]
+    assert np.allclose(da, db, rtol=1e-6, atol=1e-6)
+    assert (a.predict(Xt) == b.predict(Xt)).all()
+
+
 def _toy_folds(n=200, seed=1):
     X, y = _toy(n=n, seed=seed)
     pids = list(range(1000, 1000 + n))

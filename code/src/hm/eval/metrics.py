@@ -85,21 +85,34 @@ class BootstrapResult:
         return self.__dict__.copy()
 
 
-def _group_stratified_indices(y, groups, rng):
+class _GroupSampler:
     """Resample CHILDREN (groups) within strata defined by the label of each child's first record.
 
     The statistical unit is the child: two records of the same child (two campaigns) are drawn
-    together, so they never count as independent evidence.
+    together, so they never count as independent evidence. The child -> rows lookup is built once
+    and reused for every resample; the random draws are the same as building it each time.
     """
-    groups = np.asarray(groups)
-    uniq, first = np.unique(groups, return_index=True)
-    members = {g: np.flatnonzero(groups == g) for g in uniq}
-    out = []
-    for c in np.unique(y[first]):
-        gs = uniq[y[first] == c]
-        pick = rng.choice(gs, size=len(gs), replace=True)
-        out.extend(np.concatenate([members[g] for g in pick]))
-    return np.asarray(out)
+
+    def __init__(self, y, groups):
+        groups = np.asarray(groups)
+        uniq, first, inv = np.unique(groups, return_index=True, return_inverse=True)
+        order = np.argsort(inv, kind="stable")
+        bounds = np.searchsorted(inv[order], np.arange(len(uniq) + 1))
+        self.members = [order[bounds[i]:bounds[i + 1]] for i in range(len(uniq))]  # rows of each child, ascending
+        y_first = np.asarray(y)[first]
+        self.strata = [np.flatnonzero(y_first == c) for c in np.unique(y_first)]  # child positions per stratum
+
+    def __call__(self, rng):
+        out = []
+        for pos in self.strata:
+            pick = rng.choice(pos, size=len(pos), replace=True)
+            out.extend(np.concatenate([self.members[g] for g in pick]))
+        return np.asarray(out)
+
+
+def _group_stratified_indices(y, groups, rng):
+    """One child-level stratified resample (see _GroupSampler)."""
+    return _GroupSampler(y, groups)(rng)
 
 
 def _stratified_indices(y, rng):
@@ -124,10 +137,11 @@ def bootstrap_metric(y_true, y_pred, classes, metric="ums", n_boot=2000, seed=0,
           "accuracy": accuracy}[metric]
     rng = np.random.default_rng(seed)
     point = fn(y_true, y_pred)
+    sampler = _GroupSampler(y_true, groups) if groups is not None else None
     vals, failed = [], 0
     for _ in range(n_boot):
-        if groups is not None:
-            idx = _group_stratified_indices(y_true, groups, rng)
+        if sampler is not None:
+            idx = sampler(rng)
         else:
             idx = _stratified_indices(y_true, rng) if stratified else rng.integers(0, len(y_true), len(y_true))
         try:
@@ -201,9 +215,10 @@ def paired_bootstrap_diff(y_true, pred_a, pred_b, classes, metric="ums", n_boot=
           "accuracy": accuracy}[metric]
     rng = np.random.default_rng(seed)
     point = fn(y_true, pred_a) - fn(y_true, pred_b)
+    sampler = _GroupSampler(y_true, groups) if groups is not None else None
     diffs = []
     for _ in range(n_boot):
-        idx = _group_stratified_indices(y_true, groups, rng) if groups is not None else _stratified_indices(y_true, rng)
+        idx = sampler(rng) if sampler is not None else _stratified_indices(y_true, rng)
         diffs.append(fn(y_true[idx], pred_a[idx]) - fn(y_true[idx], pred_b[idx]))
     diffs = np.asarray(diffs)
     lo, hi = np.quantile(diffs, [alpha / 2, 1 - alpha / 2])

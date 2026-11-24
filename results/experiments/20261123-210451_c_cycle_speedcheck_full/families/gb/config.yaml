@@ -1,0 +1,15 @@
+cohort: four_spot
+cycle_segmentation: expert
+features: cycle
+formulation: A
+mode: full
+name: c_cycle_speedcheck__gb
+seed: 0
+selection: gb
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

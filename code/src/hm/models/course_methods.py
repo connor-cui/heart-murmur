@@ -29,7 +29,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
@@ -62,6 +62,82 @@ class PLSProjector(TransformerMixin, BaseEstimator):
 
     def transform(self, X):
         return self.pls_.transform(X)
+
+
+def _ledoit_wolf_shrinkage(Z: np.ndarray) -> float:
+    """Ledoit-Wolf shrinkage of centred data Z (n x d), the same formula as
+    sklearn.covariance.ledoit_wolf_shrinkage, computed from n x n Gram matrices instead of d x d ones."""
+    n, d = Z.shape
+    if d == 1:
+        return 0.0
+    Z2 = Z ** 2
+    trace = Z2.sum() / n                       # trace of the empirical covariance
+    mu = trace / d
+    beta_ = float(np.sum(Z2.sum(1) ** 2))      # sum of all entries of Z2.T @ Z2
+    G = Z @ Z.T
+    delta_ = float(np.sum(G ** 2)) / n ** 2    # squared Frobenius norm of Z.T @ Z, / n^2
+    beta = (beta_ / n - delta_) / (d * n)
+    delta = (delta_ - 2.0 * mu * trace + d * mu ** 2) / d
+    beta = min(beta, delta)
+    return 0.0 if beta == 0 else beta / delta
+
+
+class ShrinkageLDA(ClassifierMixin, BaseEstimator):
+    """Linear discriminant analysis with Ledoit-Wolf shrinkage: the same model as
+    LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto", priors=...), solved without forming
+    any d x d matrix.
+
+    Per class g, scikit-learn standardises the class's rows, shrinks their covariance towards a scaled
+    identity by the Ledoit-Wolf amount s_g, and rescales. The pooled covariance is therefore
+    "diagonal + low rank":
+        Sigma = sum_g p_g [ s_g mu_g D_g^2 + (1 - s_g)/n_g D_g Z_g^T Z_g D_g ]  = A + U^T U,
+    with A diagonal and U of size n x d (n = training rows). Sigma^-1 times the class means comes from
+    the Woodbury identity, which needs only an n x n solve. With 3,340 features and ~360 children this
+    is about 50 times faster and uses about 1/100 of the memory, with the same decision rule.
+    """
+
+    def __init__(self, priors=None):
+        self.priors = priors
+
+    def fit(self, X, y):
+        X = np.asarray(X, dtype=np.float64)
+        self.classes_, yi = np.unique(y, return_inverse=True)
+        K = len(self.classes_)
+        counts = np.bincount(yi, minlength=K)
+        p = np.asarray(self.priors, dtype=float) if self.priors is not None else counts / counts.sum()
+        p = p / p.sum()
+        d = X.shape[1]
+        means = np.zeros((K, d))
+        A = np.zeros(d)
+        U = []
+        for g in range(K):
+            Xg = X[yi == g]
+            m = Xg.mean(0)
+            means[g] = m
+            sd = Xg.std(0)
+            sd[sd < 10 * np.finfo(sd.dtype).eps] = 1.0  # as StandardScaler: constant features keep scale 1
+            Z = (Xg - m) / sd
+            Z -= Z.mean(0)
+            s = _ledoit_wolf_shrinkage(Z)
+            mu = float((Z ** 2).sum()) / (len(Z) * d)
+            A += p[g] * s * mu * sd ** 2
+            U.append(np.sqrt(p[g] * (1.0 - s) / len(Z)) * (Z * sd))
+        U = np.vstack(U)                                   # n x d, Sigma = diag(A) + U^T U
+        Ainv = 1.0 / A
+        AiB = Ainv[:, None] * means.T                      # A^-1 M^T          (d x K)
+        AiUt = (U * Ainv).T                                # A^-1 U^T          (d x n)
+        inner = np.eye(len(U)) + U @ AiUt                  # I + U A^-1 U^T    (n x n)
+        coef = AiB - AiUt @ np.linalg.solve(inner, U @ AiB)  # Sigma^-1 M^T (d x K)
+        self.coef_ = coef.T
+        self.intercept_ = -0.5 * np.sum(means * self.coef_, axis=1) + np.log(p)
+        self.means_ = means
+        return self
+
+    def decision_function(self, X):
+        return np.asarray(X, dtype=np.float64) @ self.coef_.T + self.intercept_
+
+    def predict(self, X):
+        return self.classes_[np.argmax(self.decision_function(X), axis=1)]
 
 
 def _pca(k, seed):
@@ -133,7 +209,7 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
     elif f == "lda":
         priors = np.full(n_classes, 1.0 / n_classes)
         if p["k"] == 0:
-            clf = LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto", priors=priors)
+            clf = ShrinkageLDA(priors=priors)  # = sklearn lsqr + Ledoit-Wolf, without d x d matrices
         else:
             steps.append(("reduce", _pca(p["k"], seed)))
             clf = LinearDiscriminantAnalysis(solver="svd", priors=priors)

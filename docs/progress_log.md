@@ -160,3 +160,9 @@ All times are local system time (EST) from `date`.
   - (a), (b) and (c) all pass, so C-cycle is adopted as the main model.
   - C − M on the primary endpoint is +0.045, +0.042 and +0.040, with every lower bound above −0.03 and below 0: C is non-inferior to M, not shown to be better.
   - The result is recorded in REPORT.md §3 ("Methodology change 4"), §4, §5 and §9, in `docs/decisions.md` (D34 result) and in README.md.
+
+## 2026-11-23 evening — run time cut from hours to 49 minutes (D35)
+- Per inner fold, all 60 pipelines took about 46 s on one core once LDA was replaced (about 86 s before). The MLP, random forest, L1 logistic regression and gradient boosting took most of it.
+- Writing results took 20 min, almost all in the bootstrap's per-resample child lookup; it now takes about 2 min.
+- Threads (6) and processes (3) both gave about 1.7×: other programs held most of the RAM (about 0.2–0.8 GB free) and CPU. 3 processes were kept.
+- Verification rerun of the primary partition: 49 min, with every output identical to the saved run. Details are in D35.

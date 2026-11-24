@@ -1,0 +1,14 @@
+{
+  "run_id": "20261123-210451_c_cycle_speedcheck_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "primary",
+  "git_commit": "835eca00fd406c0d7110c5831429adf34a4fa75b",
+  "src_dirty": true,
+  "code_hash": "49d780d39f39c40f",
+  "feature_cache": "fefd1bf6d6e44cff",
+  "n_patients": 598,
+  "n_pipelines": 60,
+  "created": "2026-11-23 21:54:18"
+}

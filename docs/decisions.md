@@ -363,3 +363,17 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - **Decision: C-cycle is adopted as the project's main model.** M stays in the report as the reference for the AST, attention and earlier arms.
   - C is non-inferior to M, not shown to be better.
   - The rule did not cover location (C 0.525 vs M 0.592) or the dependence on expert segmentation, which went untested once C-cycle-auto was dropped. Both are reported (REPORT §3, §4, §9).
+
+### D35 — 2026-11-23 ~21:55 — Faster C runs, same results (engineering only, no method change)
+- **Why:** the user said a 3-hour run is far too long. On this laptop one C partition took 10.4 h with 4 workers (paging) and 2.9 h with 1 worker.
+- **Changes:**
+  1. Shrinkage LDA is now `hm.models.course_methods.ShrinkageLDA`. It is the same model as scikit-learn's `LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")`, with the same per-class standardisation and Ledoit-Wolf shrinkage. The pooled covariance is "diagonal + low rank", so it is solved with the Woodbury identity from a matrix of about 360 × 360 instead of 3,340 × 3,340. About 130× faster (0.1 s vs 12.4 s per fit), and it no longer runs out of memory.
+  2. The child-level bootstrap (`hm.eval.metrics`) builds its child → rows lookup once instead of on every resample. The random draws are unchanged. Evaluating one run takes 9.5 s instead of 76 s.
+  3. `course_arms.sh` defaults to 3 workers.
+- **Checks:**
+  - On 4 real inner folds, the new LDA agreed with scikit-learn on 1,864 of 1,864 predictions (coefficients equal to about 2 × 10⁻⁶ relative).
+  - New test: `test_shrinkage_lda_matches_sklearn_lsqr`.
+  - Re-evaluating the saved primary predictions reproduces `metrics.json` byte for byte.
+  - A full rerun of the primary partition with the new code (`results/experiments/20261123-210451_c_cycle_speedcheck_full`, 49 min, 3 workers) reproduced every inner score, every selection, the predictions of the selected model and of all 13 families, and every metric exactly.
+  - Tests: 146 passed, 1 xfailed, 1 xpassed.
+- **Not changed:** menus, grids, folds, seeds and every saved result. The code hash changes to `49d780d39f39c40f` for new runs. Earlier runs keep `9c64625c120bd960`, and the rerun above shows the two give the same output.

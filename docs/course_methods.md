@@ -56,7 +56,8 @@ The course document asks for "a focused comparison of three meaningful methods" 
   - most families: under 1 s;
   - RF, GB, MLP: 4 to 7 s;
   - RBF SVM: 85 s;
-  - shrinkage LDA: 258 s, because it builds a 3,340 × 3,340 covariance matrix.
+  - shrinkage LDA: 258 s, because scikit-learn builds a 3,340 × 3,340 covariance matrix (these timings were taken while the laptop was paging).
+  - Since D35 the project solves the same LDA from a ~360 × 360 matrix with the Woodbury identity. Its predictions are identical and it takes 0.1 s instead of about 12 s. A full C run now takes 49 min.
 
 ## Validation (course topic H)
 - **Nested cross-validation** (`code/src/hm/run_course.py`, `nested_select`):

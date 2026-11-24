@@ -200,7 +200,11 @@ Descriptive results (primary partition; no test attached, D34):
 
   Trees, forests, boosting, naive Bayes, KNN and RBF SVM were never selected.
 - **Training vs validation** (`results/figures/course_arms/hyperparameter_curves.png`): most families reach training macro recall near 1.0 while inner-validation recall stays at 0.5–0.6, so they overfit 3,340 features from about 350 children. The strongest penalties and the fewest PLS components validate best.
-- **Fit cost** (`cost.csv`, mean seconds per inner fit): under 1 s for most families, 85 s for RBF SVM and 258 s for LDA. Shrinkage LDA on all 3,340 features builds a 3,340 × 3,340 covariance matrix, which is what ran out of memory when two workers ran at once (`docs/progress_log.md`).
+- **Fit cost** (`cost.csv`, mean seconds per inner fit, primary run): under 1 s for most families, 85 s for RBF SVM and 258 s for LDA. This laptop was paging at the time; with one worker the same fits took 0.6 s and 3.8 s (rep1 `inner_scores.csv`). Shrinkage LDA on all 3,340 features built a 3,340 × 3,340 covariance matrix, which is what ran out of memory when two workers ran at once (`docs/progress_log.md`).
+- **Run time after D35:**
+  - Shrinkage LDA is now solved without any 3,340 × 3,340 matrix (about 130× faster), and the bootstrap reuses its child lookup (8× faster).
+  - A full partition now takes 49 min with 3 workers, against 10.4 h and 2.9 h before.
+  - A rerun of the primary partition with the new code reproduced every selection, prediction and metric exactly (`results/experiments/20261123-210451_c_cycle_speedcheck_full`).
 
 Location and grade spread for C are in §4 and §5. Sources: `results/tables/course_arms/` (`primary/`, `rep1/`, `rep2/`, `decision.json`).
 

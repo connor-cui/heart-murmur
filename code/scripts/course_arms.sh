@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 PY=.venv/Scripts/python.exe
 export PYTHONPATH=code/src HF_HUB_DISABLE_TELEMETRY=1 HM_DATASET=circor OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 AUTH="--full-mode --user-authorized"
-W=${COURSE_WORKERS:-2}  # 4 workers paged on this 5.8 GB laptop (c_cycle primary took 10 h)
+W=${COURSE_WORKERS:-3}  # D35: ~50 min per partition with 3 workers (the low-memory LDA removed the out-of-memory failures)
 LOG=results/run_logs/course_arms; mkdir -p "$LOG"
 step() {
   local name="$1"; shift
