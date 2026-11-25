@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # D34: course-methods model C. C-cycle on all three partitions (the adoption rule needs all three);
-# C-ast and C-cycle-auto on the primary partition (explanatory). Then paired comparisons against M and
+# C-ast and C-cycle-auto on the primary partition (explanatory, restored in D36), plus the D36 learning curve. Then paired comparisons against M and
 # B0-cw on each partition, the per-family table, location and the grade-stratum readouts.
 # Resumable (.done markers in results/run_logs/course_arms/). One step at a time (5.8 GB RAM).
 set -uo pipefail
@@ -42,10 +42,15 @@ done
 unset HM_SPLIT_TAG
 step readouts $PY -W ignore code/analysis/course_readouts.py
 
-# ---- explanatory arms (primary partition), last: each takes many hours on this laptop
+# ---- explanatory arms (primary partition). Dropped in the D34 scope note (~10 h each), restored in D36
+# now that a run takes ~50 min. Compared against C-cycle (isolates features / segmentation) and against M
+# (C-ast vs M isolates the classifiers with the AST features held fixed).
 for c in c_ast c_cycle_auto; do
   step "${c}_primary" $PY -W ignore -m hm.run_course --config code/configs/$c.yaml $AUTH --workers $W
 done
 RUNS=""; for c in c_ast c_cycle_auto; do d=$(run_dir $c ""); [ -n "$d" ] && RUNS="$RUNS $d"; done
-step cmp_explanatory_primary $PY -W ignore -m hm.run_compare --reference $M --runs $RUNS --out results/tables/course_arms/primary/explanatory_vs_m
+step cmp_explanatory_vs_c_primary $PY -W ignore -m hm.run_compare --reference $C --runs $RUNS --out results/tables/course_arms/primary/explanatory_vs_c
+step cmp_explanatory_primary      $PY -W ignore -m hm.run_compare --reference $M --runs $RUNS --out results/tables/course_arms/primary/explanatory_vs_m
+# ---- D36: learning curve and L2 grid-edge check (primary partition; reads the saved C-cycle selections)
+step learning_curve $PY -W ignore code/analysis/course_learning_curve.py $W
 echo "COURSE_DONE $(date '+%F %T')"

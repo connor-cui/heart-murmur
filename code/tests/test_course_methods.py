@@ -95,3 +95,23 @@ def test_outer_test_labels_never_influence_outer_test_predictions():
     _, _, pred_b = nested_select(X, {"timing": y2}, folds, pids, inner, full_menu, menus, say=lambda *a: None)
     for sel in ["overall", "lr_l2", "knn", "tree"]:
         assert pred_a[(sel, "timing", 2)][1] == pred_b[(sel, "timing", 2)][1], sel
+
+
+def test_learning_curve_subsample():
+    """D36 learning curve: subsets stay inside the training rows, keep every class, are seeded and nested in size."""
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "analysis" / "course_learning_curve.py"
+    spec = importlib.util.spec_from_file_location("course_learning_curve", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    y = np.array([0] * 80 + [1] * 12 + [2] * 3 + [-1] * 5)
+    rows = np.arange(90)  # training rows only: excludes rows 90-99 (some labelled, some unlabelled)
+    for frac in (0.25, 0.5, 0.75):
+        s = mod.stratified_subsample(y, rows, frac, seed=1)
+        assert set(s) <= set(rows) and len(np.unique(s)) == len(s)
+        assert set(np.unique(y[s])) == set(np.unique(y[rows]))  # every class kept
+        assert abs(len(s) - frac * len(rows)) <= 3
+        assert np.array_equal(s, mod.stratified_subsample(y, rows, frac, seed=1))  # reproducible
+    assert not np.array_equal(mod.stratified_subsample(y, rows, 0.5, 0), mod.stratified_subsample(y, rows, 0.5, 1))

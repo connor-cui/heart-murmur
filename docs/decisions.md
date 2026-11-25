@@ -377,3 +377,23 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - A full rerun of the primary partition with the new code (`results/experiments/20261123-210451_c_cycle_speedcheck_full`, 49 min, 3 workers) reproduced every inner score, every selection, the predictions of the selected model and of all 13 families, and every metric exactly.
   - Tests: 146 passed, 1 xfailed, 1 xpassed.
 - **Not changed:** menus, grids, folds, seeds and every saved result. The code hash changes to `49d780d39f39c40f` for new runs. Earlier runs keep `9c64625c120bd960`, and the rerun above shows the two give the same output.
+
+### D36 — 2026-11-25 — Completing C's course-methods evidence: two restored controls, a learning curve and a grid-edge check (declared before any of these results)
+- **Why:** C is the main model (D34), and three method gaps remain in its own documents:
+  - C − M changes features and classifiers at once, and the control that would separate them (C-ast) was dropped (`docs/course_methods.md`, last section).
+  - C depends on expert heart-sound segmentation, and the arm that tests this (C-cycle-auto) was dropped (REPORT §9).
+  - L2 logistic regression validated best at the strongest penalty in its grid (C = 0.0003), the edge of the grid, so its optimum may lie outside the grid.
+  - The project's stated main limit is sample size (REPORT §9, D29–D31). No measurement shows how C's score changes with the number of training children, although the learning curve is a core course diagnostic for bias vs variance.
+  
+  The D34 scope note dropped the two arms because each took about 10 h. Since D35 one C run takes about 50 min, so they are now cheap.
+- **What runs (primary partition only; explanatory; no adoption consequence; C stays the main model whatever happens):**
+  1. **C-ast** and **C-cycle-auto**, exactly as declared in D34 (configs `c_ast.yaml`, `c_cycle_auto.yaml`, same menu, folds and seed). Each is compared, with paired child-bootstrap CIs (2,000 resamples), against **C-cycle** (reference) and against **M**.
+     - C-ast − C-cycle = the effect of the features with the classifiers held fixed. C-ast − M = the effect of the classifiers and fusion with the features held fixed (both use frozen AST).
+     - C-cycle-auto − C-cycle = the cost of replacing expert segmentation with the automatic S1 detector.
+     - Reading: a difference is called a gain or loss only if its 95% CI excludes 0; otherwise "not distinguishable".
+  2. **Learning curve** (`code/analysis/course_learning_curve.py`). For each task and outer fold, the pipeline C selected for that fold (`selected.csv`, "overall") is refitted on a random 25%, 50% and 75% of that fold's training children (3 draws each, stratified by label so rare classes stay present; draws seeded 0–2) and on 100%. Each fit predicts the untouched outer test fold, and pooled outer-test UMS and training UMS are recorded per fraction.
+     - Selection is not redone at smaller sizes: this is the learning curve of the chosen pipeline, which slightly favours the 100% point.
+     - Reading: if primary-endpoint UMS still rises from 75% to 100% by more than the spread of the 3 draws, more data is expected to help (variance-limited); if it is flat while training UMS stays far above test UMS, the limit is the features or labels rather than the sample size.
+  3. **Grid-edge check** (same script; inner folds only, the outer test folds are never used). L2 logistic regression is scored by the same inner CV at C ∈ {0.00001, 0.00003, 0.0001} next to the declared edge value 0.0003.
+     - Reading: if an extended value beats 0.0003 by more than 0.01 pooled inner macro recall on 3 or more of the 5 tasks, the D34 grid is recorded as too narrow for lr_l2, as a limitation. C's menu is not changed after the fact.
+- **Code:** `code/scripts/course_arms.sh` (the explanatory step now compares against C-cycle as well as M), `code/analysis/course_learning_curve.py`, test `test_learning_curve_subsample` in `code/tests/test_course_methods.py`. Nothing in `code/src/hm/` changes, so the code hash for C runs stays `49d780d39f39c40f`.
