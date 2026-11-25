@@ -1,0 +1,14 @@
+{
+  "run_id": "20261125-001627_c_ast_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "primary",
+  "git_commit": "cef8ff68d321387caa98e8474f65b6e583f8c361",
+  "src_dirty": false,
+  "code_hash": "49d780d39f39c40f",
+  "feature_cache": "da02e7aead3df4f9",
+  "n_patients": 598,
+  "n_pipelines": 60,
+  "created": "2026-11-25 11:43:53"
+}

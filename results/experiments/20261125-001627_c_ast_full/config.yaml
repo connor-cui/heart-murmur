@@ -1,0 +1,14 @@
+cohort: four_spot
+features: ast
+formulation: A
+mode: full
+name: c_ast
+seed: 0
+selection: overall
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

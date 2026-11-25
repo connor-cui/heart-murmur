@@ -166,3 +166,10 @@ All times are local system time (EST) from `date`.
 - Writing results took 20 min, almost all in the bootstrap's per-resample child lookup; it now takes about 2 min.
 - Threads (6) and processes (3) both gave about 1.7×: other programs held most of the RAM (about 0.2–0.8 GB free) and CPU. 3 processes were kept.
 - Verification rerun of the primary partition: 49 min, with every output identical to the saved run. Details are in D35.
+
+## 2026-11-25 — D36: C's remaining course-methods checks
+- Synced with GitHub first. The local checkout was 3 commits behind (D34 result, course guide, D35). Its uncommitted files were copies of those commits plus CRLF-only changes to `data/`, and were stashed (`git stash list`). The user's own edit to `docs/course_timeline.md` was kept, uncommitted.
+- `.venv` was broken: Python 3.12 had been removed from the machine, leaving only 3.15. Reinstalled 3.12.10 with `py install 3.12` (user-approved); the venv works unchanged. Tests: 147 passed, 1 xfailed, 1 xpassed.
+- D36 was declared and committed (`cef8ff6`) before any run. `course_arms.sh` started at 00:16 and reached `COURSE_DONE` at 15:24 (`results/run_logs/course_arms/out4.txt`).
+  - C-ast took 11.5 h of wall-clock time because the laptop slept from about 01:00 to 10:47. C-cycle-auto took 3.6 h with the CPU contested by other programs. The learning curve and grid-edge check took 3 min.
+- Results: D36 (decisions), REPORT §3 and §9, `docs/course_methods.md`.

@@ -1,0 +1,16 @@
+         run    task   n      ums   ums_lo   ums_hi  diff_vs_c_cycle
+     c_cycle grading 584 0.806072 0.752589 0.852093              NaN
+     c_cycle   pitch 584 0.738661 0.680552 0.796903              NaN
+     c_cycle quality 583 0.621169 0.563200 0.681003              NaN
+     c_cycle   shape 583 0.596294 0.518844 0.669208              NaN
+     c_cycle  timing 583 0.584240 0.519727 0.659287              NaN
+       c_ast grading 584 0.713393 0.662772 0.762356        -0.092679
+       c_ast   pitch 584 0.625367 0.558075 0.697548        -0.113294
+       c_ast quality 583 0.578756 0.520836 0.636298        -0.042414
+       c_ast   shape 583 0.500560 0.430048 0.573579        -0.095734
+       c_ast  timing 583 0.516665 0.440707 0.594870        -0.067575
+c_cycle_auto grading 584 0.706179 0.648994 0.765294        -0.099892
+c_cycle_auto   pitch 584 0.598778 0.537540 0.660391        -0.139883
+c_cycle_auto quality 583 0.570123 0.511025 0.631443        -0.051046
+c_cycle_auto   shape 583 0.441925 0.376067 0.510131        -0.154368
+c_cycle_auto  timing 583 0.520209 0.437268 0.608214        -0.064031

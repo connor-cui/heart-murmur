@@ -7,6 +7,7 @@ Written 2026-11-18 from the saved outputs of the FULL run (2026-11-17 16:35 to 2
   - Course-methods model C uses the project's own cycle features with scikit-learn pipelines and no pretrained network. It met the declared adoption rule in all three partitions and replaced M as the main model.
   - C − M on the primary endpoint: +0.045 [−0.003, +0.090], +0.042 [−0.012, +0.092], +0.040 [−0.011, +0.091]. So C is non-inferior to M; it is not shown to be better.
   - Weaker spots: quality (−0.000 / −0.056 / −0.045) and most-audible location (0.525 vs 0.592).
+  - **C's gain comes from the cycle features, and those need expert segmentation** (D36, primary partition). The same pipelines on AST features (C-ast) score level with M (−0.035 [−0.086, +0.014]). With automatic segmentation (C-cycle-auto), C falls by 0.102 [−0.145, −0.059] and is worse than M (−0.057 [−0.103, −0.011]). Fully automatic use should therefore keep M, which barely depends on expert annotation.
   - The bullets below describe M, the model the original comparisons were built around.
 - **Primary endpoint (pre-declared):** macro UMS over timing, shape, pitch and quality, M − B0-cw, paired child-level bootstrap.
   - Result: **+0.134, 95% CI +0.092 to +0.180** (2,000 resamples, 0 failed; `results/tables/main_comparison_prelim/endpoints.json`).
@@ -208,6 +209,27 @@ Descriptive results (primary partition; no test attached, D34):
 
 Location and grade spread for C are in §4 and §5. Sources: `results/tables/course_arms/` (`primary/`, `rep1/`, `rep2/`, `decision.json`).
 
+#### Where C's gain comes from, and how much data it needs (D36, declared before results; primary partition, explanatory)
+Paired child-bootstrap differences on the primary endpoint (2,000 resamples; `results/tables/course_arms/primary/explanatory_vs_c/` and `explanatory_vs_m/`):
+
+| Arm (primary endpoint) | vs C-cycle | vs M |
+|---|---|---|
+| C-ast: same pipelines, frozen AST features (0.555) | −0.080 [−0.126, −0.035] | −0.035 [−0.086, +0.014] |
+| C-cycle-auto: same pipelines, automatic segmentation (0.533) | −0.102 [−0.145, −0.059] | −0.057 [−0.103, −0.011] |
+
+- **Features vs classifiers.** With the AST features held fixed, the course pipelines are not distinguishable from M's attention network on the primary endpoint. They are worse on grading (−0.086 [−0.143, −0.029]), where attention was already known to matter (§6). C's advantage over M therefore comes from the cycle features, not from the classifiers.
+- **Expert segmentation.** Replacing the expert S1/S2 marks with the automatic detector costs C 0.102 on the primary endpoint, with shape (−0.154) and pitch (−0.140) hit hardest. M lost only 0.002 in the same swap (§6). C's advantage holds only when expert segmentation is available.
+- **Learning curve** (`learning_curve_summary.json`, figure `results/figures/course_arms/learning_curve.png`; the selected pipeline per fold refitted on 25 / 50 / 75 / 100% of the training records, 3 draws each):
+
+  | Training records per fold (mean) | 116 | 233 | 350 | 467 |
+  |---|---|---|---|---|
+  | Primary endpoint, outer test | 0.545 | 0.589 | 0.613 | 0.635 |
+  | Primary endpoint, training | 0.912 | 0.881 | 0.868 | 0.855 |
+  | Grading, outer test | 0.734 | 0.787 | 0.809 | 0.807 |
+
+  The primary endpoint still rises from 75% to 100% (+0.022, against a draw spread of 0.010), and the train–test gap is still large (0.22). By the declared reading, C is variance-limited and more labelled children would be expected to help. Grading has levelled off.
+- **Grid-edge check** (`grid_edge_summary.json`; inner folds only). L2 LR at C = 0.00001–0.0001 beat the grid-edge value 0.0003 by more than 0.01 on only 1 of 5 tasks (timing: 0.576 at 0.00003 vs 0.558). The D34 grid was adequate, and the optimum lies at about 0.0001–0.0003.
+
 ### Summary of the methodology review
 Four broad changes were each declared before results and tested on three partitions against M:
 - **Cycle-synchronous front end:** consistently positive (+0.023 / +0.047 / +0.024), not significant; best for shape.
@@ -311,7 +333,8 @@ Caveats, all reflected above:
 - Grade is entangled with spread in this cohort (§5).
 - Not yet done, although declared: calibration for presence and location, Wilson intervals, M-unfiltered, S1-phase pooling, more negative-control seeds, the TRIPOD+AI checklist.
 - CPU only. M's AST extraction took 5.4 h.
-- C, the main model since D34, uses the expert heart-sound segmentation. Its run with automatic segmentation (C-cycle-auto) was dropped to save time (D34 scope note), so how much C depends on expert annotation is untested. In the D29 arms, cycle features with automatic segmentation scored only level with M (+0.005), against +0.036 with expert segmentation.
+- **C, the main model since D34, depends on expert heart-sound segmentation.** With the automatic detector it loses 0.102 on the primary endpoint and is worse than M (D36, §3). C's results therefore describe a setting where a clinician or annotator has marked S1 and S2. For fully automatic use, M is the better model.
+- C − M changes features and classifiers at once. D36's C-ast arm shows that the gain comes from the features: the same pipelines on AST features are level with M.
 
 ## 10. Failures during the run (all logged in `docs/progress_log.md`)
 - **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`code/scripts/full_run_resume_b.sh`).

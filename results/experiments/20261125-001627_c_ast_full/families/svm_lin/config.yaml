@@ -1,0 +1,14 @@
+cohort: four_spot
+features: ast
+formulation: A
+mode: full
+name: c_ast__svm_lin
+seed: 0
+selection: svm_lin
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

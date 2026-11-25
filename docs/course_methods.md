@@ -44,7 +44,7 @@ The course document asks for "a focused comparison of three meaningful methods" 
   - L1 LR 0.614 vs L2 LR 0.597.
   - L1 was chosen most often for timing and shape (5 to 6 of 15 folds).
   - In `hyperparameter_curves.png`, training recall approaches 1.0 for weak penalties while validation recall stays at 0.5 to 0.6.
-  - For L2 LR, the strongest penalty in the grid (C = 0.0003) validated best. That value sits at the edge of the grid, so an even stronger penalty was not tried.
+  - For L2 LR, the strongest penalty in the grid (C = 0.0003) validated best, at the edge of the grid. The D36 grid-edge check scored C = 0.00001, 0.00003 and 0.0001 by the same inner CV. Stronger penalties beat 0.0003 by more than 0.01 on only 1 of 5 tasks (timing), so the grid was adequate (`results/tables/course_arms/grid_edge_summary.json`).
 
 ### Supporting comparisons (same run, no extra cost)
 - **Naive Bayes vs discriminative models:** PCA → Gaussian NB scores 0.545, below every linear discriminative family.
@@ -112,5 +112,28 @@ The course document asks for "a focused comparison of three meaningful methods" 
 - **ROC curves and AUC:** most tasks have three or four classes, so the project uses per-class recall and confusion matrices instead of a single threshold curve.
 - **GPU computing:** everything ran on a CPU laptop. C needs no GPU.
 
-## One limit relevant to controlled experimentation
-C differs from M in two ways at once: the features (cycle features vs pretrained AST) and the classifiers (scikit-learn pipelines vs an attention network). The planned control that would separate them, C-ast (the same pipelines on AST features), was dropped to save time (D34 scope note). So C − M cannot say which of the two changes matters. The family comparisons above are fully controlled, since they share the same features and folds.
+## Learning curve: bias or variance? (course topics D and J; D36)
+- **Method:** in each outer fold, the pipeline that C selected is refitted on a label-stratified random 25%, 50% and 75% of the training records (3 draws each) and on 100%. Each fit predicts the untouched outer test fold (`code/analysis/course_learning_curve.py`).
+- **Result** (primary endpoint; `results/tables/course_arms/learning_curve_summary.json`, figure `results/figures/course_arms/learning_curve.png`):
+
+  | Training records per fold | 116 | 233 | 350 | 467 |
+  |---|---|---|---|---|
+  | Test score | 0.545 | 0.589 | 0.613 | 0.635 |
+  | Training score | 0.912 | 0.881 | 0.868 | 0.855 |
+- **Reading:** the test score is still rising at full size and the train–test gap is still about 0.22, the classic high-variance picture. More labelled children would be expected to help more than a more flexible model, which fits the family comparison: the simplest regularised linear models won. Grading has levelled off at about 0.81.
+
+## Controlled experiment: features vs classifiers vs segmentation (D36)
+C differs from M in two ways at once: the features (cycle features vs pretrained AST) and the classifiers (scikit-learn pipelines vs an attention network). D36 restored the two controls that D34 had dropped to save time:
+
+| Arm | Change vs C-cycle | Primary endpoint | vs C-cycle | vs M |
+|---|---|---|---|---|
+| C-ast | features → frozen AST | 0.555 | −0.080 [−0.126, −0.035] | −0.035 [−0.086, +0.014] |
+| C-cycle-auto | expert → automatic segmentation | 0.533 | −0.102 [−0.145, −0.059] | −0.057 [−0.103, −0.011] |
+
+- **Classifiers:** with the features held fixed (C-ast vs M, both on AST), the course pipelines are not distinguishable from the attention network on the primary endpoint. They are worse on grading (−0.086), where attention helps (REPORT §6).
+- **Features:** with the classifiers held fixed (C-ast vs C-cycle), the cycle features add 0.080. This is where C's gain comes from.
+- **Segmentation:** the cycle features need expert S1/S2 marks. With the automatic detector, C loses 0.102 and falls below M. This is C's most important limitation.
+- Sources: `results/tables/course_arms/primary/explanatory_vs_c/` and `explanatory_vs_m/`.
+
+## Remaining limit
+All D36 checks use the primary partition only. The learning curve does not redo model selection at smaller sizes, which slightly favours the full-size point.

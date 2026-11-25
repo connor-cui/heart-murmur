@@ -1,0 +1,15 @@
+cohort: four_spot
+cycle_segmentation: auto
+features: cycle
+formulation: A
+mode: full
+name: c_cycle_auto__svm_lin
+seed: 0
+selection: svm_lin
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4

@@ -1,0 +1,52 @@
+{
+ "c_ast": {
+  "primary_macro_ums_4tasks_vs_c_cycle": {
+   "diff": -0.07975401914978819,
+   "lo": -0.12550557483447838,
+   "hi": -0.03548706978177966,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.0,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.003,
+   "pitch": 0.003,
+   "quality": 0.202,
+   "shape": 0.041,
+   "timing": 0.125
+  },
+  "per_task_p_holm": {
+   "grading": 0.015,
+   "pitch": 0.015,
+   "shape": 0.123,
+   "timing": 0.25,
+   "quality": 0.25
+  }
+ },
+ "c_cycle_auto": {
+  "primary_macro_ums_4tasks_vs_c_cycle": {
+   "diff": -0.10233188730005882,
+   "lo": -0.14458694423510002,
+   "hi": -0.05928811804444425,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.0,
+   "verdict_delta3": "not shown"
+  },
+  "per_task_p": {
+   "grading": 0.004,
+   "pitch": 0.0,
+   "quality": 0.113,
+   "shape": 0.001,
+   "timing": 0.249
+  },
+  "per_task_p_holm": {
+   "pitch": 0.0,
+   "shape": 0.004,
+   "grading": 0.012,
+   "quality": 0.226,
+   "timing": 0.249
+  }
+ }
+}
