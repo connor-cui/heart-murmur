@@ -20,6 +20,10 @@ Families (the course topic each one demonstrates):
   gb        PCA(64) -> gradient boosting (histogram trees, sequential)
   mlp       multilayer perceptron (one ReLU hidden layer, L2 penalty, Adam)
 
+Implementation switch (D37): `impl="own"` swaps in the student's own CS4320 code (`hm.models.own_methods`,
+from P3): ZMUV instead of StandardScaler in every pipeline, and gradient-descent logistic regression in
+lr_l2, lr_l1, pca_lr and pls_lr. The default `impl="sklearn"` is the D34/D35 model, unchanged.
+
 Class imbalance: every family that accepts class or sample weights is trained with inverse-frequency
 ("balanced") weights from its own training labels; LDA and naive Bayes use equal class priors instead.
 KNN has neither, which is part of what the comparison shows.
@@ -187,25 +191,38 @@ _WEIGHTED = {"mlp"}
 
 
 def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int = 1, n_samples: int | None = None,
-                  n_features: int | None = None) -> Pipeline:
+                  n_features: int | None = None, impl: str = "sklearn") -> Pipeline:
+    if impl not in ("sklearn", "own"):
+        raise ValueError(impl)
     f, p = cfg.family, dict(cfg.p)
+    own = impl == "own"
+    if own:
+        from hm.models.own_methods import OwnLogisticRegression, ZMUV
     if n_samples is not None:  # only binds on tiny smoke/test sets; real sets have >= 350 children, >= 768 features
         if "k" in p and p["k"]:
             p["k"] = min(p["k"], n_samples - 1, n_features or p["k"])
         if "n" in p:
             p["n"] = min(p["n"], n_samples)
-    steps = [("scale", StandardScaler())]
+    steps = [("scale", ZMUV() if own else StandardScaler())]
+
+    def lr(C, l1=False):  # logistic regression: the student's gradient descent (own) or scikit-learn
+        if own:
+            return OwnLogisticRegression(C=C, penalty="l1" if l1 else "l2")
+        if l1:
+            return LogisticRegression(C=C, l1_ratio=1.0, solver="saga", max_iter=1000, tol=1e-2,
+                                      class_weight="balanced", random_state=seed)
+        return LogisticRegression(C=C, l1_ratio=0.0, solver="lbfgs", max_iter=3000, class_weight="balanced")
+
     if f == "lr_l2":
-        clf = LogisticRegression(C=p["C"], l1_ratio=0.0, solver="lbfgs", max_iter=3000, class_weight="balanced")
+        clf = lr(p["C"])
     elif f == "lr_l1":
-        clf = LogisticRegression(C=p["C"], l1_ratio=1.0, solver="saga", max_iter=1000, tol=1e-2,
-                                 class_weight="balanced", random_state=seed)
+        clf = lr(p["C"], l1=True)
     elif f == "pca_lr":
         steps.append(("reduce", _pca(p["k"], seed)))
-        clf = LogisticRegression(C=p["C"], l1_ratio=0.0, max_iter=3000, class_weight="balanced")
+        clf = lr(p["C"])
     elif f == "pls_lr":
         steps.append(("reduce", PLSProjector(p["k"])))
-        clf = LogisticRegression(C=1.0, l1_ratio=0.0, max_iter=3000, class_weight="balanced")
+        clf = lr(1.0)
     elif f == "lda":
         priors = np.full(n_classes, 1.0 / n_classes)
         if p["k"] == 0:
@@ -247,7 +264,7 @@ def balanced_weights(y: np.ndarray) -> np.ndarray:
     return np.array([w[v] for v in y])
 
 
-def fit_predict(cfg: CourseConfig, Xtr, ytr, Xte_list, seed: int = 0, n_jobs: int = 1):
+def fit_predict(cfg: CourseConfig, Xtr, ytr, Xte_list, seed: int = 0, n_jobs: int = 1, impl: str = "sklearn"):
     """Fit on (Xtr, ytr) (integer labels) and return integer predictions for each array in Xte_list.
 
     A training set with a single class predicts that class everywhere."""
@@ -255,7 +272,7 @@ def fit_predict(cfg: CourseConfig, Xtr, ytr, Xte_list, seed: int = 0, n_jobs: in
     present = np.unique(ytr)
     if len(present) == 1:
         return [np.full(len(X), present[0]) for X in Xte_list]
-    pipe = make_pipeline(cfg, len(present), seed, n_jobs, n_samples=len(ytr), n_features=Xtr.shape[1])
+    pipe = make_pipeline(cfg, len(present), seed, n_jobs, n_samples=len(ytr), n_features=Xtr.shape[1], impl=impl)
     import warnings
 
     from sklearn.exceptions import ConvergenceWarning
@@ -278,7 +295,7 @@ def macro_recall(y_true, y_pred, n_classes: int) -> float:
 
 # ----------------------------------------------------------------------------- worker units (joblib)
 # Kept here, not in hm.run_course, so worker processes import only scikit-learn (not PyTorch).
-def inner_unit(Xf, y, tr_rows, va_rows, configs, seed):
+def inner_unit(Xf, y, tr_rows, va_rows, configs, seed, impl="sklearn"):
     """One inner fold: fit every config on tr_rows, predict va_rows. Returns per-config validation
     predictions, training macro recall (for the training-vs-validation view) and fit seconds."""
     import time
@@ -287,11 +304,11 @@ def inner_unit(Xf, y, tr_rows, va_rows, configs, seed):
     k = int(y[tr_rows].max()) + 1  # class count from the training rows only
     for ci, c in configs:
         t0 = time.time()
-        p_va, p_tr = fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[va_rows], Xf[tr_rows]], seed=seed)
+        p_va, p_tr = fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[va_rows], Xf[tr_rows]], seed=seed, impl=impl)
         out.append((ci, p_va, macro_recall(y[tr_rows], p_tr, k), time.time() - t0))
     return out
 
 
-def refit_unit(Xf, y, tr_rows, te_rows, cfgs, seed):
+def refit_unit(Xf, y, tr_rows, te_rows, cfgs, seed, impl="sklearn"):
     """Refit each config on all outer-training rows; predict the outer-test rows once."""
-    return {c.label: fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[te_rows]], seed=seed)[0] for c in cfgs}
+    return {c.label: fit_predict(c, Xf[tr_rows], y[tr_rows], [Xf[te_rows]], seed=seed, impl=impl)[0] for c in cfgs}

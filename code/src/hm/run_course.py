@@ -57,7 +57,8 @@ def load_features(cfg, rec, say):
     raise SystemExit(f"unknown features: {feats}")
 
 
-def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0, workers=1, say=print):
+def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0, workers=1, say=print,
+                  impl="sklearn"):
     """Nested model selection for every task. Returns (inner scores, choices, test predictions).
 
     For outer fold k only rows with folds != k are ever passed to a fit (inner training, inner
@@ -79,7 +80,7 @@ def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0,
     say(f"stage 1: {len(units)} inner folds x up to {len(full_menu)} pipelines")
     t0 = time.time()
     res = Parallel(n_jobs=workers, verbose=0)(
-        delayed(inner_unit)(Xf, targets_all[t], tr, va, menus[t], seed) for t, k, j, tr, va in units)
+        delayed(inner_unit)(Xf, targets_all[t], tr, va, menus[t], seed, impl) for t, k, j, tr, va in units)
     say(f"stage 1 done in {(time.time() - t0) / 60:.1f} min")
 
     pooled = defaultdict(lambda: {"yt": [], "yp": [], "tr": [], "sec": []})
@@ -117,7 +118,7 @@ def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0,
         refit_units.append((t, k, tr_rows, te_rows, cfgs))
     choices = pd.DataFrame(choices)
     t0 = time.time()
-    refits = Parallel(n_jobs=workers)(delayed(refit_unit)(Xf, targets_all[t], tr, te, cf, seed)
+    refits = Parallel(n_jobs=workers)(delayed(refit_unit)(Xf, targets_all[t], tr, te, cf, seed, impl)
                                       for t, k, tr, te, cf in refit_units)
     say(f"stage 2 (refit + test prediction) done in {(time.time() - t0) / 60:.1f} min")
 
@@ -149,6 +150,7 @@ def main():
         full, mode = True, "synthetic"
     workers = args.workers or cfg.get("workers", 4)
     seed = cfg.get("seed", 0)
+    impl = cfg.get("implementation", "sklearn")  # D37: "own" = the student's P3 code (hm.models.own_methods)
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}" + (f"_split-{SPLIT_TAG}" if SPLIT_TAG else "")
     out_dir = EXPERIMENTS / run_id
@@ -182,7 +184,7 @@ def main():
     tasks = cfg.get("tasks", TASKS)
     classes = CLASSES_A
     say(f"mode={mode} patients={len(pids)} features={key} X={Xf.shape} missing_spots={int((~Mk).sum())} "
-        f"workers={workers} tasks={tasks}+location")
+        f"workers={workers} tasks={tasks}+location impl={impl}")
 
     full_menu = list(enumerate(menu()))
     loc_menu = [(i, c) for i, c in full_menu if c.family == LOCATION_MENU_FAMILY]
@@ -191,7 +193,7 @@ def main():
     menus = {t: (loc_menu if t == "location" else full_menu) for t in targets_all}
 
     scores, choices, test_pred = nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus,
-                                               seed=seed, workers=workers, say=say)
+                                               seed=seed, workers=workers, say=say, impl=impl)
     scores.to_csv(out_dir / "inner_scores.csv", index=False)
     choices.to_csv(out_dir / "selected.csv", index=False)
 

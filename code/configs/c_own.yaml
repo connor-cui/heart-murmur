@@ -1,0 +1,12 @@
+# D37: model C with the student's own CS4320 implementations (P3): ZMUV in every pipeline and
+# gradient-descent logistic regression in lr_l2, lr_l1, pca_lr and pls_lr (hm.models.own_methods).
+# Everything else (features, menu, grids, folds, seed, selection) is identical to c_cycle.yaml.
+name: c_own
+cohort: four_spot
+formulation: A
+tasks: [grading, timing, shape, pitch, quality]
+features: cycle
+cycle_segmentation: expert
+implementation: own
+seed: 0
+workers: 4
