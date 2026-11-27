@@ -173,3 +173,10 @@ All times are local system time (EST) from `date`.
 - D36 was declared and committed (`cef8ff6`) before any run. `course_arms.sh` started at 00:16 and reached `COURSE_DONE` at 15:24 (`results/run_logs/course_arms/out4.txt`).
   - C-ast took 11.5 h of wall-clock time because the laptop slept from about 01:00 to 10:47. C-cycle-auto took 3.6 h with the CPU contested by other programs. The learning curve and grid-edge check took 3 min.
 - Results: D36 (decisions), REPORT §3 and §9, `docs/course_methods.md`.
+
+## 2026-11-25 evening — D37 run, first attempt killed
+- D37 was declared and committed (`100c5af`) before any run. `own_arms.sh` started at 20:29.
+- About 23:50 the Claude session ended and took the run with it, partway through stage 1 with no results. The folder was kept as `results/experiments/20261125-203041_c_own_full_failed_killed` and the logs as `*_attempt1*`.
+- Relaunched at 23:58 as a WMI-created process, outside the session's process tree (as in D28), with the same code, config and seed.
+- The CPU is shared with two other projects' jobs (`squallnet` download, `run_study.py` with 8 workers), so the run is slower than the 50 min of D35.
+- From now on, each finished step is committed and pushed by a separate watcher (`code/scripts/commit_steps.sh`), at the user's request.
