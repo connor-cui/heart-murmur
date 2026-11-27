@@ -135,5 +135,18 @@ C differs from M in two ways at once: the features (cycle features vs pretrained
 - **Segmentation:** the cycle features need expert S1/S2 marks. With the automatic detector, C loses 0.102 and falls below M. This is C's most important limitation.
 - Sources: `results/tables/course_arms/primary/explanatory_vs_c/` and `explanatory_vs_m/`.
 
+## Could one method replace all 13? (D38)
+C picks among 13 families for every task. Inside C, the LDA family's own inner CV always picked PCA (16, 32 or 64 components) followed by LDA, never shrinkage LDA on all features. D38 compared that single method with the full C on all three partitions (`results/tables/simplified_lda/rule.json`):
+
+| Partition | PCA → LDA minus C (primary endpoint) |
+|---|---|
+| primary | −0.000 [−0.034, +0.034] |
+| rep1 | −0.000 [−0.035, +0.036] |
+| rep2 | +0.009 [−0.029, +0.045] |
+
+- On average the single method scores the same as C, and the two give the same prediction about 90% of the time.
+- The declared rule needed every lower bound above −0.03. Two partitions miss by about 0.005, so the simpler version is reported as explanatory, not as equivalent. With about 570 children, the interval of a difference is about ±0.035 wide, so a 0.03 margin can't be shown even for two models this alike.
+- The LDA candidate was picked after the primary-partition family results were known, so the primary row favours it; rep1 and rep2 are the fairer rows.
+
 ## Remaining limit
 All D36 checks use the primary partition only. The learning curve does not redo model selection at smaller sizes, which slightly favours the full-size point.

@@ -180,3 +180,7 @@ All times are local system time (EST) from `date`.
 - Relaunched at 23:58 as a WMI-created process, outside the session's process tree (as in D28), with the same code, config and seed.
 - The CPU is shared with two other projects' jobs (`squallnet` download, `run_study.py` with 8 workers), so the run is slower than the 50 min of D35.
 - From now on, each finished step is committed and pushed by a separate watcher (`code/scripts/commit_steps.sh`), at the user's request.
+
+## 2026-11-27 — D38 simplification check; D37 run restarted again
+- The D37 run had died overnight on 2026-11-26 when the laptop slept and then hibernated on low battery (no results). Its folder is kept as `results/experiments/20261125-235820_c_own_full_failed_slept` and its logs as `*_attempt2*`. Relaunched 2026-11-26 23:34 with the same code, config and seed, plus a helper that holds off idle sleep until the run ends.
+- D38 (declared and pushed in `bfe4793` before the replicate numbers were read): can the 13-family model C be replaced by one method, PCA → LDA? Result: same score on average (differences −0.000, −0.000, +0.009 over the three partitions), but the non-inferiority bound misses −0.03 by 0.004–0.005 on two partitions, so by the declared rule the simpler version is explanatory only.
