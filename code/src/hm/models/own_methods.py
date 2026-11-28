@@ -50,7 +50,7 @@ def h(x, w, b):
     """P3's hypothesis: the sigmoid of x . w + b (K = 2), or its multi-class form, the softmax (K > 2)."""
     s = x @ w + b  # weighted sum of the features: one score per class
     if s.ndim == 1:
-        return 1.0 / (1.0 + np.exp(-s))  # sigmoid: score -> probability between 0 and 1
+        return 1.0 / (1.0 + np.exp(-s))  # sigmoid: turns the score into a probability between 0 and 1
     # Softmax: turn the class scores into probabilities that add up to 1.
     s = s - s.max(1, keepdims=True)  # subtract the largest score first so exp() can't overflow
     e = np.exp(s)
@@ -81,7 +81,7 @@ def gradient_descent(x, Y, sw, l2=0.0, l1=0.0, max_iter=20000, tol=1e-5):
         moved = np.sqrt(np.sum((w_new - w) ** 2) + np.sum((b_new - b) ** 2)) / step
         vw, vb = w_new + mom * (w_new - w), b_new + mom * (b_new - b)
         w, b, t = w_new, b_new, t_new
-        if moved < tol:  # stop once the weights have basically stopped changing
+        if moved < tol:  # stop once the weights have stopped changing
             break
     return w, b, it
 

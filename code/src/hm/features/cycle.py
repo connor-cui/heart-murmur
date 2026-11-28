@@ -120,7 +120,7 @@ def band_energy_db(x: np.ndarray, fs: int, cfg: CycleConfig) -> tuple[np.ndarray
     # how much of each frequency is in each window.
     f, t, Z = stft(x, fs=fs, nperseg=cfg.n_fft, noverlap=cfg.n_fft - cfg.hop, boundary=None, padded=False)
     P = np.abs(Z) ** 2  # power (energy) at each frequency, per window
-    # Add the power up inside each of the 8 frequency bands (low rumble ... high hiss).
+    # Add up the power inside each of the 8 frequency bands, from 25-80 Hz up to 1400-2000 Hz.
     E = np.stack([P[(f >= lo) & (f < hi)].sum(0) for lo, hi in cfg.bands])
     # Convert to decibels (log scale), which matches how loudness is heard.
     return t, 10 * np.log10(E + 1e-10)
@@ -145,7 +145,7 @@ def beat_matrices(t: np.ndarray, E: np.ndarray, beats: list[dict], cfg: CycleCon
         # Skip beats with impossible timings (likely a marking error) or that run off the recording.
         if not _plausible(bt, cfg) or bt["S1"][0] < t[0] or bt["diastole"][1] > t[-1]:
             continue
-        # One beat -> an 8 bands x 26 bins grid: S1 (3 bins), systole (12), S2 (3), diastole (8).
+        # Turn one beat into a grid of 8 bands x 26 bins: S1 (3 bins), systole (12), S2 (3), diastole (8).
         parts = [_bin_phase(t, E, *bt[p], cfg.bins[p]) for p in PHASES]
         absm = np.concatenate(parts, axis=1)
         # Average loudness of the two heart sounds (S1 "lub" and S2 "dub") in each band.

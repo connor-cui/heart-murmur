@@ -59,7 +59,7 @@ class PLSProjector(TransformerMixin, BaseEstimator):
 
     def fit(self, X, y):
         classes = np.unique(y)
-        # Turn labels into one-hot columns (e.g. Harsh -> [0, 0, 1]) so PLS can aim at them.
+        # Turn labels into one-hot columns (Harsh becomes [0, 0, 1]) so PLS can aim at them.
         Y = (np.asarray(y)[:, None] == classes[None, :]).astype(float)
         k = int(min(self.n_components, X.shape[1], X.shape[0] - 1))
         # Find k directions in the 3,340 features that line up best with the labels.
@@ -67,7 +67,7 @@ class PLSProjector(TransformerMixin, BaseEstimator):
         return self
 
     def transform(self, X):
-        # Each child's 3,340 numbers -> k numbers (their position along each direction).
+        # Shrink each child's 3,340 numbers to k numbers: their position along each direction.
         return self.pls_.transform(X)
 
 
@@ -221,7 +221,8 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
     # so no feature dominates just because its numbers are bigger.
     steps = [("scale", ZMUV() if own else StandardScaler())]
 
-    # Logistic regression: a weight per feature, weighted sum -> softmax -> probability per class.
+    # Logistic regression: one weight per feature. The weighted sum goes through softmax,
+    # which gives a probability for each class.
     # C sets the penalty on big weights: smaller C = stronger penalty = simpler model.
     # L2 shrinks all weights a bit; L1 pushes most weights to exactly 0 (keeps only useful features).
     # class_weight="balanced": mistakes on rare classes count more, so rare murmurs aren't ignored.
