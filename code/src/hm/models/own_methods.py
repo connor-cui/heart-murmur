@@ -33,6 +33,8 @@ class ZMUV(TransformerMixin, BaseEstimator):
     A constant feature keeps scale 1, so it maps to 0 instead of dividing by zero."""
 
     def fit(self, X, y=None):
+        # Learn each feature's average and spread from the training children only. Test children
+        # are later scaled with these same numbers, so nothing about them leaks into training.
         X = np.asarray(X, dtype=np.float64)
         self.mean_ = X.mean(0)
         std = X.std(0)
@@ -46,10 +48,11 @@ class ZMUV(TransformerMixin, BaseEstimator):
 
 def h(x, w, b):
     """P3's hypothesis: the sigmoid of x . w + b (K = 2), or its multi-class form, the softmax (K > 2)."""
-    s = x @ w + b
+    s = x @ w + b  # weighted sum of the features: one score per class
     if s.ndim == 1:
-        return 1.0 / (1.0 + np.exp(-s))
-    s = s - s.max(1, keepdims=True)
+        return 1.0 / (1.0 + np.exp(-s))  # sigmoid: score -> probability between 0 and 1
+    # Softmax: turn the class scores into probabilities that add up to 1.
+    s = s - s.max(1, keepdims=True)  # subtract the largest score first so exp() can't overflow
     e = np.exp(s)
     return e / e.sum(1, keepdims=True)
 
@@ -62,15 +65,15 @@ def gradient_descent(x, Y, sw, l2=0.0, l1=0.0, max_iter=20000, tol=1e-5):
     shape = (d,) if Y.ndim == 1 else (d, Y.shape[1])
     curv = 0.25 if Y.ndim == 1 else 0.5  # sigmoid / softmax curvature bounds
     L = curv * (np.linalg.norm(x * np.sqrt(sw)[:, None], 2) ** 2 + 1.0) + 2 * l2  # +1: the intercept column
-    step = 1.0 / L
-    w, b = np.zeros(shape), np.zeros(shape[1:])
+    step = 1.0 / L  # largest step that is guaranteed not to overshoot
+    w, b = np.zeros(shape), np.zeros(shape[1:])  # start with all weights at 0
     vw, vb, t = w.copy(), b.copy(), 1.0
     for it in range(1, max_iter + 1):
-        diff = h(x, vw, vb) - Y
-        diff = diff * (sw if Y.ndim == 1 else sw[:, None])
-        gw = x.T @ diff + 2 * l2 * vw
+        diff = h(x, vw, vb) - Y  # prediction error per child: predicted probability - true label
+        diff = diff * (sw if Y.ndim == 1 else sw[:, None])  # rare-class children count more
+        gw = x.T @ diff + 2 * l2 * vw  # gradient: which way each weight should move (+ L2 pull to 0)
         gb = diff.sum(0)
-        w_new, b_new = vw - step * gw, vb - step * gb
+        w_new, b_new = vw - step * gw, vb - step * gb  # take a step downhill
         if l1 > 0:  # proximal step: shrink toward 0 by step * l1; exact zeros allowed
             w_new = np.sign(w_new) * np.maximum(np.abs(w_new) - step * l1, 0.0)
         t_new = 0.5 * (1 + np.sqrt(1 + 4 * t * t))  # Nesterov momentum
@@ -78,7 +81,7 @@ def gradient_descent(x, Y, sw, l2=0.0, l1=0.0, max_iter=20000, tol=1e-5):
         moved = np.sqrt(np.sum((w_new - w) ** 2) + np.sum((b_new - b) ** 2)) / step
         vw, vb = w_new + mom * (w_new - w), b_new + mom * (b_new - b)
         w, b, t = w_new, b_new, t_new
-        if moved < tol:
+        if moved < tol:  # stop once the weights have basically stopped changing
             break
     return w, b, it
 

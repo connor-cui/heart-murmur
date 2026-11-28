@@ -1,0 +1,4 @@
+cycle features: dim=835 recordings_without_beats=1
+mode=full patients=598 features=fefd1bf6d6e44cff X=(598, 3340) missing_spots=0 workers=3 tasks=['grading', 'timing', 'shape', 'pitch', 'quality']+location impl=own
+stage 1: 120 inner folds x up to 60 pipelines
+ERROR: The process "13928" not found.

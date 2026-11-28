@@ -71,6 +71,8 @@ class CycleConfig:
 # ----------------------------------------------------------------------------- segmentation -> beats
 def beats_from_tsv(seg: pd.DataFrame) -> list[dict]:
     """Complete beats S1 -> systole -> S2 -> diastole, in order and contiguous, from an expert .tsv."""
+    # The expert file marks each stretch of sound as S1, systole, S2 or diastole (1-4).
+    # A full beat is four marks in a row, in that order, with no gaps between them.
     rows = seg[seg["label"].isin(TSV_STATE)].reset_index(drop=True)
     out = []
     for i in range(len(rows) - 3):
@@ -108,17 +110,26 @@ def _plausible(beat: dict, cfg: CycleConfig) -> bool:
 # ----------------------------------------------------------------------------- features
 def band_energy_db(x: np.ndarray, fs: int, cfg: CycleConfig) -> tuple[np.ndarray, np.ndarray]:
     """(frame_times_s, (n_bands, n_frames) dB) from a 20 Hz high-passed, peak-normalised signal."""
+    # Frequency cleaning: remove rumble below 20 Hz (body movement, stethoscope handling).
+    # filtfilt runs the filter forward and backward, so sounds are not shifted in time.
     x = sosfiltfilt(butter(4, cfg.highpass_hz, btype="high", fs=fs, output="sos"), x)
+    # Scale so the loudest point is 1. Removes differences in how hard the stethoscope was pressed.
     peak = np.max(np.abs(x))
     x = x / peak if peak > 0 else x
+    # Short-time Fourier transform: cut the sound into 40 ms windows every 5 ms and find
+    # how much of each frequency is in each window.
     f, t, Z = stft(x, fs=fs, nperseg=cfg.n_fft, noverlap=cfg.n_fft - cfg.hop, boundary=None, padded=False)
-    P = np.abs(Z) ** 2
+    P = np.abs(Z) ** 2  # power (energy) at each frequency, per window
+    # Add the power up inside each of the 8 frequency bands (low rumble ... high hiss).
     E = np.stack([P[(f >= lo) & (f < hi)].sum(0) for lo, hi in cfg.bands])
+    # Convert to decibels (log scale), which matches how loudness is heard.
     return t, 10 * np.log10(E + 1e-10)
 
 
 def _bin_phase(t: np.ndarray, E: np.ndarray, a: float, b: float, n: int) -> np.ndarray:
     """Mean energy in n equal sub-intervals of [a, b]; empty bins take the nearest frame."""
+    # Split one phase (e.g. systole) into n equal slices. Slices stretch with the beat, so bin 6
+    # of systole means "the middle of systole" for a fast or a slow heart alike.
     edges = np.linspace(a, b, n + 1)
     out = np.empty((E.shape[0], n))
     for i in range(n):
@@ -131,11 +142,16 @@ def beat_matrices(t: np.ndarray, E: np.ndarray, beats: list[dict], cfg: CycleCon
     """(n_beats, 2, n_bands, n_bins): [abs dB, dB relative to the beat's S1/S2 energy]."""
     mats = []
     for bt in beats:
+        # Skip beats with impossible timings (likely a marking error) or that run off the recording.
         if not _plausible(bt, cfg) or bt["S1"][0] < t[0] or bt["diastole"][1] > t[-1]:
             continue
+        # One beat -> an 8 bands x 26 bins grid: S1 (3 bins), systole (12), S2 (3), diastole (8).
         parts = [_bin_phase(t, E, *bt[p], cfg.bins[p]) for p in PHASES]
         absm = np.concatenate(parts, axis=1)
+        # Average loudness of the two heart sounds (S1 "lub" and S2 "dub") in each band.
         hs = np.concatenate([parts[0], parts[2]], axis=1).mean(1, keepdims=True)  # S1 + S2 bins, per band
+        # Keep two views: absolute loudness, and loudness compared with this beat's heart sounds
+        # (in dB, subtracting = dividing). The second is closer to how a doctor judges a murmur.
         mats.append(np.stack([absm, absm - hs]))
     return np.asarray(mats) if mats else np.zeros((0, 2, len(cfg.bands), cfg.n_bins))
 
@@ -145,11 +161,15 @@ def recording_vector(mats: np.ndarray, beats: list[dict], cfg: CycleConfig) -> t
     n = len(mats)
     if n == 0:
         return np.zeros(cfg.dim, dtype="float32"), 0
+    # Summarise all beats of the recording: the median is the typical beat (one noisy beat can't
+    # pull it), and the IQR (75th - 25th percentile) is how much the beats vary.
     q25, med, q75 = np.percentile(mats, [25, 50, 75], axis=0)
     good = [b for b in beats if _plausible(b, cfg)]
     dur = np.array([b["diastole"][1] - b["S1"][0] for b in good])
     sysf = np.array([(b["systole"][1] - b["systole"][0]) / max(1e-6, b["diastole"][1] - b["S1"][0]) for b in good])
+    # Three extra numbers: how many beats, typical beat length, and what share of the beat is systole.
     scal = [np.log1p(n), float(np.median(dur)), float(np.median(sysf))]
+    # Flatten into one row of 835 numbers for this recording (one chest spot).
     return np.concatenate([med.ravel(), (q75 - q25).ravel(), scal]).astype("float32"), n
 
 

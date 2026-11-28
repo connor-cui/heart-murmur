@@ -42,10 +42,13 @@ def load_wav(relpath: str) -> tuple[np.ndarray, int]:
 
 
 def preprocess(x: np.ndarray, fs: int, cfg: AudioConfig) -> tuple[np.ndarray, int]:
+    # Change the sample rate if a model needs a different one (the recordings are 4000 per second).
     if fs != cfg.target_fs:
         g = np.gcd(fs, cfg.target_fs)
         x = resample_poly(x, cfg.target_fs // g, fs // g).astype("float32")
         fs = cfg.target_fs
+    # Frequency cleaning (band-pass, 20-750 Hz): keep the heart-sound range, removing low rumble
+    # and higher-pitched noise. Run forward and backward so nothing shifts in time.
     if cfg.band_lo > 0 or cfg.band_hi < fs / 2:
         sos = butter(cfg.filter_order, [cfg.band_lo, min(cfg.band_hi, fs / 2 - 1)], btype="band", fs=fs, output="sos")
         x = sosfiltfilt(sos, x).astype("float32")

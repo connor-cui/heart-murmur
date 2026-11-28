@@ -59,18 +59,23 @@ class PLSProjector(TransformerMixin, BaseEstimator):
 
     def fit(self, X, y):
         classes = np.unique(y)
+        # Turn labels into one-hot columns (e.g. Harsh -> [0, 0, 1]) so PLS can aim at them.
         Y = (np.asarray(y)[:, None] == classes[None, :]).astype(float)
         k = int(min(self.n_components, X.shape[1], X.shape[0] - 1))
+        # Find k directions in the 3,340 features that line up best with the labels.
         self.pls_ = PLSRegression(n_components=k, scale=False).fit(X, Y)
         return self
 
     def transform(self, X):
+        # Each child's 3,340 numbers -> k numbers (their position along each direction).
         return self.pls_.transform(X)
 
 
 def _ledoit_wolf_shrinkage(Z: np.ndarray) -> float:
     """Ledoit-Wolf shrinkage of centred data Z (n x d), the same formula as
     sklearn.covariance.ledoit_wolf_shrinkage, computed from n x n Gram matrices instead of d x d ones."""
+    # Shrinkage: with ~400 children, a 3,340 x 3,340 covariance estimate is very noisy. This works out
+    # how much (0 to 1) to blend it toward a simple "every feature independent" guess.
     n, d = Z.shape
     if d == 1:
         return 0.0
@@ -114,10 +119,12 @@ class ShrinkageLDA(ClassifierMixin, BaseEstimator):
         means = np.zeros((K, d))
         A = np.zeros(d)
         U = []
+        # LDA idea: each class is a cloud of points with its own centre but the same shape (shared
+        # covariance). Measure each class's centre and spread, then pool the spreads.
         for g in range(K):
             Xg = X[yi == g]
             m = Xg.mean(0)
-            means[g] = m
+            means[g] = m  # class centre
             sd = Xg.std(0)
             sd[sd < 10 * np.finfo(sd.dtype).eps] = 1.0  # as StandardScaler: constant features keep scale 1
             Z = (Xg - m) / sd
@@ -127,24 +134,31 @@ class ShrinkageLDA(ClassifierMixin, BaseEstimator):
             A += p[g] * s * mu * sd ** 2
             U.append(np.sqrt(p[g] * (1.0 - s) / len(Z)) * (Z * sd))
         U = np.vstack(U)                                   # n x d, Sigma = diag(A) + U^T U
+        # Weights = (shared covariance)^-1 x class centres. Dividing by the covariance discounts
+        # features that are noisy or that repeat each other. Woodbury trick: same answer, small matrices.
         Ainv = 1.0 / A
         AiB = Ainv[:, None] * means.T                      # A^-1 M^T          (d x K)
         AiUt = (U * Ainv).T                                # A^-1 U^T          (d x n)
         inner = np.eye(len(U)) + U @ AiUt                  # I + U A^-1 U^T    (n x n)
         coef = AiB - AiUt @ np.linalg.solve(inner, U @ AiB)  # Sigma^-1 M^T (d x K)
         self.coef_ = coef.T
+        # Offset per class, so a child is scored by closeness to each centre (plus the class prior).
         self.intercept_ = -0.5 * np.sum(means * self.coef_, axis=1) + np.log(p)
         self.means_ = means
         return self
 
     def decision_function(self, X):
+        # One score per class: weighted sum of the features plus the offset.
         return np.asarray(X, dtype=np.float64) @ self.coef_.T + self.intercept_
 
     def predict(self, X):
+        # Pick the class with the highest score (the closest centre).
         return self.classes_[np.argmax(self.decision_function(X), axis=1)]
 
 
 def _pca(k, seed):
+    # PCA: squash 3,340 features into the k directions where children differ the most. It ignores
+    # the labels. Neighbouring bins move together, so a few directions keep most of the information.
     return PCA(n_components=k, svd_solver="randomized", random_state=seed)
 
 
@@ -203,8 +217,14 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
             p["k"] = min(p["k"], n_samples - 1, n_features or p["k"])
         if "n" in p:
             p["n"] = min(p["n"], n_samples)
+    # Step 1 of every pipeline: rescale each feature to mean 0, spread 1 (learned from training rows),
+    # so no feature dominates just because its numbers are bigger.
     steps = [("scale", ZMUV() if own else StandardScaler())]
 
+    # Logistic regression: a weight per feature, weighted sum -> softmax -> probability per class.
+    # C sets the penalty on big weights: smaller C = stronger penalty = simpler model.
+    # L2 shrinks all weights a bit; L1 pushes most weights to exactly 0 (keeps only useful features).
+    # class_weight="balanced": mistakes on rare classes count more, so rare murmurs aren't ignored.
     def lr(C, l1=False):  # logistic regression: the student's gradient descent (own) or scikit-learn
         if own:
             return OwnLogisticRegression(C=C, penalty="l1" if l1 else "l2")
@@ -217,39 +237,41 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
         clf = lr(p["C"])
     elif f == "lr_l1":
         clf = lr(p["C"], l1=True)
-    elif f == "pca_lr":
+    elif f == "pca_lr":  # PCA down to k features, then logistic regression
         steps.append(("reduce", _pca(p["k"], seed)))
         clf = lr(p["C"])
-    elif f == "pls_lr":
+    elif f == "pls_lr":  # PLS-DA down to k label-related features, then logistic regression
         steps.append(("reduce", PLSProjector(p["k"])))
         clf = lr(1.0)
     elif f == "lda":
+        # Equal priors: every class counts the same, however rare (LDA's version of balanced weights).
         priors = np.full(n_classes, 1.0 / n_classes)
         if p["k"] == 0:
             clf = ShrinkageLDA(priors=priors)  # = sklearn lsqr + Ledoit-Wolf, without d x d matrices
         else:
+            # PCA first, so LDA estimates a small k x k covariance instead of a huge noisy one.
             steps.append(("reduce", _pca(p["k"], seed)))
             clf = LinearDiscriminantAnalysis(solver="svd", priors=priors)
-    elif f == "svm_lin":
+    elif f == "svm_lin":  # linear SVM: the dividing line with the widest gap between classes
         clf = LinearSVC(C=p["C"], loss="hinge", class_weight="balanced", max_iter=20000, random_state=seed)
-    elif f == "svm_rbf":
+    elif f == "svm_rbf":  # kernel SVM: same idea, but the dividing line can curve
         clf = SVC(C=p["C"], kernel="rbf", gamma="scale", class_weight="balanced")
-    elif f == "knn":
+    elif f == "knn":  # k-nearest neighbours: copy the label of the most similar training children
         steps.append(("reduce", _pca(p["k"], seed)))
         clf = KNeighborsClassifier(n_neighbors=p["n"], weights="distance")
-    elif f == "nb":
+    elif f == "nb":  # naive Bayes: treats every feature as independent given the class
         steps.append(("reduce", _pca(p["k"], seed)))
         clf = GaussianNB(priors=np.full(n_classes, 1.0 / n_classes))
-    elif f == "tree":
+    elif f == "tree":  # decision tree: a chain of yes/no questions about the features
         clf = DecisionTreeClassifier(max_depth=p["depth"], class_weight="balanced", random_state=seed)
-    elif f == "rf":
+    elif f == "rf":  # random forest: 300 trees on random samples, majority vote
         clf = RandomForestClassifier(n_estimators=300, max_features=p["max_features"], min_samples_leaf=p["leaf"],
                                      class_weight="balanced_subsample", n_jobs=n_jobs, random_state=seed)
     elif f == "gb":  # on 64 PCA components (D34 amendment: 3,340 raw features took ~5 min per fit)
         steps.append(("reduce", _pca(min(64, (n_samples or 10**9) - 1, n_features or 64), seed)))
         clf = HistGradientBoostingClassifier(learning_rate=p["lr"], max_iter=100, max_leaf_nodes=15,
                                              early_stopping=False, class_weight="balanced", random_state=seed)
-    elif f == "mlp":
+    elif f == "mlp":  # small neural network: one hidden layer of 64 units
         clf = MLPClassifier(hidden_layer_sizes=(64,), alpha=p["alpha"], learning_rate_init=1e-3, batch_size=32,
                             max_iter=200, early_stopping=False, random_state=seed)
     else:
@@ -259,6 +281,7 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
 
 
 def balanced_weights(y: np.ndarray) -> np.ndarray:
+    # Weight each child by 1 / (how common their class is), so every class adds up to the same total.
     vals, counts = np.unique(y, return_counts=True)
     w = {v: len(y) / (len(vals) * c) for v, c in zip(vals, counts)}
     return np.array([w[v] for v in y])
@@ -288,6 +311,8 @@ def fit_predict(cfg: CourseConfig, Xtr, ytr, Xte_list, seed: int = 0, n_jobs: in
 
 def macro_recall(y_true, y_pred, n_classes: int) -> float:
     """Mean recall over the classes present in y_true (the inner-CV selection score; UMS when all are present)."""
+    # Recall per class = share of that class's children predicted correctly; then average the classes.
+    # Unlike accuracy, always guessing "Normal" scores only 1 / (number of classes).
     y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
     rec = [np.mean(y_pred[y_true == c] == c) for c in range(n_classes) if (y_true == c).any()]
     return float(np.mean(rec))

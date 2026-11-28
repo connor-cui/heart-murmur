@@ -66,10 +66,14 @@ def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0,
     that changing fold-k labels leaves fold-k predictions unchanged."""
     classes = CLASSES_A
     pid_arr = np.array(pids)
+    # Nested cross-validation, in plain terms: children are split into 5 outer folds. Each outer fold
+    # takes a turn as the test set. Within the other 4/5, an inner 4-fold split tries every pipeline
+    # and picks the best one; only then is the test fold predicted, once. Test children never help choose.
     # ---------------------------------------------------------------- stage 1: inner CV (training children only)
     units = []
     for t, y in targets_all.items():
         for k in sorted(set(folds)):
+            # Training children for outer fold k: everyone not in fold k (and with a label for task t).
             tr_all = np.flatnonzero((folds != k) & (y >= 0))
             inner_k = inner[inner["outer_fold"] == k]
             for j in sorted(inner_k["inner_fold"].unique()):
@@ -89,6 +93,7 @@ def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0,
             d = pooled[(t, k, ci)]
             d["yt"].append(targets_all[t][va]); d["yp"].append(p_va); d["tr"].append(tr_score); d["sec"].append(sec)
     rows = []
+    # Score each pipeline on its inner validation predictions (macro recall), pooled over the 4 inner folds.
     for (t, k, ci), d in pooled.items():
         yt, yp = np.concatenate(d["yt"]), np.concatenate(d["yp"])
         n_cls = len(LOCATION_CLASSES) if t == "location" else len(classes[t])
@@ -112,6 +117,8 @@ def nested_select(Xf, targets_all, folds, pids, inner, full_menu, menus, seed=0,
             choices.append({"task": t, "outer_fold": k, "selection": who, "config": r["config"],
                             "inner_val_score": r["inner_val_score"]})
         cfgs = list({full_menu[int(r["config_index"])][1] for r in pick.values()})
+        # Refit the overall winner (and each family's best, for the family comparison) on all training
+        # children of this outer fold, then predict the test fold.
         y = targets_all[t]
         tr_rows = np.flatnonzero((folds != k) & (y >= 0))
         te_rows = np.flatnonzero(folds == k)
