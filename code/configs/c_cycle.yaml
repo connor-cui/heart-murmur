@@ -1,10 +1,11 @@
-# Course-methods model C (D34): cycle-synchronous features (D29, expert segmentation) of the four spots,
-# concatenated, -> introductory ML pipelines chosen per task and outer fold by inner CV.
-name: c_cycle
-cohort: four_spot
-formulation: A
-tasks: [grading, timing, shape, pitch, quality]
-features: cycle
-cycle_segmentation: expert
-seed: 0
-workers: 4
+# Model C (D34): the settings file for the main model.
+# Heartbeat-cycle features from all four chest spots, joined into one row per child, then the course
+# methods (hm/models/course_methods.py), with the best one chosen per task by nested cross-validation.
+name: c_cycle                                  # run folders are named <date>-<time>_c_cycle_full
+cohort: four_spot                              # only children recorded at all four spots (598 records)
+formulation: A                                 # each task includes "Normal" (no murmur) as a class
+tasks: [grading, timing, shape, pitch, quality]  # the murmur attributes to predict
+features: cycle                                # loudness in 8 bands x 26 heartbeat bins (hm/features/cycle.py)
+cycle_segmentation: expert                     # heartbeats cut using the experts' S1/S2 marks
+seed: 0                                        # fixed randomness, so a rerun gives the same result
+workers: 4                                     # how many fits run at once

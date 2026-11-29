@@ -148,5 +148,27 @@ C picks among 13 families for every task. Inside C, the LDA family's own inner C
 - The declared rule needed every lower bound above −0.03. Two partitions miss by about 0.005, so the simpler version is reported as explanatory, not as equivalent. With about 570 children, the interval of a difference is about ±0.035 wide, so a 0.03 margin can't be shown even for two models this alike.
 - The LDA candidate was picked after the primary-partition family results were known, so the primary row favours it; rep1 and rep2 are the fairer rows.
 
+## A smaller menu: four methods, each with a reason (D39)
+The 13-family menu is hard to defend: why would tree or KNN be there at all? D39 keeps only the families that answer a property of this data (3,340 numbers per child, about 400 children, neighbouring bins that repeat each other, rare classes):
+
+| Kept family | Why it is there |
+|---|---|
+| L2 logistic regression | the plain baseline: a weight for every bin, kept small by the penalty |
+| L1 logistic regression | a murmur may show in only a few bins, so most weights are set to 0 |
+| PLS-DA → logistic regression | compress repeating bins into a few directions aimed at the labels |
+| PCA → LDA | compress, then pick the nearest class centre, allowing for the spread |
+
+Dropped: PCA → LR and linear SVM (near copies of kept methods), the flexible models (too few children, per the learning curve), and naive Bayes (assumes features are independent).
+
+| Partition | C-simple − C (primary endpoint) | C-simple score | C score |
+|---|---|---|---|
+| primary | +0.009 [−0.015, +0.034] | 0.644 | 0.635 |
+| rep1 | +0.003 [−0.012, +0.018] | 0.633 | 0.631 |
+| rep2 | −0.002 [−0.027, +0.027] | 0.637 | 0.638 |
+
+- It passed the declared rule on all three partitions, so C-simple is the presented version and the 13-family C is the reference. The two agree on 95–98% of predictions.
+- It is built exactly from C's saved inner scores and per-family test predictions (`code/analysis/simple_c.py`). With all 13 families the same code reproduces C's predictions exactly.
+- The four families were chosen after the family results were known (disclosed in D39), so this shows the menu can be cut without loss. It is not an independent test of these four methods.
+
 ## Remaining limit
 All D36 checks use the primary partition only. The learning curve does not redo model selection at smaller sizes, which slightly favours the full-size point.

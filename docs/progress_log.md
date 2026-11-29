@@ -188,3 +188,8 @@ All times are local system time (EST) from `date`.
 ## 2026-11-27 — Plain-language code comments; D37 run stopped a third time
 - Added short comments to the main methods so the code can be read in a presentation: frequency cleaning, band energy and beat bins (`features/cycle.py`, `features/audio.py`); scaling, PCA, PLS-DA, LDA with shrinkage, logistic regression with L1/L2 and class weights, the other families and macro recall (`models/course_methods.py`); ZMUV, sigmoid/softmax and gradient descent (`models/own_methods.py`); nested cross-validation (`run_course.py`). Comments only: the parsed code (Python AST) of every edited file is identical to before, and the model, own-methods and feature tests pass (116). `code_hash` changes because it hashes the file bytes; the code that runs does not.
 - The relaunched D37 run (started 2026-11-26 23:34) stopped around 2026-11-27 10:37 during stage 1, with no error message, after repeated overnight standby. Folder kept as `results/experiments/20261126-233509_c_own_full_failed_killed`, logs as `*_attempt3*`. No D37 results yet.
+
+## 2026-11-28 — D37 dropped; D39 smaller C adopted as the presented version
+- The fourth D37 launch also stopped (2026-11-28 00:19, laptop awake, no error). The student chose to keep C and drop D37 (recorded in `docs/decisions.md`).
+- D39, declared and pushed before results: C with only 4 families (L2 LR, L1 LR, PLS-DA → LR, PCA → LDA), built exactly from C's saved results. It passed the rule against C on all three partitions (+0.009, +0.003, −0.002) and is now the presented version; the 13-family C is kept as the reference.
+- README now has a "Where model C is" table and explains the run-folder names. `code/configs/c_cycle.yaml` got plain comments (settings unchanged).

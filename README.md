@@ -8,6 +8,21 @@ A model that listens to a child's heart at the four standard chest spots (aortic
 
 **Main model (since 2026-11-23, D34):** course-methods model C. It uses the project's own heartbeat-cycle features and scikit-learn pipelines (logistic regression, LDA, PCA/PLS, SVM, trees, MLP and others), chosen per attribute by nested cross-validation, with no pretrained network. On all three fold partitions it is non-inferior to the earlier AST-attention model M (+0.040 to +0.045 on the primary endpoint), but not shown to be better. Which course topics are used where, and how validation and overfitting are handled: `docs/course_methods.md`. C's gain over M comes from the cycle features, which need expert S1/S2 segmentation: with automatic segmentation C falls below M (D36). To reproduce it, run `bash code/scripts/course_arms.sh` (about 50 min per partition on a 6-core laptop CPU with 3 workers).
 
+**Presented version since 2026-11-28 (D39): C-simple.** The same model with the menu cut from 13 method families to the 4 that each have a clear reason for this data: L2 logistic regression, L1 logistic regression, PLS-DA → logistic regression, and PCA → LDA. By the rule declared before its results, it is as good as the 13-family C on all three partitions (main score 0.644, 0.633, 0.637 against C's 0.635, 0.631, 0.638), so the simpler menu is presented. The 13-family C is kept unchanged as the reference.
+
+## Where model C is
+| What | File |
+|---|---|
+| Settings | `code/configs/c_cycle.yaml` |
+| Features (frequency cleaning, loudness per band and heartbeat bin) | `code/src/hm/features/cycle.py` |
+| The methods (scaling, PCA, PLS-DA, LDA, logistic regression, ...) | `code/src/hm/models/course_methods.py` |
+| Nested cross-validation (choosing a method without touching test children) | `code/src/hm/run_course.py` |
+| C-simple (the 4-family version, built from C's saved results) | `code/analysis/simple_c.py` |
+| C's results | `results/experiments/20261123-003546_c_cycle_full/` (and `..._split-rep1`, `..._split-rep2`) |
+| C-simple's results and its comparison with C and M | `results/experiments/simple_c/`, `results/tables/simple_c/` |
+
+Run folders are named `<date>-<time>_<model>_full`: `20261123-003546_c_cycle_full` is model C started on 2026-11-23 at 00:35:46. `_split-rep1` and `_split-rep2` are the same model on the two other ways of splitting the children into folds.
+
 ## Data
 [CirCor DigiScope Phonocardiogram Dataset v1.0.3](https://physionet.org/content/circor-heart-sound/1.0.3/) (PhysioNet, ODC-By 1.0, DOI 10.13026/tshs-mw03). The public release has 942 patient records (872 distinct children) and 3,163 recordings. Of these, 598 patients have all four spots. See `docs/data_card.md`.
 

@@ -1,0 +1,27 @@
+{
+ "c_simple": {
+  "primary_macro_ums_4tasks_vs_c_cycle": {
+   "diff": 0.0026160664122854005,
+   "lo": -0.011772588257940347,
+   "hi": 0.017885767227580972,
+   "n_boot": 2000,
+   "n_failed": 0,
+   "p_two_sided_approx_bootstrap_sign": 0.724,
+   "verdict_delta3": "non-inferior (delta=3 UMS pts)"
+  },
+  "per_task_p": {
+   "grading": 0.561,
+   "pitch": 1.0,
+   "quality": 0.551,
+   "shape": 0.485,
+   "timing": 0.691
+  },
+  "per_task_p_holm": {
+   "shape": 1.0,
+   "quality": 1.0,
+   "grading": 1.0,
+   "timing": 1.0,
+   "pitch": 1.0
+  }
+ }
+}

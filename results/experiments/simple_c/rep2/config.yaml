@@ -1,0 +1,16 @@
+cohort: four_spot
+cycle_segmentation: expert
+features: cycle
+formulation: A
+mode: full
+name: c_simple
+seed: 0
+selection: overall among lr_l2, lr_l1, pls_lr, lda
+tasks:
+- grading
+- timing
+- shape
+- pitch
+- quality
+workers: 4
+built_from: 20261123-153411_c_cycle_full_split-rep2

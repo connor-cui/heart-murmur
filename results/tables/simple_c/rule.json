@@ -1,0 +1,223 @@
+{
+  "rule": "per partition: (a) primary C-simple - C-cycle lower bound > -0.03; (b) no task upper bound < 0",
+  "families": [
+    "lr_l2",
+    "lr_l1",
+    "pls_lr",
+    "lda"
+  ],
+  "partitions": {
+    "primary": {
+      "c_cycle_run": "20261123-003546_c_cycle_full",
+      "rebuild_check": "C reproduced exactly from saved results",
+      "primary_endpoint": {
+        "diff": 0.009315197571245881,
+        "lo": -0.015187567371228432,
+        "hi": 0.034235522113939494
+      },
+      "tasks": {
+        "grading": {
+          "diff": 0.006342314186845388,
+          "lo": -0.03946436192258692,
+          "hi": 0.05413374088374082
+        },
+        "pitch": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "quality": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "shape": {
+          "diff": 0.03396260997067446,
+          "lo": -0.023565074384570544,
+          "hi": 0.09422189396302388
+        },
+        "timing": {
+          "diff": 0.0032981803143092847,
+          "lo": -0.0752454211164839,
+          "hi": 0.08571530375309447
+        }
+      },
+      "a_noninferior": true,
+      "b_no_task_clearly_worse": true,
+      "passes": true,
+      "prediction_agreement": 0.9461775797051766,
+      "family_choices": {
+        "grading": {
+          "lda": 0,
+          "lr_l1": 1,
+          "lr_l2": 1,
+          "pls_lr": 3
+        },
+        "pitch": {
+          "lda": 0,
+          "lr_l1": 0,
+          "lr_l2": 0,
+          "pls_lr": 5
+        },
+        "quality": {
+          "lda": 3,
+          "lr_l1": 2,
+          "lr_l2": 0,
+          "pls_lr": 0
+        },
+        "shape": {
+          "lda": 1,
+          "lr_l1": 4,
+          "lr_l2": 0,
+          "pls_lr": 0
+        },
+        "timing": {
+          "lda": 2,
+          "lr_l1": 3,
+          "lr_l2": 0,
+          "pls_lr": 0
+        }
+      }
+    },
+    "rep1": {
+      "c_cycle_run": "20261123-123223_c_cycle_full_split-rep1",
+      "rebuild_check": "C reproduced exactly from saved results",
+      "primary_endpoint": {
+        "diff": 0.0026160664122854005,
+        "lo": -0.011772588257940347,
+        "hi": 0.017885767227580972
+      },
+      "tasks": {
+        "grading": {
+          "diff": -0.008228357466575353,
+          "lo": -0.03334694457821344,
+          "hi": 0.015558927693013985
+        },
+        "pitch": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "quality": {
+          "diff": 0.008277541083384077,
+          "lo": -0.019921950375654498,
+          "hi": 0.0372398637689028
+        },
+        "shape": {
+          "diff": -0.009341397849462307,
+          "lo": -0.033623724596035354,
+          "hi": 0.010954476772787887
+        },
+        "timing": {
+          "diff": 0.011528122415219277,
+          "lo": -0.025681441970109298,
+          "hi": 0.06604964999197542
+        }
+      },
+      "a_noninferior": true,
+      "b_no_task_clearly_worse": true,
+      "passes": true,
+      "prediction_agreement": 0.9804593760713062,
+      "family_choices": {
+        "grading": {
+          "lda": 2,
+          "lr_l1": 1,
+          "pls_lr": 2
+        },
+        "pitch": {
+          "lda": 1,
+          "lr_l1": 0,
+          "pls_lr": 4
+        },
+        "quality": {
+          "lda": 1,
+          "lr_l1": 1,
+          "pls_lr": 3
+        },
+        "shape": {
+          "lda": 2,
+          "lr_l1": 3,
+          "pls_lr": 0
+        },
+        "timing": {
+          "lda": 1,
+          "lr_l1": 3,
+          "pls_lr": 1
+        }
+      }
+    },
+    "rep2": {
+      "c_cycle_run": "20261123-153411_c_cycle_full_split-rep2",
+      "rebuild_check": "C reproduced exactly from saved results",
+      "primary_endpoint": {
+        "diff": -0.0016361850868321648,
+        "lo": -0.027010771076733345,
+        "hi": 0.02709518076182051
+      },
+      "tasks": {
+        "grading": {
+          "diff": 0.026757051581735913,
+          "lo": -0.007138554616267573,
+          "hi": 0.06535338371857964
+        },
+        "pitch": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "quality": {
+          "diff": -0.02256243790023471,
+          "lo": -0.05298221573657259,
+          "hi": 0.005865990734411743
+        },
+        "shape": {
+          "diff": -0.001814516129032273,
+          "lo": -0.0659296626980573,
+          "hi": 0.06031791018004247
+        },
+        "timing": {
+          "diff": 0.017832213681938325,
+          "lo": -0.04505019042516643,
+          "hi": 0.08477445910770255
+        }
+      },
+      "a_noninferior": true,
+      "b_no_task_clearly_worse": true,
+      "passes": true,
+      "prediction_agreement": 0.9509770311964347,
+      "family_choices": {
+        "grading": {
+          "lda": 1,
+          "lr_l1": 2,
+          "lr_l2": 0,
+          "pls_lr": 2
+        },
+        "pitch": {
+          "lda": 2,
+          "lr_l1": 0,
+          "lr_l2": 0,
+          "pls_lr": 3
+        },
+        "quality": {
+          "lda": 3,
+          "lr_l1": 0,
+          "lr_l2": 0,
+          "pls_lr": 2
+        },
+        "shape": {
+          "lda": 1,
+          "lr_l1": 2,
+          "lr_l2": 2,
+          "pls_lr": 0
+        },
+        "timing": {
+          "lda": 2,
+          "lr_l1": 2,
+          "lr_l2": 0,
+          "pls_lr": 1
+        }
+      }
+    }
+  },
+  "passes_all_three": true
+}
