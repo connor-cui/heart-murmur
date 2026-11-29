@@ -35,7 +35,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 - **Secondary cohort (robustness):** all 942 public patients with spot masking. Only the unified model and the late-fusion baseline (max over available spots) can use it.
 - The paper's published numbers are **context only**, never a matched comparison.
 
-## 3. Label decisions (code: `code/src/hm/data/labels.py`)
+## 3. Label decisions (code: `code/src/heart_murmur/support/data/labels.py`)
 - Formulation A (comparable to the paper): Normal = Murmur Absent; murmur classes as in the paper's Table 1. Grading Soft = I–II/VI, Loud = III/VI.
   - Not eligible, and never relabelled Normal: Murmur Unknown (13 four-spot patients), Present without a systolic label (1), and values the paper does not model (1 Late-systolic, 1 Crescendo, 1 Musical).
 - Formulation B (conditional): Present patients only, with murmur classes only.
@@ -55,7 +55,7 @@ The literature search through 17 Nov 2026 found these angles still apparently op
 ### Baseline B1 — same frozen embeddings, per-spot logistic probes, same fusion
 Separates the effect of the representation from the effect of joint multi-spot modelling.
 
-### Proposed model M — unified multi-spot multitask network (`code/src/hm/models/multispot.py`)
+### Proposed model M — unified multi-spot multitask network (`code/src/heart_murmur/methods/models/model_m_attention.py`)
 - Frozen encoder → one embedding per 10.24 s chunk (at most 2 chunks, starting at the first S1) → mean over chunks → recording embedding. Repeated spots are averaged; missing spots are masked.
 - Per-feature z-score of the embeddings, with statistics fitted on the training patients of each fold (D20).
 - Add a learned location embedding, then a 2-layer MLP projector (d = 64, dropout).
@@ -109,7 +109,7 @@ The chosen approach (frozen encoder + spot attention + multitask) was preferred 
 An earlier self-rated scoring table was removed in critique round 1 as unsupported.
 
 ## 7. Expected precision (planning aid; label counts only, no model outputs)
-`results/tables/precision_analysis_label_counts_only.csv` (`python -m hm.eval.precision_analysis`):
+`results/tables/precision_analysis_label_counts_only.csv` (`python -m heart_murmur.support.evaluation.precision_analysis`):
 - One patient in the rarest class moves UMS by 0.6–2.1 points. The largest effect is timing, where Mid has n = 12 and one patient is worth 2.1 points.
 - For a *hypothetical* classifier with per-class recall 0.6–0.8, the child-level bootstrap gives 95% CI half-widths of about 4.7–8.5 UMS points.
 - **Implication:** a single model's UMS will carry roughly ±5–9 point uncertainty. Claims of improvement must rest on the *paired* bootstrap difference, which is narrower because shared patients cancel. Differences of 1–3 UMS points should be expected to be inconclusive, and the report must say so.

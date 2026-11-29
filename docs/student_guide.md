@@ -3,12 +3,12 @@
 This file explains *what the code does and why*, in the order the data flows. It is documentation of AI-written code (see `docs/ai_log.md`), not a research plan; the plan, abstract and poster must be your own words.
 
 ## 1. From download to tables
-- `hm.data.download` fetches the PhysioNet zip and checks **every file's SHA-256 fingerprint** against PhysioNet's official list. If one byte differed, the check would fail. That is how you can say "I used exactly the published dataset."
-- `hm.data.build_tables` reads each patient's `.txt` file and each recording.
+- `heart_murmur.support.data.download` fetches the PhysioNet zip and checks **every file's SHA-256 fingerprint** against PhysioNet's official list. If one byte differed, the check would fail. That is how you can say "I used exactly the published dataset."
+- `heart_murmur.support.data.build_tables` reads each patient's `.txt` file and each recording.
   - It **opens every .wav** to check its length, sample rate, NaNs, flat signal and clipping.
   - It checks the CSV copy of the metadata against the `.txt` copy.
   - It found 0 disagreements and 0 broken files.
-- `hm.data.make_patients` turns raw labels into task labels:
+- `heart_murmur.support.data.make_patients` turns raw labels into task labels:
   - **Formulation A** (the paper's style): every task has a `Normal` class meaning "no murmur", plus the murmur sub-types.
   - **Formulation B**: only patients who have a murmur; "which sub-type is it?"
   - **Missing is not Normal.** A child whose murmur status is Unknown is *left out* of the attribute tasks, not counted as Normal. Ask yourself why: a classifier that learns "noisy recording → Normal" would look accurate for the wrong reason.
@@ -49,7 +49,7 @@ This file explains *what the code does and why*, in the order the data flows. It
 - **One main question.** Many arms means many chances to find a "win" by luck. The protocol names one primary comparison (M vs B0-cw on the four non-grading attributes). Per-task tests are Holm-corrected, and everything else is labelled exploratory.
 
 ## 7. Things that went wrong (and why that's fine to say)
-- **Synthetic controls.** Before using real data, the whole pipeline runs on made-up recordings (`code/scripts/synthetic_e2e.sh`). In the *positive* control the murmurs are planted, so every model should find them. In the *negative* control there is no murmur sound, so every model should be at chance. These caught real problems: a second audio encoder (CNN14) was stuck near chance until its inputs were standardised (D20).
+- **Synthetic controls.** Before using real data, the whole pipeline runs on made-up recordings (`code/scripts/checks/synthetic_e2e.sh`). In the *positive* control the murmurs are planted, so every model should find them. In the *negative* control there is no murmur sound, so every model should be at chance. These caught real problems: a second audio encoder (CNN14) was stuck near chance until its inputs were standardised (D20).
 - **Automatic heartbeat finder.** Instead of the experts' marks, `alignment: auto` finds S1 itself. It works well except when there is a loud, **low-pitched** murmur, because then the murmur covers the S1 sound. So the "fully automatic" results may be worse for low-pitched murmurs specifically. The segmentation check reports this per pitch.
 - **Grade and spread.** In this data every Loud murmur was heard at all four spots, and every grade I murmur at fewer. A model could "predict grade" by noticing *how many spots* carry the murmur rather than how loud it is. A rule that only counts spots already scores 0.886 UMS (`evaluation_protocol.md` §7). Read grading results with that in mind.
 

@@ -13,7 +13,7 @@ Project: a model that listens to a child's heart, recorded at four chest spots (
 - the most audible spot
 - for systolic murmurs: timing, shape, grade, pitch and quality
 
-Data: CirCor DigiScope v1.0.3 (PhysioNet, open access, ODC-By). README.md, code/src/download_data.py and code/src/check_data.py already exist; read them first.
+Data: CirCor DigiScope v1.0.3 (PhysioNet, open access, ODC-By). README.md, code/scripts/data/download_data.py and code/scripts/data/check_data.py already exist; read them first.
 
 Baseline to beat: Nogueira et al., arXiv 2611.03654, "Towards Automatic Heart Murmur Characterization from Multi-spot Phonocardiograms."
 - Setup: 735 patients with all four spots, patient-level stratified 5-fold CV. The metric is UMS (macro-averaged recall).
@@ -34,13 +34,13 @@ data/raw/        untouched download (git-ignored)
 data/interim/    cached features and embeddings
 data/processed/  patients.csv, recordings.csv
 data/splits/     fold assignments
-code/src/hm/          package code: data/, features/, models/, eval/, utils.py
+code/src/heart_murmur/          package code: data/, features/, models/, eval/, utils.py
 code/configs/         one YAML file per experiment
 results/experiments/     one folder per run: copy of config, log.txt, metrics.json
 results/         tables/ and figures/ used in the report
 code/tests/
 code/notebooks/
-The existing scripts may move into code/src/hm/, as long as they still work and README.md shows the new commands.
+The existing scripts may move into code/src/heart_murmur/, as long as they still work and README.md shows the new commands.
 </folder_layout>
 
 <stages>

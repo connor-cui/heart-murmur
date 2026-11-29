@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from hm.data.synthetic import generate
+from heart_murmur.support.data.synthetic import generate
 
 
 def test_attributes_are_not_collinear(tmp_path):

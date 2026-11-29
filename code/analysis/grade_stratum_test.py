@@ -5,7 +5,7 @@ Within the stratum of murmurs heard at ALL FOUR spots (Soft vs Loud only), compu
 child-level stratified bootstrap. Grading "tracks loudness" only if the lower 95% bound exceeds 0.5,
 the value of the spread-only reference rule in this stratum (it calls every all-four murmur Loud).
 
-Outside the hashed `src/hm` package, so it does not change code_hash. Usage:
+Outside the hashed `src/heart_murmur` package, so it does not change code_hash. Usage:
   HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe code/analysis/grade_stratum_test.py RUN_DIR [RUN_DIR ...] [--out FILE]
 """
 import json
@@ -15,8 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from hm.eval.grade_spread import spread
-from hm.utils import PROCESSED, ROOT
+from heart_murmur.support.evaluation.grade_spread import spread
+from heart_murmur.support.paths_and_helpers import PROCESSED, ROOT
 
 pat = pd.read_csv(PROCESSED / "patients.csv")
 sp = spread(pat)

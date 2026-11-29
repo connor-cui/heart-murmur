@@ -1,9 +1,9 @@
 # Data card — CirCor DigiScope Phonocardiogram Dataset v1.0.3 (as used here)
 
 All numbers below were extracted from the local files by code:
-- `code/src/hm/data/build_tables.py` → `data/processed/patients_raw.csv`, `recordings.csv`, `build_tables_summary.json`
-- `code/src/hm/data/make_patients.py` → `data/processed/patients.csv`, `label_audit.json`
-- `code/src/hm/data/audit_report.py` → `results/tables/data_audit_summary.json`
+- `code/src/heart_murmur/support/data/build_tables.py` → `data/processed/patients_raw.csv`, `recordings.csv`, `build_tables_summary.json`
+- `code/src/heart_murmur/support/data/make_patients.py` → `data/processed/patients.csv`, `label_audit.json`
+- `code/src/heart_murmur/support/data/audit_report.py` → `results/tables/data_audit_summary.json`
 
 Documentation facts (definitions, protocol) come from `agents/literature/research_notes/Multi spot murmur characterization/circor_label_definitions.md`, which has quotes and links.
 

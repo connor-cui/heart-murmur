@@ -60,7 +60,7 @@ The course document asks for "a focused comparison of three meaningful methods" 
   - Since D35 the project solves the same LDA from a ~360 × 360 matrix with the Woodbury identity. Its predictions are identical and it takes 0.1 s instead of about 12 s. A full C run now takes 49 min.
 
 ## Validation (course topic H)
-- **Nested cross-validation** (`code/src/hm/run_course.py`, `nested_select`):
+- **Nested cross-validation** (`code/src/heart_murmur/run/train_test_model_c.py`, `nested_select`):
   - The children are split into 5 outer folds, grouped by child so a child's repeat visits (598 records, 568 children) never straddle a split.
   - Inside each outer fold's training children, 4 inner folds are used to choose the method and its hyperparameter.
   - The chosen pipeline is refitted on all outer-training children and predicts the held-out outer fold once.
@@ -73,7 +73,7 @@ The course document asks for "a focused comparison of three meaningful methods" 
 
 ## Preventing leakage (course topics B and H)
 - **Inside the pipeline:** every pipeline starts with `StandardScaler`, and PCA, PLS and LDA are steps inside the same pipeline. Each fit therefore learns its scaling and projections from its own training rows only.
-- **Tests that check this** (`code/tests/test_course_methods.py`):
+- **Tests that check this** (`code/tests/test_model_c_course_methods.py`):
   - the scaler's mean equals the training-row mean, even when test rows are shifted by +100;
   - scrambling the labels of one test fold leaves that fold's predictions unchanged;
   - a planted-signal positive control checks that the pipelines can learn at all.
@@ -88,7 +88,7 @@ The course document asks for "a focused comparison of three meaningful methods" 
   - tree depth;
   - random-forest minimum leaf size;
   - the MLP's L2 alpha.
-- **Dropout and early stopping:** in model M, which keeps them. M's network uses dropout 0.3 plus early stopping on an inner validation fold (`code/src/hm/models/multispot.py`, `run_multispot.py`). scikit-learn's MLP in C has no dropout, so C relies on the L2 penalty instead.
+- **Dropout and early stopping:** in model M, which keeps them. M's network uses dropout 0.3 plus early stopping on an inner validation fold (`code/src/heart_murmur/methods/models/model_m_attention.py`, `run_multispot.py`). scikit-learn's MLP in C has no dropout, so C relies on the L2 penalty instead.
 
 ## Class imbalance and metrics (course topic I)
 - **Metric:** UMS, the mean recall over classes (balanced accuracy for multi-class). It is used for selection and for every reported score.
@@ -113,7 +113,7 @@ The course document asks for "a focused comparison of three meaningful methods" 
 - **GPU computing:** everything ran on a CPU laptop. C needs no GPU.
 
 ## Learning curve: bias or variance? (course topics D and J; D36)
-- **Method:** in each outer fold, the pipeline that C selected is refitted on a label-stratified random 25%, 50% and 75% of the training records (3 draws each) and on 100%. Each fit predicts the untouched outer test fold (`code/analysis/course_learning_curve.py`).
+- **Method:** in each outer fold, the pipeline that C selected is refitted on a label-stratified random 25%, 50% and 75% of the training records (3 draws each) and on 100%. Each fit predicts the untouched outer test fold (`code/analysis/model_c_learning_curve.py`).
 - **Result** (primary endpoint; `results/tables/course_arms/learning_curve_summary.json`, figure `results/figures/course_arms/learning_curve.png`):
 
   | Training records per fold | 116 | 233 | 350 | 467 |
@@ -167,7 +167,7 @@ Dropped: PCA → LR and linear SVM (near copies of kept methods), the flexible m
 | rep2 | −0.002 [−0.027, +0.027] | 0.637 | 0.638 |
 
 - It passed the declared rule on all three partitions, so C-simple is the presented version and the 13-family C is the reference. The two agree on 95–98% of predictions.
-- It is built exactly from C's saved inner scores and per-family test predictions (`code/analysis/simple_c.py`). With all 13 families the same code reproduces C's predictions exactly.
+- It is built exactly from C's saved inner scores and per-family test predictions (`code/analysis/model_c_simple_4_methods.py`). With all 13 families the same code reproduces C's predictions exactly.
 - The four families were chosen after the family results were known (disclosed in D39), so this shows the menu can be cut without loss. It is not an independent test of these four methods.
 
 ## Remaining limit

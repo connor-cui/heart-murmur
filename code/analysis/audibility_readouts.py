@@ -17,11 +17,11 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
-from hm.data.labels import CLASSES_A
-from hm.eval import metrics as Mx
-from hm.eval.grade_spread import spread
-from hm.run_multispot import audibility_targets
-from hm.utils import PROCESSED, SPOTS
+from heart_murmur.support.data.labels import CLASSES_A
+from heart_murmur.support.evaluation import metrics as Mx
+from heart_murmur.support.evaluation.grade_spread import spread
+from heart_murmur.run.train_test_model_m import audibility_targets
+from heart_murmur.support.paths_and_helpers import PROCESSED, SPOTS
 
 run = Path(sys.argv[1])
 wide = pd.read_csv(run / "predictions_wide.csv")

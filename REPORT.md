@@ -338,16 +338,16 @@ Caveats, all reflected above:
 - C − M changes features and classifiers at once. D36's C-ast arm shows that the gain comes from the features: the same pipelines on AST features are level with M.
 
 ## 10. Failures during the run (all logged in `docs/progress_log.md`)
-- **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`code/scripts/full_run_resume_b.sh`).
+- **B1 out of memory:** the machine has 5.8 GB of RAM, and B1 ran while the other lane was busy. It was re-run alone, after the remaining steps were reordered (`code/scripts/past_runs/full_run_resume_b.sh`).
 - **First comparison attempt:** stopped by a session time limit, not an error, and re-run.
 - **M-CNN14:** see §7.
 
 ## 11. Reproduction
 ```bash
-bash code/scripts/full_run.sh            # resumable; .done markers in results/run_logs/full_run/
-bash code/scripts/full_run_resume_b.sh   # the sequential resume used after the B1 out-of-memory failure
-HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.run_compare --reference results/experiments/20261117-164557_b0_class_weighted_full --runs results/experiments/20261117-215827_m_attention_mtl_full --out results/tables/main_comparison_prelim
-HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.run_location_analysis --run results/experiments/20261117-215827_m_attention_mtl_full --full-mode --user-authorized
+bash code/scripts/past_runs/full_run.sh            # resumable; .done markers in results/run_logs/full_run/
+bash code/scripts/past_runs/full_run_resume_b.sh   # the sequential resume used after the B1 out-of-memory failure
+HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.compare_models --reference results/experiments/20261117-164557_b0_class_weighted_full --runs results/experiments/20261117-215827_m_attention_mtl_full --out results/tables/main_comparison_prelim
+HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.location_check --run results/experiments/20261117-215827_m_attention_mtl_full --full-mode --user-authorized
 HM_DATASET=circor PYTHONPATH=code/src .venv/Scripts/python.exe code/analysis/grade_stratum_test.py results/experiments/20261117-215827_m_attention_mtl_full
 ```
 - Earlier preparation-phase report: git history (commit `2e5763f`).

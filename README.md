@@ -6,18 +6,18 @@ A model that listens to a child's heart at the four standard chest spots (aortic
 
 **Status (2026-11-18): real-data results exist.** Every declared experiment arm has been run on the public CirCor data (class project, authorised by the user; see `docs/compliance_review.md`). A repeated-partition robustness check is in progress. Start with `REPORT.md` (every number traced to a saved file), then `docs/gaps_and_next_steps.md`.
 
-**Main model (since 2026-11-23, D34):** course-methods model C. It uses the project's own heartbeat-cycle features and scikit-learn pipelines (logistic regression, LDA, PCA/PLS, SVM, trees, MLP and others), chosen per attribute by nested cross-validation, with no pretrained network. On all three fold partitions it is non-inferior to the earlier AST-attention model M (+0.040 to +0.045 on the primary endpoint), but not shown to be better. Which course topics are used where, and how validation and overfitting are handled: `docs/course_methods.md`. C's gain over M comes from the cycle features, which need expert S1/S2 segmentation: with automatic segmentation C falls below M (D36). To reproduce it, run `bash code/scripts/course_arms.sh` (about 50 min per partition on a 6-core laptop CPU with 3 workers).
+**Main model (since 2026-11-23, D34):** course-methods model C. It uses the project's own heartbeat-cycle features and scikit-learn pipelines (logistic regression, LDA, PCA/PLS, SVM, trees, MLP and others), chosen per attribute by nested cross-validation, with no pretrained network. On all three fold partitions it is non-inferior to the earlier AST-attention model M (+0.040 to +0.045 on the primary endpoint), but not shown to be better. Which course topics are used where, and how validation and overfitting are handled: `docs/course_methods.md`. C's gain over M comes from the cycle features, which need expert S1/S2 segmentation: with automatic segmentation C falls below M (D36). To reproduce it, run `bash code/scripts/reproduce_model_c.sh` (about 50 min per partition on a 6-core laptop CPU with 3 workers).
 
 **Presented version since 2026-11-28 (D39): C-simple.** The same model with the menu cut from 13 method families to the 4 that each have a clear reason for this data: L2 logistic regression, L1 logistic regression, PLS-DA → logistic regression, and PCA → LDA. By the rule declared before its results, it is as good as the 13-family C on all three partitions (main score 0.644, 0.633, 0.637 against C's 0.635, 0.631, 0.638), so the simpler menu is presented. The 13-family C is kept unchanged as the reference.
 
 ## Where model C is
 | What | File |
 |---|---|
-| Settings | `code/configs/c_cycle.yaml` |
-| Features (frequency cleaning, loudness per band and heartbeat bin) | `code/src/hm/features/cycle.py` |
-| The methods (scaling, PCA, PLS-DA, LDA, logistic regression, ...) | `code/src/hm/models/course_methods.py` |
-| Nested cross-validation (choosing a method without touching test children) | `code/src/hm/run_course.py` |
-| C-simple (the 4-family version, built from C's saved results) | `code/analysis/simple_c.py` |
+| Settings | `code/configs/model_c/c_cycle.yaml` |
+| Features (frequency cleaning, loudness per band and heartbeat bin) | `code/src/heart_murmur/methods/features/heartbeat_cycle_features.py` |
+| The methods (scaling, PCA, PLS-DA, LDA, logistic regression, ...) | `code/src/heart_murmur/methods/models/model_c_course_methods.py` |
+| Nested cross-validation (choosing a method without touching test children) | `code/src/heart_murmur/run/train_test_model_c.py` |
+| C-simple (the 4-family version, built from C's saved results) | `code/analysis/model_c_simple_4_methods.py` |
 | C's results | `results/experiments/20261123-003546_c_cycle_full/` (and `..._split-rep1`, `..._split-rep2`) |
 | C-simple's results and its comparison with C and M | `results/experiments/simple_c/`, `results/tables/simple_c/` |
 
@@ -36,13 +36,16 @@ Code, inputs, outputs and writing are kept apart, following Wilson et al. 2017 (
 heart-murmur/
 ├── README.md  REPORT.md  requirements.txt
 │
-├── code/                 EVERYTHING YOU RUN OR EDIT
-│   ├── src/hm/           the Python package: data/, features/, models/, eval/, utils.py, run_*.py runners
-│   ├── configs/          one YAML per experiment arm, plus datasets.yaml (dataset registry)
-│   ├── scripts/          batch runs: full_run.sh, repeated_partitions.sh, *_arms.sh, synthetic_e2e.sh, smoke_all.sh
-│   ├── analysis/         post-hoc analyses (grade-stratum test, partition summary, MDD, readouts)
+├── code/                 EVERYTHING YOU RUN OR EDIT (full map: code/README.md)
+│   ├── src/heart_murmur/ the Python package
+│   │   ├── methods/      the methods tried: features/ (sound -> numbers) and models/ (C, M, B0)
+│   │   ├── run/          programs that train and test a method, or compare two
+│   │   └── support/      not methods: data, labels, folds, scoring, paths
+│   ├── configs/          settings per experiment: model_c/, model_m/, baselines/, plus datasets.yaml
+│   ├── scripts/          reproduce_model_c.sh; checks/, data/, helpers/, past_runs/
+│   ├── analysis/         checks on saved results (learning curve, simpler C, power, readouts)
 │   ├── tests/            unit and leakage tests (pytest)
-│   └── notebooks/        (empty; for exploration)
+│   └── archive/          tried but never finished (D37 and two never-run settings); not used
 │
 ├── data/                 INPUTS ONLY (never edited by hand)
 │   ├── raw/              CirCor zip + untouched extraction (git-ignored)
@@ -72,14 +75,14 @@ The layout changed on 2026-11-22 (D33). Files inside `results/experiments/` and 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
-PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.data.download        # download, SHA256-verify, extract
-PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.data.build_tables
-PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.data.make_patients
-PYTHONPATH=code/src .venv/Scripts/python.exe -m hm.data.splits
+PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.download        # download, SHA256-verify, extract
+PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.build_tables
+PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.make_patients
+PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.splits
 .venv/Scripts/python.exe -m pytest -q code/tests
-bash code/scripts/smoke_all.sh                                           # <=20 patients, no metrics
+bash code/scripts/checks/smoke_all.sh                                           # <=20 patients, no metrics
 ```
-The original scripts still work: `python code/src/download_data.py` (now delegates to `hm.data.download`) and `python code/src/check_data.py`.
+The original scripts still work: `python code/scripts/data/download_data.py` (now delegates to `heart_murmur.support.data.download`) and `python code/scripts/data/check_data.py`.
 
 ## Reproducing the real-data results from a fresh clone
 1. Do the setup steps above. The tables, splits, configs and every run's predictions and metrics are in the repo. The raw audio, feature caches and model weights are not, because they are large or under someone else's licence.
@@ -88,17 +91,17 @@ The original scripts still work: `python code/src/download_data.py` (now delegat
    - **CNN14-8k** (CC-BY 4.0) must be downloaded by hand from Zenodo record 3987831 (file `Cnn14_8k_mAP=0.416.pth`) and saved as `data/external/models_cache/panns/Cnn14_8k_mAP=0.416.pth`. The loader checks its MD5 hash.
 3. Run the arms:
    ```bash
-   bash code/scripts/full_run.sh
-   bash code/scripts/repeated_partitions.sh
+   bash code/scripts/past_runs/full_run.sh
+   bash code/scripts/past_runs/repeated_partitions.sh
    ```
-   Both are resumable. `full_run.sh` runs two lanes in parallel; on a machine with under 8 GB of RAM, use `code/scripts/full_run_resume_b.sh`, which runs one step at a time. CPU only: AST extraction took about 5.4 h, and each MFCC baseline about 1.5–2 h.
+   Both are resumable. `full_run.sh` runs two lanes in parallel; on a machine with under 8 GB of RAM, use `code/scripts/past_runs/full_run_resume_b.sh`, which runs one step at a time. CPU only: AST extraction took about 5.4 h, and each MFCC baseline about 1.5–2 h.
 4. Comparisons and analyses: the commands are in `REPORT.md` §11.
 
 Numbers reproduce up to library versions (pinned in `requirements.txt`). The manifest in each run folder records the code hash, commit, dataset version and fold partition used.
 
 ## Testing without real patients
 ```bash
-FRESH=1 bash code/scripts/synthetic_e2e.sh   # synthetic CirCor-format data, whole pipeline incl. metrics
+FRESH=1 bash code/scripts/checks/synthetic_e2e.sh   # synthetic CirCor-format data, whole pipeline incl. metrics
 ```
 This writes only to `data/interim/synthetic_ws/` (git-ignored). Its numbers only show that the code can learn a planted synthetic signal.
 

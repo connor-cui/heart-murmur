@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from hm.data.labels import OUTCOME_CLASSES
-from hm.eval import metrics as Mx
-from hm.utils import PROCESSED
+from heart_murmur.support.data.labels import OUTCOME_CLASSES
+from heart_murmur.support.evaluation import metrics as Mx
+from heart_murmur.support.paths_and_helpers import PROCESSED
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--m", required=True)

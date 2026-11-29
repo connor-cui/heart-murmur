@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from hm.eval import metrics as M
+from heart_murmur.support.evaluation import metrics as M
 
 CLASSES = ["normal", "soft", "loud"]
 

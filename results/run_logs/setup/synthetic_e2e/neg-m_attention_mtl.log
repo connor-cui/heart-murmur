@@ -1,28 +1,28 @@
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  23%|##3       | 46/199 [00:00<00:00, 422.82it/s]Loading weights:  45%|####5     | 90/199 [00:00<00:00, 401.83it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 815.31it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  27%|##7       | 54/199 [00:00<00:00, 491.22it/s]Loading weights:  52%|#####2    | 104/199 [00:00<00:00, 319.23it/s]Loading weights:  75%|#######4  | 149/199 [00:00<00:00, 361.81it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 394.16it/s]
 [transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
 Key                         | Status     |  | 
 ----------------------------+------------+--+-
-classifier.layernorm.weight | UNEXPECTED |  | 
-classifier.dense.bias       | UNEXPECTED |  | 
-classifier.layernorm.bias   | UNEXPECTED |  | 
 classifier.dense.weight     | UNEXPECTED |  | 
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-mode=synthetic patients=98 emb_cache=02734cf8c95dafc3 X=(98, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
-fold=0 seed=0 n_train=57 n_val=21 n_test=20 best_epoch=13 refit_n=78
-fold=0 seed=1 n_train=57 n_val=21 n_test=20 best_epoch=12 refit_n=78
-fold=0 seed=2 n_train=57 n_val=21 n_test=20 best_epoch=12 refit_n=78
-fold=1 seed=0 n_train=58 n_val=21 n_test=19 best_epoch=8 refit_n=79
-fold=1 seed=1 n_train=58 n_val=21 n_test=19 best_epoch=10 refit_n=79
-fold=1 seed=2 n_train=58 n_val=21 n_test=19 best_epoch=4 refit_n=79
-fold=2 seed=0 n_train=58 n_val=20 n_test=20 best_epoch=1 refit_n=78
-fold=2 seed=1 n_train=58 n_val=20 n_test=20 best_epoch=1 refit_n=78
-fold=2 seed=2 n_train=58 n_val=20 n_test=20 best_epoch=1 refit_n=78
-fold=3 seed=0 n_train=59 n_val=19 n_test=20 best_epoch=5 refit_n=78
-fold=3 seed=1 n_train=59 n_val=19 n_test=20 best_epoch=5 refit_n=78
-fold=3 seed=2 n_train=59 n_val=19 n_test=20 best_epoch=3 refit_n=78
-fold=4 seed=0 n_train=59 n_val=20 n_test=19 best_epoch=5 refit_n=79
-fold=4 seed=1 n_train=59 n_val=20 n_test=19 best_epoch=5 refit_n=79
-fold=4 seed=2 n_train=59 n_val=20 n_test=19 best_epoch=6 refit_n=79
-{"grading": 0.26898496240601505, "pitch": 0.2247282608695652, "quality": 0.3824137931034483, "shape": 0.1949507617985879, "timing": 0.3786764705882353}
+mode=synthetic patients=110 emb_cache=acaf5ec2fdc50745 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+fold=0 seed=0 n_train=65 n_val=22 n_test=23 best_epoch=25 refit_n=87
+fold=0 seed=1 n_train=65 n_val=22 n_test=23 best_epoch=34 refit_n=87
+fold=0 seed=2 n_train=65 n_val=22 n_test=23 best_epoch=27 refit_n=87
+fold=1 seed=0 n_train=64 n_val=23 n_test=23 best_epoch=38 refit_n=87
+fold=1 seed=1 n_train=64 n_val=23 n_test=23 best_epoch=44 refit_n=87
+fold=1 seed=2 n_train=64 n_val=23 n_test=23 best_epoch=45 refit_n=87
+fold=2 seed=0 n_train=66 n_val=22 n_test=22 best_epoch=44 refit_n=88
+fold=2 seed=1 n_train=66 n_val=22 n_test=22 best_epoch=50 refit_n=88
+fold=2 seed=2 n_train=66 n_val=22 n_test=22 best_epoch=58 refit_n=88
+fold=3 seed=0 n_train=65 n_val=24 n_test=21 best_epoch=21 refit_n=89
+fold=3 seed=1 n_train=65 n_val=24 n_test=21 best_epoch=46 refit_n=89
+fold=3 seed=2 n_train=65 n_val=24 n_test=21 best_epoch=26 refit_n=89
+fold=4 seed=0 n_train=67 n_val=22 n_test=21 best_epoch=25 refit_n=89
+fold=4 seed=1 n_train=67 n_val=22 n_test=21 best_epoch=29 refit_n=89
+fold=4 seed=2 n_train=67 n_val=22 n_test=21 best_epoch=25 refit_n=89
+{"grading": 0.8135964912280702, "pitch": 1.0, "quality": 0.9495091164095372, "shape": 0.9721362229102166, "timing": 0.7627840909090909}

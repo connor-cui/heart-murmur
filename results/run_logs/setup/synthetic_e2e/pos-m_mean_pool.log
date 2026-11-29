@@ -1,15 +1,15 @@
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  10%|#         | 20/199 [00:00<00:00, 194.87it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 1065.05it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   4%|4         | 8/199 [00:00<00:03, 62.47it/s]Loading weights:  12%|#2        | 24/199 [00:00<00:02, 81.21it/s]Loading weights:  16%|#6        | 32/199 [00:00<00:02, 75.91it/s]Loading weights:  40%|####      | 80/199 [00:00<00:00, 193.93it/s]Loading weights:  82%|########2 | 164/199 [00:00<00:00, 387.50it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 308.26it/s]
 [transformers] [1mASTModel LOAD REPORT[0m from: MIT/ast-finetuned-audioset-10-10-0.4593
 Key                         | Status     |  | 
 ----------------------------+------------+--+-
-classifier.dense.weight     | UNEXPECTED |  | 
 classifier.layernorm.weight | UNEXPECTED |  | 
 classifier.dense.bias       | UNEXPECTED |  | 
 classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-mode=synthetic patients=110 emb_cache=c5d33ff8ef79ee62 X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
+mode=synthetic patients=110 emb_cache=18524f6e063ecf2d X=(110, 4, 768) tasks=['presence', 'grading', 'timing', 'shape', 'pitch', 'quality']
 fold=0 seed=0 n_train=65 n_val=22 n_test=23 best_epoch=48 refit_n=87
 fold=0 seed=1 n_train=65 n_val=22 n_test=23 best_epoch=33 refit_n=87
 fold=0 seed=2 n_train=65 n_val=22 n_test=23 best_epoch=39 refit_n=87

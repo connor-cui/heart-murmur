@@ -11,12 +11,12 @@ import pandas as pd
 import pytest
 import torch
 
-from hm.data.labels import CLASSES_A, TASKS
-from hm.models import late_fusion as LF
-from hm.utils import PROCESSED, SPLITS, SPOTS
+from heart_murmur.support.data.labels import CLASSES_A, TASKS
+from heart_murmur.methods.models import baseline_b0_random_forest as LF
+from heart_murmur.support.paths_and_helpers import PROCESSED, SPLITS, SPOTS
 
 HAVE_SPLITS = (SPLITS / "outer_folds.csv").exists() and (PROCESSED / "patients.csv").exists()
-needs_data = pytest.mark.skipif(not HAVE_SPLITS, reason="run hm.data.make_patients and hm.data.splits first")
+needs_data = pytest.mark.skipif(not HAVE_SPLITS, reason="run heart_murmur.support.data.make_patients and heart_murmur.support.data.splits first")
 
 
 # ----------------------------------------------------------------------------- split integrity
@@ -99,7 +99,7 @@ def test_no_label_columns_in_feature_inputs():
     """Feature extractors take only audio/segmentation paths; label metadata must never be inputs."""
     import inspect
 
-    from hm.features import embeddings, mfcc
+    from heart_murmur.methods.features import ast_embeddings as embeddings, mfcc_features as mfcc
 
     for fn in (mfcc._one, embeddings.windows_for):
         src = inspect.getsource(fn)
@@ -172,7 +172,7 @@ def test_grading_fusion_is_max_severity_and_nominal_normal_needs_all_spots():
 
 # ----------------------------------------------------------------------------- unified model invariance
 def test_class_weights_use_training_labels_only():
-    from hm.run_multispot import class_weights
+    from heart_murmur.run.train_test_model_m import class_weights
 
     y = np.array([0, 0, 0, 1, 2, -1, 2, 2])
     tr = np.array([0, 1, 2, 3, 4])
@@ -184,7 +184,7 @@ def test_class_weights_use_training_labels_only():
 
 
 def test_masked_loss_ignores_missing_labels():
-    from hm.models.multispot import masked_ce
+    from heart_murmur.methods.models.model_m_attention import masked_ce
 
     logits = torch.randn(4, 3)
     t = torch.tensor([0, -1, 2, -1])
@@ -195,7 +195,7 @@ def test_masked_loss_ignores_missing_labels():
 
 
 def test_attention_never_weights_missing_spots():
-    from hm.models.multispot import MultiSpotNet
+    from heart_murmur.methods.models.model_m_attention import MultiSpotNet
 
     net = MultiSpotNet(16, {"presence": 3}, d=8).eval()
     X = torch.randn(2, 4, 16)
@@ -208,7 +208,7 @@ def test_attention_never_weights_missing_spots():
 
 
 def test_unified_training_ignores_test_patient_labels():
-    from hm.run_multispot import predict, train_one
+    from heart_murmur.run.train_test_model_m import predict, train_one
 
     rng = np.random.default_rng(0)
     P = 30
@@ -235,8 +235,8 @@ def test_unified_training_ignores_test_patient_labels():
 
 # ----------------------------------------------------------------------------- caches
 def test_feature_cache_key_changes_with_config():
-    from hm.features.audio import AudioConfig
-    from hm.features.mfcc import MFCCConfig, cache_key
+    from heart_murmur.methods.features.audio_cleaning import AudioConfig
+    from heart_murmur.methods.features.mfcc_features import MFCCConfig, cache_key
 
     ids = ["1_AV", "1_PV"]
     k0 = cache_key(ids, AudioConfig(), MFCCConfig())
@@ -259,7 +259,7 @@ def test_heard_at_spot_only_relabels_training_targets_of_murmur_patients():
 @needs_data
 def test_unified_runner_split_indices_on_real_folds():
     """The exact function run_multispot.main() uses to build train/val/test (review issue 10)."""
-    from hm.run_multispot import split_indices
+    from heart_murmur.run.train_test_model_m import split_indices
 
     pat = pd.read_csv(PROCESSED / "patients.csv").sort_values("patient_id")
     pids = pat["patient_id"].tolist()
@@ -288,7 +288,7 @@ def test_baseline_selection_rejects_whole_inner_table():
 
 @needs_data
 def test_baseline_runner_passes_only_current_outer_fold():
-    src = Path(__file__).resolve().parents[1].joinpath("src/hm/run_late_fusion.py").read_text()
+    src = Path(__file__).resolve().parents[1].joinpath("src/heart_murmur/run/train_test_baseline_b0.py").read_text()
     assert 'inner[inner["outer_fold"] == k]' in src
 
 
@@ -297,7 +297,7 @@ def test_runners_compile_without_syntax_warnings():
     import py_compile
     import warnings
 
-    root = Path(__file__).resolve().parents[1] / "src" / "hm"
+    root = Path(__file__).resolve().parents[1] / "src" / "heart_murmur"
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         for f in root.rglob("*.py"):
@@ -305,7 +305,7 @@ def test_runners_compile_without_syntax_warnings():
 
 
 def test_group_bootstrap_keeps_children_together():
-    from hm.eval import metrics as M
+    from heart_murmur.support.evaluation import metrics as M
 
     rng = np.random.default_rng(0)
     y = np.array(["a", "a", "b", "b", "a", "b"], dtype=object)
@@ -323,12 +323,12 @@ def test_class_weighted_baseline_weights_from_training_targets():
 
 
 def test_audio_only_windows_use_no_annotation(tmp_path):
-    from hm.features.audio import AudioConfig, windows_for_recording
+    from heart_murmur.methods.features.audio_cleaning import AudioConfig, windows_for_recording
 
     x = np.zeros(4000 * 10, dtype="float32")
     w = windows_for_recording(x, 4000, "this/file/does/not/exist.tsv", AudioConfig(alignment="none"))
     assert w[0] == (0, 12000) and len(w) == 8  # never opened the (missing) .tsv
-    from hm.features.mfcc import MFCCConfig, cache_key
+    from heart_murmur.methods.features.mfcc_features import MFCCConfig, cache_key
     assert cache_key(["1_AV"], AudioConfig(alignment="none"), MFCCConfig()) != cache_key(["1_AV"], AudioConfig(), MFCCConfig())
 
 
@@ -362,7 +362,7 @@ def test_b1_logreg_scaler_is_fitted_inside_training():
 def test_compare_maps_formulation_b_runs_to_btoa(tmp_path):
     import yaml
 
-    from hm import run_compare
+    from heart_murmur.run import compare_models as run_compare
 
     d = tmp_path / "hb"
     d.mkdir()
@@ -375,8 +375,8 @@ def test_compare_maps_formulation_b_runs_to_btoa(tmp_path):
 
 @needs_data
 def test_compare_refuses_real_smoke_runs_even_with_allow_smoke():
-    from hm import run_compare
-    from hm.utils import EXPERIMENTS
+    from heart_murmur.run import compare_models as run_compare
+    from heart_murmur.support.paths_and_helpers import EXPERIMENTS
 
     smoke = sorted(EXPERIMENTS.glob("*_prep-smoke"))
     if not smoke:
@@ -387,7 +387,7 @@ def test_compare_refuses_real_smoke_runs_even_with_allow_smoke():
 
 def test_input_zscore_uses_only_fit_patients():
     """D20: per-feature statistics must come from the training patients of the fold only."""
-    from hm.run_multispot import zscore_inputs
+    from heart_murmur.run.train_test_model_m import zscore_inputs
 
     rng = np.random.default_rng(0)
     X = rng.normal(size=(10, 4, 5)).astype("float32")
@@ -404,7 +404,7 @@ def test_input_zscore_uses_only_fit_patients():
 
 def test_audibility_head_ignores_test_patient_labels():
     """D30: per-spot audibility targets of test patients must not influence training."""
-    from hm.run_multispot import predict, train_one
+    from heart_murmur.run.train_test_model_m import predict, train_one
 
     rng = np.random.default_rng(1)
     P = 30

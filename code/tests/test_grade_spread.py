@@ -1,6 +1,6 @@
 import pandas as pd
 
-from hm.eval.grade_spread import grade_spread_table
+from heart_murmur.support.evaluation.grade_spread import grade_spread_table
 
 
 def test_grade_spread_groups_and_reference_rule():

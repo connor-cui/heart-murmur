@@ -1,4 +1,4 @@
-from hm.eval.structured_report import make_report
+from heart_murmur.support.evaluation.structured_report import make_report
 
 
 def test_no_grade_without_murmur():

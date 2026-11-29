@@ -1,8 +1,8 @@
 """D32: CirCor Outcome as an extra task."""
 import pandas as pd
 
-from hm.data.labels import CLASSES_A, OUTCOME_CLASSES, TASKS
-from hm.run_multispot import targets
+from heart_murmur.support.data.labels import CLASSES_A, OUTCOME_CLASSES, TASKS
+from heart_murmur.run.train_test_model_m import targets
 
 
 def test_outcome_is_extra_task_not_a_murmur_task():

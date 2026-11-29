@@ -193,3 +193,9 @@ All times are local system time (EST) from `date`.
 - The fourth D37 launch also stopped (2026-11-28 00:19, laptop awake, no error). The student chose to keep C and drop D37 (recorded in `docs/decisions.md`).
 - D39, declared and pushed before results: C with only 4 families (L2 LR, L1 LR, PLS-DA → LR, PCA → LDA), built exactly from C's saved results. It passed the rule against C on all three partitions (+0.009, +0.003, −0.002) and is now the presented version; the 13-family C is kept as the reference.
 - README now has a "Where model C is" table and explains the run-folder names. `code/configs/c_cycle.yaml` got plain comments (settings unchanged).
+
+## 2026-11-28 — Code folder reorganised (D40)
+- Clearer names and folders: `methods/` (features, models), `run/`, `support/`; settings grouped by model; never-run pieces moved to `code/archive/`. Map and old → new table: `code/README.md`. No method or result changed.
+
+## 2026-11-29 — C-simple in one plain file (D41)
+- `code/model_c_simple/model_c_simple.py`: the whole presented model in one file in the student's class style, each method labelled (Connor's) or (Claude). Verified on the primary partition: identical features and 100% identical predictions to the saved C-simple.

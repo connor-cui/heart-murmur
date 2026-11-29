@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hm.models.multispot import MultiSpotNet, masked_bce
-from hm.run_multispot import audibility_targets
+from heart_murmur.methods.models.model_m_attention import MultiSpotNet, masked_bce
+from heart_murmur.run.train_test_model_m import audibility_targets
 
 
 def test_targets_from_murmur_locations():

@@ -42,7 +42,7 @@ Exploratory results are reported with CIs, but no claim of "better" is made from
 - **Fitted on training patients only:** classifiers, class weights, input z-score statistics (D20), and the B1 scaler. The outer test fold is used once.
 
 ## 3. Metrics
-- **UMS** = unweighted mean of per-class recall over the declared class list (`CLASSES_A`), on pooled out-of-fold predictions (`hm.eval.metrics.ums`; it errors if a class is empty).
+- **UMS** = unweighted mean of per-class recall over the declared class list (`CLASSES_A`), on pooled out-of-fold predictions (`heart_murmur.support.evaluation.metrics.ums`; it errors if a class is empty).
 - **Secondary:** macro-F1, accuracy, per-class recall, confusion matrix, and per-fold UMS (mean ± SD; view only).
 - **Murmur-class UMS (characterization, not detection):** for every arm, UMS over the murmur classes only, computed on true-Present patients (Formulation A predictions; a "Normal" prediction counts as a miss). This separates "describes the murmur" from "notices a murmur".
 - **Presence:** UMS over Absent/Present/Unknown.
@@ -90,15 +90,15 @@ Four-spot cohort, from `results/tables/data_audit_summary.json`. "Heard at all f
 - **Reference rule** ("Normal if no murmur, else Loud iff heard at all four", which uses the true murmur status): grading UMS **0.886**. This is not a model, since it uses annotations. A grading result near or below it may reflect spread rather than loudness.
 
 For every grading result, report:
-- recall for Soft and Loud within "heard at < 4" and "heard at all 4" (`hm.eval.grade_spread`);
+- recall for Soft and Loud within "heard at < 4" and "heard at all 4" (`heart_murmur.support.evaluation.grade_spread`);
 - the reference-rule figure.
 
 ## 8. Synthetic controls (gate before any FULL run; D16)
-`bash code/scripts/synthetic_e2e.sh` (resumable) must pass both controls:
+`bash code/scripts/checks/synthetic_e2e.sh` (resumable) must pass both controls:
 - **Positive control** (`synthetic_ws`, planted signal): for each arm, the macro-UMS over the four non-grading attributes must exceed 0.5. Chance is 0.25–0.5 per task, and the macro chance level is ≈ 0.31.
 - **Negative control** (`synthetic_null`, same labels, no murmur sound): for B0 and M, each attribute's 95% CI must include its chance level 1/K. A CI entirely above chance indicates leakage.
 
-Synthetic numbers are never reported as results. Real-data agreement of the automatic S1 detector (`hm.run_segmentation_check`, including the breakdown by murmur pitch) is reported alongside the auto arms.
+Synthetic numbers are never reported as results. Real-data agreement of the automatic S1 detector (`heart_murmur.run.heartbeat_detector_check`, including the breakdown by murmur pitch) is reported alongside the auto arms.
 
 ## 9. Failure handling
 - A class with no out-of-fold examples is reported as non-estimable.
