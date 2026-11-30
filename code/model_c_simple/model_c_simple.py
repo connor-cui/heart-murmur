@@ -13,10 +13,11 @@
 #   (Connor's)  my method, or one from my CS4320 class (the file it came from is named)
 #   (Claude)    added by Claude for this project, with the reason
 #
-# Run it from the heart-murmur folder (about 30 minutes):
+# Run it with the project's Python, heart-murmur/.venv (about 30 minutes):
 #   .venv/Scripts/python.exe code/model_c_simple/model_c_simple.py
 
 # Import libraries
+import os
 import numpy as np
 import pandas as pd
 import soundfile as sf                               # reads the .wav sound files
@@ -25,6 +26,9 @@ from sklearn.cross_decomposition import PLSRegression
 from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.linear_model import LogisticRegression
+
+# Work from the project folder, so the data paths below are found wherever this file is run from
+os.chdir(r"D:\Connor's_Drive\heart-murmur")
 
 # The children were split into 5 folds in three different ways: "primary", "rep1" and "rep2"
 partition = "primary"
