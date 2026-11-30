@@ -24,7 +24,9 @@ code/
 1. loads the files: heart-sound recordings, the experts' heartbeat marks, labels and folds;
 2. makes the features: frequency cleaning, cutting into heartbeats, loudness per pitch band and heartbeat slice;
 3. runs nested cross-validation over the 4 kept methods (L2 LR, L1 LR, PLS-DA → LR, PCA → LDA) for each task;
-4. checks the results match the saved C-simple, compares with the full 13-method C (paired bootstrap over children) and applies the D39 rule.
+4. prints the results: macro recall per task, the main score (0.644 on the primary split) and which method was picked in each fold.
+
+It only tests the class methods. Comparisons are kept elsewhere: with the full C in `analysis/model_c_simple_4_methods.py`, with model M through `src/heart_murmur/run/compare_models.py`.
 
 The bigger code in `src/heart_murmur/` is kept because it also runs the full 13-method C and the other models. The one-file menu leaves out shrinkage LDA on all 3,340 features, which inner cross-validation never chose, so the choices are unchanged.
 

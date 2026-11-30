@@ -7,7 +7,7 @@
 #      and per part of the heartbeat (835 numbers per recording, 3,340 per child)
 #   3. Nested cross validation over 4 methods, for each murmur task:
 #      L2 logistic regression, L1 logistic regression, PLS-DA + logistic regression, PCA + LDA
-#   4. Check the results match the saved C-simple, then compare with the full 13-method model C
+#   4. Results: macro recall per task, the main score, and which method was picked
 #
 # Every main method is labelled:
 #   (Connor's)  my method, or one from my CS4320 class (the file it came from is named)
@@ -192,12 +192,6 @@ for r in range(len(recordings)):
     if r % 500 == 0:
         print("  features made for", r, "of", len(recordings), "recordings")
 
-# Check: the same numbers as the features saved earlier
-saved = np.load("data/interim/cycle/cycle_fefd1bf6d6e44cff.npz")["X"]
-saved_ids = pd.read_csv("data/interim/cycle/cycle_fefd1bf6d6e44cff.meta.csv")["recording_id"]
-saved = saved[saved_ids.isin(recordings["recording_id"]).to_numpy()]
-print("Features identical to the saved ones:", np.array_equal(features, saved))
-
 
 #%%
 # One row per child: the four chest spots side by side (4 x 835 = 3,340 numbers)
@@ -282,8 +276,8 @@ def balanced_weights(y):
 
 def logistic_regression(C, l1):
     # (Connor's) Logistic regression with an L1 or L2 penalty, from my P3 (h() and gradient_descent()).
-    # (Claude) Running it with scikit-learn's plain LogisticRegression instead of my gradient descent, so
-    #         the saved results stay exactly the same.
+    # (Claude) Running it with scikit-learn's plain LogisticRegression instead of my gradient descent: my
+    #         version only separates 2 classes, and these tasks have 3 or 4.
     # Smaller C = stronger penalty on big weights. L1 sets most weights to exactly 0.
     if l1:
         # L1 needs a different solver ("saga"); tol and max_iter make it stop in a reasonable time
@@ -413,164 +407,28 @@ for task in tasks:
 results = pd.DataFrame(results, columns=["patient_id", "task", "fold", "y_true", "y_pred", "method", "setting"])
 results.to_csv("results/experiments/simple_c/" + partition + "/predictions_one_file.csv", index=False)
 
+
+#%%
+# 4. Results
+# Main score: the average macro recall over timing, shape, pitch and quality (grading is reported separately)
+
+main_tasks = ["pitch", "quality", "shape", "timing"]
+scores = []
 print()
 for task in tasks:
     r = results[results["task"] == task]
     y_true = np.array([classes[task].index(v) for v in r["y_true"]])
     y_pred = np.array([classes[task].index(v) for v in r["y_pred"]])
-    print(task, "macro recall:", round(macro_recall(y_true, y_pred), 3))
-
-
-#%%
-# 4. Check against the saved C-simple, then compare with the full 13-method model C
-# (Claude) the paired bootstrap. It turns "C-simple scored 0.009 higher" into a range, so we can say
-#         whether that difference is real or could be luck from which children we happened to have.
-
-saved_simple = pd.read_csv("results/experiments/simple_c/" + partition + "/predictions.csv")
-a = results.set_index(["patient_id", "task"])["y_pred"].sort_index()
-b = saved_simple.set_index(["patient_id", "task"])["y_pred"].reindex(a.index)
-print()
-print("Same predictions as the saved C-simple:", round(100 * np.mean(a == b), 2), "%  (", len(a), "predictions )")
-
-full_c_runs = {
-    "primary": "results/experiments/20261123-003546_c_cycle_full",
-    "rep1": "results/experiments/20261123-123223_c_cycle_full_split-rep1",
-    "rep2": "results/experiments/20261123-153411_c_cycle_full_split-rep2",
-}
-full_c = pd.read_csv(full_c_runs[partition] + "/predictions.csv")
-
-# Which child each patient record belongs to (a child seen twice has two records)
-child_of = pd.read_csv("data/processed/patients.csv").set_index("patient_id")["group_id"]
-
-
-def macro_recall_names(y_true, y_pred, class_list):
-    # Same as macro_recall, on class names. Returns None if a class has no children in this draw.
-    recalls = []
-    for c in class_list:
-        tp = np.sum((y_pred == c) & (y_true == c))
-        fn = np.sum((y_pred != c) & (y_true == c))
-        if tp + fn == 0:
-            return None
-        recalls.append(tp / (tp + fn))
-    return np.mean(recalls)
-
-
-#%%
-# Main score: average macro recall over timing, shape, pitch and quality, C-simple minus C.
-# Paired bootstrap over children: draw children with replacement 2,000 times, score both models on the
-# same draw, and keep the difference. The middle 95% of the differences is the confidence interval.
-
-main_tasks = ["pitch", "quality", "shape", "timing"]
-records = sorted(set(results[results["task"].isin(main_tasks)]["patient_id"]))
-position = {}
-for i in range(len(records)):
-    position[records[i]] = i
-
-# For each task: true label and both predictions per record ("" when the record has no label)
-true = {}
-pred_simple = {}
-pred_full = {}
-for task in main_tasks:
-    true[task] = np.full(len(records), "", dtype=object)
-    pred_simple[task] = np.full(len(records), "", dtype=object)
-    pred_full[task] = np.full(len(records), "", dtype=object)
-    s = results[results["task"] == task]
-    f = full_c[full_c["task"] == task].set_index("patient_id")
-    for p, t, ps in zip(s["patient_id"], s["y_true"], s["y_pred"]):
-        true[task][position[p]] = t
-        pred_simple[task][position[p]] = ps
-        pred_full[task][position[p]] = f.loc[p, "y_pred"]
-
-# The children (in the order first seen), and which records belong to each one
-children = []
-records_of = {}
-for p in records:
-    c = child_of[p]
-    if c not in records_of:
-        children.append(c)
-        records_of[c] = []
-    records_of[c].append(position[p])
-
-
-def main_score(rows, predictions):
-    scores = []
-    for task in main_tasks:
-        keep = [r for r in rows if true[task][r] != ""]
-        score = macro_recall_names(true[task][keep], predictions[task][keep], classes[task])
-        if score is None:
-            return None
+    score = macro_recall(y_true, y_pred)
+    print(task, "macro recall:", round(score, 3))
+    if task in main_tasks:
         scores.append(score)
-    return np.mean(scores)
-
-
-all_rows = list(range(len(records)))
-difference = main_score(all_rows, pred_simple) - main_score(all_rows, pred_full)
-
-rng = np.random.default_rng(0)
-differences = []
-for draw in range(2000):
-    picked = rng.choice(children, size=len(children), replace=True)
-    rows = []
-    for c in picked:
-        rows.extend(records_of[c])
-    s1 = main_score(rows, pred_simple)
-    s2 = main_score(rows, pred_full)
-    if s1 is not None and s2 is not None:
-        differences.append(s1 - s2)
-
-low, high = np.quantile(differences, [0.025, 0.975])
 print()
-print("Main score: C-simple", round(main_score(all_rows, pred_simple), 3), " full C",
-      round(main_score(all_rows, pred_full), 3))
-print("C-simple minus C:", round(difference, 3), " 95% CI [", round(low, 3), ",", round(high, 3), "]")
-rule_a = low > -0.03
+print("Main score (average macro recall of the 4 tasks):", round(np.mean(scores), 3))
 
-
-#%%
-# Each task on its own, C-simple minus C. Children are drawn within their class (a child's class = its
-# first record's label), so every class keeps its size. Each task starts its own random draws from seed 0.
-
-rule_b = True
+# Which method nested cross validation picked, per task (5 outer folds each)
 print()
-for task in sorted(classes):
-    s = results[results["task"] == task]  # in fold order, then patient order
-    f = full_c[full_c["task"] == task].set_index("patient_id")
-    y_true = s["y_true"].to_numpy(dtype=object)
-    y_simple = s["y_pred"].to_numpy(dtype=object)
-    y_full = f.loc[s["patient_id"], "y_pred"].to_numpy(dtype=object)
-    child = np.array([child_of[p] for p in s["patient_id"]])
-
-    # Rows of each child, and each child's class
-    child_ids, first_row = np.unique(child, return_index=True)
-    rows_of_child = []
-    for c in child_ids:
-        rows_of_child.append(np.where(child == c)[0])
-    child_class = y_true[first_row]
-    groups = []
-    for c in np.unique(child_class):
-        groups.append(np.where(child_class == c)[0])
-
-    point = macro_recall_names(y_true, y_simple, classes[task]) - macro_recall_names(y_true, y_full, classes[task])
-    rng = np.random.default_rng(0)
-    diffs = []
-    for draw in range(2000):
-        rows = []
-        for g in groups:
-            picked = rng.choice(g, size=len(g), replace=True)
-            for c in picked:
-                rows.extend(rows_of_child[c])
-        diffs.append(macro_recall_names(y_true[rows], y_simple[rows], classes[task])
-                     - macro_recall_names(y_true[rows], y_full[rows], classes[task]))
-    lo, hi = np.quantile(diffs, [0.025, 0.975])
-    print(task, round(point, 3), " 95% CI [", round(lo, 3), ",", round(hi, 3), "]")
-    if hi < 0:
-        rule_b = False
-
-
-#%%
-# The rule declared before the results (D39)
-
-print()
-print("(a) main score lower end above -0.03:", rule_a)
-print("(b) no task clearly worse (upper end below 0):", rule_b)
-print("Passes on this split:", rule_a and rule_b)
+print("Methods chosen:")
+for task in tasks:
+    picks = results[results["task"] == task].groupby("fold")["method"].first()
+    print(" ", task, picks.value_counts().to_dict())
