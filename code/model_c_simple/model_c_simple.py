@@ -17,8 +17,6 @@
 #   .venv/Scripts/python.exe code/model_c_simple/model_c_simple.py
 
 # Import libraries
-import warnings
-
 import numpy as np
 import pandas as pd
 import soundfile as sf                               # reads the .wav sound files
@@ -27,8 +25,6 @@ from sklearn.cross_decomposition import PLSRegression
 from sklearn.decomposition import PCA
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.linear_model import LogisticRegression
-
-warnings.filterwarnings("ignore")  # hide "did not fully converge" messages from logistic regression
 
 # The children were split into 5 folds in three different ways: "primary", "rep1" and "rep2"
 partition = "primary"
