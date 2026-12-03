@@ -28,3 +28,4 @@ D42 reruns,"C-simple, old automatic finder [probabilities]",264.0,113.0,151.0,0.
 D42 reruns,"C-simple, old automatic finder + Normal offset (D42 fix 2)",258.0,110.0,148.0,0.43,0.633,0.984,0.572,0.27
 D42 reruns,"C-simple, trained finder (D42 fix 1) [probabilities]",213.0,93.0,120.0,0.44,0.68,1.0,0.66,0.088
 D42 reruns,"C-simple, trained finder (D42 fix 1) + Normal offset (D42 fix 2)",202.0,69.0,133.0,0.34,0.763,1.0,0.648,0.124
+D43 fixes,"M-cycle, trained finder (D43 fix C)",248.0,91.0,157.0,0.37,0.687,1.0,0.605,0.042

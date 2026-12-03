@@ -98,3 +98,22 @@ Declared in `docs/decisions.md` (D42) before their results were computed. Paired
 
 ### Fix 2: tuning the decision rule ("Normal offset"): did not help, not adopted
 Inner CV picked an offset for "Normal" in each task and fold, but on the test folds it changed the main score by −0.001 [−0.012, +0.009] (experts' marks), −0.006 (old finder) and +0.003 (trained finder). The rule needed a lower bound above 0, so it is not adopted. This fits the AUC reading: C-simple's class weights already put the line in a reasonable place, and the remaining errors come from classes the features cannot separate well (low AUC), which no threshold can fix.
+
+## The neural-network fixes (D43)
+Declared in `docs/decisions.md` (D43) before the results. `code/model_c_simple/model_c_simple.py` was not changed. Comparisons: `code/analysis/d43_fixes_readout.py`, same paired bootstrap as D42, primary partition.
+
+### Fix C: model M with the trained heartbeat finder: better on every metric, but the rule was not met
+`m_cycle_trained.yaml` gives model M the cycle features cut by the D42 trained finder instead of the old rule-based one.
+
+| | Main score | MCC | False alarms | Soft murmurs found |
+|---|---|---|---|---|
+| M-cycle, old automatic finder (D29) | 0.595 | 0.528 | 8.1% | 64% |
+| M-cycle, trained finder | **0.630** | **0.621** | **4.2%** | **69%** |
+| M-cycle, experts' marks (D29) | 0.626 | 0.605 | 4.8% | 64% |
+| Model M (AST) | 0.590 | 0.542 | 7.4% | 60% |
+
+(MCC, false alarms and soft murmurs are averaged over the tasks, from `diagnostic_metrics.py`.)
+
+- Trained finder − old finder: +0.035 [−0.006, +0.076]. The interval only just includes 0, so by the declared rule this fix is **not called fixed**. The gap is about half the size this many children can reliably detect (about 0.075, section 5).
+- Trained finder − experts' marks: +0.004 [−0.029, +0.036]. As with C-simple, the trained finder does as well as the experts' marks.
+- It has the highest MCC and kappa of any M version and the fewest missed murmurs (91 called Normal against 108 with the old finder). The direction matches what the trained finder did for C-simple, where the gain was three times larger (+0.111). The gain is smaller because the old finder cost M less to begin with (experts' marks → old finder: 0.626 → 0.595 for M, 0.644 → 0.536 for C-simple), so there was less to win back.

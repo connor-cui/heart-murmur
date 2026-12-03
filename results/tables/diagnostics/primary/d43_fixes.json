@@ -1,0 +1,36 @@
+{
+ "runs": {
+  "M": "20261117-215827_m_attention_mtl_full",
+  "M-cnn14 (D27)": "20261118-011214_m_cnn14_8k_full",
+  "M-cnn (D31)": "20261119-011218_m_cnn_full",
+  "M-cycle-auto (D29)": "20261118-225057_m_cycle_auto_full",
+  "M-cycle (D29, experts' marks)": "20261118-224750_m_cycle_full",
+  "M-cycle, trained finder": "20261202-221135_m_cycle_trained_full"
+ },
+ "comparisons": {
+  "Fix C: trained finder vs old automatic finder": {
+   "difference": 0.0351,
+   "ci95": [
+    -0.0065,
+    0.0758
+   ],
+   "draws_used": 2000
+  },
+  "Fix C vs experts' marks": {
+   "difference": 0.0042,
+   "ci95": [
+    -0.0286,
+    0.0363
+   ],
+   "draws_used": 2000
+  },
+  "Fix C vs model M": {
+   "difference": 0.0397,
+   "ci95": [
+    -0.0045,
+    0.0826
+   ],
+   "draws_used": 2000
+  }
+ }
+}

@@ -208,3 +208,9 @@ All times are local system time (EST) from `date`.
 - Fix 1, `code/analysis/trained_heartbeat_finder.py` (logistic regression per 20 ms step + ordered decoder, cross-fitted): S1 agreement 0.89; fully automatic C-simple 0.647 / 0.643 / 0.636 on the three partitions, the same as with experts' marks, and ahead of M on all three (+0.057, +0.054, +0.038). README and REPORT updated.
 - Fix 2 (tuned decision rule): no gain, not adopted.
 - Two of the C reruns stopped with out-of-memory errors while other projects' jobs were using most of the RAM; they were rerun unchanged.
+
+## 2026-12-03 — Fixing the failed neural networks (D43)
+- The student asked for the neural networks and other failed methods to be fixed, leaving `model_c_simple.py` untouched (it was not changed).
+- Declared and pushed before results (D43): CNN14 with AdaBN (BatchNorm re-measured on children outside the cohort), a 5-CNN ensemble for the small CNN, and M with the D42 trained heartbeat finder. New `code/analysis/d43_fixes_readout.py`; `diagnostic_metrics.py` includes the new runs.
+- Fix C result: 0.630 against 0.595 with the old finder, +0.035 [−0.006, +0.076]. Not called fixed by the rule (lower bound below 0), though it is the best M version on MCC, false alarms and soft murmurs, and equal to the experts' marks.
+- One run crashed on a variable-name clash in the new "trained" option (`SPLIT_TAG`); fixed and rerun unchanged.
