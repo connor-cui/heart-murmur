@@ -1,0 +1,10 @@
+CirCor recording-level macro recall (5-fold, grouped by child): {'timing': 0.581, 'shape': 0.54, 'pitch': 0.621, 'quality': 0.624}
+872 BMD-HS recordings from 109 patients
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\d45_outside_data.py", line 357, in <module>
+    {"finder": check_finder, "hls": check_hls, "bmd": check_bmd}[sys.argv[1]]()
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\d45_outside_data.py", line 325, in check_bmd
+    "more than one" if r[dis].sum() > 1 else "other (MVP / unlabelled)")
+                       ^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'str' and 'int'
+exit 1

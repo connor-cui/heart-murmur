@@ -25,3 +25,6 @@ results/experiments/**/checkpoints/
 
 # Outside datasets (D45 checks): downloaded locally, never committed
 data/external/datasets/
+# BMD-HS (CC BY-NC-ND): per-recording and per-patient tables repeat the dataset's diagnosis labels; kept local
+results/tables/diagnostics/d45/bmd_hs_predictions.csv
+results/tables/diagnostics/d45/bmd_hs_per_patient.csv

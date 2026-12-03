@@ -1,0 +1,41 @@
+{
+ "timing": {
+  "macro_recall": 0.581,
+  "n_recordings": 2256,
+  "classes": {
+   "Early": 115,
+   "Holo": 224,
+   "Mid": 48,
+   "Normal": 1869
+  }
+ },
+ "shape": {
+  "macro_recall": 0.54,
+  "n_recordings": 2254,
+  "classes": {
+   "Decrescendo": 75,
+   "Diamond": 86,
+   "Normal": 1869,
+   "Plateau": 224
+  }
+ },
+ "pitch": {
+  "macro_recall": 0.621,
+  "n_recordings": 2258,
+  "classes": {
+   "High": 123,
+   "Low": 145,
+   "Medium": 121,
+   "Normal": 1869
+  }
+ },
+ "quality": {
+  "macro_recall": 0.624,
+  "n_recordings": 2254,
+  "classes": {
+   "Blowing": 154,
+   "Harsh": 231,
+   "Normal": 1869
+  }
+ }
+}

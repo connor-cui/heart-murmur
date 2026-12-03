@@ -1,0 +1,62 @@
+CirCor recording-level macro recall (5-fold, grouped by child): {'timing': 0.581, 'shape': 0.54, 'pitch': 0.621, 'quality': 0.624}
+50 HLS-CMDS heart-sound recordings; label files: ['data/external/datasets/hls_cmds/HS.csv']
+                      centre       last_third      
+                        mean count       mean count
+Heart Sound Type                                   
+Early Systolic Murmur  0.529     6      0.374     6
+Mid Systolic Murmur    0.550     7      0.393     7
+Late Systolic Murmur   0.615     5      0.493     5
+Normal                 0.617     9      0.513     9
+    n_beats pred_timing   pred_shape      p_murmur            file Gender       Heart Sound Type Location Heart Sound ID
+0        20      Normal       Normal  7.606822e-02      F_AF_A.wav      F    Atrial Fibrillation     Apex         F_AF_A
+1        18      Normal       Normal  1.243420e-02   F_AF_LUSB.wav      F    Atrial Fibrillation     LUSB      F_AF_LUSB
+2        19        Holo      Plateau  9.993984e-01  F_ESM_LLSB.wav      F  Early Systolic Murmur     LLSB     F_ESM_LLSB
+3        19        Holo      Plateau  9.892091e-01  F_ESM_LUSB.wav      F  Early Systolic Murmur     LUSB     F_ESM_LUSB
+4        18        Holo       Normal  6.729774e-01  F_ESM_RUSB.wav      F  Early Systolic Murmur     RUSB     F_ESM_RUSB
+5        30      Normal      Diamond  5.833153e-01     F_LDM_A.wav      F  Late Diastolic Murmur     Apex        F_LDM_A
+6        31      Normal       Normal  2.421989e-01  F_LDM_LLSB.wav      F  Late Diastolic Murmur     LLSB     F_LDM_LLSB
+7        31      Normal      Diamond  2.421865e-01  F_LDM_LUSB.wav      F  Late Diastolic Murmur     LUSB     F_LDM_LUSB
+8        22      Normal       Normal  1.180172e-05     F_LSM_A.wav      F   Late Systolic Murmur     Apex        F_LSM_A
+9        20         Mid      Diamond  9.962626e-01  F_LSM_LLSB.wav      F   Late Systolic Murmur     LLSB     F_LSM_LLSB
+10       24         Mid      Diamond  6.973885e-01  F_LSM_LUSB.wav      F   Late Systolic Murmur     LUSB     F_LSM_LUSB
+11       19      Normal       Normal  6.964163e-02     F_MSM_A.wav      F    Mid Systolic Murmur     Apex        F_MSM_A
+12       19        Holo       Normal  5.740376e-01  F_MSM_LLSB.wav      F    Mid Systolic Murmur     LLSB     F_MSM_LLSB
+13       22      Normal       Normal  4.274136e-02  F_MSM_LUSB.wav      F    Mid Systolic Murmur     LUSB     F_MSM_LUSB
+14       21      Normal       Normal  7.842630e-04       F_N_A.wav      F                 Normal     Apex          F_N_A
+15       20      Normal       Normal  2.088696e-04      F_N_LC.wav      F                 Normal       LC         F_N_LC
+16       24      Normal      Diamond  2.557496e-01    F_N_LLSB.wav      F                 Normal     LLSB       F_N_LLSB
+17       23      Normal       Normal  5.253404e-04    F_N_LUSB.wav      F                 Normal     LUSB       F_N_LUSB
+18       23      Normal       Normal  4.351214e-03      F_N_RC.wav      F                 Normal       RC         F_N_RC
+19       24      Normal       Normal  3.209710e-04    F_N_RUSB.wav      F                 Normal     RUSB       F_N_RUSB
+20       29      Normal       Normal  7.782131e-04      F_S3_A.wav      F                     S3     Apex         F_S3_A
+21       25      Normal       Normal  1.715571e-04     F_S3_LC.wav      F                     S3       LC        F_S3_LC
+22       27      Normal       Normal  8.459389e-05   F_S3_LLSB.wav      F                     S3     LLSB      F_S3_LLSB
+23       20        Holo      Plateau  8.149846e-01     F_S4_RC.wav      F                     S4       RC        F_S4_RC
+24       27      Normal       Normal  6.258488e-07       F_T_A.wav      F            Tachycardia     Apex          F_T_A
+25       21      Normal       Normal  4.943028e-03      F_T_RC.wav      F            Tachycardia       LC         F_T_RC
+26       22      Normal       Normal  2.583861e-05     M_AF_LC.wav      M    Atrial Fibrillation       LC        M_AF_LC
+27       21      Normal       Normal  1.595353e-02   M_AF_RUSB.wav      M    Atrial Fibrillation     RUSB      M_AF_RUSB
+28       20      Normal       Normal  8.612871e-06     M_AVB_A.wav      M               AV Block     Apex        M_AVB_A
+29       18      Normal       Normal  7.169202e-03  M_AVB_LLSB.wav      M               AV Block     LLSB     M_AVB_LLSB
+30       18      Normal       Normal  1.247197e-03    M_AVB_RC.wav      M               AV Block       RC       M_AVB_RC
+31       21        Holo      Diamond  9.256843e-01     M_ESM_A.wav      M  Early Systolic Murmur     Apex        M_ESM_A
+32       18        Holo      Plateau  8.811221e-01  M_ESM_LUSB.wav      M  Early Systolic Murmur     LUSB     M_ESM_LUSB
+33       18        Holo      Plateau  9.311875e-01  M_ESM_RUSB.wav      M  Early Systolic Murmur     RUSB     M_ESM_RUSB
+34       30        Holo       Normal  4.745910e-01    M_LDM_LC.wav      M  Late Diastolic Murmur       LC       M_LDM_LC
+35       33      Normal       Normal  1.102686e-06  M_LDM_LLSB.wav      M  Late Diastolic Murmur     LLSB     M_LDM_LLSB
+36       28      Normal       Normal  1.145741e-02  M_LDM_LUSB.wav      M  Late Diastolic Murmur     LUSB     M_LDM_LUSB
+37       25        Holo      Diamond  7.281734e-01  M_LSM_LUSB.wav      M   Late Systolic Murmur     LUSB     M_LSM_LUSB
+38       20        Holo      Diamond  9.837865e-01  M_LSM_RUSB.wav      M   Late Systolic Murmur     RUSB     M_LSM_RUSB
+39       18      Normal       Normal  1.513545e-02     M_MSM_A.wav      M    Mid Systolic Murmur     Apex        M_MSM_A
+40       17      Normal       Normal  9.224986e-02  M_MSM_LUSB.wav      M    Mid Systolic Murmur     LUSB     M_MSM_LUSB
+41       18        Holo       Normal  3.044192e-01    M_MSM_RC.wav      M    Mid Systolic Murmur       RC       M_MSM_RC
+42       20        Holo       Normal  2.616250e-01  M_MSM_RUSB.wav      M    Mid Systolic Murmur     RUSB     M_MSM_RUSB
+43       22      Normal      Diamond  2.069727e-01      M_N_LC.wav      M                 Normal       LC         M_N_LC
+44       20         Mid      Diamond  6.929017e-01    M_N_LLSB.wav      M                 Normal     LLSB       M_N_LLSB
+45       19      Normal  Decrescendo  6.043574e-01    M_N_RUSB.wav      M                 Normal     RUSB       M_N_RUSB
+46       25      Normal       Normal  4.522756e-03   M_S3_LLSB.wav      M                     S3     LLSB      M_S3_LLSB
+47       29      Normal       Normal  4.172325e-06   M_S3_LUSB.wav      M                     S3     LUSB      M_S3_LUSB
+48       22      Normal      Diamond  5.004281e-01   M_S4_LUSB.wav      M                     S4     LUSB      M_S4_LUSB
+49       26      Normal       Normal  1.990636e-02    M_T_LUSB.wav      M            Tachycardia     LUSB       M_T_LUSB
+minutes: 63.0
+exit 0

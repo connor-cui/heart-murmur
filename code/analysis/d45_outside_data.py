@@ -275,12 +275,39 @@ def check_hls():
         table = table.merge(lab, on="file", how="left")
     os.makedirs(OUT, exist_ok=True)
     table.drop(columns=["path"]).to_csv(f"{OUT}/hls_cmds_predictions.csv", index=False)
+    np.savez_compressed(f"{OUT}/hls_cmds_features.npz", X=X, names=table.file.to_numpy().astype(str))
+    hls_timing()
     with open(f"{OUT}/recording_model_circor_cv.json", "w") as f:
         json.dump(cv, f, indent=1)
     show = [c for c in table.columns if c in ("file", "n_beats", "p_murmur", "pred_timing", "pred_shape")] + \
            [c for c in table.columns if c not in ("file", "path") and not c.startswith(("p_", "pred_", "n_beats", "seconds"))]
     print(table[show].to_string())
     print("minutes:", round((time.time() - t0) / 60, 1))
+
+
+def hls_timing():
+    # Declared check: are early, mid and late systolic murmurs ordered the same way by where their systolic
+    # energy sits? Same numbers as C-simple-plus's timing features (c_simple_plus.py, timing_shape): from the
+    # typical beat relative to S1/S2 (numbers 208..415 = 8 bands x 26 bins; systole = bins 3..14), the energy
+    # centre of systole (0 = just after S1, 1 = just before S2) and the share of energy in the last third.
+    f = np.load(f"{OUT}/hls_cmds_features.npz")
+    lab = pd.read_csv(f"{EXT}/hls_cmds/HS.csv")
+    lab["file"] = lab["Heart Sound ID"] + ".wav"
+    rows = []
+    for v, name in zip(f["X"], f["names"]):
+        power = 10 ** (v[208:416].reshape(8, 26)[:, 3:15] / 10)
+        total = power.sum(axis=1)
+        rows.append(dict(file=name, centre=float(np.mean((power * np.arange(12)).sum(axis=1) / total / 11)),
+                         last_third=float(np.mean(power[:, 8:12].sum(axis=1) / total))))
+    d = pd.DataFrame(rows).merge(lab[["file", "Heart Sound Type"]], on="file")
+    order = ["Early Systolic Murmur", "Mid Systolic Murmur", "Late Systolic Murmur", "Normal"]
+    summary = d[d["Heart Sound Type"].isin(order)].groupby("Heart Sound Type")[["centre", "last_third"]].agg(["mean", "count"])
+    summary = summary.reindex(order).round(3)
+    d.to_csv(f"{OUT}/hls_cmds_systolic_timing.csv", index=False)
+    print(summary.to_string())
+    with open(f"{OUT}/hls_cmds_systolic_timing.json", "w") as fh:
+        json.dump({t: {"centre_mean": summary.loc[t, ("centre", "mean")], "last_third_mean": summary.loc[t, ("last_third", "mean")],
+                       "n": int(summary.loc[t, ("centre", "count")])} for t in order}, fh, indent=1)
 
 
 def auc_with_ci(pos, neg, draws=2000):
@@ -294,11 +321,8 @@ def auc_with_ci(pos, neg, draws=2000):
             "n_pos": len(pos), "n_neg": len(neg)}
 
 
-def check_bmd():
-    t0 = time.time()
-    models, cv = fit_recording_models()
-    root = f"{EXT}/bmd_hs/repo"
-    lab = pd.read_csv(f"{root}/train.csv")
+def predict_bmd(lab, root):
+    models, _ = fit_recording_models()
     rec_cols = [c for c in lab.columns if c.startswith("recording_")]
     long = lab.melt(id_vars=[c for c in lab.columns if c not in rec_cols], value_vars=rec_cols, value_name="rec")
     long = long.dropna(subset=["rec"])
@@ -315,15 +339,30 @@ def check_bmd():
             long[f"cond_{t}_{c}"] = long[f"p_{t}_{c}"] / (1 - long[f"p_{t}_Normal"]).clip(lower=1e-6)
     os.makedirs(OUT, exist_ok=True)
     long.to_csv(f"{OUT}/bmd_hs_predictions.csv", index=False)
+    return long
 
+
+
+def check_bmd():
+    t0 = time.time()
+    root = f"{EXT}/bmd_hs/repo"
+    lab = pd.read_csv(f"{root}/train.csv")
     dis = ["AS", "AR", "MR", "MS"]
-    lab["group"] = ["Normal" if r.N == 1 else
-                    ("AS only" if r.AS == 1 and r[dis].sum() == 1 else
-                     "MR only" if r.MR == 1 and r[dis].sum() == 1 else
-                     "AR only" if r.AR == 1 and r[dis].sum() == 1 else
-                     "MS only" if r.MS == 1 and r[dis].sum() == 1 else
-                     "more than one" if r[dis].sum() > 1 else "other (MVP / unlabelled)")
-                    for _, r in lab.iterrows()]
+    lab[dis + ["N"]] = lab[dis + ["N"]].apply(pd.to_numeric, errors="coerce")   # the MVP patient is "N/A"
+    saved = f"{OUT}/bmd_hs_predictions.csv"
+    if os.path.exists(saved):   # the slow part (finding beats, features, predictions) was already done
+        long = pd.read_csv(saved)
+        with open(f"{OUT}/recording_model_circor_cv.json") as f:
+            cv = json.load(f)
+    else:
+        long = predict_bmd(lab, root)
+        cv = fit_recording_models()[1]
+    n_dis = lab[dis].fillna(0).to_numpy().sum(axis=1)
+    group = np.where(lab.N == 1, "Normal", "other (MVP / unlabelled)").astype(object)
+    for d in dis:
+        group[(lab[d] == 1).to_numpy() & (n_dis == 1)] = f"{d} only"
+    group[n_dis > 1] = "more than one"
+    lab["group"] = group
     cols = ["p_murmur"] + [c for c in long.columns if c.startswith("cond_")]
     per_patient = long.groupby("patient_id")[cols].mean().join(lab.set_index("patient_id")["group"])
     per_patient.to_csv(f"{OUT}/bmd_hs_per_patient.csv")
@@ -354,4 +393,4 @@ def check_bmd():
 
 
 if __name__ == "__main__":
-    {"finder": check_finder, "hls": check_hls, "bmd": check_bmd}[sys.argv[1]]()
+    {"finder": check_finder, "hls": check_hls, "hls_timing": hls_timing, "bmd": check_bmd}[sys.argv[1]]()

@@ -1,0 +1,205 @@
+{
+ "circor_recording_cv": {
+  "timing": {
+   "macro_recall": 0.581,
+   "n_recordings": 2256,
+   "classes": {
+    "Early": 115,
+    "Holo": 224,
+    "Mid": 48,
+    "Normal": 1869
+   }
+  },
+  "shape": {
+   "macro_recall": 0.54,
+   "n_recordings": 2254,
+   "classes": {
+    "Decrescendo": 75,
+    "Diamond": 86,
+    "Normal": 1869,
+    "Plateau": 224
+   }
+  },
+  "pitch": {
+   "macro_recall": 0.621,
+   "n_recordings": 2258,
+   "classes": {
+    "High": 123,
+    "Low": 145,
+    "Medium": 121,
+    "Normal": 1869
+   }
+  },
+  "quality": {
+   "macro_recall": 0.624,
+   "n_recordings": 2254,
+   "classes": {
+    "Blowing": 154,
+    "Harsh": 231,
+    "Normal": 1869
+   }
+  }
+ },
+ "groups": {
+  "more than one": 50,
+  "Normal": 21,
+  "MR only": 11,
+  "MS only": 11,
+  "AS only": 8,
+  "AR only": 7,
+  "other (MVP / unlabelled)": 1
+ },
+ "group_means": {
+  "AR only": {
+   "p_murmur": 0.396,
+   "cond_timing_Holo": 0.762,
+   "cond_shape_Diamond": 0.009,
+   "cond_shape_Plateau": 0.88,
+   "cond_quality_Harsh": 0.969,
+   "cond_quality_Blowing": 0.013
+  },
+  "AS only": {
+   "p_murmur": 0.939,
+   "cond_timing_Holo": 0.727,
+   "cond_shape_Diamond": 0.111,
+   "cond_shape_Plateau": 0.732,
+   "cond_quality_Harsh": 0.997,
+   "cond_quality_Blowing": 0.003
+  },
+  "MR only": {
+   "p_murmur": 0.729,
+   "cond_timing_Holo": 0.83,
+   "cond_shape_Diamond": 0.01,
+   "cond_shape_Plateau": 0.876,
+   "cond_quality_Harsh": 0.971,
+   "cond_quality_Blowing": 0.029
+  },
+  "MS only": {
+   "p_murmur": 0.088,
+   "cond_timing_Holo": 0.931,
+   "cond_shape_Diamond": 0.0,
+   "cond_shape_Plateau": 0.944,
+   "cond_quality_Harsh": 0.977,
+   "cond_quality_Blowing": 0.023
+  },
+  "Normal": {
+   "p_murmur": 0.033,
+   "cond_timing_Holo": 0.887,
+   "cond_shape_Diamond": 0.004,
+   "cond_shape_Plateau": 0.939,
+   "cond_quality_Harsh": 0.984,
+   "cond_quality_Blowing": 0.016
+  },
+  "more than one": {
+   "p_murmur": 0.641,
+   "cond_timing_Holo": 0.802,
+   "cond_shape_Diamond": 0.065,
+   "cond_shape_Plateau": 0.79,
+   "cond_quality_Harsh": 0.975,
+   "cond_quality_Blowing": 0.019
+  },
+  "other (MVP / unlabelled)": {
+   "p_murmur": 0.007,
+   "cond_timing_Holo": 0.814,
+   "cond_shape_Diamond": 0.004,
+   "cond_shape_Plateau": 0.918,
+   "cond_quality_Harsh": 0.966,
+   "cond_quality_Blowing": 0.034
+  }
+ },
+ "expectations": {
+  "P(murmur): AS only > Normal": {
+   "auc": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 8,
+   "n_neg": 21
+  },
+  "P(murmur): MR only > Normal": {
+   "auc": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 11,
+   "n_neg": 21
+  },
+  "Diamond: AS only > MR only": {
+   "auc": 0.92,
+   "ci95": [
+    0.773,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 8,
+   "n_neg": 11
+  },
+  "Harsh: AS only > MR only": {
+   "auc": 0.841,
+   "ci95": [
+    0.625,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 8,
+   "n_neg": 11
+  },
+  "Holo: MR only > AS only": {
+   "auc": 0.659,
+   "ci95": [
+    0.386,
+    0.909
+   ],
+   "seen": false,
+   "n_pos": 11,
+   "n_neg": 8
+  },
+  "Plateau: MR only > AS only": {
+   "auc": 0.784,
+   "ci95": [
+    0.545,
+    0.955
+   ],
+   "seen": true,
+   "n_pos": 11,
+   "n_neg": 8
+  },
+  "Blowing: MR only > AS only": {
+   "auc": 0.841,
+   "ci95": [
+    0.625,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 11,
+   "n_neg": 8
+  }
+ },
+ "textbook_spot_descriptive": {
+  "P(murmur) AS only at Aor vs Normal at Aor": {
+   "auc": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 8,
+   "n_neg": 21
+  },
+  "P(murmur) MR only at Mit vs Normal at Mit": {
+   "auc": 0.978,
+   "ci95": [
+    0.913,
+    1.0
+   ],
+   "seen": true,
+   "n_pos": 11,
+   "n_neg": 21
+  }
+ }
+}
+minutes: 0.3

@@ -80,6 +80,9 @@ The bigger code in `src/heart_murmur/` is kept because it also runs the full 13-
 | `trained_heartbeat_finder.py` | D42: a heartbeat finder trained on the experts' marks (logistic regression + ordered decoder); makes C fully automatic |
 | `d42_fixes_readout.py` | D42: did the fixes work? Paired bootstrap comparisons |
 | `d43_fixes_readout.py` | D43: did the neural-network fixes work? Same comparisons for the three M fixes |
+| `c_simple_plus.py` | D44: C-simple plus the 344 partial-spot children in training and where-in-systole features (`plus`, `extra`, `timing`) |
+| `d44_readout.py` | D44: C-simple-plus against C-simple, paired child bootstrap on each partition |
+| `d45_outside_data.py` | D45: checks on outside datasets: the trained heartbeat finder on PhysioNet 2016, a recording-level model on HLS-CMDS and BMD-HS |
 
 ## `configs/`: settings for each experiment
 The file name is the run name: results are in `results/experiments/<date>-<time>_<name>_full`.

@@ -1,0 +1,77 @@
+3153 PhysioNet 2016 recordings with hand-corrected marks
+finder trained on CirCor at 2 kHz, 10.2 min
+{
+ "n_recordings": 3153,
+ "pooled": {
+  "new_s1": 0.906,
+  "new_s2": 0.832,
+  "old_s1": 0.683,
+  "old_s2": 0.637
+ },
+ "by_source": {
+  "a": {
+   "n": 409,
+   "new_s1": 0.865,
+   "new_s2": 0.772,
+   "old_s1": 0.678,
+   "old_s2": 0.661
+  },
+  "b": {
+   "n": 490,
+   "new_s1": 0.817,
+   "new_s2": 0.643,
+   "old_s1": 0.677,
+   "old_s2": 0.635
+  },
+  "c": {
+   "n": 31,
+   "new_s1": 0.913,
+   "new_s2": 0.726,
+   "old_s1": 0.671,
+   "old_s2": 0.596
+  },
+  "d": {
+   "n": 55,
+   "new_s1": 0.869,
+   "new_s2": 0.763,
+   "old_s1": 0.701,
+   "old_s2": 0.716
+  },
+  "e": {
+   "n": 2054,
+   "new_s1": 0.94,
+   "new_s2": 0.889,
+   "old_s1": 0.696,
+   "old_s2": 0.64
+  },
+  "f": {
+   "n": 114,
+   "new_s1": 0.682,
+   "new_s2": 0.51,
+   "old_s1": 0.539,
+   "old_s2": 0.521
+  }
+ },
+ "by_label": {
+  "normal": {
+   "n": 2488,
+   "new_s1": 0.927,
+   "new_s2": 0.869,
+   "old_s1": 0.695,
+   "old_s2": 0.647
+  },
+  "abnormal": {
+   "n": 665,
+   "new_s1": 0.829,
+   "new_s2": 0.693,
+   "old_s1": 0.64,
+   "old_s2": 0.599
+  }
+ },
+ "reading_rule": {
+  "rule": "pooled S1 F1 >= 0.79 and above the old finder",
+  "met": true
+ }
+}
+minutes: 21.8
+exit 0

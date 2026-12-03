@@ -1,0 +1,22 @@
+{
+ "Early Systolic Murmur": {
+  "centre_mean": 0.529,
+  "last_third_mean": 0.374,
+  "n": 6
+ },
+ "Mid Systolic Murmur": {
+  "centre_mean": 0.55,
+  "last_third_mean": 0.393,
+  "n": 7
+ },
+ "Late Systolic Murmur": {
+  "centre_mean": 0.615,
+  "last_third_mean": 0.493,
+  "n": 5
+ },
+ "Normal": {
+  "centre_mean": 0.617,
+  "last_third_mean": 0.513,
+  "n": 9
+ }
+}

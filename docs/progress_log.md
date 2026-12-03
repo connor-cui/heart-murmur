@@ -221,3 +221,12 @@ All times are local system time (EST) from `date`.
 - Fix A result (run `20261203-113454_m_cnn14_8k_adabn_full`): 0.500 against 0.357 for the broken M-CNN14, +0.143 [+0.096, +0.188]. **Called fixed** by the D43 rule, but still below M: −0.090 [−0.133, −0.045]. MCC 0.382 (broken 0.117), false alarms 13.4% (broken 36.3%).
 - The explanatory 750 Hz split (`m_cnn14_8k_adabn_750`) started at 11:37 and was still extracting its own embeddings when this entry was written; it needs scoring with `code/analysis/d43_fixes_readout.py` when it finishes.
 - Readout and diagnostics rerun: `results/run_logs/d43/readout.log`, `results/run_logs/d43/diagnostic_metrics.log`, `results/tables/diagnostics/primary/`. `model_c_simple.py` was not touched; its uncommitted edits (student's) were left out of the commit, as was `docs/course_timeline.md`.
+
+## 2026-12-03 — C-simple-plus (D44) and outside-data checks (D45)
+- D44 (declared and pushed before results): C-simple plus two ideas from the published papers, the 344 children without all four spots as extra training children, and where-in-systole features. **Not an improvement:** primary +0.004 [−0.032, +0.042], rep1 +0.019, rep2 +0.006. Timing went up on all three partitions and pitch went down on all three, so the average barely moved. The presented model stays C-simple. Code: `code/analysis/c_simple_plus.py`, `code/analysis/d44_readout.py`.
+- D45 (declared and pushed before results; downloads approved by the student): checks on PhysioNet 2016, HLS-CMDS and BMD-HS with `code/analysis/d45_outside_data.py`. Data in `data/external/datasets/` (git-ignored; BMD-HS is CC BY-NC-ND and is never committed or shared).
+  - The trained heartbeat finder from D42 found S1 with F1 0.906 on 3,153 PhysioNet 2016 recordings it had never seen (old finder 0.683). Rule met.
+  - BMD-HS adults: the model ranked aortic stenosis and mitral regurgitation patients far above normal ones (AUC 1.00) and got 6 of 7 textbook attribute directions; only "Holo higher in MR" was not seen. Probabilities are badly calibrated on adults (nearly everything is called Harsh).
+  - HLS-CMDS manikin: all early systolic murmurs found, mid systolic mostly missed, and every murmur found was given timing Holo.
+- Two runs crashed and were rerun unchanged after the fix: BMD-HS grouping ("N/A" text in the label columns) and the HLS feature save (a `file` keyword clash in `np.savez_compressed`).
+- The D43 explanatory CNN14 run at 750 Hz (`m_cnn14_8k_adabn_750`, started 11:37) was still extracting embeddings at 14:40, using CPU; not yet scored.
