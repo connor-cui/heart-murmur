@@ -75,6 +75,10 @@ The bigger code in `src/heart_murmur/` is kept because it also runs the full 13-
 | `minimum_detectable_difference.py` | the smallest difference this many children can detect |
 | `repeated_partitions_summary.py` | results across the three ways of splitting the children |
 | `grade_stratum_test.py`, `audibility_readouts.py`, `outcome_readouts.py` | readouts for earlier experiments (D30, D32) |
+| `diagnostic_metrics.py` | D42: every metric for every saved method (precision, recall, F1, MCC, kappa, confusion matrices, ROC/PR AUC, calibration, overfitting gap). Write-up: `docs/diagnostics_d42.md` |
+| `model_c_probabilities.py` | D42: C-simple again, keeping class probabilities (for ROC/AUC), plus the tuned decision rule (not adopted) |
+| `trained_heartbeat_finder.py` | D42: a heartbeat finder trained on the experts' marks (logistic regression + ordered decoder); makes C fully automatic |
+| `d42_fixes_readout.py` | D42: did the fixes work? Paired bootstrap comparisons |
 
 ## `configs/`: settings for each experiment
 The file name is the run name: results are in `results/experiments/<date>-<time>_<name>_full`.

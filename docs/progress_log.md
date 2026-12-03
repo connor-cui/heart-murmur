@@ -199,3 +199,12 @@ All times are local system time (EST) from `date`.
 
 ## 2026-11-29 — C-simple in one plain file (D41)
 - `code/model_c_simple/model_c_simple.py`: the whole presented model in one file in the student's class style, each method labelled (Connor's) or (Claude). Verified on the primary partition: identical features and 100% identical predictions to the saved C-simple.
+
+## 2026-12-02 — Diagnosing the failed methods; trained heartbeat finder (D42)
+- Deep research on which metrics show why a model fails (`agents/literature/reports/Diagnostic metrics for murmur classifiers.md`, notes in `research_notes/`).
+- `code/analysis/diagnostic_metrics.py`: accuracy, per-class precision / recall / F1, macro and weighted averages, MCC, kappa, confusion matrices, missed-vs-wrong-type, soft vs loud, per-fold spread, train / inner / outer gap, and ROC AUC, PR AUC, Brier, log loss where probabilities exist, for every saved run. Weighted recall equals accuracy in every row.
+- `code/analysis/model_c_probabilities.py`: C-simple rerun keeping probabilities (labels identical to the saved C-simple).
+- Analysis (`docs/diagnostics_d42.md`): the automatic-heartbeat failures come from the old finder (60% S1 agreement); soft murmurs are every model's weak spot; B0 and C-lda lost through their decision rule, not their features; models memorize (training 0.1–0.3 above validation) but nested selection adds little optimism; several "failed" arms are ties the sample is too small to separate; M-CNN14 is broken (input level, D27).
+- Fix 1, `code/analysis/trained_heartbeat_finder.py` (logistic regression per 20 ms step + ordered decoder, cross-fitted): S1 agreement 0.89; fully automatic C-simple 0.647, same as with experts' marks and +0.057 over M on the primary partition. Rep1 and rep2 running.
+- Fix 2 (tuned decision rule): no gain, not adopted.
+- Two of the C reruns stopped with out-of-memory errors while other projects' jobs were using most of the RAM; they were rerun unchanged.

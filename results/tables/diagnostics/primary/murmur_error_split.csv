@@ -1,0 +1,30 @@
+group,method,murmur_errors,murmur_errors_called_normal,murmur_errors_wrong_type,share_missed,murmur_detected_Soft_murmurs,murmur_detected_Loud_murmurs,type_recall_when_found,false_alarm_rate
+presented,C-simple,216.0,80.0,136.0,0.37,0.725,1.0,0.64,0.102
+reference,C (13 families),216.0,85.0,131.0,0.39,0.708,1.0,0.635,0.099
+reference,M (AST attention),265.0,116.0,149.0,0.44,0.601,1.0,0.58,0.074
+baseline,"B0-cw (paper, weighted)",325.0,204.0,121.0,0.63,0.33,0.951,0.403,0.097
+baseline,B0 (paper),326.0,240.0,86.0,0.74,0.234,0.907,0.438,0.047
+baseline,B1 (AST + LR),227.0,73.0,154.0,0.32,0.749,1.0,0.547,0.316
+failed: automatic heartbeats,C-auto (D36),265.0,118.0,147.0,0.45,0.609,0.978,0.58,0.253
+failed: automatic heartbeats,M-cycle-auto (D29),268.0,108.0,160.0,0.4,0.636,0.989,0.587,0.081
+failed: automatic heartbeats,M-cycle+AST-auto (D29),269.0,116.0,153.0,0.43,0.601,1.0,0.588,0.067
+failed: automatic heartbeats,M-auto-S1,266.0,111.0,155.0,0.42,0.619,1.0,0.58,0.078
+failed: automatic heartbeats,M-audio-only,282.0,130.0,152.0,0.46,0.553,1.0,0.566,0.07
+failed: automatic heartbeats,B0-auto-S1,362.0,305.0,57.0,0.84,0.12,0.731,0.406,0.041
+failed: automatic heartbeats,B0-audio-only,367.0,306.0,61.0,0.83,0.134,0.704,0.396,0.034
+failed: other features,C-ast (D36),256.0,124.0,132.0,0.48,0.584,0.984,0.579,0.14
+failed: other features,M-cnn14 (D27),360.0,213.0,147.0,0.59,0.43,0.742,0.422,0.363
+failed: other features,M-cnn (D31),291.0,158.0,133.0,0.54,0.471,0.978,0.604,0.113
+failed: other features,M-cnn+AST (D31),265.0,120.0,145.0,0.45,0.588,1.0,0.582,0.079
+failed: other features,M-cycle (D29),250.0,106.0,144.0,0.42,0.636,1.0,0.627,0.048
+failed: other features,M-cycle+AST (D29),260.0,113.0,147.0,0.43,0.612,1.0,0.603,0.041
+failed: extra supervision,M-aud (D30),262.0,118.0,144.0,0.45,0.595,1.0,0.576,0.073
+failed: extra supervision,M-cycle-aud (D30),260.0,114.0,146.0,0.44,0.608,1.0,0.602,0.047
+failed: extra supervision,M-out (D32),261.0,116.0,145.0,0.44,0.601,1.0,0.577,0.074
+failed: simpler menu,C-lda (D38),240.0,131.0,109.0,0.55,0.55,1.0,0.675,0.042
+D42 reruns,C-simple [probabilities],216.0,80.0,136.0,0.37,0.725,1.0,0.64,0.102
+D42 reruns,C-simple + Normal offset (D42 fix 2),211.0,74.0,137.0,0.35,0.746,1.0,0.641,0.133
+D42 reruns,"C-simple, old automatic finder [probabilities]",264.0,113.0,151.0,0.43,0.622,0.984,0.567,0.226
+D42 reruns,"C-simple, old automatic finder + Normal offset (D42 fix 2)",258.0,110.0,148.0,0.43,0.633,0.984,0.572,0.27
+D42 reruns,"C-simple, trained finder (D42 fix 1) [probabilities]",213.0,93.0,120.0,0.44,0.68,1.0,0.66,0.088
+D42 reruns,"C-simple, trained finder (D42 fix 1) + Normal offset (D42 fix 2)",202.0,69.0,133.0,0.34,0.763,1.0,0.648,0.124

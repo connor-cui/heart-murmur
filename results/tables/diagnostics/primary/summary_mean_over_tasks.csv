@@ -1,0 +1,30 @@
+group,method,macro_recall,accuracy,macro_precision,macro_f1,mcc,kappa,roc_auc_macro,pr_auc_macro,brier
+presented,C-simple,0.678,0.832,0.628,0.64,0.568,0.56,,,
+reference,C (13 families),0.669,0.835,0.628,0.639,0.571,0.564,,,
+reference,M (AST attention),0.632,0.836,0.596,0.601,0.542,0.54,,,
+baseline,"B0-cw (paper, weighted)",0.492,0.782,0.427,0.44,0.371,0.367,0.797,0.548,0.277
+baseline,B0 (paper),0.497,0.825,0.485,0.465,0.436,0.421,0.805,0.551,0.273
+baseline,B1 (AST + LR),0.563,0.654,0.489,0.487,0.349,0.31,0.848,0.601,0.232
+failed: automatic heartbeats,C-auto (D36),0.567,0.708,0.517,0.519,0.364,0.346,,,
+failed: automatic heartbeats,M-cycle-auto (D29),0.629,0.829,0.584,0.593,0.528,0.525,,,
+failed: automatic heartbeats,M-cycle+AST-auto (D29),0.63,0.84,0.594,0.601,0.544,0.542,,,
+failed: automatic heartbeats,M-auto-S1,0.626,0.833,0.592,0.597,0.536,0.534,,,
+failed: automatic heartbeats,M-audio-only,0.611,0.833,0.584,0.584,0.521,0.519,,,
+failed: automatic heartbeats,B0-auto-S1,0.448,0.813,0.452,0.437,0.35,0.325,0.732,0.485,0.312
+failed: automatic heartbeats,B0-audio-only,0.434,0.818,0.484,0.435,0.361,0.33,0.734,0.472,0.316
+failed: other features,C-ast (D36),0.587,0.783,0.541,0.557,0.445,0.44,,,
+failed: other features,M-cnn14 (D27),0.386,0.559,0.338,0.335,0.117,0.106,,,
+failed: other features,M-cnn (D31),0.596,0.793,0.576,0.563,0.437,0.433,,,
+failed: other features,M-cnn+AST (D31),0.626,0.831,0.592,0.596,0.528,0.526,,,
+failed: other features,M-cycle (D29),0.664,0.864,0.643,0.642,0.605,0.603,,,
+failed: other features,M-cycle+AST (D29),0.652,0.864,0.635,0.631,0.6,0.597,,,
+failed: extra supervision,M-aud (D30),0.625,0.838,0.592,0.6,0.543,0.542,,,
+failed: extra supervision,M-cycle-aud (D30),0.648,0.86,0.629,0.627,0.589,0.587,,,
+failed: extra supervision,M-out (D32),0.625,0.837,0.591,0.6,0.542,0.54,,,
+failed: simpler menu,C-lda (D38),0.666,0.869,0.694,0.672,0.608,0.604,,,
+D42 reruns,C-simple [probabilities],0.678,0.832,0.628,0.64,0.568,0.56,0.873,0.634,0.285
+D42 reruns,C-simple + Normal offset (D42 fix 2),0.677,0.811,0.622,0.631,0.545,0.53,0.873,0.634,0.285
+D42 reruns,"C-simple, old automatic finder [probabilities]",0.568,0.72,0.523,0.523,0.379,0.361,0.776,0.532,0.423
+D42 reruns,"C-simple, old automatic finder + Normal offset (D42 fix 2)",0.56,0.695,0.515,0.513,0.358,0.336,0.776,0.532,0.423
+D42 reruns,"C-simple, trained finder (D42 fix 1) [probabilities]",0.674,0.841,0.64,0.65,0.577,0.571,0.89,0.671,0.25
+D42 reruns,"C-simple, trained finder (D42 fix 1) + Normal offset (D42 fix 2)",0.681,0.82,0.628,0.641,0.56,0.548,0.89,0.671,0.25

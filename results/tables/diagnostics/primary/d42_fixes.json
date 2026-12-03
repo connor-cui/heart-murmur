@@ -1,0 +1,58 @@
+{
+ "Fix 1: trained finder vs old automatic finder": {
+  "difference": 0.1113,
+  "ci95": [
+   0.0666,
+   0.1574
+  ],
+  "draws_used": 2000
+ },
+ "Fix 1: trained finder vs experts' marks": {
+  "difference": 0.0031,
+  "ci95": [
+   -0.0295,
+   0.0384
+  ],
+  "draws_used": 2000
+ },
+ "Fix 1: trained finder vs model M": {
+  "difference": 0.0573,
+  "ci95": [
+   0.008,
+   0.1059
+  ],
+  "draws_used": 2000
+ },
+ "Old automatic finder vs model M": {
+  "difference": -0.054,
+  "ci95": [
+   -0.1001,
+   -0.0098
+  ],
+  "draws_used": 2000
+ },
+ "Fix 2: Normal offset, expert features": {
+  "difference": -0.0013,
+  "ci95": [
+   -0.0122,
+   0.0091
+  ],
+  "draws_used": 2000
+ },
+ "Fix 2: Normal offset, old automatic features": {
+  "difference": -0.0059,
+  "ci95": [
+   -0.017,
+   0.0053
+  ],
+  "draws_used": 2000
+ },
+ "Fix 2: Normal offset, trained-finder features": {
+  "difference": 0.0034,
+  "ci95": [
+   -0.0037,
+   0.0117
+  ],
+  "draws_used": 2000
+ }
+}
