@@ -1,0 +1,16 @@
+== plus primary try 1 Thu Dec  3 03:06:53 EST 2026
+{'grading': np.float64(0.813), 'timing': np.float64(0.674), 'shape': np.float64(0.583), 'pitch': np.float64(0.704), 'quality': np.float64(0.634)} main score 0.649
+minutes: 45.9
+== plus rep1 try 1 Thu Dec  3 03:52:51 EST 2026
+{'grading': np.float64(0.796), 'timing': np.float64(0.693), 'shape': np.float64(0.602), 'pitch': np.float64(0.714), 'quality': np.float64(0.601)} main score 0.652
+minutes: 43.9
+== plus rep2 try 1 Thu Dec  3 04:36:49 EST 2026
+{'grading': np.float64(0.832), 'timing': np.float64(0.612), 'shape': np.float64(0.63), 'pitch': np.float64(0.681), 'quality': np.float64(0.651)} main score 0.643
+minutes: 43.4
+== extra primary try 1 Thu Dec  3 05:20:20 EST 2026
+{'grading': np.float64(0.792), 'timing': np.float64(0.611), 'shape': np.float64(0.565), 'pitch': np.float64(0.721), 'quality': np.float64(0.624)} main score 0.63
+minutes: 41.5
+== timing primary try 1 Thu Dec  3 06:01:55 EST 2026
+{'grading': np.float64(0.818), 'timing': np.float64(0.597), 'shape': np.float64(0.633), 'pitch': np.float64(0.736), 'quality': np.float64(0.641)} main score 0.652
+minutes: 28.7
+== done Thu Dec  3 06:32:15 EST 2026

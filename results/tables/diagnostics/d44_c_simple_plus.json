@@ -1,0 +1,72 @@
+{
+ "plus primary": {
+  "difference": 0.0043,
+  "ci95": [
+   -0.0324,
+   0.0421
+  ],
+  "draws_used": 2000,
+  "main_score": 0.6487,
+  "c_simple": 0.6444,
+  "grading": {
+   "new": 0.813,
+   "C-simple": 0.812
+  }
+ },
+ "extra primary": {
+  "difference": -0.0144,
+  "ci95": [
+   -0.049,
+   0.0227
+  ],
+  "draws_used": 2000,
+  "main_score": 0.63,
+  "c_simple": 0.6444,
+  "grading": {
+   "new": 0.792,
+   "C-simple": 0.812
+  }
+ },
+ "timing primary": {
+  "difference": 0.0074,
+  "ci95": [
+   -0.0206,
+   0.0362
+  ],
+  "draws_used": 2000,
+  "main_score": 0.6518,
+  "c_simple": 0.6444,
+  "grading": {
+   "new": 0.818,
+   "C-simple": 0.812
+  }
+ },
+ "plus rep1": {
+  "difference": 0.0191,
+  "ci95": [
+   -0.0152,
+   0.0532
+  ],
+  "draws_used": 2000,
+  "main_score": 0.6523,
+  "c_simple": 0.6332,
+  "grading": {
+   "new": 0.796,
+   "C-simple": 0.774
+  }
+ },
+ "plus rep2": {
+  "difference": 0.0065,
+  "ci95": [
+   -0.0292,
+   0.043
+  ],
+  "draws_used": 2000,
+  "main_score": 0.6432,
+  "c_simple": 0.6368,
+  "grading": {
+   "new": 0.832,
+   "C-simple": 0.823
+  }
+ }
+}

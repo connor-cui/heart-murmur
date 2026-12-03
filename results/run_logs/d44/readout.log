@@ -1,0 +1,5 @@
+plus    primary  0.649 vs C-simple 0.644: +0.004 [-0.032, +0.042]  grading {'new': 0.813, 'C-simple': 0.812}
+extra   primary  0.630 vs C-simple 0.644: -0.014 [-0.049, +0.023]  grading {'new': 0.792, 'C-simple': 0.812}
+timing  primary  0.652 vs C-simple 0.644: +0.007 [-0.021, +0.036]  grading {'new': 0.818, 'C-simple': 0.812}
+plus    rep1     0.652 vs C-simple 0.633: +0.019 [-0.015, +0.053]  grading {'new': 0.796, 'C-simple': 0.774}
+plus    rep2     0.643 vs C-simple 0.637: +0.006 [-0.029, +0.043]  grading {'new': 0.832, 'C-simple': 0.823}

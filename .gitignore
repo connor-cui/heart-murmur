@@ -22,3 +22,6 @@ results/experiments/**/checkpoints/
 # Processed tables and splits ARE committed (small, needed to reproduce exactly)
 !data/processed/
 !data/splits/
+
+# Outside datasets (D45 checks): downloaded locally, never committed
+data/external/datasets/

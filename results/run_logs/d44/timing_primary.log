@@ -1,0 +1,33 @@
+children: 598 | four-spot records: 598 | extra (training only): 0
+Task: grading
+  fold 0 chose PLS-DA + LR 4 inner 0.851 | training children 467 of which extra 0
+  fold 1 chose PLS-DA + LR 2 inner 0.841 | training children 468 of which extra 0
+  fold 2 chose PLS-DA + LR 2 inner 0.837 | training children 467 of which extra 0
+  fold 3 chose PCA + LDA 16 inner 0.819 | training children 466 of which extra 0
+  fold 4 chose PLS-DA + LR 4 inner 0.838 | training children 468 of which extra 0
+Task: timing
+  fold 0 chose L1 LR 0.3 inner 0.643 | training children 466 of which extra 0
+  fold 1 chose PCA + LDA 32 inner 0.669 | training children 468 of which extra 0
+  fold 2 chose L1 LR 0.03 inner 0.686 | training children 466 of which extra 0
+  fold 3 chose L1 LR 0.03 inner 0.685 | training children 465 of which extra 0
+  fold 4 chose L1 LR 0.03 inner 0.683 | training children 467 of which extra 0
+Task: shape
+  fold 0 chose PCA + LDA 16 inner 0.585 | training children 466 of which extra 0
+  fold 1 chose PCA + LDA 32 inner 0.635 | training children 467 of which extra 0
+  fold 2 chose L1 LR 0.1 inner 0.667 | training children 466 of which extra 0
+  fold 3 chose L1 LR 0.1 inner 0.659 | training children 465 of which extra 0
+  fold 4 chose L1 LR 0.3 inner 0.728 | training children 468 of which extra 0
+Task: pitch
+  fold 0 chose PLS-DA + LR 4 inner 0.786 | training children 467 of which extra 0
+  fold 1 chose PLS-DA + LR 2 inner 0.776 | training children 468 of which extra 0
+  fold 2 chose PCA + LDA 32 inner 0.75 | training children 467 of which extra 0
+  fold 3 chose PLS-DA + LR 2 inner 0.736 | training children 466 of which extra 0
+  fold 4 chose PLS-DA + LR 2 inner 0.72 | training children 468 of which extra 0
+Task: quality
+  fold 0 chose L1 LR 0.3 inner 0.686 | training children 466 of which extra 0
+  fold 1 chose PCA + LDA 32 inner 0.689 | training children 467 of which extra 0
+  fold 2 chose L1 LR 0.03 inner 0.672 | training children 467 of which extra 0
+  fold 3 chose L1 LR 0.3 inner 0.675 | training children 465 of which extra 0
+  fold 4 chose PCA + LDA 32 inner 0.683 | training children 467 of which extra 0
+{'grading': np.float64(0.818), 'timing': np.float64(0.597), 'shape': np.float64(0.633), 'pitch': np.float64(0.736), 'quality': np.float64(0.641)} main score 0.652
+minutes: 28.7
