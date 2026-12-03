@@ -49,10 +49,29 @@ class EmbConfig:
 
 
 PANNS = "panns_cnn14_8k"
+PANNS_ADABN = "panns_cnn14_8k_adabn"  # D43: CNN14 with BatchNorm statistics re-measured on heart sounds
+
+
+def adabn_on_untested_children(model, acfg: AudioConfig, cfg: EmbConfig):
+    """Re-measure CNN14's BatchNorm statistics (AdaBN) on the CirCor children outside the four-spot cohort.
+
+    Those children are never in any test fold, so no test recording is used. Same windows and audio
+    preprocessing as the embeddings themselves."""
+    from heart_murmur.methods.features.pretrained_cnn14 import adapt_batchnorm
+    from heart_murmur.support.paths_and_helpers import PROCESSED
+
+    patients = pd.read_csv(PROCESSED / "patients.csv")
+    outside = set(patients.loc[~patients["has_all_four_spots"], "patient_id"])
+    recs = pd.read_csv(PROCESSED / "recordings.csv")
+    recs = recs[recs["patient_id"].isin(outside) & recs["signal_valid"]]
+    waves = []
+    for r in recs.to_dict("records"):
+        waves.extend(windows_for(r, acfg, cfg)[0])
+    return adapt_batchnorm(model, waves)
 
 
 def load_encoder(cfg: EmbConfig):
-    if cfg.encoder == PANNS:
+    if cfg.encoder.startswith(PANNS):
         # Second encoder (D17): PANNs CNN14 trained at 8 kHz; CC-BY-4.0 weights checked by md5.
         from heart_murmur.methods.features.pretrained_cnn14 import CKPT_MD5, load_cnn14_8k
 
@@ -96,7 +115,7 @@ def windows_for(rec_row, acfg: AudioConfig, cfg: EmbConfig):
 
 @torch.no_grad()
 def embed_segments(segs, fe, model, cfg: EmbConfig) -> np.ndarray:
-    if cfg.encoder == PANNS:
+    if cfg.encoder.startswith(PANNS):
         # Clip-level CNN14 embedding (2048-d) per chunk; chunks may differ in length, so one at a time.
         return np.stack([model(torch.tensor(s)[None])["embedding"][0].numpy() for s in segs]).astype("float32")
     inp = fe(segs, sampling_rate=cfg.encoder_fs, return_tensors="pt")
@@ -111,7 +130,7 @@ def cache_key(rec_ids, acfg, cfg, commit) -> str:
     return sha256_json({"dataset": DATASET_VERSION, "audio": acfg.as_dict(), "emb": cfg.as_dict(),
                         "commit": commit, "code": EMB_CODE_VERSION,
                         "seg": SEG_CODE_VERSION if acfg.alignment == "auto" else None,
-                        "cnn14": CNN14_CODE_VERSION if cfg.encoder == PANNS else None,
+                        "cnn14": CNN14_CODE_VERSION if cfg.encoder.startswith(PANNS) else None,
                         "recordings": sorted(rec_ids)})[:16]
 
 
@@ -123,6 +142,8 @@ def load_or_build(recordings: pd.DataFrame, acfg=AudioConfig(), cfg=EmbConfig(),
     if base.with_suffix(".npz").exists():
         z = np.load(base.with_suffix(".npz"))
         return pd.read_csv(base.with_suffix(".meta.csv")), z["emb"], z["win_counts"], key
+    if cfg.encoder == PANNS_ADABN:
+        model = adabn_on_untested_children(model, acfg, cfg)
     base.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     metas, embs, counts = [], [], []
@@ -158,7 +179,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-patients", type=int, default=20, help="PREPARATION MODE: keep <= 20. 0 = all (FULL MODE).")
     ap.add_argument("--threads", type=int, default=12)
-    ap.add_argument("--encoder", default="ast", choices=["ast", "panns_cnn14_8k"])
+    ap.add_argument("--encoder", default="ast", choices=["ast", "panns_cnn14_8k", "panns_cnn14_8k_adabn"])
     args = ap.parse_args()
     rec = select_recordings(args.max_patients)
     ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if args.encoder == "panns_cnn14_8k" else EmbConfig()

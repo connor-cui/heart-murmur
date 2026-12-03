@@ -1,0 +1,24 @@
+# D43 fix of M-CNN14 (see D27): same as m_cnn14_8k.yaml except the two encoder lines marked D43.
+name: m_cnn14_8k_adabn
+cohort: four_spot
+formulation: A          # A = Normal + subclasses (comparable to B0); B = conditional
+tasks: [grading, timing, shape, pitch, quality]
+presence_head: true
+location_aux: true      # most-audible-location auxiliary head
+location_weight: 0.5
+pooling: attention      # attention | mean   (ablation 1)
+loss: weighted_ce       # weighted_ce | focal
+d: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+max_epochs: 200
+patience: 20
+seeds: [0, 1, 2]
+val_inner_fold: 0
+threads: 8
+refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
+encoder: panns_cnn14_8k_adabn   # D43: CNN14 with BatchNorm statistics re-measured on untested children (AdaBN)
+encoder_band_hi: 1950       # D43: high-pass 20 Hz only, so CNN14 sees everything up to 2 kHz (was 750 Hz)
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)

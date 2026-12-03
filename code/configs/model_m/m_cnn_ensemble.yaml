@@ -1,0 +1,27 @@
+# D43 fix of M-cnn (D31): same as m_cnn.yaml plus an ensemble of 5 small CNNs and a longer early-stopping patience.
+# Identical to m_attention_mtl.yaml otherwise.
+name: m_cnn_ensemble
+cohort: four_spot
+formulation: A          # A = Normal + subclasses (comparable to B0); B = conditional
+tasks: [grading, timing, shape, pitch, quality]
+presence_head: true
+location_aux: true      # most-audible-location auxiliary head
+location_weight: 0.5
+pooling: attention      # attention | mean   (ablation 1)
+loss: weighted_ce       # weighted_ce | focal
+d: 64
+dropout: 0.3
+lr: 0.001
+weight_decay: 0.01
+batch_size: 32
+max_epochs: 200
+patience: 20
+seeds: [0, 1, 2]
+val_inner_fold: 0
+threads: 8
+refit_on_all_training: true   # retrain on all outer-training patients for the inner-chosen epoch count
+input_norm: zscore   # per-feature, fitted on the fold's training patients (D20)
+features: cnn
+cnn_seeds: [0, 1, 2, 3, 4]   # D43: five CNNs from different random starts, embeddings side by side
+cnn_patience: 10             # D43: was 5; training stopped as early as epoch 3
+cnn_max_epochs: 60           # D43: was 30

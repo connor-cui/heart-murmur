@@ -108,6 +108,32 @@ def _safe_load(path):
         return torch.load(path, map_location="cpu", weights_only=True)
 
 
+@torch.no_grad()
+def adapt_batchnorm(net: Cnn14_8k, waves, var_floor: float = 1.0) -> Cnn14_8k:
+    """(Claude) AdaBN (Li et al., 2016, "Revisiting batch normalization for practical domain adaptation").
+
+    Why (D27, D43): CNN14 learned its normalisation statistics on AudioSet, where most mel bands are
+    around -35 dB. Heart sounds recorded at 4 kHz leave the upper bands near -100 dB, so after bn0 more
+    than half of the input is far outside anything the network saw, and its embedding is mostly zeros.
+    AdaBN re-measures every BatchNorm layer's mean and variance on heart sounds (no labels, no weights
+    change), so each layer again receives inputs on the scale it expects.
+    `waves` must come from children who are never tested (the caller passes CirCor children outside the
+    four-spot cohort), so this uses no test data. bn0's variance is floored at `var_floor` (dB^2) so the
+    empty bands above 2 kHz, which are nearly constant, are not blown up into noise.
+    """
+    bns = [m for m in net.modules() if isinstance(m, nn.BatchNorm2d)]
+    for m in bns:
+        m.reset_running_stats()
+        m.momentum = None  # cumulative average over all batches
+        m.train()
+    for w in waves:
+        net(torch.tensor(w)[None])
+    for m in bns:
+        m.eval()
+    net.bn0.running_var.clamp_(min=var_floor)
+    return net.eval()
+
+
 def load_cnn14_8k(path=CKPT) -> Cnn14_8k:
     import hashlib
 

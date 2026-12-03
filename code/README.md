@@ -41,7 +41,7 @@ The bigger code in `src/heart_murmur/` is kept because it also runs the full 13-
 | `mfcc_features.py` | MFCCs, the classic speech features the published paper used | B0 |
 | `ast_embeddings.py` | Runs each recording through AST, a large pretrained audio network, and keeps its summary numbers | M, B1, C-ast |
 | `small_cnn.py` | A small neural network trained from scratch on the 4 kHz audio | M-cnn variants |
-| `pretrained_cnn14.py` | CNN14, another pretrained audio network, rebuilt for 8 kHz | M-cnn14 |
+| `pretrained_cnn14.py` | CNN14, another pretrained audio network, rebuilt for 8 kHz; `adapt_batchnorm` re-measures its normalisation on heart sounds (D43) | M-cnn14 |
 
 ### Models: learning from the numbers
 | File | What it is |
@@ -79,6 +79,7 @@ The bigger code in `src/heart_murmur/` is kept because it also runs the full 13-
 | `model_c_probabilities.py` | D42: C-simple again, keeping class probabilities (for ROC/AUC), plus the tuned decision rule (not adopted) |
 | `trained_heartbeat_finder.py` | D42: a heartbeat finder trained on the experts' marks (logistic regression + ordered decoder); makes C fully automatic |
 | `d42_fixes_readout.py` | D42: did the fixes work? Paired bootstrap comparisons |
+| `d43_fixes_readout.py` | D43: did the neural-network fixes work? Same comparisons for the three M fixes |
 
 ## `configs/`: settings for each experiment
 The file name is the run name: results are in `results/experiments/<date>-<time>_<name>_full`.
@@ -100,8 +101,11 @@ The file name is the run name: results are in `results/experiments/<date>-<time>
 | `m_hier_B.yaml` | a different label setup (formulation B) |
 | `m_audio_only.yaml`, `m_auto_s1.yaml` | no expert heartbeat marks (sliding windows / automatic S1) |
 | `m_cnn14_8k.yaml` | CNN14 features instead of AST |
+| `m_cnn14_8k_adabn.yaml`, `m_cnn14_8k_adabn_750.yaml` | D43 fix A: CNN14 with its normalisation re-measured on heart sounds (AdaBN), wider 1,950 Hz input or the usual 750 Hz |
 | `m_cnn.yaml`, `m_cnn_ast.yaml` | small CNN features, alone or added to AST (D31) |
+| `m_cnn_ensemble.yaml` | D43 fix B: five small CNNs from different random starts, trained longer |
 | `m_cycle.yaml`, `m_cycle_ast.yaml`, `m_cycle_auto.yaml`, `m_cycle_ast_auto.yaml` | cycle features, alone or with AST, expert or automatic marks (D29) |
+| `m_cycle_trained.yaml` | D43 fix C: cycle features cut by the D42 trained heartbeat finder |
 | `m_aud.yaml`, `m_cycle_aud.yaml` | adds a per-spot "was it heard here" task (D30) |
 | `m_out.yaml`, `out_only.yaml` | adds or only predicts the clinical outcome, normal or abnormal (D32) |
 

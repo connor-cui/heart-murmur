@@ -253,16 +253,29 @@ def main():
         raise SystemExit(f"unknown features: {feats}")
     keys = []
     if "ast" in feats:
-        ecfg = EmbConfig(encoder="panns_cnn14_8k", encoder_fs=8000) if cfg.get("encoder") == "panns_cnn14_8k" else EmbConfig()
-        meta, emb, counts, key_e = load_emb(rec, acfg=AudioConfig(alignment=cfg.get("alignment", "s1")), cfg=ecfg,
+        enc = cfg.get("encoder", "ast")
+        ecfg = EmbConfig(encoder=enc, encoder_fs=8000) if enc.startswith("panns_cnn14_8k") else EmbConfig()
+        # encoder_band_hi (D43): upper edge of the encoder-input filter; 750 Hz everywhere before D43
+        acfg_e = AudioConfig(alignment=cfg.get("alignment", "s1"), band_hi=cfg.get("encoder_band_hi", 750.0))
+        meta, emb, counts, key_e = load_emb(rec, acfg=acfg_e, cfg=ecfg,
                                             threads=cfg.get("threads", 8))
         rec_emb = recording_embeddings(meta, emb, counts)
         keys.append(key_e)
     if "cycle" in feats:
         from heart_murmur.methods.features.heartbeat_cycle_features import CycleConfig, load_or_build as load_cycle
 
-        cmeta, cX, key_c = load_cycle(rec, CycleConfig(segmentation=cfg.get("cycle_segmentation", "expert")),
-                                      workers=cfg.get("cycle_workers", 2))
+        if cfg.get("cycle_segmentation") == "trained":
+            # D43: cycle features from the heartbeat finder trained on the experts' marks (D42), cross-fitted
+            # per partition by code/analysis/trained_heartbeat_finder.py (no child segmented by a finder that saw it)
+            from heart_murmur.support.paths_and_helpers import INTERIM, SPLIT_TAG as split_tag
+
+            base = INTERIM / "cycle" / f"cycle_trained_{split_tag or 'primary'}"
+            cmeta = pd.read_csv(base.with_suffix(".meta.csv"))
+            cX = np.load(base.with_suffix(".npz"))["X"]
+            key_c = f"cycle_trained_{split_tag or 'primary'}"
+        else:
+            cmeta, cX, key_c = load_cycle(rec, CycleConfig(segmentation=cfg.get("cycle_segmentation", "expert")),
+                                          workers=cfg.get("cycle_workers", 2))
         keys.append(key_c)
         say(f"cycle features: dim={cX.shape[1]} recordings_without_beats={int((cmeta['n_beats'] == 0).sum())}")
         if feats == "cycle":
@@ -272,10 +285,17 @@ def main():
             rec_emb = np.concatenate([rec_emb, cX[pos.loc[meta["recording_id"]].to_numpy()]], axis=1).astype("float32")
     fold_X = None  # D31: per-outer-fold inputs (CNN trained without that fold's children)
     if "cnn" in feats:
-        from heart_murmur.methods.features.small_cnn import fold_embeddings
+        from heart_murmur.methods.features.small_cnn import CNNConfig, fold_embeddings
 
-        nmeta, E, key_n = fold_embeddings(rec, log=say)
-        keys.append(key_n)
+        # D43: optional ensemble of small CNNs trained from different random starts, their embeddings side by
+        # side, with a longer early-stopping patience. Defaults (one seed, patience 5, 30 epochs) = D31 exactly.
+        Es = []
+        for seed in cfg.get("cnn_seeds", [0]):
+            ccfg = CNNConfig(seed=seed, patience=cfg.get("cnn_patience", 5), max_epochs=cfg.get("cnn_max_epochs", 30))
+            nmeta, E_s, key_n = fold_embeddings(rec, ccfg, log=say)
+            Es.append(E_s)
+            keys.append(key_n)
+        E = np.concatenate(Es, axis=2)
         base_meta = meta if "ast" in feats else nmeta
         pos = pd.Series(np.arange(len(nmeta)), index=nmeta["recording_id"])
         rows_n = pos.loc[base_meta["recording_id"]].to_numpy()

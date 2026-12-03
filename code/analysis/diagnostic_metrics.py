@@ -11,6 +11,7 @@ For C-type runs it also prints the train / inner-validation / outer-test gap (ov
 Run from the project root:  python code/analysis/diagnostic_metrics.py
 Outputs: results/tables/diagnostics/primary/
 """
+import glob
 import json
 import os
 
@@ -64,6 +65,15 @@ for kind, label in [("expert", "C-simple"), ("auto", "C-simple, old automatic fi
     if os.path.exists(os.path.join(EXP, file)):
         RUNS.append((label + " [probabilities]", "D42 reruns", file))
         RUNS.append((label + " + Normal offset (D42 fix 2)", "D42 reruns", file + "#offset"))
+# D43 fixes of the neural networks (the newest finished run of each, only listed once it exists)
+for name, label in [("m_cnn14_8k_adabn", "M-cnn14 + AdaBN, band 1950 Hz (D43 fix A)"),
+                    ("m_cnn14_8k_adabn_750", "M-cnn14 + AdaBN, band 750 Hz (D43 fix A)"),
+                    ("m_cnn_ensemble", "M-cnn, 5-CNN ensemble (D43 fix B)"),
+                    ("m_cycle_trained", "M-cycle, trained finder (D43 fix C)")]:
+    done = sorted(f for f in glob.glob(os.path.join(EXP, f"2026*_{name}_full"))
+                  if os.path.exists(os.path.join(f, "metrics.json")))
+    if done:
+        RUNS.append((label, "D43 fixes", os.path.basename(done[-1])))
 
 
 def load_predictions(path):
