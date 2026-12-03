@@ -1,0 +1,26 @@
+{
+ "Fix 1: trained finder vs experts' marks": {
+  "difference": 0.0102,
+  "ci95": [
+   -0.0235,
+   0.0445
+  ],
+  "draws_used": 2000
+ },
+ "Fix 1: trained finder vs model M": {
+  "difference": 0.0545,
+  "ci95": [
+   0.0109,
+   0.0971
+  ],
+  "draws_used": 2000
+ },
+ "Fix 2: Normal offset, trained-finder features": {
+  "difference": 0.0031,
+  "ci95": [
+   -0.005,
+   0.0126
+  ],
+  "draws_used": 2000
+ }
+}

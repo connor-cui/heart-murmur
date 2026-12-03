@@ -86,7 +86,15 @@ Declared in `docs/decisions.md` (D42) before their results were computed. Paired
 - Trained finder − model M: **+0.057 [+0.008, +0.106]**. With the old finder, C was below M (−0.054 [−0.100, −0.010]), so the D36 limitation ("for fully automatic use M is better") no longer holds on this partition.
 - What changed in the metrics: average ROC AUC 0.78 → 0.89, false alarms 23% → 9%, soft murmurs found 62% → 68%, Brier score 0.42 → 0.25. The subtle types gained most (Early AUC 0.62 → 0.86, Decrescendo 0.67 → 0.86, Low 0.65 → 0.84), which is what you expect if the old finder was cutting the beats in the wrong place.
 - One reason it can match the experts' marks: the experts only marked the cleaner parts of each recording, while the trained finder segments the whole recording, so it uses more heartbeats.
-- *Rep1 and rep2 results are added when they finish.*
+- **All three fold partitions** (the finder is retrained for each partition's folds; S1 agreement 0.894 on each):
+
+  | Partition | Trained finder | Experts' marks | Model M | Trained − experts' marks | Trained − M |
+  |---|---|---|---|---|---|
+  | primary | 0.647 | 0.644 | 0.590 | +0.003 [−0.029, +0.038] | **+0.057 [+0.008, +0.106]** |
+  | rep1 | 0.643 | 0.633 | 0.589 | +0.010 [−0.024, +0.044] | **+0.054 [+0.011, +0.097]** |
+  | rep2 | 0.636 | 0.637 | 0.598 | −0.001 [−0.042, +0.043] | +0.038 [−0.022, +0.098] |
+
+  The fully automatic C-simple is as good as the expert-mark version on every partition, and ahead of M on every partition (clearly on two). It still needs annotated recordings to *learn* from, but a new patient needs no annotation.
 
 ### Fix 2: tuning the decision rule ("Normal offset"): did not help, not adopted
 Inner CV picked an offset for "Normal" in each task and fold, but on the test folds it changed the main score by −0.001 [−0.012, +0.009] (experts' marks), −0.006 (old finder) and +0.003 (trained finder). The rule needed a lower bound above 0, so it is not adopted. This fits the AUC reading: C-simple's class weights already put the line in a reasonable place, and the remaining errors come from classes the features cannot separate well (low AUC), which no threshold can fix.
