@@ -1,0 +1,13 @@
+{
+  "run_id": "20261203-113454_m_cnn14_8k_adabn_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "primary",
+  "git_commit": "947699b8bf43151f0e6b91aa07d228ef8c1741fe",
+  "src_dirty": false,
+  "code_hash": "0dfa8b53eabcbc09",
+  "embedding_cache": "429652819a22c0c6",
+  "n_patients": 598,
+  "created": "2026-12-03 11:37:14"
+}

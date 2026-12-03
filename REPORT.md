@@ -257,6 +257,26 @@ Paired tests:
 
 **Verdict:** with these representations, the sound predicts the clinical outcome no better than "was a murmur heard". Sources: `results/tables/outcome_arms/`.
 
+### Fixing the failed neural networks (D43, declared before results; explanatory, post hoc)
+Three neural-network versions of M had failed (D27, D31, D29). Each fix was declared before its result, with the rule "the paired-bootstrap lower bound against the broken version is above 0" on the primary partition. The presented model C-simple is not changed. Source: `results/tables/diagnostics/primary/d43_fixes.json` (2,000 child resamples, seed 0) and the diagnostic tables in the same folder.
+
+| Fix | Broken version | Fixed version | Fixed − broken [95% CI] | Rule | Fixed − M [95% CI] |
+|---|---|---|---|---|---|
+| A: CNN14 with AdaBN, input 20–1,950 Hz | M-CNN14 0.357 | 0.500 | +0.143 [+0.096, +0.188] | **met** | −0.090 [−0.133, −0.045] |
+| B: five small CNNs, embeddings side by side | M-cnn 0.564 | 0.617 | +0.052 [+0.019, +0.088] | **met** | +0.026 [−0.024, +0.077] |
+| C: M-cycle with the D42 trained heartbeat finder | M-cycle-auto 0.595 | 0.630 | +0.035 [−0.006, +0.076] | not met | +0.040 [−0.004, +0.083] |
+
+Other metrics, averaged over the five tasks (M for reference: MCC 0.542, false alarms 7.4%, soft murmurs found 60%):
+
+| Version | MCC | False alarms | Soft murmurs found |
+|---|---|---|---|
+| M-CNN14 broken → fix A | 0.117 → 0.382 | 36.3% → 13.4% | 43% → 41% |
+| M-cnn single → fix B | 0.437 → 0.544 | 11.3% → 8.2% | 47% → 69% |
+| M-cycle-auto → fix C | 0.528 → 0.621 | 8.1% → 4.2% | 64% → 69% |
+
+- Fix A's 750 Hz split (AdaBN alone) had not finished when this was written, so the gain cannot yet be split between AdaBN and the wider band.
+- Fix A's run was relaunched twice after session ends (no error); the scored run is the declared config, unchanged (`docs/progress_log.md`, 2026-12-03).
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 
@@ -313,6 +333,7 @@ UMS: grading 0.501, pitch 0.366, quality 0.423, shape 0.350, timing 0.289. Even 
 - 34 to 37 of the 64 mel bands receive below −80 dB, where the network's input normalisation expects about −35 dB.
 - This is the band-pass (flagged before results in D24) plus CirCor's 4 kHz sampling.
 - It is reported as a mismatch between this encoder and this input, not as a general verdict on CNN14. The declared M-unfiltered arm (D24) has not been run.
+- *Update (D43, 2026-12-03, post hoc fix):* re-measuring CNN14's BatchNorm statistics on heart sounds from children outside the cohort (AdaBN), with the input widened to 20–1,950 Hz, raises M-CNN14 from 0.357 to 0.500 on the main score (+0.143 [+0.096, +0.188]); it stays below AST-based M (−0.090). See §3, D43.
 
 ## 8. Independent review of the real results
 Review 4 (`agents/reviews/independent_review_4_real_results.md`), verdict *trust with caveats*:

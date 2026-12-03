@@ -28,4 +28,6 @@ D42 reruns,"C-simple, old automatic finder [probabilities]",0.568,0.72,0.523,0.5
 D42 reruns,"C-simple, old automatic finder + Normal offset (D42 fix 2)",0.56,0.695,0.515,0.513,0.358,0.336,0.776,0.532,0.423
 D42 reruns,"C-simple, trained finder (D42 fix 1) [probabilities]",0.674,0.841,0.64,0.65,0.577,0.571,0.89,0.671,0.25
 D42 reruns,"C-simple, trained finder (D42 fix 1) + Normal offset (D42 fix 2)",0.681,0.82,0.628,0.641,0.56,0.548,0.89,0.671,0.25
+D43 fixes,"M-cnn14 + AdaBN, band 1950 Hz (D43 fix A)",0.537,0.766,0.511,0.513,0.382,0.376,,,
+D43 fixes,"M-cnn, 5-CNN ensemble (D43 fix B)",0.655,0.83,0.601,0.605,0.544,0.539,,,
 D43 fixes,"M-cycle, trained finder (D43 fix C)",0.666,0.869,0.643,0.64,0.621,0.618,,,

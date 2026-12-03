@@ -1,0 +1,19 @@
+(not finished yet: m_cnn14_8k_adabn_750)
+Main score per run:
+  M                                0.590  {'grading': 0.8, 'timing': 0.524, 'shape': 0.534, 'pitch': 0.682, 'quality': 0.621}
+  M-cnn14 (D27)                    0.357  {'grading': 0.501, 'timing': 0.289, 'shape': 0.35, 'pitch': 0.366, 'quality': 0.423}
+  M-cnn (D31)                      0.564  {'grading': 0.723, 'timing': 0.502, 'shape': 0.554, 'pitch': 0.63, 'quality': 0.571}
+  M-cycle-auto (D29)               0.595  {'grading': 0.764, 'timing': 0.572, 'shape': 0.585, 'pitch': 0.592, 'quality': 0.63}
+  M-cycle (D29, experts' marks)    0.626  {'grading': 0.818, 'timing': 0.578, 'shape': 0.609, 'pitch': 0.633, 'quality': 0.683}
+  M-cnn14 + AdaBN, band 1950       0.500  {'grading': 0.686, 'timing': 0.383, 'shape': 0.486, 'pitch': 0.572, 'quality': 0.558}
+  M-cnn ensemble                   0.617  {'grading': 0.808, 'timing': 0.599, 'shape': 0.599, 'pitch': 0.672, 'quality': 0.597}
+  M-cycle, trained finder          0.630  {'grading': 0.813, 'timing': 0.586, 'shape': 0.604, 'pitch': 0.646, 'quality': 0.684}
+
+Paired differences (main score):
+  Fix A: AdaBN + wider band vs broken CNN14: +0.143  95% CI [+0.096, +0.188]
+  Fix A (band 1950) vs model M: -0.090  95% CI [-0.133, -0.045]
+  Fix B: 5-CNN ensemble vs single CNN: +0.052  95% CI [+0.019, +0.088]
+  Fix B vs model M: +0.026  95% CI [-0.024, +0.077]
+  Fix C: trained finder vs old automatic finder: +0.035  95% CI [-0.006, +0.076]
+  Fix C vs experts' marks: +0.004  95% CI [-0.029, +0.036]
+  Fix C vs model M: +0.040  95% CI [-0.004, +0.083]

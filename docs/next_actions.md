@@ -1,69 +1,34 @@
 # Next actions (resume here)
 
-**Current mode: PREPARATION.** Every step below marked FULL needs ISEF Forms 1, 1A, the research plan and 1B to be signed first; see `docs/compliance_review.md`. Commands run from the project root in Git Bash. In PowerShell, set `$env:PYTHONPATH="src"` instead of the `PYTHONPATH=code/src` prefix.
+Updated 2026-12-03. The history is in `docs/progress_log.md` (what happened, by date) and `docs/decisions.md` (D1–D44, each declared before its result). This file only says where things stand and what is next.
 
-## 0. Rebuild everything from scratch (allowed now)
-```bash
-uv venv --python 3.12 .venv && uv pip install --python .venv/Scripts/python.exe -r requirements.txt
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.download          # download + SHA256 verify + extract
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.build_tables
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.make_patients
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.splits
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.support.data.audit_report
-.venv/Scripts/python.exe -m pytest -q code/tests                           # expect all passed
-bash code/scripts/checks/smoke_all.sh                                              # <=20 patients, no metrics
-```
+**Current mode: FULL, authorised by the user for the CS4320 class project (2026-11-17, `docs/compliance_review.md`).** No ISEF forms have been signed. If the project ever goes to ISEF, the real-data runs predate the forms and that must be disclosed, never backdated. Commands run from the project root in Git Bash, with the project Python `.venv/Scripts/python.exe` and `PYTHONPATH=code/src`.
 
-## 0b. Before any FULL run: synthetic positive control (allowed now)
-```bash
-FRESH=1 bash code/scripts/checks/synthetic_e2e.sh
-```
-All arms must clearly beat chance on synthetic data (`results/run_logs/setup/synthetic_e2e_log.txt`).
+## Where things stand
+- **Presented model: C-simple** (D39, D41), in one plain file: `code/model_c_simple/model_c_simple.py`. **Claude does not change this file** (student's instruction). It has uncommitted edits that are the student's; commit them yourself when you are ready.
+- **Fully automatic C-simple** (D42, post hoc): with the trained heartbeat finder it matches the experts'-marks version on all three partitions.
+- **D43, fixes for the failed neural networks (primary partition, explanatory):**
+  - Fix A, CNN14 + AdaBN: rule met (+0.143 over the broken CNN14), still below M (−0.090).
+  - Fix B, 5-CNN ensemble: rule met (+0.052 over the single CNN), level with M (+0.026, CI includes 0).
+  - Fix C, M with the trained finder: rule not met (+0.035, lower bound −0.006).
+- **D44, C-simple-plus** (extra partial-spot children and where-in-systole features): declared and committed (`947699b`). Its runs have finished (`results/run_logs/d44/readout.log`), but the results are not yet written into the docs or committed.
 
-## 1. Student actions before FULL MODE
-- [ ] Sign the forms and record the dates in `docs/compliance_review.md`.
-- [ ] Read `docs/method_plan.md` and `docs/evaluation_protocol.md`. Change anything you disagree with **before** running FULL experiments, and log the change in `docs/decisions.md`.
+## Open items
+1. **D43 fix A, 750 Hz split** (`m_cnn14_8k_adabn_750`, explanatory): started 2026-12-03 11:37 as a detached process; it first builds its own CNN14 embeddings. When `results/experiments/2026*_m_cnn14_8k_adabn_750_full/metrics.json` exists, rerun the readout and diagnostics and add the split to D43 and `REPORT.md` §3:
+   ```bash
+   .venv/Scripts/python.exe code/analysis/d43_fixes_readout.py
+   .venv/Scripts/python.exe code/analysis/diagnostic_metrics.py
+   ```
+   If the run stops with no `exit` line in `results/run_logs/d43/run_cnn14.out`, it was killed, not crashed: rerun `bash results/run_logs/d43/run_cnn14.sh` unchanged (it reruns fix A first, about 3 minutes, which is harmless).
+2. **D44:** judge the readout against the rule in D44 (lower bound above 0 on primary, and above 0 on rep1 and rep2), then record it in `docs/decisions.md`, `docs/progress_log.md` and `REPORT.md`, and commit the run logs and `results/tables/diagnostics/d44_c_simple_plus.json`.
+3. **Student decisions** (only you can make these):
+   - Sign off or annotate the primary endpoint and δ in `docs/evaluation_protocol.md`. Results are visible, so say honestly when you did it.
+   - Commit your own edits to `model_c_simple.py` and `docs/course_timeline.md` when ready.
+   - Decide what to do with two untracked files of unknown origin: `agents/literature/r.json` and `results/run_logs/own_arms/.committed`.
+   - Write your own conclusions, abstract and presentation (class AI policy, `docs/ai_log.md`).
+4. **Still not done, from earlier plans** (`docs/gaps_and_next_steps.md`): calibration for presence and location, Wilson intervals, more negative-control seeds, the TRIPOD+AI checklist, a head-to-head with the published attribute models on the same folds.
 
-## 2. FULL MODE run order (estimated CPU time on this laptop)
-The flags `--full-mode --i-confirm-isef-forms-signed` are abbreviated as `$FULL` below.
-```bash
-FULL="--full-mode --i-confirm-isef-forms-signed"
-# a. Features (cached; reused by every run)
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.methods.features.mfcc_features --max-patients 0 --workers 4        # ~10 min
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.methods.features.ast_embeddings --max-patients 0              # ~1.6 h
-# b. Baselines (~1-1.5 h each, all 5 tasks; RF n_jobs uses all cores)
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b0_late_fusion.yaml $FULL
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b0_class_weighted.yaml $FULL
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b0_heard_at_spot.yaml $FULL
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b1_ast_probe.yaml $FULL       # needs AST cache
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b0_audio_only.yaml $FULL     # builds audio-only MFCC cache
-# c. Unified model + ablations (minutes each once embeddings are cached)
-for c in m_attention_mtl m_mean_pool m_single_task_grading m_no_loc_aux m_hier_B m_audio_only; do
-  PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_model_m --config code/configs/$c.yaml $FULL; done
-# c2. Encoder and automatic-alignment arms
-for c in m_cnn14_8k m_auto_s1; do PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_model_m --config code/configs/$c.yaml $FULL; done
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.train_test_baseline_b0 --config code/configs/baselines/b0_auto_s1.yaml $FULL
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.heartbeat_detector_check $FULL     # auto-S1 vs expert segmentation
-# d. Location analysis (H2) on the M run
-PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.location_check --run results/experiments/<M_RUN_ID> $FULL
-```
-Cache reuse: in FULL mode every runner requests the cache for **all 942 patients' primary-spot recordings** with the same audio config, then keeps its cohort's rows. Step (a) therefore builds exactly the caches the runners reuse. A changed config (e.g. `alignment: none`) builds its own, separate cache, which is intended.
-
-## 3. After FULL runs
-- [ ] Paired comparisons + confusion figures: `PYTHONPATH=code/src .venv/Scripts/python.exe -m heart_murmur.run.compare_models --reference results/experiments/<B0_RUN> --runs results/experiments/<B0CW_RUN> results/experiments/<M_RUN> ... --out results/tables/main_comparison` (written and tested on synthetic runs; refuses prep-mode runs).
-- [ ] Confusion figures, seed mean ± SD, meanprob-rule sensitivity and the grade-vs-spread table are all produced by `run_compare` (check `metrics_all.json` and `grade_spread_*.csv`).
-- [ ] Error analysis: Soft-grade misses, Decrescendo, Mid timing, confident wrong predictions (use the `p_*` columns).
-- [ ] Independent review 2 of the results and claims (fresh subagent, given code and outputs only).
-
-## 4. Open technical items (allowed now)
-- [x] `code/src/heart_murmur/support/data/download.py` written; `code/scripts/data/download_data.py` delegates to it (verified 10,434/10,434 files locally; a clean-machine check is still worth doing).
-- [x] Review S4 checked: 0 empty mel filters at n_mels=40; no change.
-- [ ] Optional second encoder: PANNs CNN14 at 8 kHz (CC-BY-4.0).
-- [x] PAHNet full text checked: it does evaluate most-audible-site prediction (D13).
-
-## ⚠ Manual clean-up needed (user)
-An early synthetic test run (2026-11-17 09:39–12:26) wrote **synthetic files only** (1,640 files, 44 MB, no patient data) to a folder outside the project: `D:\d\Connor's_Drive\heart-murmur\data\interim\synthetic_ws`. Before this session, `D:\d` did not hold anything else. Claude Code's safety check blocks deleting a drive-root folder automatically. Delete it yourself, for example in PowerShell:
-```powershell
-Remove-Item -Recurse -Force "D:\d"
-```
-The cause is fixed: `HM_WORKSPACE` must now be a Windows path inside `data/interim/` (D19).
+## Running heavy jobs on this laptop
+- 5.8 GB RAM, often under 1 GB free while other projects' jobs run. Run one heavy job at a time.
+- Jobs started from a Claude session die when that session ends. Start long runs as a separate process (D28 used a WMI-created process), and keep every killed or failed attempt under a `_failed_<reason>` name.
+- Every runner stamps `manifest.json` with the git commit at the end of the run (cosmetic, known since review 4).

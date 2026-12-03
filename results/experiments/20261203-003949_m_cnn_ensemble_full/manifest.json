@@ -1,0 +1,13 @@
+{
+  "run_id": "20261203-003949_m_cnn_ensemble_full",
+  "mode": "full",
+  "authorization": "user-authorized (class project)",
+  "dataset": "circor",
+  "split_tag": "primary",
+  "git_commit": "947699b8bf43151f0e6b91aa07d228ef8c1741fe",
+  "src_dirty": false,
+  "code_hash": "0dfa8b53eabcbc09",
+  "embedding_cache": "5bb184de192c3a64+e355b1da1ebba555+7ba92d0aacceaad3+aec555045efcba0e+680efe01fc05ef8f",
+  "n_patients": 598,
+  "created": "2026-12-03 07:34:30"
+}

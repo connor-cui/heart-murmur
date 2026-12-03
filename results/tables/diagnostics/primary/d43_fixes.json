@@ -5,9 +5,43 @@
   "M-cnn (D31)": "20261119-011218_m_cnn_full",
   "M-cycle-auto (D29)": "20261118-225057_m_cycle_auto_full",
   "M-cycle (D29, experts' marks)": "20261118-224750_m_cycle_full",
+  "M-cnn14 + AdaBN, band 1950": "20261203-113454_m_cnn14_8k_adabn_full",
+  "M-cnn ensemble": "20261203-003949_m_cnn_ensemble_full",
   "M-cycle, trained finder": "20261202-221135_m_cycle_trained_full"
  },
  "comparisons": {
+  "Fix A: AdaBN + wider band vs broken CNN14": {
+   "difference": 0.1427,
+   "ci95": [
+    0.096,
+    0.1877
+   ],
+   "draws_used": 2000
+  },
+  "Fix A (band 1950) vs model M": {
+   "difference": -0.0904,
+   "ci95": [
+    -0.1334,
+    -0.0447
+   ],
+   "draws_used": 2000
+  },
+  "Fix B: 5-CNN ensemble vs single CNN": {
+   "difference": 0.0521,
+   "ci95": [
+    0.0194,
+    0.0881
+   ],
+   "draws_used": 2000
+  },
+  "Fix B vs model M": {
+   "difference": 0.0264,
+   "ci95": [
+    -0.0238,
+    0.077
+   ],
+   "draws_used": 2000
+  },
   "Fix C: trained finder vs old automatic finder": {
    "difference": 0.0351,
    "ci95": [
