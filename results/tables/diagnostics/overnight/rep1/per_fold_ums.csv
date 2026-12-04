@@ -1,0 +1,276 @@
+model,task,fold,n,ums,classes_missing
+C-simple (expert marks),grading,0,117,0.80331541218638,0
+C-simple (expert marks),grading,1,118,0.8601219568961506,0
+C-simple (expert marks),grading,2,117,0.7189964157706092,0
+C-simple (expert marks),grading,3,116,0.7282812766683735,0
+C-simple (expert marks),grading,4,116,0.757979177334016,0
+C-simple (expert marks),timing,0,117,0.5326612903225806,0
+C-simple (expert marks),timing,1,117,0.6765793010752688,0
+C-simple (expert marks),timing,2,117,0.6686251920122889,0
+C-simple (expert marks),timing,3,116,0.4998370804822418,0
+C-simple (expert marks),timing,4,116,0.796513522319974,0
+C-simple (expert marks),shape,0,117,0.5903225806451613,0
+C-simple (expert marks),shape,1,117,0.5348118279569892,0
+C-simple (expert marks),shape,2,117,0.6849462365591398,0
+C-simple (expert marks),shape,3,116,0.4884615384615384,0
+C-simple (expert marks),shape,4,116,0.5704109062980032,0
+C-simple (expert marks),pitch,0,117,0.635752688172043,0
+C-simple (expert marks),pitch,1,118,0.7330069124423964,0
+C-simple (expert marks),pitch,2,117,0.7329493087557604,0
+C-simple (expert marks),pitch,3,116,0.7857422147744729,0
+C-simple (expert marks),pitch,4,116,0.7891801075268816,0
+C-simple (expert marks),quality,0,117,0.6355862775217614,0
+C-simple (expert marks),quality,1,118,0.6295549581839904,0
+C-simple (expert marks),quality,2,117,0.5818399044205496,0
+C-simple (expert marks),quality,3,116,0.6274845226458129,0
+C-simple (expert marks),quality,4,115,0.5883512544802868,0
+C-simple (trained finder),grading,0,117,0.8492383512544803,0
+C-simple (trained finder),grading,1,118,0.8356374807987711,0
+C-simple (trained finder),grading,2,117,0.7526881720430106,0
+C-simple (trained finder),grading,3,116,0.7677931387608807,0
+C-simple (trained finder),grading,4,116,0.8009045912271718,0
+C-simple (trained finder),timing,0,117,0.6487903225806452,0
+C-simple (trained finder),timing,1,117,0.6759072580645161,0
+C-simple (trained finder),timing,2,117,0.7008832565284179,0
+C-simple (trained finder),timing,3,116,0.5091234929944607,0
+C-simple (trained finder),timing,4,116,0.7352557836428804,0
+C-simple (trained finder),shape,0,117,0.4522849462365591,0
+C-simple (trained finder),shape,1,117,0.6875,0
+C-simple (trained finder),shape,2,117,0.6084677419354838,0
+C-simple (trained finder),shape,3,116,0.4884615384615384,0
+C-simple (trained finder),shape,4,116,0.5766513056835638,0
+C-simple (trained finder),pitch,0,117,0.6888440860215054,0
+C-simple (trained finder),pitch,1,118,0.6650345622119815,0
+C-simple (trained finder),pitch,2,117,0.6721966205837173,0
+C-simple (trained finder),pitch,3,116,0.8014173998044967,0
+C-simple (trained finder),pitch,4,116,0.7775537634408602,0
+C-simple (trained finder),quality,0,117,0.6035330261136712,0
+C-simple (trained finder),quality,1,118,0.7316308243727598,0
+C-simple (trained finder),quality,2,117,0.6563918757467144,0
+C-simple (trained finder),quality,3,116,0.6674812642554578,0
+C-simple (trained finder),quality,4,115,0.6181003584229391,0
+C-simple (trained finder) + Normal offset,grading,0,117,0.883736559139785,0
+C-simple (trained finder) + Normal offset,grading,1,118,0.8356374807987711,0
+C-simple (trained finder) + Normal offset,grading,2,117,0.7240143369175627,0
+C-simple (trained finder) + Normal offset,grading,3,116,0.7677931387608807,0
+C-simple (trained finder) + Normal offset,grading,4,116,0.8152415087898959,0
+C-simple (trained finder) + Normal offset,timing,0,117,0.6657258064516128,0
+C-simple (trained finder) + Normal offset,timing,1,117,0.6759072580645161,0
+C-simple (trained finder) + Normal offset,timing,2,117,0.70142089093702,0
+C-simple (trained finder) + Normal offset,timing,3,116,0.5091234929944607,0
+C-simple (trained finder) + Normal offset,timing,4,116,0.7352557836428804,0
+C-simple (trained finder) + Normal offset,shape,0,117,0.4522849462365591,0
+C-simple (trained finder) + Normal offset,shape,1,117,0.701478494623656,0
+C-simple (trained finder) + Normal offset,shape,2,117,0.6084677419354838,0
+C-simple (trained finder) + Normal offset,shape,3,116,0.5519437551695616,0
+C-simple (trained finder) + Normal offset,shape,4,116,0.5927803379416283,0
+C-simple (trained finder) + Normal offset,pitch,0,117,0.6928763440860215,0
+C-simple (trained finder) + Normal offset,pitch,1,118,0.6650345622119815,0
+C-simple (trained finder) + Normal offset,pitch,2,117,0.6533794162826421,0
+C-simple (trained finder) + Normal offset,pitch,3,116,0.7547409579667644,0
+C-simple (trained finder) + Normal offset,pitch,4,116,0.7614247311827957,0
+C-simple (trained finder) + Normal offset,quality,0,117,0.6009728622631848,0
+C-simple (trained finder) + Normal offset,quality,1,118,0.7459677419354839,0
+C-simple (trained finder) + Normal offset,quality,2,117,0.6528076463560334,0
+C-simple (trained finder) + Normal offset,quality,3,116,0.6674812642554578,0
+C-simple (trained finder) + Normal offset,quality,4,115,0.6181003584229391,0
+C (13 families),grading,0,117,0.80331541218638,0
+C (13 families),grading,1,118,0.8601219568961506,0
+C (13 families),grading,2,117,0.7189964157706092,0
+C (13 families),grading,3,116,0.7282812766683735,0
+C (13 families),grading,4,116,0.8009045912271718,0
+C (13 families),timing,0,117,0.5326612903225806,0
+C (13 families),timing,1,117,0.5908938172043011,0
+C (13 families),timing,2,117,0.6686251920122889,0
+C (13 families),timing,3,116,0.4998370804822418,0
+C (13 families),timing,4,116,0.796513522319974,0
+C (13 families),shape,0,117,0.5903225806451613,0
+C (13 families),shape,1,117,0.5794354838709678,0
+C (13 families),shape,2,117,0.6849462365591398,0
+C (13 families),shape,3,116,0.4884615384615384,0
+C (13 families),shape,4,116,0.5704109062980032,0
+C (13 families),pitch,0,117,0.635752688172043,0
+C (13 families),pitch,1,118,0.7330069124423964,0
+C (13 families),pitch,2,117,0.7329493087557604,0
+C (13 families),pitch,3,116,0.7857422147744729,0
+C (13 families),pitch,4,116,0.7891801075268816,0
+C (13 families),quality,0,117,0.6355862775217614,0
+C (13 families),quality,1,118,0.5769862604540025,0
+C (13 families),quality,2,117,0.5818399044205496,0
+C (13 families),quality,3,116,0.6274845226458129,0
+C (13 families),quality,4,115,0.5883512544802868,0
+M (AST attention),grading,0,117,0.8290770609318997,0
+M (AST attention),grading,1,118,0.7332309267793139,0
+M (AST attention),grading,2,117,0.7780167264038232,0
+M (AST attention),grading,3,116,0.780679296808329,0
+M (AST attention),grading,4,116,0.7067759003242874,0
+M (AST attention),timing,0,117,0.5047043010752689,0
+M (AST attention),timing,1,117,0.506888440860215,0
+M (AST attention),timing,2,117,0.5624807987711213,0
+M (AST attention),timing,3,116,0.4780058651026393,0
+M (AST attention),timing,4,116,0.49144672531769307,0
+M (AST attention),shape,0,117,0.6725806451612903,0
+M (AST attention),shape,1,117,0.4422043010752688,0
+M (AST attention),shape,2,117,0.563978494623656,0
+M (AST attention),shape,3,116,0.5923490488006617,0
+M (AST attention),shape,4,116,0.6392281105990784,0
+M (AST attention),pitch,0,117,0.5618279569892474,0
+M (AST attention),pitch,1,118,0.5499231950844854,0
+M (AST attention),pitch,2,117,0.7544546850998464,0
+M (AST attention),pitch,3,116,0.6099497276916632,0
+M (AST attention),pitch,4,116,0.6445564516129032,0
+M (AST attention),quality,0,117,0.6737327188940091,0
+M (AST attention),quality,1,118,0.6693548387096774,0
+M (AST attention),quality,2,117,0.6260454002389486,0
+M (AST attention),quality,3,116,0.6156728576083415,0
+M (AST attention),quality,4,115,0.6602150537634408,0
+B0-cw,grading,0,117,0.630152329749104,0
+B0-cw,grading,1,118,0.640971931294512,0
+B0-cw,grading,2,117,0.6709677419354838,0
+B0-cw,grading,3,116,0.6043693463048302,0
+B0-cw,grading,4,116,0.6546338965693804,0
+B0-cw,timing,0,117,0.3825268817204301,0
+B0-cw,timing,1,117,0.40305779569892475,0
+B0-cw,timing,2,117,0.3978494623655914,0
+B0-cw,timing,3,116,0.39532420984033884,0
+B0-cw,timing,4,116,0.4222873900293255,0
+B0-cw,shape,0,117,0.3258064516129032,0
+B0-cw,shape,1,117,0.49005376344086027,0
+B0-cw,shape,2,117,0.492741935483871,0
+B0-cw,shape,3,116,0.3369727047146402,0
+B0-cw,shape,4,116,0.442741935483871,0
+B0-cw,pitch,0,117,0.4932795698924731,0
+B0-cw,pitch,1,118,0.4906874039938556,0
+B0-cw,pitch,2,117,0.4400921658986175,0
+B0-cw,pitch,3,116,0.5155076106689009,0
+B0-cw,pitch,4,116,0.5740591397849463,0
+B0-cw,quality,0,117,0.5569380440348183,0
+B0-cw,quality,1,118,0.5309139784946236,0
+B0-cw,quality,2,117,0.5416965352449222,0
+B0-cw,quality,3,116,0.467741935483871,0
+B0-cw,quality,4,115,0.5412186379928315,0
+B1 (AST + LR),grading,0,117,0.733646953405018,0
+B1 (AST + LR),grading,1,118,0.6299632267374203,0
+B1 (AST + LR),grading,2,117,0.6888888888888888,0
+B1 (AST + LR),grading,3,116,0.731694828469022,0
+B1 (AST + LR),grading,4,116,0.7329749103942653,0
+B1 (AST + LR),timing,0,117,0.44462365591397845,0
+B1 (AST + LR),timing,1,117,0.6666666666666666,0
+B1 (AST + LR),timing,2,117,0.45122887864823347,0
+B1 (AST + LR),timing,3,116,0.49242424242424243,0
+B1 (AST + LR),timing,4,116,0.4425708699902248,0
+B1 (AST + LR),shape,0,117,0.46370967741935487,0
+B1 (AST + LR),shape,1,117,0.5196236559139785,0
+B1 (AST + LR),shape,2,117,0.5509408602150537,0
+B1 (AST + LR),shape,3,116,0.4205128205128205,0
+B1 (AST + LR),shape,4,116,0.4595430107526882,0
+B1 (AST + LR),pitch,0,117,0.5631720430107526,0
+B1 (AST + LR),pitch,1,118,0.5398425499231951,0
+B1 (AST + LR),pitch,2,117,0.5881336405529954,0
+B1 (AST + LR),pitch,3,116,0.5636154168412233,0
+B1 (AST + LR),pitch,4,116,0.518481182795699,0
+B1 (AST + LR),quality,0,117,0.6079365079365079,0
+B1 (AST + LR),quality,1,118,0.6239545997610514,0
+B1 (AST + LR),quality,2,117,0.5925925925925926,0
+B1 (AST + LR),quality,3,116,0.5477354187031606,0
+B1 (AST + LR),quality,4,115,0.5059139784946236,0
+M-cycle+AST (D29),grading,0,117,0.846326164874552,0
+M-cycle+AST (D29),grading,1,118,0.839221710189452,0
+M-cycle+AST (D29),grading,2,117,0.7784946236559139,0
+M-cycle+AST (D29),grading,3,116,0.791431984980372,0
+M-cycle+AST (D29),grading,4,116,0.8093531319337771,0
+M-cycle+AST (D29),timing,0,117,0.6326612903225806,0
+M-cycle+AST (D29),timing,1,117,0.7027889784946236,0
+M-cycle+AST (D29),timing,2,117,0.4821044546850999,0
+M-cycle+AST (D29),timing,3,116,0.5804822417725644,0
+M-cycle+AST (D29),timing,4,116,0.5527044639947866,0
+M-cycle+AST (D29),shape,0,117,0.6811827956989247,0
+M-cycle+AST (D29),shape,1,117,0.5223118279569893,0
+M-cycle+AST (D29),shape,2,117,0.6559139784946237,0
+M-cycle+AST (D29),shape,3,116,0.4946236559139785,0
+M-cycle+AST (D29),shape,4,116,0.6053379416282642,0
+M-cycle+AST (D29),pitch,0,117,0.665994623655914,0
+M-cycle+AST (D29),pitch,1,118,0.6529377880184332,0
+M-cycle+AST (D29),pitch,2,117,0.7794162826420892,0
+M-cycle+AST (D29),pitch,3,116,0.623390587906717,0
+M-cycle+AST (D29),pitch,4,116,0.7258736559139785,0
+M-cycle+AST (D29),quality,0,117,0.6570404505888376,0
+M-cycle+AST (D29),quality,1,118,0.7649342891278375,0
+M-cycle+AST (D29),quality,2,117,0.6487455197132617,0
+M-cycle+AST (D29),quality,3,116,0.631068752036494,0
+M-cycle+AST (D29),quality,4,115,0.6781362007168458,0
+M-aud (D30),grading,0,117,0.8046594982078853,0
+M-aud (D30),grading,1,118,0.692850160592096,0
+M-aud (D30),grading,2,117,0.7708482676224612,0
+M-aud (D30),grading,3,116,0.780679296808329,0
+M-aud (D30),grading,4,116,0.7687318655060591,0
+M-aud (D30),timing,0,117,0.478494623655914,0
+M-aud (D30),timing,1,117,0.5122647849462365,0
+M-aud (D30),timing,2,117,0.6097926267281105,0
+M-aud (D30),timing,3,116,0.5362495927012056,0
+M-aud (D30),timing,4,116,0.61029651352232,0
+M-aud (D30),shape,0,117,0.5880376344086021,0
+M-aud (D30),shape,1,117,0.43951612903225806,0
+M-aud (D30),shape,2,117,0.6446236559139785,0
+M-aud (D30),shape,3,116,0.5923490488006617,0
+M-aud (D30),shape,4,116,0.6856950844854071,0
+M-aud (D30),pitch,0,117,0.5591397849462366,0
+M-aud (D30),pitch,1,118,0.5829493087557603,0
+M-aud (D30),pitch,2,117,0.7410138248847926,0
+M-aud (D30),pitch,3,116,0.6653260717776847,0
+M-aud (D30),pitch,4,116,0.7338709677419355,0
+M-aud (D30),quality,0,117,0.6701484895033282,0
+M-aud (D30),quality,1,118,0.6693548387096774,0
+M-aud (D30),quality,2,117,0.6188769414575866,0
+M-aud (D30),quality,3,116,0.5817855979146301,0
+M-aud (D30),quality,4,115,0.6781362007168458,0
+M-cnn+AST (D31),grading,0,117,0.8219086021505376,0
+M-cnn+AST (D31),grading,1,118,0.8248847926267281,0
+M-cnn+AST (D31),grading,2,117,0.7264038231780168,0
+M-cnn+AST (D31),grading,3,116,0.7187233316265574,0
+M-cnn+AST (D31),grading,4,116,0.6901348352961256,0
+M-cnn+AST (D31),timing,0,117,0.4576612903225807,0
+M-cnn+AST (D31),timing,1,117,0.556619623655914,0
+M-cnn+AST (D31),timing,2,117,0.41574500768049155,0
+M-cnn+AST (D31),timing,3,116,0.48492994460736394,0
+M-cnn+AST (D31),timing,4,116,0.4027370478983382,0
+M-cnn+AST (D31),shape,0,117,0.5713709677419355,0
+M-cnn+AST (D31),shape,1,117,0.4561827956989247,0
+M-cnn+AST (D31),shape,2,117,0.5919354838709677,0
+M-cnn+AST (D31),shape,3,116,0.4923490488006617,0
+M-cnn+AST (D31),shape,4,116,0.6570852534562212,0
+M-cnn+AST (D31),pitch,0,117,0.6397849462365591,0
+M-cnn+AST (D31),pitch,1,118,0.6603302611367128,0
+M-cnn+AST (D31),pitch,2,117,0.6606758832565285,0
+M-cnn+AST (D31),pitch,3,116,0.6491970395196202,0
+M-cnn+AST (D31),pitch,4,116,0.7436827956989247,0
+M-cnn+AST (D31),quality,0,117,0.693958013312852,0
+M-cnn+AST (D31),quality,1,118,0.6657706093189965,0
+M-cnn+AST (D31),quality,2,117,0.6224611708482676,0
+M-cnn+AST (D31),quality,3,116,0.6085043988269795,0
+M-cnn+AST (D31),quality,4,115,0.6340501792114694,0
+M-out (D32),grading,0,117,0.8183243727598567,0
+M-out (D32),grading,1,118,0.7439836149513569,0
+M-out (D32),grading,2,117,0.7228195937873357,0
+M-out (D32),grading,3,116,0.7330602491892814,0
+M-out (D32),grading,4,116,0.7687318655060591,0
+M-out (D32),timing,0,117,0.48118279569892475,0
+M-out (D32),timing,1,117,0.6480174731182795,0
+M-out (D32),timing,2,117,0.44907834101382493,0
+M-out (D32),timing,3,116,0.6473607038123167,0
+M-out (D32),timing,4,116,0.466357119582926,0
+M-out (D32),shape,0,117,0.5686827956989248,0
+M-out (D32),shape,1,117,0.4975806451612903,0
+M-out (D32),shape,2,117,0.625268817204301,0
+M-out (D32),shape,3,116,0.48966087675765096,0
+M-out (D32),shape,4,116,0.6856950844854071,0
+M-out (D32),pitch,0,117,0.5510752688172044,0
+M-out (D32),pitch,1,118,0.5937019969278035,0
+M-out (D32),pitch,2,117,0.589247311827957,0
+M-out (D32),pitch,3,116,0.6372224549643905,0
+M-out (D32),pitch,4,116,0.7365591397849462,0
+M-out (D32),quality,0,117,0.693958013312852,0
+M-out (D32),quality,1,118,0.6836917562724013,0
+M-out (D32),quality,2,117,0.6188769414575866,0
+M-out (D32),quality,3,116,0.5817855979146301,0
+M-out (D32),quality,4,115,0.6745519713261648,0

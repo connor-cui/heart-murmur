@@ -1,0 +1,142 @@
+"""(Claude, overnight run) Run the D46 grid's Tier-1 cells: resumable, one fresh process per cell, RAM- and disk-aware.
+
+  python code/analysis/overnight/grid/grid_run.py --partition primary --labels real --workers 4
+  (rerunning the same command resumes: finished cells are skipped; a killed run loses at most the cells in flight)
+
+Each cell's result is one .npz written atomically (runner.run_cell / csimple_ref.run_ref), named by a content hash of
+(cell spec, partition, label mode, code version). The manifest (done / pending / failed / waiting for a front end)
+is rewritten after every finished cell. Cells whose front-end file does not exist yet are skipped and retried.
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import time
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+
+import pandas as pd
+import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import GRID_OUT, INTERIM, free_ram_gb  # noqa: E402
+
+GRID = "code/configs/grid/grid.yaml"
+
+
+def load_cells(path=GRID):
+    return yaml.safe_load(open(path))["cells"]
+
+
+def source_ready(spec, partition):
+    import features as fe
+    src = fe.source_name(spec, partition)
+    if os.path.exists(f"{INTERIM}/frontend/{src}.npz"):
+        return True
+    base = (spec.get("layout"), spec.get("agg"), spec.get("family")) == ("b8_26", "mediqr", "none")
+    cache = {"expert__none": "data/interim/cycle/cycle_fefd1bf6d6e44cff.npz",
+             f"plain_{partition}__none": f"data/interim/cycle/cycle_trained_{partition}.npz"}.get(src)
+    return base and cache is not None and os.path.exists(cache)
+
+
+def _run(spec, partition, labels):
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    import runner
+    if spec["clf"] == "csimple":
+        import csimple_ref
+        return csimple_ref.run_ref(spec["seg"], partition, labels)
+    return runner.run_cell(spec, partition, labels)
+
+
+def manifest(cells, partition, labels):
+    import runner
+    rows = []
+    for i, c in enumerate(cells):
+        path = runner.cell_path(c["spec"], partition, labels)
+        row = {"index": i, "job_id": runner.job_id(c["spec"], partition, labels), "block": c["block"],
+               "priority": c["priority"], "est_min": c["est_min"], "spec": json.dumps(c["spec"], sort_keys=True)}
+        if os.path.exists(path):
+            import numpy as np
+            meta = json.loads(str(np.load(path)["meta"]))
+            row.update(status="failed" if any("trace" in f for f in meta["failures"]) else "done",
+                       seconds=meta["seconds"], n_failure_rows=len(meta["failures"]))
+        elif os.path.exists(path.replace(".npz", ".failed.json")):
+            row.update(status="failed", n_failure_rows=-1)    # the worker process crashed twice: failure row
+        else:
+            row.update(status="pending" if source_ready(c["spec"], partition) else "waiting_front_end")
+        rows.append(row)
+    out = f"{GRID_OUT}/{partition}_{labels}/manifest.csv"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    tmp = out + ".tmp"
+    pd.DataFrame(rows).to_csv(tmp, index=False)
+    os.replace(tmp, out)
+    return pd.DataFrame(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--partition", default="primary")
+    ap.add_argument("--labels", default="real")
+    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--min-free-gb", type=float, default=0.35)
+    ap.add_argument("--grid", default=GRID)
+    ap.add_argument("--only", default="", help="comma-separated priorities to run (default all)")
+    ap.add_argument("--resume", action="store_true", help="(default behaviour) skip finished cells")
+    a = ap.parse_args()
+    import runner
+    cells = load_cells(a.grid)
+    if a.only:
+        keep = set(a.only.split(","))
+        cells = [c for c in cells if c["priority"] in keep]
+    t0 = time.time()
+    running = {}
+    attempts = {}
+    with ProcessPoolExecutor(a.workers, max_tasks_per_child=1) as pool:
+        while True:
+            m = manifest(cells, a.partition, a.labels)
+            in_flight = {runner.job_id(c["spec"], a.partition, a.labels) for c in running.values()}
+            todo = [cells[i] for i in m.index[m.status == "pending"]
+                    if runner.job_id(cells[i]["spec"], a.partition, a.labels) not in in_flight]
+            waiting = int((m.status == "waiting_front_end").sum())
+            if not todo and not running:
+                if waiting == 0:
+                    break
+                time.sleep(60)
+                continue
+            while todo and len(running) < a.workers:
+                free = free_ram_gb()
+                disk = shutil.disk_usage("D:/").free / 2 ** 30
+                if disk < 20:
+                    print("STOP: less than 20 GB free on D:", flush=True)
+                    todo = []
+                    break
+                if free < a.min_free_gb and running:
+                    break
+                c = todo.pop(0)
+                fut = pool.submit(_run, c["spec"], a.partition, a.labels)
+                running[fut] = c
+                print(time.strftime("%H:%M:%S"), "start", c["block"], json.dumps(c["spec"], sort_keys=True),
+                      f"free RAM {free:.2f} GB", flush=True)
+            if not running:
+                time.sleep(30)
+                continue
+            done, _ = wait(list(running), timeout=60, return_when=FIRST_COMPLETED)
+            for fut in done:
+                c = running.pop(fut)
+                try:
+                    res = fut.result()
+                except Exception as e:  # a crashed worker: retried once, then recorded as a failure row
+                    res = ("-", f"crashed: {e!r}")
+                    jid = runner.job_id(c["spec"], a.partition, a.labels)
+                    attempts[jid] = attempts.get(jid, 0) + 1
+                    if attempts[jid] >= 2:
+                        fp = runner.cell_path(c["spec"], a.partition, a.labels).replace(".npz", ".failed.json")
+                        os.makedirs(os.path.dirname(fp), exist_ok=True)
+                        json.dump({"spec": c["spec"], "error": repr(e)}, open(fp, "w"))
+                print(time.strftime("%H:%M:%S"), "end", res, flush=True)
+    m = manifest(cells, a.partition, a.labels)
+    print("finished:", m.status.value_counts().to_dict(), f"{(time.time() - t0) / 60:.1f} min", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,32 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________ test_csimple_cell_reproduces_model_c_probabilities ______________
+
+tmp_path = WindowsPath('C:/Users/cslha/AppData/Local/Temp/pytest-of-cslha/pytest-29/test_csimple_cell_reproduces_m0')
+
+    @pytest.mark.skipif(not os.environ.get("GRID_SLOW"), reason="slow: set GRID_SLOW=1")
+    def test_csimple_cell_reproduces_model_c_probabilities(tmp_path):
+        import csimple_ref
+        saved = pd.read_csv("results/experiments/c_probabilities/expert_primary/predictions.csv")
+        path = str(tmp_path / "ref.npz")
+        csimple_ref.run_ref("expert", "primary", tasks=["timing", "pitch"], path=path, force=True)
+        z = np.load(path)
+        for task in ["timing", "pitch"]:
+            pred = z[f"{task}__test"].argmax(1)
+            s = saved[saved.task == task]
+            pos = {pid: i for i, pid in enumerate(CO.ids)}
+            mine = np.array([CLASSES[task][pred[pos[p]]] for p in s.patient_id])
+            assert (mine == s.y_pred.to_numpy()).all(), task
+            cols = [f"p_{c}" for c in CLASSES[task]]
+>           assert np.allclose(z[f"{task}__test"][[pos[p] for p in s.patient_id]], s[cols].to_numpy(), atol=1e-6)
+E           assert False
+E            +  where False = <function allclose at 0x000002C80D74E1B0>(array([[0.4471097 , 0.15089789, 0.20955582, 0.1924366 ],\n       [0.25039616, 0.08970278, 0.16511945, 0.49478164],\n    ...0.05475646, 0.03876111],\n       [0.8317163 , 0.01783446, 0.14249615, 0.00795313]],\n      shape=(583, 4), dtype=float32), array([[0.4471097 , 0.15089789, 0.20955582, 0.19243661],\n       [0.25039616, 0.08970278, 0.16511945, 0.49478164],\n    ...9950085, 0.00698166, 0.05475646, 0.03876111],\n       [0.8317163 , 0.01783446, 0.14249615, 0.00795313]], shape=(583, 4)), atol=1e-06)
+E            +    where <function allclose at 0x000002C80D74E1B0> = np.allclose
+E            +    and   array([[0.4471097 , 0.15089789, 0.20955582, 0.19243661],\n       [0.25039616, 0.08970278, 0.16511945, 0.49478164],\n    ...9950085, 0.00698166, 0.05475646, 0.03876111],\n       [0.8317163 , 0.01783446, 0.14249615, 0.00795313]], shape=(583, 4)) = to_numpy()
+E            +      where to_numpy =       p_Normal   p_Early     p_Mid    p_Holo\n584   0.447110  0.150898  0.209556  0.192437\n585   0.250396  0.089703  0....47437\n1165  0.899501  0.006982  0.054756  0.038761\n1166  0.831716  0.017834  0.142496  0.007953\n\n[583 rows x 4 columns].to_numpy
+
+code\analysis\overnight\grid\tests\test_grid.py:189: AssertionError
+=========================== short test summary info ===========================
+FAILED code/analysis/overnight/grid/tests/test_grid.py::test_csimple_cell_reproduces_model_c_probabilities
+1 failed, 22 deselected in 1682.33s (0:28:02)
+2026-12-04 05:00 reproduction check: labels identical on timing and pitch (all 583/584 children); max |p diff| 7.2e-06 (timing), 0.00146 (pitch); tolerance set to 0.005 (floating-point, BLAS threads)

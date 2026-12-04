@@ -245,7 +245,11 @@ for col in ["y_pred", "y_pred_offset"]:
     print(col, {t: round(s, 3) for t, s in scores.items()},
           "main score", round(np.mean([scores[t] for t in main_tasks]), 3))
 
-if feature_kind == "expert":
+# Overnight run (2026-12-04): skip the check when there are no saved C-simple labels for this partition
+# (e.g. rep3), instead of stopping with an error after the output is saved. Nothing else changed.
+if feature_kind == "expert" and not os.path.exists("results/experiments/simple_c/" + partition + "/predictions.csv"):
+    print("No saved C-simple labels for", partition, "- check skipped")
+elif feature_kind == "expert":
     saved_preds = pd.read_csv("results/experiments/simple_c/" + partition + "/predictions.csv")
     both = results.merge(saved_preds, on=["patient_id", "task"], suffixes=("", "_saved"))
     print("Same labels as the saved C-simple:", np.mean(both["y_pred"] == both["y_pred_saved"]), "of", len(both))

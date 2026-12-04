@@ -1,0 +1,101 @@
+model,task,fold,family,config,inner_val_score,outer_test_score,grid_edge
+C-simple (expert marks),grading,0,pls_lr,pls_lr[k=2],0.8119222788153179,0.80331541218638,k=min
+C-simple (expert marks),grading,1,pls_lr,pls_lr[k=4],0.8354265927256632,0.8601219568961506,
+C-simple (expert marks),grading,2,lda,lda[k=64],0.8180168488844796,0.7189964157706092,k=max
+C-simple (expert marks),grading,3,lda,lda[k=64],0.858508316955556,0.7282812766683735,k=max
+C-simple (expert marks),grading,4,lr_l1,lr_l1[C=0.3],0.8145284431506411,0.757979177334016,C=max
+C-simple (expert marks),pitch,0,pls_lr,pls_lr[k=2],0.7621918674112973,0.635752688172043,k=min
+C-simple (expert marks),pitch,1,lda,lda[k=32],0.7660909458133763,0.7330069124423964,
+C-simple (expert marks),pitch,2,pls_lr,pls_lr[k=4],0.7515043424317617,0.7329493087557604,
+C-simple (expert marks),pitch,3,pls_lr,pls_lr[k=2],0.7431922915793884,0.7857422147744729,k=min
+C-simple (expert marks),pitch,4,pls_lr,pls_lr[k=2],0.7140288116901021,0.7891801075268816,k=min
+C-simple (expert marks),quality,0,lr_l1,lr_l1[C=0.3],0.6713211519663131,0.6355862775217614,C=max
+C-simple (expert marks),quality,1,pls_lr,pls_lr[k=2],0.6669742188175368,0.6295549581839904,k=min
+C-simple (expert marks),quality,2,lda,lda[k=32],0.682078853046595,0.5818399044205496,
+C-simple (expert marks),quality,3,pls_lr,pls_lr[k=4],0.6843945937068274,0.6274845226458129,
+C-simple (expert marks),quality,4,pls_lr,pls_lr[k=2],0.6564003422239207,0.5883512544802868,k=min
+C-simple (expert marks),shape,0,lr_l1,lr_l1[C=0.03],0.6194468024900962,0.5903225806451613,
+C-simple (expert marks),shape,1,lda,lda[k=32],0.6503254102999434,0.5348118279569892,
+C-simple (expert marks),shape,2,lr_l1,lr_l1[C=0.03],0.5819067157140162,0.6849462365591398,
+C-simple (expert marks),shape,3,lda,lda[k=32],0.6831066999905772,0.4884615384615384,
+C-simple (expert marks),shape,4,lr_l1,lr_l1[C=0.1],0.6232813147505943,0.5704109062980032,
+C-simple (expert marks),timing,0,pls_lr,pls_lr[k=4],0.6348726922296611,0.5326612903225806,
+C-simple (expert marks),timing,1,lr_l1,lr_l1[C=0.3],0.5793778801843318,0.6765793010752688,C=max
+C-simple (expert marks),timing,2,lr_l1,lr_l1[C=0.03],0.6401818469323213,0.6686251920122889,
+C-simple (expert marks),timing,3,lda,lda[k=64],0.6809755824372761,0.4998370804822418,k=max
+C-simple (expert marks),timing,4,lr_l1,lr_l1[C=0.1],0.6213784348864994,0.796513522319974,
+C-simple (trained finder),grading,0,pls_lr,pls_lr[k=2],0.8238068289002075,0.8492383512544803,k=min
+C-simple (trained finder),grading,1,lr_l1,lr_l1[C=0.1],0.8410598210488861,0.8356374807987711,
+C-simple (trained finder),grading,2,lda,lda[k=64],0.8265715660042691,0.7526881720430106,k=max
+C-simple (trained finder),grading,3,lr_l1,lr_l1[C=0.3],0.8573873217120894,0.7677931387608807,C=max
+C-simple (trained finder),grading,4,lr_l1,lr_l1[C=0.1],0.8321487151448879,0.8009045912271718,
+C-simple (trained finder),pitch,0,pls_lr,pls_lr[k=2],0.7285837431580117,0.6888440860215054,k=min
+C-simple (trained finder),pitch,1,pls_lr,pls_lr[k=2],0.7609779848808356,0.6650345622119815,k=min
+C-simple (trained finder),pitch,2,pls_lr,pls_lr[k=4],0.7355097187758478,0.6721966205837173,
+C-simple (trained finder),pitch,3,pls_lr,pls_lr[k=2],0.7202642787320207,0.8014173998044967,k=min
+C-simple (trained finder),pitch,4,pls_lr,pls_lr[k=2],0.7168961952026469,0.7775537634408602,k=min
+C-simple (trained finder),quality,0,lr_l2,lr_l2[C=0.0003],0.6595345514700354,0.6035330261136712,C=min
+C-simple (trained finder),quality,1,lr_l1,lr_l1[C=0.1],0.6755308183879613,0.7316308243727598,
+C-simple (trained finder),quality,2,lda,lda[k=32],0.6923297491039427,0.6563918757467144,
+C-simple (trained finder),quality,3,pls_lr,pls_lr[k=4],0.6883121274478547,0.6674812642554578,
+C-simple (trained finder),quality,4,pls_lr,pls_lr[k=4],0.6758934230412948,0.6181003584229391,
+C-simple (trained finder),shape,0,lr_l1,lr_l1[C=0.3],0.6552773061686474,0.4522849462365591,C=max
+C-simple (trained finder),shape,1,lda,lda[k=32],0.6512922090171666,0.6875,
+C-simple (trained finder),shape,2,lr_l1,lr_l1[C=0.03],0.6207908885116016,0.6084677419354838,
+C-simple (trained finder),shape,3,lda,lda[k=32],0.6438541619059065,0.4884615384615384,
+C-simple (trained finder),shape,4,lr_l1,lr_l1[C=0.1],0.6029580797836376,0.5766513056835638,
+C-simple (trained finder),timing,0,lda,lda[k=64],0.6927444714952323,0.6487903225806452,k=max
+C-simple (trained finder),timing,1,lr_l1,lr_l1[C=0.03],0.6342906517445688,0.6759072580645161,
+C-simple (trained finder),timing,2,lda,lda[k=64],0.6730692599620494,0.7008832565284179,k=max
+C-simple (trained finder),timing,3,lr_l1,lr_l1[C=0.3],0.7213635005973715,0.5091234929944607,C=max
+C-simple (trained finder),timing,4,lr_l1,lr_l1[C=0.03],0.6579861111111112,0.7352557836428804,
+C-simple (trained finder) + Normal offset,grading,0,pls_lr,pls_lr[k=2] b=-0.25,0.826117713638936,0.883736559139785,k=min
+C-simple (trained finder) + Normal offset,grading,1,lr_l1,lr_l1[C=0.1] b=0.0,0.8410598210488861,0.8356374807987711,
+C-simple (trained finder) + Normal offset,grading,2,lda,lda[k=64] b=-1.5,0.8400742232777828,0.7240143369175627,k=max
+C-simple (trained finder) + Normal offset,grading,3,lr_l1,lr_l1[C=0.3] b=0.0,0.8573873217120894,0.7677931387608807,C=max
+C-simple (trained finder) + Normal offset,grading,4,lr_l1,lr_l1[C=0.1] b=0.25,0.8446935180122713,0.8152415087898959,
+C-simple (trained finder) + Normal offset,pitch,0,pls_lr,pls_lr[k=2] b=-0.75,0.7383674390819928,0.6928763440860215,k=min
+C-simple (trained finder) + Normal offset,pitch,1,pls_lr,pls_lr[k=2] b=0.0,0.7609779848808356,0.6650345622119815,k=min
+C-simple (trained finder) + Normal offset,pitch,2,pls_lr,pls_lr[k=4] b=-1.75,0.7441566721808657,0.6533794162826421,
+C-simple (trained finder) + Normal offset,pitch,3,pls_lr,pls_lr[k=2] b=0.75,0.7227691663175534,0.7547409579667644,k=min
+C-simple (trained finder) + Normal offset,pitch,4,pls_lr,pls_lr[k=2] b=-0.25,0.7201220016542598,0.7614247311827957,k=min
+C-simple (trained finder) + Normal offset,quality,0,lr_l2,lr_l2[C=0.0003] b=-0.75,0.6921272276110986,0.6009728622631848,C=min
+C-simple (trained finder) + Normal offset,quality,1,lr_l1,lr_l1[C=0.1] b=0.25,0.6862835065600043,0.7459677419354839,
+C-simple (trained finder) + Normal offset,quality,2,lda,lda[k=32] b=-0.5,0.7172564353209515,0.6528076463560334,
+C-simple (trained finder) + Normal offset,quality,3,pls_lr,pls_lr[k=4] b=0.0,0.6883121274478547,0.6674812642554578,
+C-simple (trained finder) + Normal offset,quality,4,pls_lr,pls_lr[k=4] b=-0.25,0.6800611316351101,0.6181003584229391,
+C-simple (trained finder) + Normal offset,shape,0,lr_l1,lr_l1[C=0.3] b=0.0,0.6552773061686474,0.4522849462365591,C=max
+C-simple (trained finder) + Normal offset,shape,1,lda,lda[k=32] b=-1.25,0.6685531031880777,0.701478494623656,
+C-simple (trained finder) + Normal offset,shape,2,lr_l1,lr_l1[C=0.03] b=0.0,0.6207908885116016,0.6084677419354838,
+C-simple (trained finder) + Normal offset,shape,3,lda,lda[k=32] b=-1.75,0.6946236841258905,0.5519437551695616,
+C-simple (trained finder) + Normal offset,shape,4,lr_l1,lr_l1[C=0.1] b=0.25,0.6097575737747825,0.5927803379416283,
+C-simple (trained finder) + Normal offset,timing,0,lda,lda[k=64] b=-1.5,0.7270186650436193,0.6657258064516128,k=max
+C-simple (trained finder) + Normal offset,timing,1,lr_l1,lr_l1[C=0.03] b=0.0,0.6342906517445688,0.6759072580645161,
+C-simple (trained finder) + Normal offset,timing,2,lda,lda[k=64] b=-1.75,0.7081135357368754,0.70142089093702,k=max
+C-simple (trained finder) + Normal offset,timing,3,lr_l1,lr_l1[C=0.3] b=0.0,0.7213635005973715,0.5091234929944607,C=max
+C-simple (trained finder) + Normal offset,timing,4,lr_l1,lr_l1[C=0.03] b=0.0,0.6579861111111112,0.7352557836428804,
+C (13 families),grading,0,pls_lr,pls_lr[k=2],0.8119222788153179,0.80331541218638,k=min
+C (13 families),grading,1,pls_lr,pls_lr[k=4],0.8354265927256632,0.8601219568961506,
+C (13 families),grading,2,lda,lda[k=64],0.8180168488844796,0.7189964157706092,k=max
+C (13 families),grading,3,lda,lda[k=64],0.858508316955556,0.7282812766683735,k=max
+C (13 families),grading,4,pca_lr,"pca_lr[C=1.0,k=16]",0.8449430841448337,0.8009045912271718,C=max
+C (13 families),pitch,0,pls_lr,pls_lr[k=2],0.7621918674112973,0.635752688172043,k=min
+C (13 families),pitch,1,lda,lda[k=32],0.7660909458133763,0.7330069124423964,
+C (13 families),pitch,2,pls_lr,pls_lr[k=4],0.7515043424317617,0.7329493087557604,
+C (13 families),pitch,3,pls_lr,pls_lr[k=2],0.7431922915793884,0.7857422147744729,k=min
+C (13 families),pitch,4,pls_lr,pls_lr[k=2],0.7140288116901021,0.7891801075268816,k=min
+C (13 families),quality,0,lr_l1,lr_l1[C=0.3],0.6713211519663131,0.6355862775217614,C=max
+C (13 families),quality,1,mlp,mlp[alpha=10.0],0.668932577918753,0.5769862604540025,alpha=max
+C (13 families),quality,2,lda,lda[k=32],0.682078853046595,0.5818399044205496,
+C (13 families),quality,3,pls_lr,pls_lr[k=4],0.6843945937068274,0.6274845226458129,
+C (13 families),quality,4,pls_lr,pls_lr[k=2],0.6564003422239207,0.5883512544802868,k=min
+C (13 families),shape,0,lr_l1,lr_l1[C=0.03],0.6194468024900962,0.5903225806451613,
+C (13 families),shape,1,svm_lin,svm_lin[C=0.001],0.652176476136578,0.5794354838709678,
+C (13 families),shape,2,lr_l1,lr_l1[C=0.03],0.5819067157140162,0.6849462365591398,
+C (13 families),shape,3,lda,lda[k=32],0.6831066999905772,0.4884615384615384,
+C (13 families),shape,4,lr_l1,lr_l1[C=0.1],0.6232813147505943,0.5704109062980032,
+C (13 families),timing,0,pls_lr,pls_lr[k=4],0.6348726922296611,0.5326612903225806,
+C (13 families),timing,1,svm_lin,svm_lin[C=0.001],0.5987409479921,0.5908938172043011,
+C (13 families),timing,2,lr_l1,lr_l1[C=0.03],0.6401818469323213,0.6686251920122889,
+C (13 families),timing,3,lda,lda[k=64],0.6809755824372761,0.4998370804822418,k=max
+C (13 families),timing,4,lr_l1,lr_l1[C=0.1],0.6213784348864994,0.796513522319974,

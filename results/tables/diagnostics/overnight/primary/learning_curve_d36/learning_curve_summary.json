@@ -1,0 +1,63 @@
+{
+  "run": "20261123-003546_c_cycle_full",
+  "note": "D36; selected pipeline refitted on label-stratified subsets of each outer fold's training records; outer test folds untouched; selection not redone",
+  "primary_macro": {
+    "0.25": {
+      "test_mean": 0.5453366336983363,
+      "test_min": 0.5361222385115787,
+      "test_max": 0.5631843817535054,
+      "train_mean": 0.911806861746378,
+      "n_train_mean": 116.32000000000001
+    },
+    "0.5": {
+      "test_mean": 0.5886379943070003,
+      "test_min": 0.5815974238783079,
+      "test_max": 0.5922458353442351,
+      "train_mean": 0.8813544588209751,
+      "n_train_mean": 233.03999999999994
+    },
+    "0.75": {
+      "test_mean": 0.6134155766739214,
+      "test_min": 0.6088076250224332,
+      "test_max": 0.6193044442789527,
+      "train_mean": 0.8683886601485505,
+      "n_train_mean": 350.39999999999986
+    },
+    "1.0": {
+      "test_mean": 0.6349564290496257,
+      "test_min": 0.6349564290496257,
+      "test_max": 0.6349564290496257,
+      "train_mean": 0.8546612825547946,
+      "n_train_mean": 466.71999999999997
+    }
+  },
+  "grading": {
+    "0.25": {
+      "test_mean": 0.7342394595406181,
+      "test_min": 0.7079856374655508,
+      "test_max": 0.7590853490621017,
+      "train_mean": 0.9689307048984469
+    },
+    "0.5": {
+      "test_mean": 0.7866333931772269,
+      "test_min": 0.7642911273778341,
+      "test_max": 0.7999940227264478,
+      "train_mean": 0.9523468953354012
+    },
+    "0.75": {
+      "test_mean": 0.80867430476837,
+      "test_min": 0.7973138559605157,
+      "test_max": 0.8188657696486858,
+      "train_mean": 0.9368478796428175
+    },
+    "1.0": {
+      "test_mean": 0.8067886884367508,
+      "test_min": 0.8067886884367508,
+      "test_max": 0.8067886884367508,
+      "train_mean": 0.9249010887137021
+    }
+  },
+  "rise_75_to_100": 0.021540852375704245,
+  "spread_of_draws_at_75": 0.010496819256519463,
+  "reading": "still rising: more data expected to help (variance-limited)"
+}

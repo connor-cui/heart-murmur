@@ -533,3 +533,85 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - **Check 3, BMD-HS (109 adults, 872 recordings): 6 of 7 textbook expectations seen.** P(murmur) mean: AS only 0.939, MR only 0.729, AR only 0.396, MS only 0.088, Normal 0.033. AS only > Normal AUC 1.00 [1.00, 1.00]; MR only > Normal 1.00 [1.00, 1.00]; Diamond AS > MR 0.920 [0.773, 1.0]; Harsh AS > MR 0.841 [0.625, 1.0]; Plateau MR > AS 0.784 [0.545, 0.955]; Blowing MR > AS 0.841 [0.625, 1.0]; Holo MR > AS 0.659 [0.386, 0.909], **not seen**. Textbook spot only (descriptive): AS at the aortic area 1.00 [1.00, 1.00], MR at the mitral area 0.978 [0.913, 1.0]. The diastolic-only diseases score low (MS 0.088), as they should for a model trained only on systolic murmurs.
   - **Caveat on Check 3:** the ranking is right but the absolute probabilities are not. Among murmur classes almost every patient is called Harsh (0.97 to 1.00 in every group) and mostly Plateau (0.73 to 0.94), so the AUCs come from small shifts inside one dominant label. On adults the attribute probabilities would need recalibrating before they could be read as labels. Groups are small (8 AS, 11 MR, 21 Normal), so the intervals are wide.
   - **Overall:** the trained heartbeat finder holds up on other people's recordings; the murmur-vs-no-murmur part ranks diseased adults far above normal ones; the attribute parts rank AS and MR in mostly the textbook direction but are badly calibrated outside CirCor; the timing classes do not carry over to the manikin. None of this changes the presented model.
+
+### D46 — 2026-12-04 — Overnight pre-registered method grid and its two confirmatory contrasts (declared before any grid result)
+- **Why:** the student asked for an overnight, pre-registered search of the method space, set out in the research report `agents/literature/reports/Murmur method grid overnight search.md`. Its notes are in `agents/literature/research_notes/Murmur method grid overnight search/`. The goal is to measure two things: how much a search of this size fools itself, and which design choices move each attribute. A higher score is not the goal. The Phase 1 diagnosis (`docs/diagnostics_overnight.md`) set the order of what is tested. `code/model_c_simple/model_c_simple.py` is not touched. Protected inputs are hash-checked before every commit (`code/analysis/overnight/check_protected.py`).
+- **Not blind:** C-simple's results and the Phase 1 tables are known. No outer-test score of any grid cell existed when this entry was committed. Pilot timings used one inner fold and recorded times only (`results/tables/overnight/pilot_timing.csv`).
+- **The grid:** `code/configs/grid/grid.yaml`, written by `code/analysis/overnight/grid/grid_spec.py`. It has 139 Tier-1 cells: 2 reference, 100 H, 27 M, 4 L and 6 controls. Code is in `code/analysis/overnight/grid/`: front ends, models, runner, Tier 2 and the procedure, plus the tests.
+  - **Reference cells:** C-simple itself, run with the D42 finder and with expert marks. Each cell keeps C-simple's 17-setup menu and its menu-order tie rule. `csimple_ref.py` copies `model_c_probabilities.py` verbatim, and a test checks that the reference cell's labels and probabilities equal that script's on the primary partition.
+  - **B1 (H, fully crossed):** added family {none, per-state MFCC, per-state statistics} × classifier {L2-LR, L1-LR, PLS-DA→LR, PCA→LDA, shrinkage LDA (OAS or fixed), nearest shrunken centroids} × reduction {none, ANOVA top-k, per-spot PCA}, with the D42 finder. This crosses family × classifier and reduction × classifier.
+  - **B2 (H):** segmenter {expert marks (oracle), D42 finder on Wiener-denoised sound} × family, with four classifiers. Fixed 0.8 s windows are included as the control. This crosses segmenter × family.
+  - **B3 (H):** beat aggregation {median+IQR, 10/50/90 percentiles} × spot aggregation {concatenation, symmetric mean+max}. The procedure chooses per task, which crosses aggregation × task.
+  - **B4 (M):** balanced bagging × {L2-LR, PCA→LDA}. SMOTE is included only with L2-LR after ANOVA selection (L). This crosses resampler × classifier.
+  - **M and L levels, one at a time from the base:**
+    - phase bins 12 and 4, and MIL beat pooling, each crossed with the finder, the oracle and fixed windows;
+    - band layouts: Potes 9 bands, and a hybrid of 9 bands plus 400–800 and 800–2,000 Hz;
+    - 1 s trim with spike removal, and feature-input denoising (control);
+    - catch22 on systolic and diastolic envelopes;
+    - 20% trimmed-mean pooling;
+    - audibility-weighted spots, concatenation plus mean, and per-spot models for decision-level fusion;
+    - ridge;
+    - LightGBM, scattering and envelope PCA (L).
+  - **Tier 2, computed from saved probabilities:**
+    - a temperature per cell × task × outer fold, fitted on inner out-of-fold probabilities before any vote or τ;
+    - total τ ∈ {1, 0.5, 0, 1.5}, where class weights, equal LDA priors and τ are one factor: score = log p + (1 − τ) log π;
+    - soft and hard presence gates, using each cell's own presence model, which is fitted on all children;
+    - a soft vote of the four C-simple families on the same front end;
+    - per-spot fusion by mean or geometric mean.
+- **Excluded or cut, with reasons (also in grid.yaml):**
+  - **X levels:** SMOTE with LDA, shrinkage LDA, NSC or QDA; augmentation that corrupts labels; frozen AST, CNN14 and BEATs encoders.
+  - **Practical exclusions:**
+    - MiniRocket: installing aeon would downgrade numpy 2.5.5→2.3.5, pandas and scipy in the venv.
+    - pyPCG Springer: needs Microsoft C++ Build Tools.
+    - TabPFN: `TABPFN_TOKEN` is not set.
+    - CardioPHON: L, not budgeted.
+  - **Cut for budget:**
+    - stability selection;
+    - elastic net without reduction;
+    - joint stacking;
+    - ordinal grading;
+    - beat bootstrap and the bagged winner (code kept and tested);
+    - L1-LR in B2 and B3, so the four-family vote exists only for B1 front ends;
+    - PLS k = 16.
+- **Changes from C-simple's methods in the new cells (the reference cells are unchanged):**
+  1. L1-LR is one-vs-rest liblinear (fully converged, about 10× faster). C-simple uses multinomial saga with tol 1e-2, which D37 found not converged.
+  2. L2-LR is solved on the full-rank PCA scores, which gives the same model and is tested.
+  3. Shrinkage LDA uses Woodbury algebra, so the 3,340² covariance is never formed; tested against the dense solution.
+  4. Grids are widened at the edges inner CV chose in Phase 1: L2 C = 0.0001, PLS k = 1, LDA k = 8.
+  5. In every new cell, any grid point with a non-converged fit is excluded by rule, and the exclusion is logged.
+- **The search procedure (the "algorithm" whose estimate is the headline).** Per task and outer fold:
+  1. Every candidate (cell × Tier-2 level) is scored by pooled inner out-of-fold UMS over the fixed class list.
+  2. The top 20 are re-scored on 2 extra inner repeats. These are new grouped, stratified 4-fold splits of the same outer-training children, and every member cell is refitted on them.
+  3. The final score is the mean over the 3 inner runs.
+  4. Ties go to fewest features, then the simplest family, then the simplest Tier-2 level. Inside a cell, ties go to the most regularised grid point. Tie counts are logged.
+
+  Outer-test labels never reach selection; a unit test checks this.
+- **Confirmatory contrasts.** Each contrast is the nested estimate of this Round-1 procedure, exactly as committed with this entry (git commit = code hash), minus C-simple. Paired stratified child bootstrap, 2,000 draws, seed 0, one resample matrix per task (protocol §5). The bootstrap holds predictions fixed, so it does not include training or search variance.
+  1. **Deployable:** the procedure restricted to non-oracle segmenters, minus C-simple with the D42 finder.
+  2. **Oracle-labelled:** the full procedure, including expert-mark levels, minus C-simple with expert marks.
+
+  Each contrast is run on primary, rep1, rep2 and rep3.
+
+  | Call | Rule |
+  |---|---|
+  | **Better** | the 95% lower bound is above 0 on all four partitions |
+  | **Equivalent** | the 90% CI lies within ±0.03 (δ) on all four |
+  | **Inconclusive** | otherwise |
+
+  **These two contrasts do not join the Holm family of `docs/evaluation_protocol.md`.** That family is M − B0-cw per task. These are a separate, pre-declared pair, each judged by its own all-four-partitions rule, with no p-values and no further adjustment. The deployable contrast is the primary one.
+- **Descriptive only:**
+  - **Per-cell results, with no p-values:** the specification curve, the best fixed configuration, fANOVA main effects and interactions per attribute, and the per-attribute map of factors.
+  - **Expert-mark levels:** labelled as oracles in every table.
+  - **Winner's curse:** best fixed configuration minus nested estimate, on real labels and on the null. The effective number of independent configurations is computed with Li & Ji (2005) and Nyholt (2004) from the correlation of per-child correctness across configurations.
+- **Null check first (Phase 3):** the whole procedure runs on a grouped label permutation (null1: whole children permuted, and children seen twice permuted among themselves) before any real-label outer score is read.
+  - **Pass:** the nested null main score's 95% CI includes chance. Chance is 0.271, the mean of 1/K over timing, shape, pitch and quality.
+  - **Winner's curse under the null:** the best fixed configuration's null score sits above the nested estimate, and that gap is measured.
+  - **If it fails:** fix the code. After three attempts or 4 hours, Phases 3–5 are marked blocked.
+- **Partitions:** rep3 was made with the D28 rule: `HM_SPLIT_TAG=rep3 ... splits --rank 3`, giving seed 16 with label counts only. It is in `data/splits_rep3/`, committed with this entry, and stays unscored until Phase 7. The D42 finder is cross-fitted per partition. `finder_marks.py` reruns it and saves beat marks; on primary its vectors were byte-identical to the D42 cache for 2,406 of 2,406 recordings. Primary caches are never reused on other partitions.
+- **Budget (machine shared; one worker measured):**
+  - The grid's estimated total is 614 worker-minutes.
+  - The cap is Σt ≤ 0.5 × 30 h × W / 6, which is 600 at the planned W = 4; the estimate is 2% over, within the precision of the pilot estimates.
+  - W is rechecked at every launch: `grid_run.py` holds new cells while free RAM is below 0.35 GB.
+  - If Round 1 runs well over its estimate, unstarted cells are cut from the end of the priority order (L, then M) before any result is read, and the cut is logged.
+- **Packages added to `.venv`** (2026-12-04; numpy 2.5.5, scipy 1.18.1, pandas 3.1.1 and scikit-learn 1.9.1 unchanged): lightgbm 4.7.0 (MIT), imbalanced-learn 0.14.2 (MIT), sklearn-compat 0.1.6 (BSD-3), pycatch22 1.0.2 (**GPL-3**, disclosed), kymatio 0.3.0 (BSD-3).
+- **Infrastructure finding, logged:** processes started through WMI (`Win32_Process.Create`) run inside the WMI provider host's job object. Its quota is MemoryPerHost 512 MB and MemoryAllHosts 1 GB (`__ProviderHostQuotaConfiguration`). Four overnight jobs started that way were killed together, with no error, once their combined memory passed the quota (2026-12-04 about 03:55). This is the likely cause of the unexplained kills in D37 and D43. Heavy jobs now run as background jobs of the Claude session; the quota (a system setting) was not changed.

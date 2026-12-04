@@ -1,0 +1,209 @@
+{
+ "partition": "rep1",
+ "models": [
+  {
+   "name": "C-simple (expert marks)",
+   "group": "presented",
+   "kind": "csimple",
+   "source": "simple_c/rep1",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)",
+   "csimple_expert_probs": "pending: D:/Connor's_Drive/heart-murmur/results/experiments/c_probabilities/expert_rep1/predictions.csv not found"
+  },
+  {
+   "name": "C-simple (trained finder)",
+   "group": "D42 reruns",
+   "kind": "cprob",
+   "source": "c_probabilities/trained_rep1/predictions.csv",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-simple (trained finder) + Normal offset",
+   "group": "D42 reruns",
+   "kind": "cprob_offset",
+   "source": "c_probabilities/trained_rep1/predictions.csv",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C (13 families)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261123-123223_c_cycle_full_split-rep1",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)"
+  },
+  {
+   "name": "M (AST attention)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261118-102941_m_attention_mtl_full_split-rep1",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B0-cw",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261118-103150_b0_class_weighted_full_split-rep1",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B1 (AST + LR)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261118-102706_b1_ast_probe_full_split-rep1",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle+AST (D29)",
+   "group": "explanatory",
+   "kind": "run",
+   "source": "20261118-230915_m_cycle_ast_full_split-rep1",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-aud (D30)",
+   "group": "explanatory",
+   "kind": "run",
+   "source": "20261118-235719_m_aud_full_split-rep1",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cnn+AST (D31)",
+   "group": "explanatory",
+   "kind": "run",
+   "source": "20261119-012617_m_cnn_ast_full_split-rep1",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-out (D32)",
+   "group": "explanatory",
+   "kind": "run",
+   "source": "20261122-205539_m_out_full_split-rep1",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  }
+ ],
+ "pending": [
+  {
+   "model": "C-simple (expert marks) probabilities and + Normal offset",
+   "missing": "c_probabilities/expert_rep1/predictions.csv"
+  }
+ ],
+ "skipped": [],
+ "core_models_present": [
+  "C-simple (expert marks)",
+  "C-simple (trained finder)",
+  "C (13 families)",
+  "M (AST attention)",
+  "B0-cw",
+  "B1 (AST + LR)"
+ ],
+ "seconds": 81.6
+}

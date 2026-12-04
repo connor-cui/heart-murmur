@@ -1,0 +1,613 @@
+{
+ "partition": "primary",
+ "models": [
+  {
+   "name": "C-simple (expert marks)",
+   "group": "presented",
+   "kind": "csimple",
+   "source": "simple_c/primary",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true,
+   "csimple_expert_prob_label_agreement": 1.0
+  },
+  {
+   "name": "C-simple (trained finder)",
+   "group": "D42 reruns",
+   "kind": "cprob",
+   "source": "c_probabilities/trained_primary/predictions.csv",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-simple (trained finder) + Normal offset",
+   "group": "D42 reruns",
+   "kind": "cprob_offset",
+   "source": "c_probabilities/trained_primary/predictions.csv",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-simple (old automatic finder)",
+   "group": "D42 reruns",
+   "kind": "cprob",
+   "source": "c_probabilities/auto_primary/predictions.csv",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-simple (old automatic finder) + Normal offset",
+   "group": "D42 reruns",
+   "kind": "cprob_offset",
+   "source": "c_probabilities/auto_primary/predictions.csv",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-simple (expert marks) + Normal offset",
+   "group": "D42 reruns",
+   "kind": "cprob_offset",
+   "source": "c_probabilities/expert_primary/predictions.csv",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C (13 families)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261123-003546_c_cycle_full",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)"
+  },
+  {
+   "name": "M (AST attention)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261117-215827_m_attention_mtl_full",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B0-cw",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261117-164557_b0_class_weighted_full",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B1 (AST + LR)",
+   "group": "reference",
+   "kind": "run",
+   "source": "20261117-230106_b1_ast_probe_full",
+   "core": true,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "C-lda (D38)",
+   "group": "failed: simpler menu",
+   "kind": "run",
+   "source": "20261123-003546_c_cycle_full/families/lda",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)"
+  },
+  {
+   "name": "B0 (paper)",
+   "group": "baseline",
+   "kind": "run",
+   "source": "20261117-185319_b0_late_fusion_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": false
+  },
+  {
+   "name": "C-auto (D36)",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261125-114414_c_cycle_auto_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)"
+  },
+  {
+   "name": "M-cycle-auto (D29)",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261118-225057_m_cycle_auto_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle+AST-auto (D29)",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261118-225404_m_cycle_ast_auto_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-auto-S1",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261118-011513_m_auto_s1_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-audio-only",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261118-033407_m_audio_only_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B0-auto-S1",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261117-230346_b0_auto_s1_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": false
+  },
+  {
+   "name": "B0-audio-only",
+   "group": "failed: automatic heartbeats",
+   "kind": "run",
+   "source": "20261118-052957_b0_audio_only_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": false
+  },
+  {
+   "name": "C-ast (D36)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261125-001627_c_ast_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": false,
+   "class_weighted": "n/a (no probabilities)"
+  },
+  {
+   "name": "M-cnn14 (D27)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261118-011214_m_cnn14_8k_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cnn (D31)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261119-011218_m_cnn_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cnn+AST (D31)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261119-005556_m_cnn_ast_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle (D29)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261118-224750_m_cycle_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle+AST (D29)",
+   "group": "failed: other features",
+   "kind": "run",
+   "source": "20261118-224429_m_cycle_ast_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-aud (D30)",
+   "group": "failed: extra supervision",
+   "kind": "run",
+   "source": "20261118-233937_m_aud_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle-aud (D30)",
+   "group": "failed: extra supervision",
+   "kind": "run",
+   "source": "20261118-234315_m_cycle_aud_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-out (D32)",
+   "group": "failed: extra supervision",
+   "kind": "run",
+   "source": "20261122-211532_m_out_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-mean (ablation)",
+   "group": "ablation",
+   "kind": "run",
+   "source": "20261117-220657_m_mean_pool_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-noloc (ablation)",
+   "group": "ablation",
+   "kind": "run",
+   "source": "20261117-224942_m_no_loc_aux_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-single grading (ablation)",
+   "group": "ablation",
+   "kind": "run",
+   "source": "20261117-223602_m_single_task_grading_full",
+   "core": false,
+   "n_rows": 584,
+   "tasks": [
+    "grading"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "B0-heard (robustness)",
+   "group": "ablation",
+   "kind": "run",
+   "source": "20261117-210442_b0_heard_at_spot_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": false
+  },
+  {
+   "name": "M-cnn14 + AdaBN 1950 Hz (D43 A)",
+   "group": "D43 fixes",
+   "kind": "run",
+   "source": "20261203-113454_m_cnn14_8k_adabn_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cnn 5-CNN ensemble (D43 B)",
+   "group": "D43 fixes",
+   "kind": "run",
+   "source": "20261203-003949_m_cnn_ensemble_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  },
+  {
+   "name": "M-cycle trained finder (D43 C)",
+   "group": "D43 fixes",
+   "kind": "run",
+   "source": "20261202-221135_m_cycle_trained_full",
+   "core": false,
+   "n_rows": 2917,
+   "tasks": [
+    "grading",
+    "pitch",
+    "quality",
+    "shape",
+    "timing"
+   ],
+   "has_probabilities": true,
+   "class_weighted": true
+  }
+ ],
+ "pending": [
+  {
+   "model": "M-cnn14 + AdaBN 750 Hz (D43 A)",
+   "missing": "D:/Connor's_Drive/heart-murmur/results/experiments/2026*_m_cnn14_8k_adabn_750_full (no finished run with metrics.json)"
+  }
+ ],
+ "skipped": [],
+ "core_models_present": [
+  "C-simple (expert marks)",
+  "C-simple (trained finder)",
+  "C (13 families)",
+  "M (AST attention)",
+  "B0-cw",
+  "B1 (AST + LR)"
+ ],
+ "seconds": 211.2
+}

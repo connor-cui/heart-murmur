@@ -1,0 +1,14 @@
+== start Fri Dec  4 03:15:13 EST 2026
+step features (plain): 3163 recordings, 7.0 min
+steps plain exit 0 Fri Dec  4 03:22:37 EST 2026
+fold 0 done, 482 recordings, 2.3 min
+fold 1 done, 477 recordings, 4.2 min
+fold 2 done, 482 recordings, 6.3 min
+fold 3 done, 488 recordings, 8.6 min
+fold 4 done, 477 recordings, 11.0 min
+S1 agreement (plain, primary): F1 0.8935
+identical to the D42 cache: 1.0000 of 2406 recordings
+minutes: 11.1
+marks plain primary exit 0 Fri Dec  4 03:34:03 EST 2026
+fold 0 done, 481 recordings, 3.7 min
+fold 1 done, 485 recordings, 7.1 min

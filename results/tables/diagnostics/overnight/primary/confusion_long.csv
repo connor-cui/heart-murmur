@@ -1,0 +1,2254 @@
+model,task,true,pred,n
+C-simple (expert marks),grading,Normal,Normal,412
+C-simple (expert marks),grading,Normal,Soft,53
+C-simple (expert marks),grading,Normal,Loud,0
+C-simple (expert marks),grading,Soft,Normal,21
+C-simple (expert marks),grading,Soft,Soft,45
+C-simple (expert marks),grading,Soft,Loud,7
+C-simple (expert marks),grading,Loud,Normal,0
+C-simple (expert marks),grading,Loud,Soft,3
+C-simple (expert marks),grading,Loud,Loud,43
+C-simple (expert marks),timing,Normal,Normal,417
+C-simple (expert marks),timing,Normal,Early,36
+C-simple (expert marks),timing,Normal,Mid,3
+C-simple (expert marks),timing,Normal,Holo,9
+C-simple (expert marks),timing,Early,Normal,9
+C-simple (expert marks),timing,Early,Early,26
+C-simple (expert marks),timing,Early,Mid,2
+C-simple (expert marks),timing,Early,Holo,4
+C-simple (expert marks),timing,Mid,Normal,0
+C-simple (expert marks),timing,Mid,Early,3
+C-simple (expert marks),timing,Mid,Mid,3
+C-simple (expert marks),timing,Mid,Holo,6
+C-simple (expert marks),timing,Holo,Normal,9
+C-simple (expert marks),timing,Holo,Early,14
+C-simple (expert marks),timing,Holo,Mid,5
+C-simple (expert marks),timing,Holo,Holo,37
+C-simple (expert marks),shape,Normal,Normal,419
+C-simple (expert marks),shape,Normal,Decrescendo,25
+C-simple (expert marks),shape,Normal,Diamond,7
+C-simple (expert marks),shape,Normal,Plateau,14
+C-simple (expert marks),shape,Decrescendo,Normal,4
+C-simple (expert marks),shape,Decrescendo,Decrescendo,12
+C-simple (expert marks),shape,Decrescendo,Diamond,0
+C-simple (expert marks),shape,Decrescendo,Plateau,8
+C-simple (expert marks),shape,Diamond,Normal,0
+C-simple (expert marks),shape,Diamond,Decrescendo,3
+C-simple (expert marks),shape,Diamond,Diamond,17
+C-simple (expert marks),shape,Diamond,Plateau,2
+C-simple (expert marks),shape,Plateau,Normal,12
+C-simple (expert marks),shape,Plateau,Decrescendo,18
+C-simple (expert marks),shape,Plateau,Diamond,17
+C-simple (expert marks),shape,Plateau,Plateau,25
+C-simple (expert marks),pitch,Normal,Normal,394
+C-simple (expert marks),pitch,Normal,Low,70
+C-simple (expert marks),pitch,Normal,Medium,1
+C-simple (expert marks),pitch,Normal,High,0
+C-simple (expert marks),pitch,Low,Normal,17
+C-simple (expert marks),pitch,Low,Low,33
+C-simple (expert marks),pitch,Low,Medium,5
+C-simple (expert marks),pitch,Low,High,0
+C-simple (expert marks),pitch,Medium,Normal,1
+C-simple (expert marks),pitch,Medium,Low,6
+C-simple (expert marks),pitch,Medium,Medium,21
+C-simple (expert marks),pitch,Medium,High,5
+C-simple (expert marks),pitch,High,Normal,0
+C-simple (expert marks),pitch,High,Low,0
+C-simple (expert marks),pitch,High,Medium,4
+C-simple (expert marks),pitch,High,High,27
+C-simple (expert marks),quality,Normal,Normal,440
+C-simple (expert marks),quality,Normal,Blowing,20
+C-simple (expert marks),quality,Normal,Harsh,5
+C-simple (expert marks),quality,Blowing,Normal,18
+C-simple (expert marks),quality,Blowing,Blowing,16
+C-simple (expert marks),quality,Blowing,Harsh,19
+C-simple (expert marks),quality,Harsh,Normal,10
+C-simple (expert marks),quality,Harsh,Blowing,15
+C-simple (expert marks),quality,Harsh,Harsh,40
+C-simple (trained finder),grading,Normal,Normal,413
+C-simple (trained finder),grading,Normal,Soft,48
+C-simple (trained finder),grading,Normal,Loud,4
+C-simple (trained finder),grading,Soft,Normal,20
+C-simple (trained finder),grading,Soft,Soft,43
+C-simple (trained finder),grading,Soft,Loud,10
+C-simple (trained finder),grading,Loud,Normal,0
+C-simple (trained finder),grading,Loud,Soft,6
+C-simple (trained finder),grading,Loud,Loud,40
+C-simple (trained finder),timing,Normal,Normal,439
+C-simple (trained finder),timing,Normal,Early,19
+C-simple (trained finder),timing,Normal,Mid,1
+C-simple (trained finder),timing,Normal,Holo,6
+C-simple (trained finder),timing,Early,Normal,11
+C-simple (trained finder),timing,Early,Early,28
+C-simple (trained finder),timing,Early,Mid,0
+C-simple (trained finder),timing,Early,Holo,2
+C-simple (trained finder),timing,Mid,Normal,0
+C-simple (trained finder),timing,Mid,Early,1
+C-simple (trained finder),timing,Mid,Mid,4
+C-simple (trained finder),timing,Mid,Holo,7
+C-simple (trained finder),timing,Holo,Normal,13
+C-simple (trained finder),timing,Holo,Early,10
+C-simple (trained finder),timing,Holo,Mid,7
+C-simple (trained finder),timing,Holo,Holo,35
+C-simple (trained finder),shape,Normal,Normal,443
+C-simple (trained finder),shape,Normal,Decrescendo,8
+C-simple (trained finder),shape,Normal,Diamond,2
+C-simple (trained finder),shape,Normal,Plateau,12
+C-simple (trained finder),shape,Decrescendo,Normal,4
+C-simple (trained finder),shape,Decrescendo,Decrescendo,9
+C-simple (trained finder),shape,Decrescendo,Diamond,0
+C-simple (trained finder),shape,Decrescendo,Plateau,11
+C-simple (trained finder),shape,Diamond,Normal,1
+C-simple (trained finder),shape,Diamond,Decrescendo,3
+C-simple (trained finder),shape,Diamond,Diamond,14
+C-simple (trained finder),shape,Diamond,Plateau,4
+C-simple (trained finder),shape,Plateau,Normal,27
+C-simple (trained finder),shape,Plateau,Decrescendo,11
+C-simple (trained finder),shape,Plateau,Diamond,9
+C-simple (trained finder),shape,Plateau,Plateau,25
+C-simple (trained finder),pitch,Normal,Normal,393
+C-simple (trained finder),pitch,Normal,Low,72
+C-simple (trained finder),pitch,Normal,Medium,0
+C-simple (trained finder),pitch,Normal,High,0
+C-simple (trained finder),pitch,Low,Normal,17
+C-simple (trained finder),pitch,Low,Low,34
+C-simple (trained finder),pitch,Low,Medium,4
+C-simple (trained finder),pitch,Low,High,0
+C-simple (trained finder),pitch,Medium,Normal,1
+C-simple (trained finder),pitch,Medium,Low,6
+C-simple (trained finder),pitch,Medium,Medium,18
+C-simple (trained finder),pitch,Medium,High,8
+C-simple (trained finder),pitch,High,Normal,0
+C-simple (trained finder),pitch,High,Low,0
+C-simple (trained finder),pitch,High,Medium,5
+C-simple (trained finder),pitch,High,High,26
+C-simple (trained finder),quality,Normal,Normal,421
+C-simple (trained finder),quality,Normal,Blowing,30
+C-simple (trained finder),quality,Normal,Harsh,14
+C-simple (trained finder),quality,Blowing,Normal,11
+C-simple (trained finder),quality,Blowing,Blowing,26
+C-simple (trained finder),quality,Blowing,Harsh,16
+C-simple (trained finder),quality,Harsh,Normal,8
+C-simple (trained finder),quality,Harsh,Blowing,16
+C-simple (trained finder),quality,Harsh,Harsh,41
+C-simple (trained finder) + Normal offset,grading,Normal,Normal,405
+C-simple (trained finder) + Normal offset,grading,Normal,Soft,56
+C-simple (trained finder) + Normal offset,grading,Normal,Loud,4
+C-simple (trained finder) + Normal offset,grading,Soft,Normal,15
+C-simple (trained finder) + Normal offset,grading,Soft,Soft,48
+C-simple (trained finder) + Normal offset,grading,Soft,Loud,10
+C-simple (trained finder) + Normal offset,grading,Loud,Normal,0
+C-simple (trained finder) + Normal offset,grading,Loud,Soft,6
+C-simple (trained finder) + Normal offset,grading,Loud,Loud,40
+C-simple (trained finder) + Normal offset,timing,Normal,Normal,412
+C-simple (trained finder) + Normal offset,timing,Normal,Early,45
+C-simple (trained finder) + Normal offset,timing,Normal,Mid,1
+C-simple (trained finder) + Normal offset,timing,Normal,Holo,7
+C-simple (trained finder) + Normal offset,timing,Early,Normal,8
+C-simple (trained finder) + Normal offset,timing,Early,Early,31
+C-simple (trained finder) + Normal offset,timing,Early,Mid,0
+C-simple (trained finder) + Normal offset,timing,Early,Holo,2
+C-simple (trained finder) + Normal offset,timing,Mid,Normal,0
+C-simple (trained finder) + Normal offset,timing,Mid,Early,1
+C-simple (trained finder) + Normal offset,timing,Mid,Mid,4
+C-simple (trained finder) + Normal offset,timing,Mid,Holo,7
+C-simple (trained finder) + Normal offset,timing,Holo,Normal,8
+C-simple (trained finder) + Normal offset,timing,Holo,Early,15
+C-simple (trained finder) + Normal offset,timing,Holo,Mid,7
+C-simple (trained finder) + Normal offset,timing,Holo,Holo,35
+C-simple (trained finder) + Normal offset,shape,Normal,Normal,426
+C-simple (trained finder) + Normal offset,shape,Normal,Decrescendo,7
+C-simple (trained finder) + Normal offset,shape,Normal,Diamond,1
+C-simple (trained finder) + Normal offset,shape,Normal,Plateau,31
+C-simple (trained finder) + Normal offset,shape,Decrescendo,Normal,1
+C-simple (trained finder) + Normal offset,shape,Decrescendo,Decrescendo,9
+C-simple (trained finder) + Normal offset,shape,Decrescendo,Diamond,0
+C-simple (trained finder) + Normal offset,shape,Decrescendo,Plateau,14
+C-simple (trained finder) + Normal offset,shape,Diamond,Normal,0
+C-simple (trained finder) + Normal offset,shape,Diamond,Decrescendo,3
+C-simple (trained finder) + Normal offset,shape,Diamond,Diamond,14
+C-simple (trained finder) + Normal offset,shape,Diamond,Plateau,5
+C-simple (trained finder) + Normal offset,shape,Plateau,Normal,20
+C-simple (trained finder) + Normal offset,shape,Plateau,Decrescendo,12
+C-simple (trained finder) + Normal offset,shape,Plateau,Diamond,9
+C-simple (trained finder) + Normal offset,shape,Plateau,Plateau,31
+C-simple (trained finder) + Normal offset,pitch,Normal,Normal,372
+C-simple (trained finder) + Normal offset,pitch,Normal,Low,93
+C-simple (trained finder) + Normal offset,pitch,Normal,Medium,0
+C-simple (trained finder) + Normal offset,pitch,Normal,High,0
+C-simple (trained finder) + Normal offset,pitch,Low,Normal,16
+C-simple (trained finder) + Normal offset,pitch,Low,Low,35
+C-simple (trained finder) + Normal offset,pitch,Low,Medium,4
+C-simple (trained finder) + Normal offset,pitch,Low,High,0
+C-simple (trained finder) + Normal offset,pitch,Medium,Normal,1
+C-simple (trained finder) + Normal offset,pitch,Medium,Low,6
+C-simple (trained finder) + Normal offset,pitch,Medium,Medium,18
+C-simple (trained finder) + Normal offset,pitch,Medium,High,8
+C-simple (trained finder) + Normal offset,pitch,High,Normal,0
+C-simple (trained finder) + Normal offset,pitch,High,Low,0
+C-simple (trained finder) + Normal offset,pitch,High,Medium,5
+C-simple (trained finder) + Normal offset,pitch,High,High,26
+C-simple (trained finder) + Normal offset,quality,Normal,Normal,419
+C-simple (trained finder) + Normal offset,quality,Normal,Blowing,32
+C-simple (trained finder) + Normal offset,quality,Normal,Harsh,14
+C-simple (trained finder) + Normal offset,quality,Blowing,Normal,10
+C-simple (trained finder) + Normal offset,quality,Blowing,Blowing,27
+C-simple (trained finder) + Normal offset,quality,Blowing,Harsh,16
+C-simple (trained finder) + Normal offset,quality,Harsh,Normal,5
+C-simple (trained finder) + Normal offset,quality,Harsh,Blowing,19
+C-simple (trained finder) + Normal offset,quality,Harsh,Harsh,41
+C-simple (old automatic finder),grading,Normal,Normal,381
+C-simple (old automatic finder),grading,Normal,Soft,84
+C-simple (old automatic finder),grading,Normal,Loud,0
+C-simple (old automatic finder),grading,Soft,Normal,31
+C-simple (old automatic finder),grading,Soft,Soft,38
+C-simple (old automatic finder),grading,Soft,Loud,4
+C-simple (old automatic finder),grading,Loud,Normal,1
+C-simple (old automatic finder),grading,Loud,Soft,11
+C-simple (old automatic finder),grading,Loud,Loud,34
+C-simple (old automatic finder),timing,Normal,Normal,305
+C-simple (old automatic finder),timing,Normal,Early,80
+C-simple (old automatic finder),timing,Normal,Mid,27
+C-simple (old automatic finder),timing,Normal,Holo,53
+C-simple (old automatic finder),timing,Early,Normal,13
+C-simple (old automatic finder),timing,Early,Early,18
+C-simple (old automatic finder),timing,Early,Mid,1
+C-simple (old automatic finder),timing,Early,Holo,9
+C-simple (old automatic finder),timing,Mid,Normal,0
+C-simple (old automatic finder),timing,Mid,Early,2
+C-simple (old automatic finder),timing,Mid,Mid,5
+C-simple (old automatic finder),timing,Mid,Holo,5
+C-simple (old automatic finder),timing,Holo,Normal,6
+C-simple (old automatic finder),timing,Holo,Early,12
+C-simple (old automatic finder),timing,Holo,Mid,10
+C-simple (old automatic finder),timing,Holo,Holo,37
+C-simple (old automatic finder),shape,Normal,Normal,376
+C-simple (old automatic finder),shape,Normal,Decrescendo,35
+C-simple (old automatic finder),shape,Normal,Diamond,20
+C-simple (old automatic finder),shape,Normal,Plateau,34
+C-simple (old automatic finder),shape,Decrescendo,Normal,8
+C-simple (old automatic finder),shape,Decrescendo,Decrescendo,7
+C-simple (old automatic finder),shape,Decrescendo,Diamond,2
+C-simple (old automatic finder),shape,Decrescendo,Plateau,7
+C-simple (old automatic finder),shape,Diamond,Normal,1
+C-simple (old automatic finder),shape,Diamond,Decrescendo,4
+C-simple (old automatic finder),shape,Diamond,Diamond,11
+C-simple (old automatic finder),shape,Diamond,Plateau,6
+C-simple (old automatic finder),shape,Plateau,Normal,22
+C-simple (old automatic finder),shape,Plateau,Decrescendo,14
+C-simple (old automatic finder),shape,Plateau,Diamond,14
+C-simple (old automatic finder),shape,Plateau,Plateau,22
+C-simple (old automatic finder),pitch,Normal,Normal,361
+C-simple (old automatic finder),pitch,Normal,Low,91
+C-simple (old automatic finder),pitch,Normal,Medium,13
+C-simple (old automatic finder),pitch,Normal,High,0
+C-simple (old automatic finder),pitch,Low,Normal,25
+C-simple (old automatic finder),pitch,Low,Low,22
+C-simple (old automatic finder),pitch,Low,Medium,8
+C-simple (old automatic finder),pitch,Low,High,0
+C-simple (old automatic finder),pitch,Medium,Normal,4
+C-simple (old automatic finder),pitch,Medium,Low,9
+C-simple (old automatic finder),pitch,Medium,Medium,13
+C-simple (old automatic finder),pitch,Medium,High,7
+C-simple (old automatic finder),pitch,High,Normal,0
+C-simple (old automatic finder),pitch,High,Low,1
+C-simple (old automatic finder),pitch,High,Medium,6
+C-simple (old automatic finder),pitch,High,High,24
+C-simple (old automatic finder),quality,Normal,Normal,397
+C-simple (old automatic finder),quality,Normal,Blowing,62
+C-simple (old automatic finder),quality,Normal,Harsh,6
+C-simple (old automatic finder),quality,Blowing,Normal,20
+C-simple (old automatic finder),quality,Blowing,Blowing,18
+C-simple (old automatic finder),quality,Blowing,Harsh,15
+C-simple (old automatic finder),quality,Harsh,Normal,14
+C-simple (old automatic finder),quality,Harsh,Blowing,19
+C-simple (old automatic finder),quality,Harsh,Harsh,32
+C-simple (old automatic finder) + Normal offset,grading,Normal,Normal,387
+C-simple (old automatic finder) + Normal offset,grading,Normal,Soft,78
+C-simple (old automatic finder) + Normal offset,grading,Normal,Loud,0
+C-simple (old automatic finder) + Normal offset,grading,Soft,Normal,35
+C-simple (old automatic finder) + Normal offset,grading,Soft,Soft,34
+C-simple (old automatic finder) + Normal offset,grading,Soft,Loud,4
+C-simple (old automatic finder) + Normal offset,grading,Loud,Normal,1
+C-simple (old automatic finder) + Normal offset,grading,Loud,Soft,11
+C-simple (old automatic finder) + Normal offset,grading,Loud,Loud,34
+C-simple (old automatic finder) + Normal offset,timing,Normal,Normal,299
+C-simple (old automatic finder) + Normal offset,timing,Normal,Early,85
+C-simple (old automatic finder) + Normal offset,timing,Normal,Mid,27
+C-simple (old automatic finder) + Normal offset,timing,Normal,Holo,54
+C-simple (old automatic finder) + Normal offset,timing,Early,Normal,13
+C-simple (old automatic finder) + Normal offset,timing,Early,Early,18
+C-simple (old automatic finder) + Normal offset,timing,Early,Mid,1
+C-simple (old automatic finder) + Normal offset,timing,Early,Holo,9
+C-simple (old automatic finder) + Normal offset,timing,Mid,Normal,0
+C-simple (old automatic finder) + Normal offset,timing,Mid,Early,2
+C-simple (old automatic finder) + Normal offset,timing,Mid,Mid,5
+C-simple (old automatic finder) + Normal offset,timing,Mid,Holo,5
+C-simple (old automatic finder) + Normal offset,timing,Holo,Normal,6
+C-simple (old automatic finder) + Normal offset,timing,Holo,Early,12
+C-simple (old automatic finder) + Normal offset,timing,Holo,Mid,10
+C-simple (old automatic finder) + Normal offset,timing,Holo,Holo,37
+C-simple (old automatic finder) + Normal offset,shape,Normal,Normal,382
+C-simple (old automatic finder) + Normal offset,shape,Normal,Decrescendo,25
+C-simple (old automatic finder) + Normal offset,shape,Normal,Diamond,12
+C-simple (old automatic finder) + Normal offset,shape,Normal,Plateau,46
+C-simple (old automatic finder) + Normal offset,shape,Decrescendo,Normal,8
+C-simple (old automatic finder) + Normal offset,shape,Decrescendo,Decrescendo,7
+C-simple (old automatic finder) + Normal offset,shape,Decrescendo,Diamond,1
+C-simple (old automatic finder) + Normal offset,shape,Decrescendo,Plateau,8
+C-simple (old automatic finder) + Normal offset,shape,Diamond,Normal,2
+C-simple (old automatic finder) + Normal offset,shape,Diamond,Decrescendo,4
+C-simple (old automatic finder) + Normal offset,shape,Diamond,Diamond,10
+C-simple (old automatic finder) + Normal offset,shape,Diamond,Plateau,6
+C-simple (old automatic finder) + Normal offset,shape,Plateau,Normal,24
+C-simple (old automatic finder) + Normal offset,shape,Plateau,Decrescendo,12
+C-simple (old automatic finder) + Normal offset,shape,Plateau,Diamond,13
+C-simple (old automatic finder) + Normal offset,shape,Plateau,Plateau,23
+C-simple (old automatic finder) + Normal offset,pitch,Normal,Normal,277
+C-simple (old automatic finder) + Normal offset,pitch,Normal,Low,164
+C-simple (old automatic finder) + Normal offset,pitch,Normal,Medium,24
+C-simple (old automatic finder) + Normal offset,pitch,Normal,High,0
+C-simple (old automatic finder) + Normal offset,pitch,Low,Normal,19
+C-simple (old automatic finder) + Normal offset,pitch,Low,Low,27
+C-simple (old automatic finder) + Normal offset,pitch,Low,Medium,8
+C-simple (old automatic finder) + Normal offset,pitch,Low,High,1
+C-simple (old automatic finder) + Normal offset,pitch,Medium,Normal,4
+C-simple (old automatic finder) + Normal offset,pitch,Medium,Low,9
+C-simple (old automatic finder) + Normal offset,pitch,Medium,Medium,13
+C-simple (old automatic finder) + Normal offset,pitch,Medium,High,7
+C-simple (old automatic finder) + Normal offset,pitch,High,Normal,0
+C-simple (old automatic finder) + Normal offset,pitch,High,Low,1
+C-simple (old automatic finder) + Normal offset,pitch,High,Medium,6
+C-simple (old automatic finder) + Normal offset,pitch,High,High,24
+C-simple (old automatic finder) + Normal offset,quality,Normal,Normal,399
+C-simple (old automatic finder) + Normal offset,quality,Normal,Blowing,59
+C-simple (old automatic finder) + Normal offset,quality,Normal,Harsh,7
+C-simple (old automatic finder) + Normal offset,quality,Blowing,Normal,20
+C-simple (old automatic finder) + Normal offset,quality,Blowing,Blowing,18
+C-simple (old automatic finder) + Normal offset,quality,Blowing,Harsh,15
+C-simple (old automatic finder) + Normal offset,quality,Harsh,Normal,14
+C-simple (old automatic finder) + Normal offset,quality,Harsh,Blowing,18
+C-simple (old automatic finder) + Normal offset,quality,Harsh,Harsh,33
+C-simple (expert marks) + Normal offset,grading,Normal,Normal,403
+C-simple (expert marks) + Normal offset,grading,Normal,Soft,62
+C-simple (expert marks) + Normal offset,grading,Normal,Loud,0
+C-simple (expert marks) + Normal offset,grading,Soft,Normal,20
+C-simple (expert marks) + Normal offset,grading,Soft,Soft,46
+C-simple (expert marks) + Normal offset,grading,Soft,Loud,7
+C-simple (expert marks) + Normal offset,grading,Loud,Normal,0
+C-simple (expert marks) + Normal offset,grading,Loud,Soft,3
+C-simple (expert marks) + Normal offset,grading,Loud,Loud,43
+C-simple (expert marks) + Normal offset,timing,Normal,Normal,368
+C-simple (expert marks) + Normal offset,timing,Normal,Early,83
+C-simple (expert marks) + Normal offset,timing,Normal,Mid,4
+C-simple (expert marks) + Normal offset,timing,Normal,Holo,10
+C-simple (expert marks) + Normal offset,timing,Early,Normal,6
+C-simple (expert marks) + Normal offset,timing,Early,Early,29
+C-simple (expert marks) + Normal offset,timing,Early,Mid,2
+C-simple (expert marks) + Normal offset,timing,Early,Holo,4
+C-simple (expert marks) + Normal offset,timing,Mid,Normal,0
+C-simple (expert marks) + Normal offset,timing,Mid,Early,3
+C-simple (expert marks) + Normal offset,timing,Mid,Mid,3
+C-simple (expert marks) + Normal offset,timing,Mid,Holo,6
+C-simple (expert marks) + Normal offset,timing,Holo,Normal,8
+C-simple (expert marks) + Normal offset,timing,Holo,Early,15
+C-simple (expert marks) + Normal offset,timing,Holo,Mid,5
+C-simple (expert marks) + Normal offset,timing,Holo,Holo,37
+C-simple (expert marks) + Normal offset,shape,Normal,Normal,439
+C-simple (expert marks) + Normal offset,shape,Normal,Decrescendo,14
+C-simple (expert marks) + Normal offset,shape,Normal,Diamond,3
+C-simple (expert marks) + Normal offset,shape,Normal,Plateau,9
+C-simple (expert marks) + Normal offset,shape,Decrescendo,Normal,4
+C-simple (expert marks) + Normal offset,shape,Decrescendo,Decrescendo,12
+C-simple (expert marks) + Normal offset,shape,Decrescendo,Diamond,0
+C-simple (expert marks) + Normal offset,shape,Decrescendo,Plateau,8
+C-simple (expert marks) + Normal offset,shape,Diamond,Normal,1
+C-simple (expert marks) + Normal offset,shape,Diamond,Decrescendo,3
+C-simple (expert marks) + Normal offset,shape,Diamond,Diamond,16
+C-simple (expert marks) + Normal offset,shape,Diamond,Plateau,2
+C-simple (expert marks) + Normal offset,shape,Plateau,Normal,17
+C-simple (expert marks) + Normal offset,shape,Plateau,Decrescendo,16
+C-simple (expert marks) + Normal offset,shape,Plateau,Diamond,17
+C-simple (expert marks) + Normal offset,shape,Plateau,Plateau,22
+C-simple (expert marks) + Normal offset,pitch,Normal,Normal,381
+C-simple (expert marks) + Normal offset,pitch,Normal,Low,83
+C-simple (expert marks) + Normal offset,pitch,Normal,Medium,1
+C-simple (expert marks) + Normal offset,pitch,Normal,High,0
+C-simple (expert marks) + Normal offset,pitch,Low,Normal,14
+C-simple (expert marks) + Normal offset,pitch,Low,Low,36
+C-simple (expert marks) + Normal offset,pitch,Low,Medium,5
+C-simple (expert marks) + Normal offset,pitch,Low,High,0
+C-simple (expert marks) + Normal offset,pitch,Medium,Normal,1
+C-simple (expert marks) + Normal offset,pitch,Medium,Low,6
+C-simple (expert marks) + Normal offset,pitch,Medium,Medium,21
+C-simple (expert marks) + Normal offset,pitch,Medium,High,5
+C-simple (expert marks) + Normal offset,pitch,High,Normal,0
+C-simple (expert marks) + Normal offset,pitch,High,Low,0
+C-simple (expert marks) + Normal offset,pitch,High,Medium,4
+C-simple (expert marks) + Normal offset,pitch,High,High,27
+C-simple (expert marks) + Normal offset,quality,Normal,Normal,424
+C-simple (expert marks) + Normal offset,quality,Normal,Blowing,36
+C-simple (expert marks) + Normal offset,quality,Normal,Harsh,5
+C-simple (expert marks) + Normal offset,quality,Blowing,Normal,14
+C-simple (expert marks) + Normal offset,quality,Blowing,Blowing,19
+C-simple (expert marks) + Normal offset,quality,Blowing,Harsh,20
+C-simple (expert marks) + Normal offset,quality,Harsh,Normal,9
+C-simple (expert marks) + Normal offset,quality,Harsh,Blowing,16
+C-simple (expert marks) + Normal offset,quality,Harsh,Harsh,40
+C (13 families),grading,Normal,Normal,417
+C (13 families),grading,Normal,Soft,47
+C (13 families),grading,Normal,Loud,1
+C (13 families),grading,Soft,Normal,21
+C (13 families),grading,Soft,Soft,46
+C (13 families),grading,Soft,Loud,6
+C (13 families),grading,Loud,Normal,0
+C (13 families),grading,Loud,Soft,5
+C (13 families),grading,Loud,Loud,41
+C (13 families),timing,Normal,Normal,421
+C (13 families),timing,Normal,Early,31
+C (13 families),timing,Normal,Mid,2
+C (13 families),timing,Normal,Holo,11
+C (13 families),timing,Early,Normal,9
+C (13 families),timing,Early,Early,26
+C (13 families),timing,Early,Mid,2
+C (13 families),timing,Early,Holo,4
+C (13 families),timing,Mid,Normal,0
+C (13 families),timing,Mid,Early,3
+C (13 families),timing,Mid,Mid,2
+C (13 families),timing,Mid,Holo,7
+C (13 families),timing,Holo,Normal,7
+C (13 families),timing,Holo,Early,13
+C (13 families),timing,Holo,Mid,4
+C (13 families),timing,Holo,Holo,41
+C (13 families),shape,Normal,Normal,421
+C (13 families),shape,Normal,Decrescendo,24
+C (13 families),shape,Normal,Diamond,2
+C (13 families),shape,Normal,Plateau,18
+C (13 families),shape,Decrescendo,Normal,5
+C (13 families),shape,Decrescendo,Decrescendo,13
+C (13 families),shape,Decrescendo,Diamond,0
+C (13 families),shape,Decrescendo,Plateau,6
+C (13 families),shape,Diamond,Normal,1
+C (13 families),shape,Diamond,Decrescendo,4
+C (13 families),shape,Diamond,Diamond,13
+C (13 families),shape,Diamond,Plateau,4
+C (13 families),shape,Plateau,Normal,17
+C (13 families),shape,Plateau,Decrescendo,14
+C (13 families),shape,Plateau,Diamond,16
+C (13 families),shape,Plateau,Plateau,25
+C (13 families),pitch,Normal,Normal,394
+C (13 families),pitch,Normal,Low,70
+C (13 families),pitch,Normal,Medium,1
+C (13 families),pitch,Normal,High,0
+C (13 families),pitch,Low,Normal,17
+C (13 families),pitch,Low,Low,33
+C (13 families),pitch,Low,Medium,5
+C (13 families),pitch,Low,High,0
+C (13 families),pitch,Medium,Normal,1
+C (13 families),pitch,Medium,Low,6
+C (13 families),pitch,Medium,Medium,21
+C (13 families),pitch,Medium,High,5
+C (13 families),pitch,High,Normal,0
+C (13 families),pitch,High,Low,0
+C (13 families),pitch,High,Medium,4
+C (13 families),pitch,High,High,27
+C (13 families),quality,Normal,Normal,440
+C (13 families),quality,Normal,Blowing,20
+C (13 families),quality,Normal,Harsh,5
+C (13 families),quality,Blowing,Normal,18
+C (13 families),quality,Blowing,Blowing,16
+C (13 families),quality,Blowing,Harsh,19
+C (13 families),quality,Harsh,Normal,10
+C (13 families),quality,Harsh,Blowing,15
+C (13 families),quality,Harsh,Harsh,40
+M (AST attention),grading,Normal,Normal,426
+M (AST attention),grading,Normal,Soft,38
+M (AST attention),grading,Normal,Loud,1
+M (AST attention),grading,Soft,Normal,24
+M (AST attention),grading,Soft,Soft,40
+M (AST attention),grading,Soft,Loud,9
+M (AST attention),grading,Loud,Normal,0
+M (AST attention),grading,Loud,Soft,3
+M (AST attention),grading,Loud,Loud,43
+M (AST attention),timing,Normal,Normal,430
+M (AST attention),timing,Normal,Early,31
+M (AST attention),timing,Normal,Mid,0
+M (AST attention),timing,Normal,Holo,4
+M (AST attention),timing,Early,Normal,17
+M (AST attention),timing,Early,Early,16
+M (AST attention),timing,Early,Mid,4
+M (AST attention),timing,Early,Holo,4
+M (AST attention),timing,Mid,Normal,0
+M (AST attention),timing,Mid,Early,1
+M (AST attention),timing,Mid,Mid,4
+M (AST attention),timing,Mid,Holo,7
+M (AST attention),timing,Holo,Normal,10
+M (AST attention),timing,Holo,Early,10
+M (AST attention),timing,Holo,Mid,16
+M (AST attention),timing,Holo,Holo,29
+M (AST attention),shape,Normal,Normal,436
+M (AST attention),shape,Normal,Decrescendo,20
+M (AST attention),shape,Normal,Diamond,1
+M (AST attention),shape,Normal,Plateau,8
+M (AST attention),shape,Decrescendo,Normal,7
+M (AST attention),shape,Decrescendo,Decrescendo,8
+M (AST attention),shape,Decrescendo,Diamond,7
+M (AST attention),shape,Decrescendo,Plateau,2
+M (AST attention),shape,Diamond,Normal,0
+M (AST attention),shape,Diamond,Decrescendo,2
+M (AST attention),shape,Diamond,Diamond,16
+M (AST attention),shape,Diamond,Plateau,4
+M (AST attention),shape,Plateau,Normal,26
+M (AST attention),shape,Plateau,Decrescendo,14
+M (AST attention),shape,Plateau,Diamond,22
+M (AST attention),shape,Plateau,Plateau,10
+M (AST attention),pitch,Normal,Normal,427
+M (AST attention),pitch,Normal,Low,34
+M (AST attention),pitch,Normal,Medium,2
+M (AST attention),pitch,Normal,High,2
+M (AST attention),pitch,Low,Normal,25
+M (AST attention),pitch,Low,Low,23
+M (AST attention),pitch,Low,Medium,6
+M (AST attention),pitch,Low,High,1
+M (AST attention),pitch,Medium,Normal,1
+M (AST attention),pitch,Medium,Low,3
+M (AST attention),pitch,Medium,Medium,15
+M (AST attention),pitch,Medium,High,14
+M (AST attention),pitch,High,Normal,0
+M (AST attention),pitch,High,Low,0
+M (AST attention),pitch,High,Medium,2
+M (AST attention),pitch,High,High,29
+M (AST attention),quality,Normal,Normal,429
+M (AST attention),quality,Normal,Blowing,32
+M (AST attention),quality,Normal,Harsh,4
+M (AST attention),quality,Blowing,Normal,18
+M (AST attention),quality,Blowing,Blowing,14
+M (AST attention),quality,Blowing,Harsh,21
+M (AST attention),quality,Harsh,Normal,12
+M (AST attention),quality,Harsh,Blowing,9
+M (AST attention),quality,Harsh,Harsh,44
+B0-cw,grading,Normal,Normal,403
+B0-cw,grading,Normal,Soft,25
+B0-cw,grading,Normal,Loud,37
+B0-cw,grading,Soft,Normal,46
+B0-cw,grading,Soft,Soft,6
+B0-cw,grading,Soft,Loud,21
+B0-cw,grading,Loud,Normal,2
+B0-cw,grading,Loud,Soft,0
+B0-cw,grading,Loud,Loud,44
+B0-cw,timing,Normal,Normal,422
+B0-cw,timing,Normal,Early,5
+B0-cw,timing,Normal,Mid,7
+B0-cw,timing,Normal,Holo,31
+B0-cw,timing,Early,Normal,30
+B0-cw,timing,Early,Early,1
+B0-cw,timing,Early,Mid,1
+B0-cw,timing,Early,Holo,9
+B0-cw,timing,Mid,Normal,2
+B0-cw,timing,Mid,Early,0
+B0-cw,timing,Mid,Mid,0
+B0-cw,timing,Mid,Holo,10
+B0-cw,timing,Holo,Normal,21
+B0-cw,timing,Holo,Early,2
+B0-cw,timing,Holo,Mid,2
+B0-cw,timing,Holo,Holo,40
+B0-cw,shape,Normal,Normal,418
+B0-cw,shape,Normal,Decrescendo,6
+B0-cw,shape,Normal,Diamond,11
+B0-cw,shape,Normal,Plateau,30
+B0-cw,shape,Decrescendo,Normal,11
+B0-cw,shape,Decrescendo,Decrescendo,4
+B0-cw,shape,Decrescendo,Diamond,3
+B0-cw,shape,Decrescendo,Plateau,6
+B0-cw,shape,Diamond,Normal,3
+B0-cw,shape,Diamond,Decrescendo,2
+B0-cw,shape,Diamond,Diamond,9
+B0-cw,shape,Diamond,Plateau,8
+B0-cw,shape,Plateau,Normal,34
+B0-cw,shape,Plateau,Decrescendo,4
+B0-cw,shape,Plateau,Diamond,12
+B0-cw,shape,Plateau,Plateau,22
+B0-cw,pitch,Normal,Normal,412
+B0-cw,pitch,Normal,Low,12
+B0-cw,pitch,Normal,Medium,13
+B0-cw,pitch,Normal,High,28
+B0-cw,pitch,Low,Normal,45
+B0-cw,pitch,Low,Low,0
+B0-cw,pitch,Low,Medium,4
+B0-cw,pitch,Low,High,6
+B0-cw,pitch,Medium,Normal,10
+B0-cw,pitch,Medium,Low,2
+B0-cw,pitch,Medium,Medium,3
+B0-cw,pitch,Medium,High,18
+B0-cw,pitch,High,Normal,0
+B0-cw,pitch,High,Low,0
+B0-cw,pitch,High,Medium,2
+B0-cw,pitch,High,High,29
+B0-cw,quality,Normal,Normal,427
+B0-cw,quality,Normal,Blowing,13
+B0-cw,quality,Normal,Harsh,25
+B0-cw,quality,Blowing,Normal,28
+B0-cw,quality,Blowing,Blowing,3
+B0-cw,quality,Blowing,Harsh,22
+B0-cw,quality,Harsh,Normal,20
+B0-cw,quality,Harsh,Blowing,8
+B0-cw,quality,Harsh,Harsh,37
+B1 (AST + LR),grading,Normal,Normal,307
+B1 (AST + LR),grading,Normal,Soft,147
+B1 (AST + LR),grading,Normal,Loud,11
+B1 (AST + LR),grading,Soft,Normal,18
+B1 (AST + LR),grading,Soft,Soft,38
+B1 (AST + LR),grading,Soft,Loud,17
+B1 (AST + LR),grading,Loud,Normal,0
+B1 (AST + LR),grading,Loud,Soft,2
+B1 (AST + LR),grading,Loud,Loud,44
+B1 (AST + LR),timing,Normal,Normal,325
+B1 (AST + LR),timing,Normal,Early,71
+B1 (AST + LR),timing,Normal,Mid,1
+B1 (AST + LR),timing,Normal,Holo,68
+B1 (AST + LR),timing,Early,Normal,11
+B1 (AST + LR),timing,Early,Early,16
+B1 (AST + LR),timing,Early,Mid,0
+B1 (AST + LR),timing,Early,Holo,14
+B1 (AST + LR),timing,Mid,Normal,0
+B1 (AST + LR),timing,Mid,Early,1
+B1 (AST + LR),timing,Mid,Mid,1
+B1 (AST + LR),timing,Mid,Holo,10
+B1 (AST + LR),timing,Holo,Normal,7
+B1 (AST + LR),timing,Holo,Early,13
+B1 (AST + LR),timing,Holo,Mid,1
+B1 (AST + LR),timing,Holo,Holo,44
+B1 (AST + LR),shape,Normal,Normal,317
+B1 (AST + LR),shape,Normal,Decrescendo,28
+B1 (AST + LR),shape,Normal,Diamond,3
+B1 (AST + LR),shape,Normal,Plateau,117
+B1 (AST + LR),shape,Decrescendo,Normal,3
+B1 (AST + LR),shape,Decrescendo,Decrescendo,7
+B1 (AST + LR),shape,Decrescendo,Diamond,3
+B1 (AST + LR),shape,Decrescendo,Plateau,11
+B1 (AST + LR),shape,Diamond,Normal,0
+B1 (AST + LR),shape,Diamond,Decrescendo,3
+B1 (AST + LR),shape,Diamond,Diamond,11
+B1 (AST + LR),shape,Diamond,Plateau,8
+B1 (AST + LR),shape,Plateau,Normal,16
+B1 (AST + LR),shape,Plateau,Decrescendo,10
+B1 (AST + LR),shape,Plateau,Diamond,6
+B1 (AST + LR),shape,Plateau,Plateau,40
+B1 (AST + LR),pitch,Normal,Normal,309
+B1 (AST + LR),pitch,Normal,Low,134
+B1 (AST + LR),pitch,Normal,Medium,21
+B1 (AST + LR),pitch,Normal,High,1
+B1 (AST + LR),pitch,Low,Normal,18
+B1 (AST + LR),pitch,Low,Low,30
+B1 (AST + LR),pitch,Low,Medium,6
+B1 (AST + LR),pitch,Low,High,1
+B1 (AST + LR),pitch,Medium,Normal,1
+B1 (AST + LR),pitch,Medium,Low,7
+B1 (AST + LR),pitch,Medium,Medium,11
+B1 (AST + LR),pitch,Medium,High,14
+B1 (AST + LR),pitch,High,Normal,0
+B1 (AST + LR),pitch,High,Low,1
+B1 (AST + LR),pitch,High,Medium,10
+B1 (AST + LR),pitch,High,High,20
+B1 (AST + LR),quality,Normal,Normal,321
+B1 (AST + LR),quality,Normal,Blowing,90
+B1 (AST + LR),quality,Normal,Harsh,54
+B1 (AST + LR),quality,Blowing,Normal,12
+B1 (AST + LR),quality,Blowing,Blowing,17
+B1 (AST + LR),quality,Blowing,Harsh,24
+B1 (AST + LR),quality,Harsh,Normal,5
+B1 (AST + LR),quality,Harsh,Blowing,11
+B1 (AST + LR),quality,Harsh,Harsh,49
+C-lda (D38),grading,Normal,Normal,441
+C-lda (D38),grading,Normal,Soft,24
+C-lda (D38),grading,Normal,Loud,0
+C-lda (D38),grading,Soft,Normal,32
+C-lda (D38),grading,Soft,Soft,39
+C-lda (D38),grading,Soft,Loud,2
+C-lda (D38),grading,Loud,Normal,0
+C-lda (D38),grading,Loud,Soft,5
+C-lda (D38),grading,Loud,Loud,41
+C-lda (D38),timing,Normal,Normal,450
+C-lda (D38),timing,Normal,Early,15
+C-lda (D38),timing,Normal,Mid,0
+C-lda (D38),timing,Normal,Holo,0
+C-lda (D38),timing,Early,Normal,14
+C-lda (D38),timing,Early,Early,24
+C-lda (D38),timing,Early,Mid,0
+C-lda (D38),timing,Early,Holo,3
+C-lda (D38),timing,Mid,Normal,0
+C-lda (D38),timing,Mid,Early,1
+C-lda (D38),timing,Mid,Mid,6
+C-lda (D38),timing,Mid,Holo,5
+C-lda (D38),timing,Holo,Normal,15
+C-lda (D38),timing,Holo,Early,11
+C-lda (D38),timing,Holo,Mid,8
+C-lda (D38),timing,Holo,Holo,31
+C-lda (D38),shape,Normal,Normal,457
+C-lda (D38),shape,Normal,Decrescendo,6
+C-lda (D38),shape,Normal,Diamond,0
+C-lda (D38),shape,Normal,Plateau,2
+C-lda (D38),shape,Decrescendo,Normal,9
+C-lda (D38),shape,Decrescendo,Decrescendo,10
+C-lda (D38),shape,Decrescendo,Diamond,0
+C-lda (D38),shape,Decrescendo,Plateau,5
+C-lda (D38),shape,Diamond,Normal,1
+C-lda (D38),shape,Diamond,Decrescendo,4
+C-lda (D38),shape,Diamond,Diamond,14
+C-lda (D38),shape,Diamond,Plateau,3
+C-lda (D38),shape,Plateau,Normal,30
+C-lda (D38),shape,Plateau,Decrescendo,11
+C-lda (D38),shape,Plateau,Diamond,12
+C-lda (D38),shape,Plateau,Plateau,19
+C-lda (D38),pitch,Normal,Normal,430
+C-lda (D38),pitch,Normal,Low,35
+C-lda (D38),pitch,Normal,Medium,0
+C-lda (D38),pitch,Normal,High,0
+C-lda (D38),pitch,Low,Normal,22
+C-lda (D38),pitch,Low,Low,31
+C-lda (D38),pitch,Low,Medium,2
+C-lda (D38),pitch,Low,High,0
+C-lda (D38),pitch,Medium,Normal,3
+C-lda (D38),pitch,Medium,Low,5
+C-lda (D38),pitch,Medium,Medium,20
+C-lda (D38),pitch,Medium,High,5
+C-lda (D38),pitch,High,Normal,0
+C-lda (D38),pitch,High,Low,0
+C-lda (D38),pitch,High,Medium,7
+C-lda (D38),pitch,High,High,24
+C-lda (D38),quality,Normal,Normal,444
+C-lda (D38),quality,Normal,Blowing,21
+C-lda (D38),quality,Normal,Harsh,0
+C-lda (D38),quality,Blowing,Normal,24
+C-lda (D38),quality,Blowing,Blowing,16
+C-lda (D38),quality,Blowing,Harsh,13
+C-lda (D38),quality,Harsh,Normal,13
+C-lda (D38),quality,Harsh,Blowing,14
+C-lda (D38),quality,Harsh,Harsh,38
+B0 (paper),grading,Normal,Normal,442
+B0 (paper),grading,Normal,Soft,7
+B0 (paper),grading,Normal,Loud,16
+B0 (paper),grading,Soft,Normal,50
+B0 (paper),grading,Soft,Soft,4
+B0 (paper),grading,Soft,Loud,19
+B0 (paper),grading,Loud,Normal,2
+B0 (paper),grading,Loud,Soft,3
+B0 (paper),grading,Loud,Loud,41
+B0 (paper),timing,Normal,Normal,442
+B0 (paper),timing,Normal,Early,2
+B0 (paper),timing,Normal,Mid,1
+B0 (paper),timing,Normal,Holo,20
+B0 (paper),timing,Early,Normal,33
+B0 (paper),timing,Early,Early,0
+B0 (paper),timing,Early,Mid,0
+B0 (paper),timing,Early,Holo,8
+B0 (paper),timing,Mid,Normal,2
+B0 (paper),timing,Mid,Early,0
+B0 (paper),timing,Mid,Mid,0
+B0 (paper),timing,Mid,Holo,10
+B0 (paper),timing,Holo,Normal,24
+B0 (paper),timing,Holo,Early,0
+B0 (paper),timing,Holo,Mid,0
+B0 (paper),timing,Holo,Holo,41
+B0 (paper),shape,Normal,Normal,444
+B0 (paper),shape,Normal,Decrescendo,4
+B0 (paper),shape,Normal,Diamond,7
+B0 (paper),shape,Normal,Plateau,10
+B0 (paper),shape,Decrescendo,Normal,15
+B0 (paper),shape,Decrescendo,Decrescendo,1
+B0 (paper),shape,Decrescendo,Diamond,2
+B0 (paper),shape,Decrescendo,Plateau,6
+B0 (paper),shape,Diamond,Normal,3
+B0 (paper),shape,Diamond,Decrescendo,2
+B0 (paper),shape,Diamond,Diamond,8
+B0 (paper),shape,Diamond,Plateau,9
+B0 (paper),shape,Plateau,Normal,43
+B0 (paper),shape,Plateau,Decrescendo,1
+B0 (paper),shape,Plateau,Diamond,9
+B0 (paper),shape,Plateau,Plateau,19
+B0 (paper),pitch,Normal,Normal,444
+B0 (paper),pitch,Normal,Low,3
+B0 (paper),pitch,Normal,Medium,3
+B0 (paper),pitch,Normal,High,15
+B0 (paper),pitch,Low,Normal,45
+B0 (paper),pitch,Low,Low,2
+B0 (paper),pitch,Low,Medium,4
+B0 (paper),pitch,Low,High,4
+B0 (paper),pitch,Medium,Normal,14
+B0 (paper),pitch,Medium,Low,2
+B0 (paper),pitch,Medium,Medium,4
+B0 (paper),pitch,Medium,High,13
+B0 (paper),pitch,High,Normal,1
+B0 (paper),pitch,High,Low,0
+B0 (paper),pitch,High,Medium,2
+B0 (paper),pitch,High,High,28
+B0 (paper),quality,Normal,Normal,443
+B0 (paper),quality,Normal,Blowing,7
+B0 (paper),quality,Normal,Harsh,15
+B0 (paper),quality,Blowing,Normal,38
+B0 (paper),quality,Blowing,Blowing,3
+B0 (paper),quality,Blowing,Harsh,12
+B0 (paper),quality,Harsh,Normal,22
+B0 (paper),quality,Harsh,Blowing,2
+B0 (paper),quality,Harsh,Harsh,41
+C-auto (D36),grading,Normal,Normal,393
+C-auto (D36),grading,Normal,Soft,70
+C-auto (D36),grading,Normal,Loud,2
+C-auto (D36),grading,Soft,Normal,31
+C-auto (D36),grading,Soft,Soft,39
+C-auto (D36),grading,Soft,Loud,3
+C-auto (D36),grading,Loud,Normal,1
+C-auto (D36),grading,Loud,Soft,11
+C-auto (D36),grading,Loud,Loud,34
+C-auto (D36),timing,Normal,Normal,305
+C-auto (D36),timing,Normal,Early,80
+C-auto (D36),timing,Normal,Mid,27
+C-auto (D36),timing,Normal,Holo,53
+C-auto (D36),timing,Early,Normal,13
+C-auto (D36),timing,Early,Early,18
+C-auto (D36),timing,Early,Mid,1
+C-auto (D36),timing,Early,Holo,9
+C-auto (D36),timing,Mid,Normal,0
+C-auto (D36),timing,Mid,Early,2
+C-auto (D36),timing,Mid,Mid,5
+C-auto (D36),timing,Mid,Holo,5
+C-auto (D36),timing,Holo,Normal,6
+C-auto (D36),timing,Holo,Early,12
+C-auto (D36),timing,Holo,Mid,10
+C-auto (D36),timing,Holo,Holo,37
+C-auto (D36),shape,Normal,Normal,347
+C-auto (D36),shape,Normal,Decrescendo,51
+C-auto (D36),shape,Normal,Diamond,20
+C-auto (D36),shape,Normal,Plateau,47
+C-auto (D36),shape,Decrescendo,Normal,10
+C-auto (D36),shape,Decrescendo,Decrescendo,5
+C-auto (D36),shape,Decrescendo,Diamond,3
+C-auto (D36),shape,Decrescendo,Plateau,6
+C-auto (D36),shape,Diamond,Normal,1
+C-auto (D36),shape,Diamond,Decrescendo,4
+C-auto (D36),shape,Diamond,Diamond,13
+C-auto (D36),shape,Diamond,Plateau,4
+C-auto (D36),shape,Plateau,Normal,24
+C-auto (D36),shape,Plateau,Decrescendo,16
+C-auto (D36),shape,Plateau,Diamond,16
+C-auto (D36),shape,Plateau,Plateau,16
+C-auto (D36),pitch,Normal,Normal,363
+C-auto (D36),pitch,Normal,Low,90
+C-auto (D36),pitch,Normal,Medium,11
+C-auto (D36),pitch,Normal,High,1
+C-auto (D36),pitch,Low,Normal,29
+C-auto (D36),pitch,Low,Low,21
+C-auto (D36),pitch,Low,Medium,5
+C-auto (D36),pitch,Low,High,0
+C-auto (D36),pitch,Medium,Normal,3
+C-auto (D36),pitch,Medium,Low,10
+C-auto (D36),pitch,Medium,Medium,13
+C-auto (D36),pitch,Medium,High,7
+C-auto (D36),pitch,High,Normal,1
+C-auto (D36),pitch,High,Low,1
+C-auto (D36),pitch,High,Medium,3
+C-auto (D36),pitch,High,High,26
+C-auto (D36),quality,Normal,Normal,375
+C-auto (D36),quality,Normal,Blowing,79
+C-auto (D36),quality,Normal,Harsh,11
+C-auto (D36),quality,Blowing,Normal,19
+C-auto (D36),quality,Blowing,Blowing,21
+C-auto (D36),quality,Blowing,Harsh,13
+C-auto (D36),quality,Harsh,Normal,12
+C-auto (D36),quality,Harsh,Blowing,20
+C-auto (D36),quality,Harsh,Harsh,33
+M-cycle-auto (D29),grading,Normal,Normal,428
+M-cycle-auto (D29),grading,Normal,Soft,37
+M-cycle-auto (D29),grading,Normal,Loud,0
+M-cycle-auto (D29),grading,Soft,Normal,29
+M-cycle-auto (D29),grading,Soft,Soft,35
+M-cycle-auto (D29),grading,Soft,Loud,9
+M-cycle-auto (D29),grading,Loud,Normal,0
+M-cycle-auto (D29),grading,Loud,Soft,5
+M-cycle-auto (D29),grading,Loud,Loud,41
+M-cycle-auto (D29),timing,Normal,Normal,426
+M-cycle-auto (D29),timing,Normal,Early,34
+M-cycle-auto (D29),timing,Normal,Mid,1
+M-cycle-auto (D29),timing,Normal,Holo,4
+M-cycle-auto (D29),timing,Early,Normal,14
+M-cycle-auto (D29),timing,Early,Early,21
+M-cycle-auto (D29),timing,Early,Mid,0
+M-cycle-auto (D29),timing,Early,Holo,6
+M-cycle-auto (D29),timing,Mid,Normal,0
+M-cycle-auto (D29),timing,Mid,Early,1
+M-cycle-auto (D29),timing,Mid,Mid,7
+M-cycle-auto (D29),timing,Mid,Holo,4
+M-cycle-auto (D29),timing,Holo,Normal,12
+M-cycle-auto (D29),timing,Holo,Early,12
+M-cycle-auto (D29),timing,Holo,Mid,23
+M-cycle-auto (D29),timing,Holo,Holo,18
+M-cycle-auto (D29),shape,Normal,Normal,437
+M-cycle-auto (D29),shape,Normal,Decrescendo,11
+M-cycle-auto (D29),shape,Normal,Diamond,0
+M-cycle-auto (D29),shape,Normal,Plateau,17
+M-cycle-auto (D29),shape,Decrescendo,Normal,6
+M-cycle-auto (D29),shape,Decrescendo,Decrescendo,8
+M-cycle-auto (D29),shape,Decrescendo,Diamond,3
+M-cycle-auto (D29),shape,Decrescendo,Plateau,7
+M-cycle-auto (D29),shape,Diamond,Normal,2
+M-cycle-auto (D29),shape,Diamond,Decrescendo,1
+M-cycle-auto (D29),shape,Diamond,Diamond,18
+M-cycle-auto (D29),shape,Diamond,Plateau,1
+M-cycle-auto (D29),shape,Plateau,Normal,21
+M-cycle-auto (D29),shape,Plateau,Decrescendo,15
+M-cycle-auto (D29),shape,Plateau,Diamond,18
+M-cycle-auto (D29),shape,Plateau,Plateau,18
+M-cycle-auto (D29),pitch,Normal,Normal,419
+M-cycle-auto (D29),pitch,Normal,Low,41
+M-cycle-auto (D29),pitch,Normal,Medium,5
+M-cycle-auto (D29),pitch,Normal,High,0
+M-cycle-auto (D29),pitch,Low,Normal,23
+M-cycle-auto (D29),pitch,Low,Low,23
+M-cycle-auto (D29),pitch,Low,Medium,7
+M-cycle-auto (D29),pitch,Low,High,2
+M-cycle-auto (D29),pitch,Medium,Normal,4
+M-cycle-auto (D29),pitch,Medium,Low,6
+M-cycle-auto (D29),pitch,Medium,Medium,8
+M-cycle-auto (D29),pitch,Medium,High,15
+M-cycle-auto (D29),pitch,High,Normal,0
+M-cycle-auto (D29),pitch,High,Low,1
+M-cycle-auto (D29),pitch,High,Medium,5
+M-cycle-auto (D29),pitch,High,High,25
+M-cycle-auto (D29),quality,Normal,Normal,427
+M-cycle-auto (D29),quality,Normal,Blowing,35
+M-cycle-auto (D29),quality,Normal,Harsh,3
+M-cycle-auto (D29),quality,Blowing,Normal,15
+M-cycle-auto (D29),quality,Blowing,Blowing,18
+M-cycle-auto (D29),quality,Blowing,Harsh,20
+M-cycle-auto (D29),quality,Harsh,Normal,11
+M-cycle-auto (D29),quality,Harsh,Blowing,13
+M-cycle-auto (D29),quality,Harsh,Harsh,41
+M-cycle+AST-auto (D29),grading,Normal,Normal,435
+M-cycle+AST-auto (D29),grading,Normal,Soft,29
+M-cycle+AST-auto (D29),grading,Normal,Loud,1
+M-cycle+AST-auto (D29),grading,Soft,Normal,29
+M-cycle+AST-auto (D29),grading,Soft,Soft,33
+M-cycle+AST-auto (D29),grading,Soft,Loud,11
+M-cycle+AST-auto (D29),grading,Loud,Normal,0
+M-cycle+AST-auto (D29),grading,Loud,Soft,4
+M-cycle+AST-auto (D29),grading,Loud,Loud,42
+M-cycle+AST-auto (D29),timing,Normal,Normal,438
+M-cycle+AST-auto (D29),timing,Normal,Early,22
+M-cycle+AST-auto (D29),timing,Normal,Mid,0
+M-cycle+AST-auto (D29),timing,Normal,Holo,5
+M-cycle+AST-auto (D29),timing,Early,Normal,17
+M-cycle+AST-auto (D29),timing,Early,Early,15
+M-cycle+AST-auto (D29),timing,Early,Mid,1
+M-cycle+AST-auto (D29),timing,Early,Holo,8
+M-cycle+AST-auto (D29),timing,Mid,Normal,0
+M-cycle+AST-auto (D29),timing,Mid,Early,1
+M-cycle+AST-auto (D29),timing,Mid,Mid,6
+M-cycle+AST-auto (D29),timing,Mid,Holo,5
+M-cycle+AST-auto (D29),timing,Holo,Normal,13
+M-cycle+AST-auto (D29),timing,Holo,Early,10
+M-cycle+AST-auto (D29),timing,Holo,Mid,20
+M-cycle+AST-auto (D29),timing,Holo,Holo,22
+M-cycle+AST-auto (D29),shape,Normal,Normal,445
+M-cycle+AST-auto (D29),shape,Normal,Decrescendo,11
+M-cycle+AST-auto (D29),shape,Normal,Diamond,0
+M-cycle+AST-auto (D29),shape,Normal,Plateau,9
+M-cycle+AST-auto (D29),shape,Decrescendo,Normal,7
+M-cycle+AST-auto (D29),shape,Decrescendo,Decrescendo,7
+M-cycle+AST-auto (D29),shape,Decrescendo,Diamond,3
+M-cycle+AST-auto (D29),shape,Decrescendo,Plateau,7
+M-cycle+AST-auto (D29),shape,Diamond,Normal,0
+M-cycle+AST-auto (D29),shape,Diamond,Decrescendo,1
+M-cycle+AST-auto (D29),shape,Diamond,Diamond,18
+M-cycle+AST-auto (D29),shape,Diamond,Plateau,3
+M-cycle+AST-auto (D29),shape,Plateau,Normal,23
+M-cycle+AST-auto (D29),shape,Plateau,Decrescendo,16
+M-cycle+AST-auto (D29),shape,Plateau,Diamond,22
+M-cycle+AST-auto (D29),shape,Plateau,Plateau,11
+M-cycle+AST-auto (D29),pitch,Normal,Normal,426
+M-cycle+AST-auto (D29),pitch,Normal,Low,36
+M-cycle+AST-auto (D29),pitch,Normal,Medium,3
+M-cycle+AST-auto (D29),pitch,Normal,High,0
+M-cycle+AST-auto (D29),pitch,Low,Normal,25
+M-cycle+AST-auto (D29),pitch,Low,Low,25
+M-cycle+AST-auto (D29),pitch,Low,Medium,5
+M-cycle+AST-auto (D29),pitch,Low,High,0
+M-cycle+AST-auto (D29),pitch,Medium,Normal,2
+M-cycle+AST-auto (D29),pitch,Medium,Low,3
+M-cycle+AST-auto (D29),pitch,Medium,Medium,14
+M-cycle+AST-auto (D29),pitch,Medium,High,14
+M-cycle+AST-auto (D29),pitch,High,Normal,0
+M-cycle+AST-auto (D29),pitch,High,Low,0
+M-cycle+AST-auto (D29),pitch,High,Medium,6
+M-cycle+AST-auto (D29),pitch,High,High,25
+M-cycle+AST-auto (D29),quality,Normal,Normal,427
+M-cycle+AST-auto (D29),quality,Normal,Blowing,34
+M-cycle+AST-auto (D29),quality,Normal,Harsh,4
+M-cycle+AST-auto (D29),quality,Blowing,Normal,17
+M-cycle+AST-auto (D29),quality,Blowing,Blowing,18
+M-cycle+AST-auto (D29),quality,Blowing,Harsh,18
+M-cycle+AST-auto (D29),quality,Harsh,Normal,12
+M-cycle+AST-auto (D29),quality,Harsh,Blowing,10
+M-cycle+AST-auto (D29),quality,Harsh,Harsh,43
+M-auto-S1,grading,Normal,Normal,432
+M-auto-S1,grading,Normal,Soft,32
+M-auto-S1,grading,Normal,Loud,1
+M-auto-S1,grading,Soft,Normal,27
+M-auto-S1,grading,Soft,Soft,35
+M-auto-S1,grading,Soft,Loud,11
+M-auto-S1,grading,Loud,Normal,0
+M-auto-S1,grading,Loud,Soft,4
+M-auto-S1,grading,Loud,Loud,42
+M-auto-S1,timing,Normal,Normal,429
+M-auto-S1,timing,Normal,Early,32
+M-auto-S1,timing,Normal,Mid,0
+M-auto-S1,timing,Normal,Holo,4
+M-auto-S1,timing,Early,Normal,18
+M-auto-S1,timing,Early,Early,16
+M-auto-S1,timing,Early,Mid,4
+M-auto-S1,timing,Early,Holo,3
+M-auto-S1,timing,Mid,Normal,0
+M-auto-S1,timing,Mid,Early,1
+M-auto-S1,timing,Mid,Mid,4
+M-auto-S1,timing,Mid,Holo,7
+M-auto-S1,timing,Holo,Normal,10
+M-auto-S1,timing,Holo,Early,13
+M-auto-S1,timing,Holo,Mid,14
+M-auto-S1,timing,Holo,Holo,28
+M-auto-S1,shape,Normal,Normal,434
+M-auto-S1,shape,Normal,Decrescendo,20
+M-auto-S1,shape,Normal,Diamond,1
+M-auto-S1,shape,Normal,Plateau,10
+M-auto-S1,shape,Decrescendo,Normal,7
+M-auto-S1,shape,Decrescendo,Decrescendo,7
+M-auto-S1,shape,Decrescendo,Diamond,7
+M-auto-S1,shape,Decrescendo,Plateau,3
+M-auto-S1,shape,Diamond,Normal,0
+M-auto-S1,shape,Diamond,Decrescendo,1
+M-auto-S1,shape,Diamond,Diamond,16
+M-auto-S1,shape,Diamond,Plateau,5
+M-auto-S1,shape,Plateau,Normal,21
+M-auto-S1,shape,Plateau,Decrescendo,19
+M-auto-S1,shape,Plateau,Diamond,23
+M-auto-S1,shape,Plateau,Plateau,9
+M-auto-S1,pitch,Normal,Normal,421
+M-auto-S1,pitch,Normal,Low,42
+M-auto-S1,pitch,Normal,Medium,1
+M-auto-S1,pitch,Normal,High,1
+M-auto-S1,pitch,Low,Normal,26
+M-auto-S1,pitch,Low,Low,21
+M-auto-S1,pitch,Low,Medium,6
+M-auto-S1,pitch,Low,High,2
+M-auto-S1,pitch,Medium,Normal,1
+M-auto-S1,pitch,Medium,Low,3
+M-auto-S1,pitch,Medium,Medium,18
+M-auto-S1,pitch,Medium,High,11
+M-auto-S1,pitch,High,Normal,0
+M-auto-S1,pitch,High,Low,0
+M-auto-S1,pitch,High,Medium,5
+M-auto-S1,pitch,High,High,26
+M-auto-S1,quality,Normal,Normal,430
+M-auto-S1,quality,Normal,Blowing,33
+M-auto-S1,quality,Normal,Harsh,2
+M-auto-S1,quality,Blowing,Normal,17
+M-auto-S1,quality,Blowing,Blowing,19
+M-auto-S1,quality,Blowing,Harsh,17
+M-auto-S1,quality,Harsh,Normal,11
+M-auto-S1,quality,Harsh,Blowing,11
+M-auto-S1,quality,Harsh,Harsh,43
+M-audio-only,grading,Normal,Normal,436
+M-audio-only,grading,Normal,Soft,29
+M-audio-only,grading,Normal,Loud,0
+M-audio-only,grading,Soft,Normal,32
+M-audio-only,grading,Soft,Soft,31
+M-audio-only,grading,Soft,Loud,10
+M-audio-only,grading,Loud,Normal,0
+M-audio-only,grading,Loud,Soft,5
+M-audio-only,grading,Loud,Loud,41
+M-audio-only,timing,Normal,Normal,432
+M-audio-only,timing,Normal,Early,28
+M-audio-only,timing,Normal,Mid,0
+M-audio-only,timing,Normal,Holo,5
+M-audio-only,timing,Early,Normal,21
+M-audio-only,timing,Early,Early,14
+M-audio-only,timing,Early,Mid,5
+M-audio-only,timing,Early,Holo,1
+M-audio-only,timing,Mid,Normal,0
+M-audio-only,timing,Mid,Early,1
+M-audio-only,timing,Mid,Mid,5
+M-audio-only,timing,Mid,Holo,6
+M-audio-only,timing,Holo,Normal,10
+M-audio-only,timing,Holo,Early,13
+M-audio-only,timing,Holo,Mid,16
+M-audio-only,timing,Holo,Holo,26
+M-audio-only,shape,Normal,Normal,436
+M-audio-only,shape,Normal,Decrescendo,21
+M-audio-only,shape,Normal,Diamond,0
+M-audio-only,shape,Normal,Plateau,8
+M-audio-only,shape,Decrescendo,Normal,7
+M-audio-only,shape,Decrescendo,Decrescendo,7
+M-audio-only,shape,Decrescendo,Diamond,7
+M-audio-only,shape,Decrescendo,Plateau,3
+M-audio-only,shape,Diamond,Normal,0
+M-audio-only,shape,Diamond,Decrescendo,1
+M-audio-only,shape,Diamond,Diamond,18
+M-audio-only,shape,Diamond,Plateau,3
+M-audio-only,shape,Plateau,Normal,29
+M-audio-only,shape,Plateau,Decrescendo,14
+M-audio-only,shape,Plateau,Diamond,23
+M-audio-only,shape,Plateau,Plateau,6
+M-audio-only,pitch,Normal,Normal,428
+M-audio-only,pitch,Normal,Low,35
+M-audio-only,pitch,Normal,Medium,1
+M-audio-only,pitch,Normal,High,1
+M-audio-only,pitch,Low,Normal,30
+M-audio-only,pitch,Low,Low,18
+M-audio-only,pitch,Low,Medium,5
+M-audio-only,pitch,Low,High,2
+M-audio-only,pitch,Medium,Normal,1
+M-audio-only,pitch,Medium,Low,3
+M-audio-only,pitch,Medium,Medium,16
+M-audio-only,pitch,Medium,High,13
+M-audio-only,pitch,High,Normal,0
+M-audio-only,pitch,High,Low,0
+M-audio-only,pitch,High,Medium,6
+M-audio-only,pitch,High,High,25
+M-audio-only,quality,Normal,Normal,434
+M-audio-only,quality,Normal,Blowing,30
+M-audio-only,quality,Normal,Harsh,1
+M-audio-only,quality,Blowing,Normal,22
+M-audio-only,quality,Blowing,Blowing,13
+M-audio-only,quality,Blowing,Harsh,18
+M-audio-only,quality,Harsh,Normal,10
+M-audio-only,quality,Harsh,Blowing,12
+M-audio-only,quality,Harsh,Harsh,43
+B0-auto-S1,grading,Normal,Normal,443
+B0-auto-S1,grading,Normal,Soft,9
+B0-auto-S1,grading,Normal,Loud,13
+B0-auto-S1,grading,Soft,Normal,64
+B0-auto-S1,grading,Soft,Soft,3
+B0-auto-S1,grading,Soft,Loud,6
+B0-auto-S1,grading,Loud,Normal,13
+B0-auto-S1,grading,Loud,Soft,2
+B0-auto-S1,grading,Loud,Loud,31
+B0-auto-S1,timing,Normal,Normal,444
+B0-auto-S1,timing,Normal,Early,0
+B0-auto-S1,timing,Normal,Mid,0
+B0-auto-S1,timing,Normal,Holo,21
+B0-auto-S1,timing,Early,Normal,37
+B0-auto-S1,timing,Early,Early,0
+B0-auto-S1,timing,Early,Mid,0
+B0-auto-S1,timing,Early,Holo,4
+B0-auto-S1,timing,Mid,Normal,2
+B0-auto-S1,timing,Mid,Early,0
+B0-auto-S1,timing,Mid,Mid,0
+B0-auto-S1,timing,Mid,Holo,10
+B0-auto-S1,timing,Holo,Normal,33
+B0-auto-S1,timing,Holo,Early,0
+B0-auto-S1,timing,Holo,Mid,0
+B0-auto-S1,timing,Holo,Holo,32
+B0-auto-S1,shape,Normal,Normal,452
+B0-auto-S1,shape,Normal,Decrescendo,1
+B0-auto-S1,shape,Normal,Diamond,3
+B0-auto-S1,shape,Normal,Plateau,9
+B0-auto-S1,shape,Decrescendo,Normal,19
+B0-auto-S1,shape,Decrescendo,Decrescendo,0
+B0-auto-S1,shape,Decrescendo,Diamond,0
+B0-auto-S1,shape,Decrescendo,Plateau,5
+B0-auto-S1,shape,Diamond,Normal,7
+B0-auto-S1,shape,Diamond,Decrescendo,0
+B0-auto-S1,shape,Diamond,Diamond,8
+B0-auto-S1,shape,Diamond,Plateau,7
+B0-auto-S1,shape,Plateau,Normal,56
+B0-auto-S1,shape,Plateau,Decrescendo,1
+B0-auto-S1,shape,Plateau,Diamond,5
+B0-auto-S1,shape,Plateau,Plateau,10
+B0-auto-S1,pitch,Normal,Normal,444
+B0-auto-S1,pitch,Normal,Low,7
+B0-auto-S1,pitch,Normal,Medium,3
+B0-auto-S1,pitch,Normal,High,11
+B0-auto-S1,pitch,Low,Normal,52
+B0-auto-S1,pitch,Low,Low,0
+B0-auto-S1,pitch,Low,Medium,0
+B0-auto-S1,pitch,Low,High,3
+B0-auto-S1,pitch,Medium,Normal,21
+B0-auto-S1,pitch,Medium,Low,0
+B0-auto-S1,pitch,Medium,Medium,5
+B0-auto-S1,pitch,Medium,High,7
+B0-auto-S1,pitch,High,Normal,4
+B0-auto-S1,pitch,High,Low,0
+B0-auto-S1,pitch,High,Medium,2
+B0-auto-S1,pitch,High,High,25
+B0-auto-S1,quality,Normal,Normal,444
+B0-auto-S1,quality,Normal,Blowing,6
+B0-auto-S1,quality,Normal,Harsh,15
+B0-auto-S1,quality,Blowing,Normal,43
+B0-auto-S1,quality,Blowing,Blowing,0
+B0-auto-S1,quality,Blowing,Harsh,10
+B0-auto-S1,quality,Harsh,Normal,31
+B0-auto-S1,quality,Harsh,Blowing,3
+B0-auto-S1,quality,Harsh,Harsh,31
+B0-audio-only,grading,Normal,Normal,451
+B0-audio-only,grading,Normal,Soft,6
+B0-audio-only,grading,Normal,Loud,8
+B0-audio-only,grading,Soft,Normal,64
+B0-audio-only,grading,Soft,Soft,3
+B0-audio-only,grading,Soft,Loud,6
+B0-audio-only,grading,Loud,Normal,13
+B0-audio-only,grading,Loud,Soft,3
+B0-audio-only,grading,Loud,Loud,30
+B0-audio-only,timing,Normal,Normal,448
+B0-audio-only,timing,Normal,Early,0
+B0-audio-only,timing,Normal,Mid,0
+B0-audio-only,timing,Normal,Holo,17
+B0-audio-only,timing,Early,Normal,36
+B0-audio-only,timing,Early,Early,0
+B0-audio-only,timing,Early,Mid,0
+B0-audio-only,timing,Early,Holo,5
+B0-audio-only,timing,Mid,Normal,4
+B0-audio-only,timing,Mid,Early,0
+B0-audio-only,timing,Mid,Mid,1
+B0-audio-only,timing,Mid,Holo,7
+B0-audio-only,timing,Holo,Normal,30
+B0-audio-only,timing,Holo,Early,1
+B0-audio-only,timing,Holo,Mid,1
+B0-audio-only,timing,Holo,Holo,33
+B0-audio-only,shape,Normal,Normal,450
+B0-audio-only,shape,Normal,Decrescendo,1
+B0-audio-only,shape,Normal,Diamond,4
+B0-audio-only,shape,Normal,Plateau,10
+B0-audio-only,shape,Decrescendo,Normal,18
+B0-audio-only,shape,Decrescendo,Decrescendo,2
+B0-audio-only,shape,Decrescendo,Diamond,0
+B0-audio-only,shape,Decrescendo,Plateau,4
+B0-audio-only,shape,Diamond,Normal,10
+B0-audio-only,shape,Diamond,Decrescendo,1
+B0-audio-only,shape,Diamond,Diamond,2
+B0-audio-only,shape,Diamond,Plateau,9
+B0-audio-only,shape,Plateau,Normal,48
+B0-audio-only,shape,Plateau,Decrescendo,2
+B0-audio-only,shape,Plateau,Diamond,5
+B0-audio-only,shape,Plateau,Plateau,17
+B0-audio-only,pitch,Normal,Normal,456
+B0-audio-only,pitch,Normal,Low,1
+B0-audio-only,pitch,Normal,Medium,0
+B0-audio-only,pitch,Normal,High,8
+B0-audio-only,pitch,Low,Normal,54
+B0-audio-only,pitch,Low,Low,0
+B0-audio-only,pitch,Low,Medium,0
+B0-audio-only,pitch,Low,High,1
+B0-audio-only,pitch,Medium,Normal,26
+B0-audio-only,pitch,Medium,Low,0
+B0-audio-only,pitch,Medium,Medium,2
+B0-audio-only,pitch,Medium,High,5
+B0-audio-only,pitch,High,Normal,6
+B0-audio-only,pitch,High,Low,0
+B0-audio-only,pitch,High,Medium,7
+B0-audio-only,pitch,High,High,18
+B0-audio-only,quality,Normal,Normal,442
+B0-audio-only,quality,Normal,Blowing,4
+B0-audio-only,quality,Normal,Harsh,19
+B0-audio-only,quality,Blowing,Normal,43
+B0-audio-only,quality,Blowing,Blowing,1
+B0-audio-only,quality,Blowing,Harsh,9
+B0-audio-only,quality,Harsh,Normal,31
+B0-audio-only,quality,Harsh,Blowing,4
+B0-audio-only,quality,Harsh,Harsh,30
+C-ast (D36),grading,Normal,Normal,396
+C-ast (D36),grading,Normal,Soft,57
+C-ast (D36),grading,Normal,Loud,12
+C-ast (D36),grading,Soft,Normal,34
+C-ast (D36),grading,Soft,Soft,29
+C-ast (D36),grading,Soft,Loud,10
+C-ast (D36),grading,Loud,Normal,0
+C-ast (D36),grading,Loud,Soft,5
+C-ast (D36),grading,Loud,Loud,41
+C-ast (D36),timing,Normal,Normal,404
+C-ast (D36),timing,Normal,Early,34
+C-ast (D36),timing,Normal,Mid,7
+C-ast (D36),timing,Normal,Holo,20
+C-ast (D36),timing,Early,Normal,19
+C-ast (D36),timing,Early,Early,13
+C-ast (D36),timing,Early,Mid,0
+C-ast (D36),timing,Early,Holo,9
+C-ast (D36),timing,Mid,Normal,2
+C-ast (D36),timing,Mid,Early,0
+C-ast (D36),timing,Mid,Mid,3
+C-ast (D36),timing,Mid,Holo,7
+C-ast (D36),timing,Holo,Normal,12
+C-ast (D36),timing,Holo,Early,8
+C-ast (D36),timing,Holo,Mid,4
+C-ast (D36),timing,Holo,Holo,41
+C-ast (D36),shape,Normal,Normal,395
+C-ast (D36),shape,Normal,Decrescendo,33
+C-ast (D36),shape,Normal,Diamond,4
+C-ast (D36),shape,Normal,Plateau,33
+C-ast (D36),shape,Decrescendo,Normal,7
+C-ast (D36),shape,Decrescendo,Decrescendo,7
+C-ast (D36),shape,Decrescendo,Diamond,4
+C-ast (D36),shape,Decrescendo,Plateau,6
+C-ast (D36),shape,Diamond,Normal,0
+C-ast (D36),shape,Diamond,Decrescendo,3
+C-ast (D36),shape,Diamond,Diamond,11
+C-ast (D36),shape,Diamond,Plateau,8
+C-ast (D36),shape,Plateau,Normal,25
+C-ast (D36),shape,Plateau,Decrescendo,9
+C-ast (D36),shape,Plateau,Diamond,12
+C-ast (D36),shape,Plateau,Plateau,26
+C-ast (D36),pitch,Normal,Normal,401
+C-ast (D36),pitch,Normal,Low,62
+C-ast (D36),pitch,Normal,Medium,2
+C-ast (D36),pitch,Normal,High,0
+C-ast (D36),pitch,Low,Normal,29
+C-ast (D36),pitch,Low,Low,23
+C-ast (D36),pitch,Low,Medium,2
+C-ast (D36),pitch,Low,High,1
+C-ast (D36),pitch,Medium,Normal,1
+C-ast (D36),pitch,Medium,Low,7
+C-ast (D36),pitch,Medium,Medium,19
+C-ast (D36),pitch,Medium,High,6
+C-ast (D36),pitch,High,Normal,0
+C-ast (D36),pitch,High,Low,0
+C-ast (D36),pitch,High,Medium,11
+C-ast (D36),pitch,High,High,20
+C-ast (D36),quality,Normal,Normal,400
+C-ast (D36),quality,Normal,Blowing,41
+C-ast (D36),quality,Normal,Harsh,24
+C-ast (D36),quality,Blowing,Normal,19
+C-ast (D36),quality,Blowing,Blowing,13
+C-ast (D36),quality,Blowing,Harsh,21
+C-ast (D36),quality,Harsh,Normal,10
+C-ast (D36),quality,Harsh,Blowing,14
+C-ast (D36),quality,Harsh,Harsh,41
+M-cnn14 (D27),grading,Normal,Normal,285
+M-cnn14 (D27),grading,Normal,Soft,113
+M-cnn14 (D27),grading,Normal,Loud,67
+M-cnn14 (D27),grading,Soft,Normal,39
+M-cnn14 (D27),grading,Soft,Soft,19
+M-cnn14 (D27),grading,Soft,Loud,15
+M-cnn14 (D27),grading,Loud,Normal,11
+M-cnn14 (D27),grading,Loud,Soft,6
+M-cnn14 (D27),grading,Loud,Loud,29
+M-cnn14 (D27),timing,Normal,Normal,265
+M-cnn14 (D27),timing,Normal,Early,119
+M-cnn14 (D27),timing,Normal,Mid,29
+M-cnn14 (D27),timing,Normal,Holo,52
+M-cnn14 (D27),timing,Early,Normal,23
+M-cnn14 (D27),timing,Early,Early,9
+M-cnn14 (D27),timing,Early,Mid,4
+M-cnn14 (D27),timing,Early,Holo,5
+M-cnn14 (D27),timing,Mid,Normal,1
+M-cnn14 (D27),timing,Mid,Early,2
+M-cnn14 (D27),timing,Mid,Mid,2
+M-cnn14 (D27),timing,Mid,Holo,7
+M-cnn14 (D27),timing,Holo,Normal,21
+M-cnn14 (D27),timing,Holo,Early,19
+M-cnn14 (D27),timing,Holo,Mid,12
+M-cnn14 (D27),timing,Holo,Holo,13
+M-cnn14 (D27),shape,Normal,Normal,330
+M-cnn14 (D27),shape,Normal,Decrescendo,56
+M-cnn14 (D27),shape,Normal,Diamond,29
+M-cnn14 (D27),shape,Normal,Plateau,50
+M-cnn14 (D27),shape,Decrescendo,Normal,9
+M-cnn14 (D27),shape,Decrescendo,Decrescendo,3
+M-cnn14 (D27),shape,Decrescendo,Diamond,8
+M-cnn14 (D27),shape,Decrescendo,Plateau,4
+M-cnn14 (D27),shape,Diamond,Normal,4
+M-cnn14 (D27),shape,Diamond,Decrescendo,2
+M-cnn14 (D27),shape,Diamond,Diamond,10
+M-cnn14 (D27),shape,Diamond,Plateau,6
+M-cnn14 (D27),shape,Plateau,Normal,41
+M-cnn14 (D27),shape,Plateau,Decrescendo,9
+M-cnn14 (D27),shape,Plateau,Diamond,14
+M-cnn14 (D27),shape,Plateau,Plateau,8
+M-cnn14 (D27),pitch,Normal,Normal,274
+M-cnn14 (D27),pitch,Normal,Low,97
+M-cnn14 (D27),pitch,Normal,Medium,55
+M-cnn14 (D27),pitch,Normal,High,39
+M-cnn14 (D27),pitch,Low,Normal,36
+M-cnn14 (D27),pitch,Low,Low,8
+M-cnn14 (D27),pitch,Low,Medium,7
+M-cnn14 (D27),pitch,Low,High,4
+M-cnn14 (D27),pitch,Medium,Normal,13
+M-cnn14 (D27),pitch,Medium,Low,4
+M-cnn14 (D27),pitch,Medium,Medium,6
+M-cnn14 (D27),pitch,Medium,High,10
+M-cnn14 (D27),pitch,High,Normal,7
+M-cnn14 (D27),pitch,High,Low,0
+M-cnn14 (D27),pitch,High,Medium,7
+M-cnn14 (D27),pitch,High,High,17
+M-cnn14 (D27),quality,Normal,Normal,316
+M-cnn14 (D27),quality,Normal,Blowing,77
+M-cnn14 (D27),quality,Normal,Harsh,72
+M-cnn14 (D27),quality,Blowing,Normal,30
+M-cnn14 (D27),quality,Blowing,Blowing,6
+M-cnn14 (D27),quality,Blowing,Harsh,17
+M-cnn14 (D27),quality,Harsh,Normal,28
+M-cnn14 (D27),quality,Harsh,Blowing,6
+M-cnn14 (D27),quality,Harsh,Harsh,31
+M-cnn (D31),grading,Normal,Normal,414
+M-cnn (D31),grading,Normal,Soft,51
+M-cnn (D31),grading,Normal,Loud,0
+M-cnn (D31),grading,Soft,Normal,39
+M-cnn (D31),grading,Soft,Soft,25
+M-cnn (D31),grading,Soft,Loud,9
+M-cnn (D31),grading,Loud,Normal,1
+M-cnn (D31),grading,Loud,Soft,2
+M-cnn (D31),grading,Loud,Loud,43
+M-cnn (D31),timing,Normal,Normal,405
+M-cnn (D31),timing,Normal,Early,58
+M-cnn (D31),timing,Normal,Mid,0
+M-cnn (D31),timing,Normal,Holo,2
+M-cnn (D31),timing,Early,Normal,26
+M-cnn (D31),timing,Early,Early,8
+M-cnn (D31),timing,Early,Mid,3
+M-cnn (D31),timing,Early,Holo,4
+M-cnn (D31),timing,Mid,Normal,1
+M-cnn (D31),timing,Mid,Early,0
+M-cnn (D31),timing,Mid,Mid,8
+M-cnn (D31),timing,Mid,Holo,3
+M-cnn (D31),timing,Holo,Normal,15
+M-cnn (D31),timing,Holo,Early,5
+M-cnn (D31),timing,Holo,Mid,27
+M-cnn (D31),timing,Holo,Holo,18
+M-cnn (D31),shape,Normal,Normal,429
+M-cnn (D31),shape,Normal,Decrescendo,30
+M-cnn (D31),shape,Normal,Diamond,1
+M-cnn (D31),shape,Normal,Plateau,5
+M-cnn (D31),shape,Decrescendo,Normal,10
+M-cnn (D31),shape,Decrescendo,Decrescendo,6
+M-cnn (D31),shape,Decrescendo,Diamond,5
+M-cnn (D31),shape,Decrescendo,Plateau,3
+M-cnn (D31),shape,Diamond,Normal,2
+M-cnn (D31),shape,Diamond,Decrescendo,0
+M-cnn (D31),shape,Diamond,Diamond,19
+M-cnn (D31),shape,Diamond,Plateau,1
+M-cnn (D31),shape,Plateau,Normal,29
+M-cnn (D31),shape,Plateau,Decrescendo,9
+M-cnn (D31),shape,Plateau,Diamond,21
+M-cnn (D31),shape,Plateau,Plateau,13
+M-cnn (D31),pitch,Normal,Normal,389
+M-cnn (D31),pitch,Normal,Low,73
+M-cnn (D31),pitch,Normal,Medium,3
+M-cnn (D31),pitch,Normal,High,0
+M-cnn (D31),pitch,Low,Normal,32
+M-cnn (D31),pitch,Low,Low,18
+M-cnn (D31),pitch,Low,Medium,5
+M-cnn (D31),pitch,Low,High,0
+M-cnn (D31),pitch,Medium,Normal,2
+M-cnn (D31),pitch,Medium,Low,6
+M-cnn (D31),pitch,Medium,Medium,16
+M-cnn (D31),pitch,Medium,High,9
+M-cnn (D31),pitch,High,Normal,0
+M-cnn (D31),pitch,High,Low,0
+M-cnn (D31),pitch,High,Medium,4
+M-cnn (D31),pitch,High,High,27
+M-cnn (D31),quality,Normal,Normal,427
+M-cnn (D31),quality,Normal,Blowing,36
+M-cnn (D31),quality,Normal,Harsh,2
+M-cnn (D31),quality,Blowing,Normal,26
+M-cnn (D31),quality,Blowing,Blowing,12
+M-cnn (D31),quality,Blowing,Harsh,15
+M-cnn (D31),quality,Harsh,Normal,15
+M-cnn (D31),quality,Harsh,Blowing,13
+M-cnn (D31),quality,Harsh,Harsh,37
+M-cnn+AST (D31),grading,Normal,Normal,425
+M-cnn+AST (D31),grading,Normal,Soft,39
+M-cnn+AST (D31),grading,Normal,Loud,1
+M-cnn+AST (D31),grading,Soft,Normal,28
+M-cnn+AST (D31),grading,Soft,Soft,34
+M-cnn+AST (D31),grading,Soft,Loud,11
+M-cnn+AST (D31),grading,Loud,Normal,0
+M-cnn+AST (D31),grading,Loud,Soft,3
+M-cnn+AST (D31),grading,Loud,Loud,43
+M-cnn+AST (D31),timing,Normal,Normal,422
+M-cnn+AST (D31),timing,Normal,Early,39
+M-cnn+AST (D31),timing,Normal,Mid,0
+M-cnn+AST (D31),timing,Normal,Holo,4
+M-cnn+AST (D31),timing,Early,Normal,17
+M-cnn+AST (D31),timing,Early,Early,15
+M-cnn+AST (D31),timing,Early,Mid,3
+M-cnn+AST (D31),timing,Early,Holo,6
+M-cnn+AST (D31),timing,Mid,Normal,0
+M-cnn+AST (D31),timing,Mid,Early,1
+M-cnn+AST (D31),timing,Mid,Mid,4
+M-cnn+AST (D31),timing,Mid,Holo,7
+M-cnn+AST (D31),timing,Holo,Normal,12
+M-cnn+AST (D31),timing,Holo,Early,9
+M-cnn+AST (D31),timing,Holo,Mid,15
+M-cnn+AST (D31),timing,Holo,Holo,29
+M-cnn+AST (D31),shape,Normal,Normal,435
+M-cnn+AST (D31),shape,Normal,Decrescendo,21
+M-cnn+AST (D31),shape,Normal,Diamond,1
+M-cnn+AST (D31),shape,Normal,Plateau,8
+M-cnn+AST (D31),shape,Decrescendo,Normal,7
+M-cnn+AST (D31),shape,Decrescendo,Decrescendo,6
+M-cnn+AST (D31),shape,Decrescendo,Diamond,7
+M-cnn+AST (D31),shape,Decrescendo,Plateau,4
+M-cnn+AST (D31),shape,Diamond,Normal,0
+M-cnn+AST (D31),shape,Diamond,Decrescendo,2
+M-cnn+AST (D31),shape,Diamond,Diamond,18
+M-cnn+AST (D31),shape,Diamond,Plateau,2
+M-cnn+AST (D31),shape,Plateau,Normal,25
+M-cnn+AST (D31),shape,Plateau,Decrescendo,15
+M-cnn+AST (D31),shape,Plateau,Diamond,22
+M-cnn+AST (D31),shape,Plateau,Plateau,10
+M-cnn+AST (D31),pitch,Normal,Normal,427
+M-cnn+AST (D31),pitch,Normal,Low,35
+M-cnn+AST (D31),pitch,Normal,Medium,1
+M-cnn+AST (D31),pitch,Normal,High,2
+M-cnn+AST (D31),pitch,Low,Normal,27
+M-cnn+AST (D31),pitch,Low,Low,25
+M-cnn+AST (D31),pitch,Low,Medium,2
+M-cnn+AST (D31),pitch,Low,High,1
+M-cnn+AST (D31),pitch,Medium,Normal,1
+M-cnn+AST (D31),pitch,Medium,Low,2
+M-cnn+AST (D31),pitch,Medium,Medium,20
+M-cnn+AST (D31),pitch,Medium,High,10
+M-cnn+AST (D31),pitch,High,Normal,0
+M-cnn+AST (D31),pitch,High,Low,0
+M-cnn+AST (D31),pitch,High,Medium,5
+M-cnn+AST (D31),pitch,High,High,26
+M-cnn+AST (D31),quality,Normal,Normal,429
+M-cnn+AST (D31),quality,Normal,Blowing,32
+M-cnn+AST (D31),quality,Normal,Harsh,4
+M-cnn+AST (D31),quality,Blowing,Normal,21
+M-cnn+AST (D31),quality,Blowing,Blowing,12
+M-cnn+AST (D31),quality,Blowing,Harsh,20
+M-cnn+AST (D31),quality,Harsh,Normal,10
+M-cnn+AST (D31),quality,Harsh,Blowing,12
+M-cnn+AST (D31),quality,Harsh,Harsh,43
+M-cycle (D29),grading,Normal,Normal,442
+M-cycle (D29),grading,Normal,Soft,23
+M-cycle (D29),grading,Normal,Loud,0
+M-cycle (D29),grading,Soft,Normal,25
+M-cycle (D29),grading,Soft,Soft,40
+M-cycle (D29),grading,Soft,Loud,8
+M-cycle (D29),grading,Loud,Normal,0
+M-cycle (D29),grading,Loud,Soft,2
+M-cycle (D29),grading,Loud,Loud,44
+M-cycle (D29),timing,Normal,Normal,440
+M-cycle (D29),timing,Normal,Early,23
+M-cycle (D29),timing,Normal,Mid,0
+M-cycle (D29),timing,Normal,Holo,2
+M-cycle (D29),timing,Early,Normal,18
+M-cycle (D29),timing,Early,Early,16
+M-cycle (D29),timing,Early,Mid,2
+M-cycle (D29),timing,Early,Holo,5
+M-cycle (D29),timing,Mid,Normal,0
+M-cycle (D29),timing,Mid,Early,1
+M-cycle (D29),timing,Mid,Mid,6
+M-cycle (D29),timing,Mid,Holo,5
+M-cycle (D29),timing,Holo,Normal,7
+M-cycle (D29),timing,Holo,Early,13
+M-cycle (D29),timing,Holo,Mid,14
+M-cycle (D29),timing,Holo,Holo,31
+M-cycle (D29),shape,Normal,Normal,448
+M-cycle (D29),shape,Normal,Decrescendo,8
+M-cycle (D29),shape,Normal,Diamond,0
+M-cycle (D29),shape,Normal,Plateau,9
+M-cycle (D29),shape,Decrescendo,Normal,5
+M-cycle (D29),shape,Decrescendo,Decrescendo,11
+M-cycle (D29),shape,Decrescendo,Diamond,2
+M-cycle (D29),shape,Decrescendo,Plateau,6
+M-cycle (D29),shape,Diamond,Normal,1
+M-cycle (D29),shape,Diamond,Decrescendo,2
+M-cycle (D29),shape,Diamond,Diamond,18
+M-cycle (D29),shape,Diamond,Plateau,1
+M-cycle (D29),shape,Plateau,Normal,23
+M-cycle (D29),shape,Plateau,Decrescendo,16
+M-cycle (D29),shape,Plateau,Diamond,19
+M-cycle (D29),shape,Plateau,Plateau,14
+M-cycle (D29),pitch,Normal,Normal,440
+M-cycle (D29),pitch,Normal,Low,23
+M-cycle (D29),pitch,Normal,Medium,2
+M-cycle (D29),pitch,Normal,High,0
+M-cycle (D29),pitch,Low,Normal,24
+M-cycle (D29),pitch,Low,Low,26
+M-cycle (D29),pitch,Low,Medium,5
+M-cycle (D29),pitch,Low,High,0
+M-cycle (D29),pitch,Medium,Normal,2
+M-cycle (D29),pitch,Medium,Low,7
+M-cycle (D29),pitch,Medium,Medium,8
+M-cycle (D29),pitch,Medium,High,16
+M-cycle (D29),pitch,High,Normal,0
+M-cycle (D29),pitch,High,Low,0
+M-cycle (D29),pitch,High,Medium,4
+M-cycle (D29),pitch,High,High,27
+M-cycle (D29),quality,Normal,Normal,443
+M-cycle (D29),quality,Normal,Blowing,21
+M-cycle (D29),quality,Normal,Harsh,1
+M-cycle (D29),quality,Blowing,Normal,14
+M-cycle (D29),quality,Blowing,Blowing,23
+M-cycle (D29),quality,Blowing,Harsh,16
+M-cycle (D29),quality,Harsh,Normal,12
+M-cycle (D29),quality,Harsh,Blowing,10
+M-cycle (D29),quality,Harsh,Harsh,43
+M-cycle+AST (D29),grading,Normal,Normal,442
+M-cycle+AST (D29),grading,Normal,Soft,22
+M-cycle+AST (D29),grading,Normal,Loud,1
+M-cycle+AST (D29),grading,Soft,Normal,26
+M-cycle+AST (D29),grading,Soft,Soft,38
+M-cycle+AST (D29),grading,Soft,Loud,9
+M-cycle+AST (D29),grading,Loud,Normal,0
+M-cycle+AST (D29),grading,Loud,Soft,2
+M-cycle+AST (D29),grading,Loud,Loud,44
+M-cycle+AST (D29),timing,Normal,Normal,446
+M-cycle+AST (D29),timing,Normal,Early,17
+M-cycle+AST (D29),timing,Normal,Mid,0
+M-cycle+AST (D29),timing,Normal,Holo,2
+M-cycle+AST (D29),timing,Early,Normal,17
+M-cycle+AST (D29),timing,Early,Early,17
+M-cycle+AST (D29),timing,Early,Mid,2
+M-cycle+AST (D29),timing,Early,Holo,5
+M-cycle+AST (D29),timing,Mid,Normal,0
+M-cycle+AST (D29),timing,Mid,Early,2
+M-cycle+AST (D29),timing,Mid,Mid,4
+M-cycle+AST (D29),timing,Mid,Holo,6
+M-cycle+AST (D29),timing,Holo,Normal,12
+M-cycle+AST (D29),timing,Holo,Early,8
+M-cycle+AST (D29),timing,Holo,Mid,17
+M-cycle+AST (D29),timing,Holo,Holo,28
+M-cycle+AST (D29),shape,Normal,Normal,450
+M-cycle+AST (D29),shape,Normal,Decrescendo,7
+M-cycle+AST (D29),shape,Normal,Diamond,0
+M-cycle+AST (D29),shape,Normal,Plateau,8
+M-cycle+AST (D29),shape,Decrescendo,Normal,4
+M-cycle+AST (D29),shape,Decrescendo,Decrescendo,13
+M-cycle+AST (D29),shape,Decrescendo,Diamond,3
+M-cycle+AST (D29),shape,Decrescendo,Plateau,4
+M-cycle+AST (D29),shape,Diamond,Normal,1
+M-cycle+AST (D29),shape,Diamond,Decrescendo,4
+M-cycle+AST (D29),shape,Diamond,Diamond,16
+M-cycle+AST (D29),shape,Diamond,Plateau,1
+M-cycle+AST (D29),shape,Plateau,Normal,25
+M-cycle+AST (D29),shape,Plateau,Decrescendo,16
+M-cycle+AST (D29),shape,Plateau,Diamond,23
+M-cycle+AST (D29),shape,Plateau,Plateau,8
+M-cycle+AST (D29),pitch,Normal,Normal,443
+M-cycle+AST (D29),pitch,Normal,Low,18
+M-cycle+AST (D29),pitch,Normal,Medium,4
+M-cycle+AST (D29),pitch,Normal,High,0
+M-cycle+AST (D29),pitch,Low,Normal,25
+M-cycle+AST (D29),pitch,Low,Low,24
+M-cycle+AST (D29),pitch,Low,Medium,5
+M-cycle+AST (D29),pitch,Low,High,1
+M-cycle+AST (D29),pitch,Medium,Normal,1
+M-cycle+AST (D29),pitch,Medium,Low,2
+M-cycle+AST (D29),pitch,Medium,Medium,16
+M-cycle+AST (D29),pitch,Medium,High,14
+M-cycle+AST (D29),pitch,High,Normal,0
+M-cycle+AST (D29),pitch,High,Low,0
+M-cycle+AST (D29),pitch,High,Medium,5
+M-cycle+AST (D29),pitch,High,High,26
+M-cycle+AST (D29),quality,Normal,Normal,444
+M-cycle+AST (D29),quality,Normal,Blowing,19
+M-cycle+AST (D29),quality,Normal,Harsh,2
+M-cycle+AST (D29),quality,Blowing,Normal,18
+M-cycle+AST (D29),quality,Blowing,Blowing,18
+M-cycle+AST (D29),quality,Blowing,Harsh,17
+M-cycle+AST (D29),quality,Harsh,Normal,10
+M-cycle+AST (D29),quality,Harsh,Blowing,12
+M-cycle+AST (D29),quality,Harsh,Harsh,43
+M-aud (D30),grading,Normal,Normal,430
+M-aud (D30),grading,Normal,Soft,33
+M-aud (D30),grading,Normal,Loud,2
+M-aud (D30),grading,Soft,Normal,28
+M-aud (D30),grading,Soft,Soft,36
+M-aud (D30),grading,Soft,Loud,9
+M-aud (D30),grading,Loud,Normal,0
+M-aud (D30),grading,Loud,Soft,3
+M-aud (D30),grading,Loud,Loud,43
+M-aud (D30),timing,Normal,Normal,429
+M-aud (D30),timing,Normal,Early,31
+M-aud (D30),timing,Normal,Mid,0
+M-aud (D30),timing,Normal,Holo,5
+M-aud (D30),timing,Early,Normal,17
+M-aud (D30),timing,Early,Early,15
+M-aud (D30),timing,Early,Mid,5
+M-aud (D30),timing,Early,Holo,4
+M-aud (D30),timing,Mid,Normal,0
+M-aud (D30),timing,Mid,Early,1
+M-aud (D30),timing,Mid,Mid,2
+M-aud (D30),timing,Mid,Holo,9
+M-aud (D30),timing,Holo,Normal,11
+M-aud (D30),timing,Holo,Early,8
+M-aud (D30),timing,Holo,Mid,13
+M-aud (D30),timing,Holo,Holo,33
+M-aud (D30),shape,Normal,Normal,434
+M-aud (D30),shape,Normal,Decrescendo,19
+M-aud (D30),shape,Normal,Diamond,1
+M-aud (D30),shape,Normal,Plateau,11
+M-aud (D30),shape,Decrescendo,Normal,7
+M-aud (D30),shape,Decrescendo,Decrescendo,9
+M-aud (D30),shape,Decrescendo,Diamond,6
+M-aud (D30),shape,Decrescendo,Plateau,2
+M-aud (D30),shape,Diamond,Normal,0
+M-aud (D30),shape,Diamond,Decrescendo,1
+M-aud (D30),shape,Diamond,Diamond,15
+M-aud (D30),shape,Diamond,Plateau,6
+M-aud (D30),shape,Plateau,Normal,27
+M-aud (D30),shape,Plateau,Decrescendo,12
+M-aud (D30),shape,Plateau,Diamond,23
+M-aud (D30),shape,Plateau,Plateau,10
+M-aud (D30),pitch,Normal,Normal,429
+M-aud (D30),pitch,Normal,Low,33
+M-aud (D30),pitch,Normal,Medium,1
+M-aud (D30),pitch,Normal,High,2
+M-aud (D30),pitch,Low,Normal,25
+M-aud (D30),pitch,Low,Low,23
+M-aud (D30),pitch,Low,Medium,6
+M-aud (D30),pitch,Low,High,1
+M-aud (D30),pitch,Medium,Normal,1
+M-aud (D30),pitch,Medium,Low,2
+M-aud (D30),pitch,Medium,Medium,19
+M-aud (D30),pitch,Medium,High,11
+M-aud (D30),pitch,High,Normal,0
+M-aud (D30),pitch,High,Low,0
+M-aud (D30),pitch,High,Medium,5
+M-aud (D30),pitch,High,High,26
+M-aud (D30),quality,Normal,Normal,433
+M-aud (D30),quality,Normal,Blowing,28
+M-aud (D30),quality,Normal,Harsh,4
+M-aud (D30),quality,Blowing,Normal,18
+M-aud (D30),quality,Blowing,Blowing,14
+M-aud (D30),quality,Blowing,Harsh,21
+M-aud (D30),quality,Harsh,Normal,12
+M-aud (D30),quality,Harsh,Blowing,8
+M-aud (D30),quality,Harsh,Harsh,45
+M-cycle-aud (D30),grading,Normal,Normal,443
+M-cycle-aud (D30),grading,Normal,Soft,21
+M-cycle-aud (D30),grading,Normal,Loud,1
+M-cycle-aud (D30),grading,Soft,Normal,28
+M-cycle-aud (D30),grading,Soft,Soft,35
+M-cycle-aud (D30),grading,Soft,Loud,10
+M-cycle-aud (D30),grading,Loud,Normal,0
+M-cycle-aud (D30),grading,Loud,Soft,2
+M-cycle-aud (D30),grading,Loud,Loud,44
+M-cycle-aud (D30),timing,Normal,Normal,443
+M-cycle-aud (D30),timing,Normal,Early,20
+M-cycle-aud (D30),timing,Normal,Mid,0
+M-cycle-aud (D30),timing,Normal,Holo,2
+M-cycle-aud (D30),timing,Early,Normal,15
+M-cycle-aud (D30),timing,Early,Early,19
+M-cycle-aud (D30),timing,Early,Mid,0
+M-cycle-aud (D30),timing,Early,Holo,7
+M-cycle-aud (D30),timing,Mid,Normal,0
+M-cycle-aud (D30),timing,Mid,Early,2
+M-cycle-aud (D30),timing,Mid,Mid,5
+M-cycle-aud (D30),timing,Mid,Holo,5
+M-cycle-aud (D30),timing,Holo,Normal,13
+M-cycle-aud (D30),timing,Holo,Early,8
+M-cycle-aud (D30),timing,Holo,Mid,13
+M-cycle-aud (D30),timing,Holo,Holo,31
+M-cycle-aud (D30),shape,Normal,Normal,446
+M-cycle-aud (D30),shape,Normal,Decrescendo,10
+M-cycle-aud (D30),shape,Normal,Diamond,0
+M-cycle-aud (D30),shape,Normal,Plateau,9
+M-cycle-aud (D30),shape,Decrescendo,Normal,4
+M-cycle-aud (D30),shape,Decrescendo,Decrescendo,11
+M-cycle-aud (D30),shape,Decrescendo,Diamond,3
+M-cycle-aud (D30),shape,Decrescendo,Plateau,6
+M-cycle-aud (D30),shape,Diamond,Normal,1
+M-cycle-aud (D30),shape,Diamond,Decrescendo,4
+M-cycle-aud (D30),shape,Diamond,Diamond,15
+M-cycle-aud (D30),shape,Diamond,Plateau,2
+M-cycle-aud (D30),shape,Plateau,Normal,26
+M-cycle-aud (D30),shape,Plateau,Decrescendo,15
+M-cycle-aud (D30),shape,Plateau,Diamond,25
+M-cycle-aud (D30),shape,Plateau,Plateau,6
+M-cycle-aud (D30),pitch,Normal,Normal,439
+M-cycle-aud (D30),pitch,Normal,Low,24
+M-cycle-aud (D30),pitch,Normal,Medium,1
+M-cycle-aud (D30),pitch,Normal,High,1
+M-cycle-aud (D30),pitch,Low,Normal,26
+M-cycle-aud (D30),pitch,Low,Low,25
+M-cycle-aud (D30),pitch,Low,Medium,3
+M-cycle-aud (D30),pitch,Low,High,1
+M-cycle-aud (D30),pitch,Medium,Normal,1
+M-cycle-aud (D30),pitch,Medium,Low,4
+M-cycle-aud (D30),pitch,Medium,Medium,13
+M-cycle-aud (D30),pitch,Medium,High,15
+M-cycle-aud (D30),pitch,High,Normal,0
+M-cycle-aud (D30),pitch,High,Low,0
+M-cycle-aud (D30),pitch,High,Medium,3
+M-cycle-aud (D30),pitch,High,High,28
+M-cycle-aud (D30),quality,Normal,Normal,445
+M-cycle-aud (D30),quality,Normal,Blowing,18
+M-cycle-aud (D30),quality,Normal,Harsh,2
+M-cycle-aud (D30),quality,Blowing,Normal,17
+M-cycle-aud (D30),quality,Blowing,Blowing,18
+M-cycle-aud (D30),quality,Blowing,Harsh,18
+M-cycle-aud (D30),quality,Harsh,Normal,11
+M-cycle-aud (D30),quality,Harsh,Blowing,12
+M-cycle-aud (D30),quality,Harsh,Harsh,42
+M-out (D32),grading,Normal,Normal,426
+M-out (D32),grading,Normal,Soft,38
+M-out (D32),grading,Normal,Loud,1
+M-out (D32),grading,Soft,Normal,26
+M-out (D32),grading,Soft,Soft,38
+M-out (D32),grading,Soft,Loud,9
+M-out (D32),grading,Loud,Normal,0
+M-out (D32),grading,Loud,Soft,4
+M-out (D32),grading,Loud,Loud,42
+M-out (D32),timing,Normal,Normal,431
+M-out (D32),timing,Normal,Early,27
+M-out (D32),timing,Normal,Mid,0
+M-out (D32),timing,Normal,Holo,7
+M-out (D32),timing,Early,Normal,17
+M-out (D32),timing,Early,Early,15
+M-out (D32),timing,Early,Mid,4
+M-out (D32),timing,Early,Holo,5
+M-out (D32),timing,Mid,Normal,0
+M-out (D32),timing,Mid,Early,1
+M-out (D32),timing,Mid,Mid,2
+M-out (D32),timing,Mid,Holo,9
+M-out (D32),timing,Holo,Normal,10
+M-out (D32),timing,Holo,Early,10
+M-out (D32),timing,Holo,Mid,11
+M-out (D32),timing,Holo,Holo,34
+M-out (D32),shape,Normal,Normal,438
+M-out (D32),shape,Normal,Decrescendo,15
+M-out (D32),shape,Normal,Diamond,0
+M-out (D32),shape,Normal,Plateau,12
+M-out (D32),shape,Decrescendo,Normal,6
+M-out (D32),shape,Decrescendo,Decrescendo,10
+M-out (D32),shape,Decrescendo,Diamond,5
+M-out (D32),shape,Decrescendo,Plateau,3
+M-out (D32),shape,Diamond,Normal,0
+M-out (D32),shape,Diamond,Decrescendo,2
+M-out (D32),shape,Diamond,Diamond,15
+M-out (D32),shape,Diamond,Plateau,5
+M-out (D32),shape,Plateau,Normal,27
+M-out (D32),shape,Plateau,Decrescendo,12
+M-out (D32),shape,Plateau,Diamond,23
+M-out (D32),shape,Plateau,Plateau,10
+M-out (D32),pitch,Normal,Normal,424
+M-out (D32),pitch,Normal,Low,38
+M-out (D32),pitch,Normal,Medium,1
+M-out (D32),pitch,Normal,High,2
+M-out (D32),pitch,Low,Normal,25
+M-out (D32),pitch,Low,Low,24
+M-out (D32),pitch,Low,Medium,5
+M-out (D32),pitch,Low,High,1
+M-out (D32),pitch,Medium,Normal,1
+M-out (D32),pitch,Medium,Low,2
+M-out (D32),pitch,Medium,Medium,17
+M-out (D32),pitch,Medium,High,13
+M-out (D32),pitch,High,Normal,0
+M-out (D32),pitch,High,Low,0
+M-out (D32),pitch,High,Medium,5
+M-out (D32),pitch,High,High,26
+M-out (D32),quality,Normal,Normal,430
+M-out (D32),quality,Normal,Blowing,31
+M-out (D32),quality,Normal,Harsh,4
+M-out (D32),quality,Blowing,Normal,18
+M-out (D32),quality,Blowing,Blowing,15
+M-out (D32),quality,Blowing,Harsh,20
+M-out (D32),quality,Harsh,Normal,12
+M-out (D32),quality,Harsh,Blowing,9
+M-out (D32),quality,Harsh,Harsh,44
+M-mean (ablation),grading,Normal,Normal,427
+M-mean (ablation),grading,Normal,Soft,36
+M-mean (ablation),grading,Normal,Loud,2
+M-mean (ablation),grading,Soft,Normal,32
+M-mean (ablation),grading,Soft,Soft,31
+M-mean (ablation),grading,Soft,Loud,10
+M-mean (ablation),grading,Loud,Normal,0
+M-mean (ablation),grading,Loud,Soft,7
+M-mean (ablation),grading,Loud,Loud,39
+M-mean (ablation),timing,Normal,Normal,429
+M-mean (ablation),timing,Normal,Early,28
+M-mean (ablation),timing,Normal,Mid,0
+M-mean (ablation),timing,Normal,Holo,8
+M-mean (ablation),timing,Early,Normal,16
+M-mean (ablation),timing,Early,Early,15
+M-mean (ablation),timing,Early,Mid,4
+M-mean (ablation),timing,Early,Holo,6
+M-mean (ablation),timing,Mid,Normal,0
+M-mean (ablation),timing,Mid,Early,1
+M-mean (ablation),timing,Mid,Mid,3
+M-mean (ablation),timing,Mid,Holo,8
+M-mean (ablation),timing,Holo,Normal,13
+M-mean (ablation),timing,Holo,Early,10
+M-mean (ablation),timing,Holo,Mid,7
+M-mean (ablation),timing,Holo,Holo,35
+M-mean (ablation),shape,Normal,Normal,437
+M-mean (ablation),shape,Normal,Decrescendo,16
+M-mean (ablation),shape,Normal,Diamond,0
+M-mean (ablation),shape,Normal,Plateau,12
+M-mean (ablation),shape,Decrescendo,Normal,6
+M-mean (ablation),shape,Decrescendo,Decrescendo,9
+M-mean (ablation),shape,Decrescendo,Diamond,6
+M-mean (ablation),shape,Decrescendo,Plateau,3
+M-mean (ablation),shape,Diamond,Normal,0
+M-mean (ablation),shape,Diamond,Decrescendo,0
+M-mean (ablation),shape,Diamond,Diamond,15
+M-mean (ablation),shape,Diamond,Plateau,7
+M-mean (ablation),shape,Plateau,Normal,27
+M-mean (ablation),shape,Plateau,Decrescendo,10
+M-mean (ablation),shape,Plateau,Diamond,19
+M-mean (ablation),shape,Plateau,Plateau,16
+M-mean (ablation),pitch,Normal,Normal,421
+M-mean (ablation),pitch,Normal,Low,41
+M-mean (ablation),pitch,Normal,Medium,2
+M-mean (ablation),pitch,Normal,High,1
+M-mean (ablation),pitch,Low,Normal,29
+M-mean (ablation),pitch,Low,Low,20
+M-mean (ablation),pitch,Low,Medium,5
+M-mean (ablation),pitch,Low,High,1
+M-mean (ablation),pitch,Medium,Normal,1
+M-mean (ablation),pitch,Medium,Low,5
+M-mean (ablation),pitch,Medium,Medium,17
+M-mean (ablation),pitch,Medium,High,10
+M-mean (ablation),pitch,High,Normal,0
+M-mean (ablation),pitch,High,Low,0
+M-mean (ablation),pitch,High,Medium,4
+M-mean (ablation),pitch,High,High,27
+M-mean (ablation),quality,Normal,Normal,434
+M-mean (ablation),quality,Normal,Blowing,27
+M-mean (ablation),quality,Normal,Harsh,4
+M-mean (ablation),quality,Blowing,Normal,18
+M-mean (ablation),quality,Blowing,Blowing,18
+M-mean (ablation),quality,Blowing,Harsh,17
+M-mean (ablation),quality,Harsh,Normal,13
+M-mean (ablation),quality,Harsh,Blowing,9
+M-mean (ablation),quality,Harsh,Harsh,43
+M-noloc (ablation),grading,Normal,Normal,431
+M-noloc (ablation),grading,Normal,Soft,32
+M-noloc (ablation),grading,Normal,Loud,2
+M-noloc (ablation),grading,Soft,Normal,29
+M-noloc (ablation),grading,Soft,Soft,34
+M-noloc (ablation),grading,Soft,Loud,10
+M-noloc (ablation),grading,Loud,Normal,0
+M-noloc (ablation),grading,Loud,Soft,4
+M-noloc (ablation),grading,Loud,Loud,42
+M-noloc (ablation),timing,Normal,Normal,430
+M-noloc (ablation),timing,Normal,Early,31
+M-noloc (ablation),timing,Normal,Mid,0
+M-noloc (ablation),timing,Normal,Holo,4
+M-noloc (ablation),timing,Early,Normal,17
+M-noloc (ablation),timing,Early,Early,15
+M-noloc (ablation),timing,Early,Mid,4
+M-noloc (ablation),timing,Early,Holo,5
+M-noloc (ablation),timing,Mid,Normal,0
+M-noloc (ablation),timing,Mid,Early,1
+M-noloc (ablation),timing,Mid,Mid,4
+M-noloc (ablation),timing,Mid,Holo,7
+M-noloc (ablation),timing,Holo,Normal,11
+M-noloc (ablation),timing,Holo,Early,8
+M-noloc (ablation),timing,Holo,Mid,17
+M-noloc (ablation),timing,Holo,Holo,29
+M-noloc (ablation),shape,Normal,Normal,438
+M-noloc (ablation),shape,Normal,Decrescendo,18
+M-noloc (ablation),shape,Normal,Diamond,0
+M-noloc (ablation),shape,Normal,Plateau,9
+M-noloc (ablation),shape,Decrescendo,Normal,7
+M-noloc (ablation),shape,Decrescendo,Decrescendo,10
+M-noloc (ablation),shape,Decrescendo,Diamond,4
+M-noloc (ablation),shape,Decrescendo,Plateau,3
+M-noloc (ablation),shape,Diamond,Normal,0
+M-noloc (ablation),shape,Diamond,Decrescendo,2
+M-noloc (ablation),shape,Diamond,Diamond,15
+M-noloc (ablation),shape,Diamond,Plateau,5
+M-noloc (ablation),shape,Plateau,Normal,28
+M-noloc (ablation),shape,Plateau,Decrescendo,13
+M-noloc (ablation),shape,Plateau,Diamond,21
+M-noloc (ablation),shape,Plateau,Plateau,10
+M-noloc (ablation),pitch,Normal,Normal,433
+M-noloc (ablation),pitch,Normal,Low,28
+M-noloc (ablation),pitch,Normal,Medium,2
+M-noloc (ablation),pitch,Normal,High,2
+M-noloc (ablation),pitch,Low,Normal,30
+M-noloc (ablation),pitch,Low,Low,16
+M-noloc (ablation),pitch,Low,Medium,8
+M-noloc (ablation),pitch,Low,High,1
+M-noloc (ablation),pitch,Medium,Normal,1
+M-noloc (ablation),pitch,Medium,Low,2
+M-noloc (ablation),pitch,Medium,Medium,18
+M-noloc (ablation),pitch,Medium,High,12
+M-noloc (ablation),pitch,High,Normal,0
+M-noloc (ablation),pitch,High,Low,0
+M-noloc (ablation),pitch,High,Medium,4
+M-noloc (ablation),pitch,High,High,27
+M-noloc (ablation),quality,Normal,Normal,435
+M-noloc (ablation),quality,Normal,Blowing,26
+M-noloc (ablation),quality,Normal,Harsh,4
+M-noloc (ablation),quality,Blowing,Normal,21
+M-noloc (ablation),quality,Blowing,Blowing,13
+M-noloc (ablation),quality,Blowing,Harsh,19
+M-noloc (ablation),quality,Harsh,Normal,12
+M-noloc (ablation),quality,Harsh,Blowing,9
+M-noloc (ablation),quality,Harsh,Harsh,44
+M-single grading (ablation),grading,Normal,Normal,416
+M-single grading (ablation),grading,Normal,Soft,46
+M-single grading (ablation),grading,Normal,Loud,3
+M-single grading (ablation),grading,Soft,Normal,29
+M-single grading (ablation),grading,Soft,Soft,35
+M-single grading (ablation),grading,Soft,Loud,9
+M-single grading (ablation),grading,Loud,Normal,0
+M-single grading (ablation),grading,Loud,Soft,5
+M-single grading (ablation),grading,Loud,Loud,41
+B0-heard (robustness),grading,Normal,Normal,443
+B0-heard (robustness),grading,Normal,Soft,10
+B0-heard (robustness),grading,Normal,Loud,12
+B0-heard (robustness),grading,Soft,Normal,51
+B0-heard (robustness),grading,Soft,Soft,6
+B0-heard (robustness),grading,Soft,Loud,16
+B0-heard (robustness),grading,Loud,Normal,4
+B0-heard (robustness),grading,Loud,Soft,2
+B0-heard (robustness),grading,Loud,Loud,40
+B0-heard (robustness),timing,Normal,Normal,448
+B0-heard (robustness),timing,Normal,Early,0
+B0-heard (robustness),timing,Normal,Mid,1
+B0-heard (robustness),timing,Normal,Holo,16
+B0-heard (robustness),timing,Early,Normal,32
+B0-heard (robustness),timing,Early,Early,0
+B0-heard (robustness),timing,Early,Mid,0
+B0-heard (robustness),timing,Early,Holo,9
+B0-heard (robustness),timing,Mid,Normal,2
+B0-heard (robustness),timing,Mid,Early,0
+B0-heard (robustness),timing,Mid,Mid,1
+B0-heard (robustness),timing,Mid,Holo,9
+B0-heard (robustness),timing,Holo,Normal,27
+B0-heard (robustness),timing,Holo,Early,0
+B0-heard (robustness),timing,Holo,Mid,0
+B0-heard (robustness),timing,Holo,Holo,38
+B0-heard (robustness),shape,Normal,Normal,450
+B0-heard (robustness),shape,Normal,Decrescendo,1
+B0-heard (robustness),shape,Normal,Diamond,5
+B0-heard (robustness),shape,Normal,Plateau,9
+B0-heard (robustness),shape,Decrescendo,Normal,14
+B0-heard (robustness),shape,Decrescendo,Decrescendo,2
+B0-heard (robustness),shape,Decrescendo,Diamond,2
+B0-heard (robustness),shape,Decrescendo,Plateau,6
+B0-heard (robustness),shape,Diamond,Normal,3
+B0-heard (robustness),shape,Diamond,Decrescendo,1
+B0-heard (robustness),shape,Diamond,Diamond,10
+B0-heard (robustness),shape,Diamond,Plateau,8
+B0-heard (robustness),shape,Plateau,Normal,47
+B0-heard (robustness),shape,Plateau,Decrescendo,3
+B0-heard (robustness),shape,Plateau,Diamond,9
+B0-heard (robustness),shape,Plateau,Plateau,13
+B0-heard (robustness),pitch,Normal,Normal,456
+B0-heard (robustness),pitch,Normal,Low,2
+B0-heard (robustness),pitch,Normal,Medium,1
+B0-heard (robustness),pitch,Normal,High,6
+B0-heard (robustness),pitch,Low,Normal,51
+B0-heard (robustness),pitch,Low,Low,0
+B0-heard (robustness),pitch,Low,Medium,1
+B0-heard (robustness),pitch,Low,High,3
+B0-heard (robustness),pitch,Medium,Normal,17
+B0-heard (robustness),pitch,Medium,Low,0
+B0-heard (robustness),pitch,Medium,Medium,2
+B0-heard (robustness),pitch,Medium,High,14
+B0-heard (robustness),pitch,High,Normal,0
+B0-heard (robustness),pitch,High,Low,0
+B0-heard (robustness),pitch,High,Medium,3
+B0-heard (robustness),pitch,High,High,28
+B0-heard (robustness),quality,Normal,Normal,443
+B0-heard (robustness),quality,Normal,Blowing,3
+B0-heard (robustness),quality,Normal,Harsh,19
+B0-heard (robustness),quality,Blowing,Normal,37
+B0-heard (robustness),quality,Blowing,Blowing,0
+B0-heard (robustness),quality,Blowing,Harsh,16
+B0-heard (robustness),quality,Harsh,Normal,23
+B0-heard (robustness),quality,Harsh,Blowing,6
+B0-heard (robustness),quality,Harsh,Harsh,36
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Normal,Normal,390
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Normal,Soft,70
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Normal,Loud,5
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Soft,Normal,39
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Soft,Soft,24
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Soft,Loud,10
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Loud,Normal,2
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Loud,Soft,3
+M-cnn14 + AdaBN 1950 Hz (D43 A),grading,Loud,Loud,41
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Normal,Normal,382
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Normal,Early,74
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Normal,Mid,1
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Normal,Holo,8
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Early,Normal,29
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Early,Early,9
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Early,Mid,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Early,Holo,3
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Mid,Normal,1
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Mid,Early,1
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Mid,Mid,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Mid,Holo,10
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Holo,Normal,14
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Holo,Early,8
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Holo,Mid,11
+M-cnn14 + AdaBN 1950 Hz (D43 A),timing,Holo,Holo,32
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Normal,Normal,429
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Normal,Decrescendo,19
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Normal,Diamond,2
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Normal,Plateau,15
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Decrescendo,Normal,15
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Decrescendo,Decrescendo,3
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Decrescendo,Diamond,4
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Decrescendo,Plateau,2
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Diamond,Normal,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Diamond,Decrescendo,3
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Diamond,Diamond,17
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Diamond,Plateau,2
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Plateau,Normal,31
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Plateau,Decrescendo,9
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Plateau,Diamond,23
+M-cnn14 + AdaBN 1950 Hz (D43 A),shape,Plateau,Plateau,9
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Normal,Normal,370
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Normal,Low,88
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Normal,Medium,7
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Normal,High,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Low,Normal,34
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Low,Low,14
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Low,Medium,6
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Low,High,1
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Medium,Normal,5
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Medium,Low,6
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Medium,Medium,11
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,Medium,High,11
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,High,Normal,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,High,Low,0
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,High,Medium,3
+M-cnn14 + AdaBN 1950 Hz (D43 A),pitch,High,High,28
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Normal,Normal,429
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Normal,Blowing,30
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Normal,Harsh,6
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Blowing,Normal,28
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Blowing,Blowing,8
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Blowing,Harsh,17
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Harsh,Normal,20
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Harsh,Blowing,6
+M-cnn14 + AdaBN 1950 Hz (D43 A),quality,Harsh,Harsh,39
+M-cnn 5-CNN ensemble (D43 B),grading,Normal,Normal,423
+M-cnn 5-CNN ensemble (D43 B),grading,Normal,Soft,42
+M-cnn 5-CNN ensemble (D43 B),grading,Normal,Loud,0
+M-cnn 5-CNN ensemble (D43 B),grading,Soft,Normal,21
+M-cnn 5-CNN ensemble (D43 B),grading,Soft,Soft,44
+M-cnn 5-CNN ensemble (D43 B),grading,Soft,Loud,8
+M-cnn 5-CNN ensemble (D43 B),grading,Loud,Normal,0
+M-cnn 5-CNN ensemble (D43 B),grading,Loud,Soft,4
+M-cnn 5-CNN ensemble (D43 B),grading,Loud,Loud,42
+M-cnn 5-CNN ensemble (D43 B),timing,Normal,Normal,428
+M-cnn 5-CNN ensemble (D43 B),timing,Normal,Early,35
+M-cnn 5-CNN ensemble (D43 B),timing,Normal,Mid,0
+M-cnn 5-CNN ensemble (D43 B),timing,Normal,Holo,2
+M-cnn 5-CNN ensemble (D43 B),timing,Early,Normal,15
+M-cnn 5-CNN ensemble (D43 B),timing,Early,Early,19
+M-cnn 5-CNN ensemble (D43 B),timing,Early,Mid,1
+M-cnn 5-CNN ensemble (D43 B),timing,Early,Holo,6
+M-cnn 5-CNN ensemble (D43 B),timing,Mid,Normal,0
+M-cnn 5-CNN ensemble (D43 B),timing,Mid,Early,1
+M-cnn 5-CNN ensemble (D43 B),timing,Mid,Mid,9
+M-cnn 5-CNN ensemble (D43 B),timing,Mid,Holo,2
+M-cnn 5-CNN ensemble (D43 B),timing,Holo,Normal,8
+M-cnn 5-CNN ensemble (D43 B),timing,Holo,Early,13
+M-cnn 5-CNN ensemble (D43 B),timing,Holo,Mid,27
+M-cnn 5-CNN ensemble (D43 B),timing,Holo,Holo,17
+M-cnn 5-CNN ensemble (D43 B),shape,Normal,Normal,434
+M-cnn 5-CNN ensemble (D43 B),shape,Normal,Decrescendo,20
+M-cnn 5-CNN ensemble (D43 B),shape,Normal,Diamond,0
+M-cnn 5-CNN ensemble (D43 B),shape,Normal,Plateau,11
+M-cnn 5-CNN ensemble (D43 B),shape,Decrescendo,Normal,4
+M-cnn 5-CNN ensemble (D43 B),shape,Decrescendo,Decrescendo,11
+M-cnn 5-CNN ensemble (D43 B),shape,Decrescendo,Diamond,4
+M-cnn 5-CNN ensemble (D43 B),shape,Decrescendo,Plateau,5
+M-cnn 5-CNN ensemble (D43 B),shape,Diamond,Normal,0
+M-cnn 5-CNN ensemble (D43 B),shape,Diamond,Decrescendo,3
+M-cnn 5-CNN ensemble (D43 B),shape,Diamond,Diamond,19
+M-cnn 5-CNN ensemble (D43 B),shape,Diamond,Plateau,0
+M-cnn 5-CNN ensemble (D43 B),shape,Plateau,Normal,17
+M-cnn 5-CNN ensemble (D43 B),shape,Plateau,Decrescendo,22
+M-cnn 5-CNN ensemble (D43 B),shape,Plateau,Diamond,23
+M-cnn 5-CNN ensemble (D43 B),shape,Plateau,Plateau,10
+M-cnn 5-CNN ensemble (D43 B),pitch,Normal,Normal,416
+M-cnn 5-CNN ensemble (D43 B),pitch,Normal,Low,47
+M-cnn 5-CNN ensemble (D43 B),pitch,Normal,Medium,2
+M-cnn 5-CNN ensemble (D43 B),pitch,Normal,High,0
+M-cnn 5-CNN ensemble (D43 B),pitch,Low,Normal,20
+M-cnn 5-CNN ensemble (D43 B),pitch,Low,Low,26
+M-cnn 5-CNN ensemble (D43 B),pitch,Low,Medium,9
+M-cnn 5-CNN ensemble (D43 B),pitch,Low,High,0
+M-cnn 5-CNN ensemble (D43 B),pitch,Medium,Normal,1
+M-cnn 5-CNN ensemble (D43 B),pitch,Medium,Low,5
+M-cnn 5-CNN ensemble (D43 B),pitch,Medium,Medium,17
+M-cnn 5-CNN ensemble (D43 B),pitch,Medium,High,10
+M-cnn 5-CNN ensemble (D43 B),pitch,High,Normal,0
+M-cnn 5-CNN ensemble (D43 B),pitch,High,Low,0
+M-cnn 5-CNN ensemble (D43 B),pitch,High,Medium,6
+M-cnn 5-CNN ensemble (D43 B),pitch,High,High,25
+M-cnn 5-CNN ensemble (D43 B),quality,Normal,Normal,429
+M-cnn 5-CNN ensemble (D43 B),quality,Normal,Blowing,35
+M-cnn 5-CNN ensemble (D43 B),quality,Normal,Harsh,1
+M-cnn 5-CNN ensemble (D43 B),quality,Blowing,Normal,20
+M-cnn 5-CNN ensemble (D43 B),quality,Blowing,Blowing,15
+M-cnn 5-CNN ensemble (D43 B),quality,Blowing,Harsh,18
+M-cnn 5-CNN ensemble (D43 B),quality,Harsh,Normal,6
+M-cnn 5-CNN ensemble (D43 B),quality,Harsh,Blowing,21
+M-cnn 5-CNN ensemble (D43 B),quality,Harsh,Harsh,38
+M-cycle trained finder (D43 C),grading,Normal,Normal,444
+M-cycle trained finder (D43 C),grading,Normal,Soft,21
+M-cycle trained finder (D43 C),grading,Normal,Loud,0
+M-cycle trained finder (D43 C),grading,Soft,Normal,23
+M-cycle trained finder (D43 C),grading,Soft,Soft,40
+M-cycle trained finder (D43 C),grading,Soft,Loud,10
+M-cycle trained finder (D43 C),grading,Loud,Normal,0
+M-cycle trained finder (D43 C),grading,Loud,Soft,3
+M-cycle trained finder (D43 C),grading,Loud,Loud,43
+M-cycle trained finder (D43 C),timing,Normal,Normal,445
+M-cycle trained finder (D43 C),timing,Normal,Early,18
+M-cycle trained finder (D43 C),timing,Normal,Mid,0
+M-cycle trained finder (D43 C),timing,Normal,Holo,2
+M-cycle trained finder (D43 C),timing,Early,Normal,11
+M-cycle trained finder (D43 C),timing,Early,Early,24
+M-cycle trained finder (D43 C),timing,Early,Mid,2
+M-cycle trained finder (D43 C),timing,Early,Holo,4
+M-cycle trained finder (D43 C),timing,Mid,Normal,0
+M-cycle trained finder (D43 C),timing,Mid,Early,1
+M-cycle trained finder (D43 C),timing,Mid,Mid,5
+M-cycle trained finder (D43 C),timing,Mid,Holo,6
+M-cycle trained finder (D43 C),timing,Holo,Normal,9
+M-cycle trained finder (D43 C),timing,Holo,Early,13
+M-cycle trained finder (D43 C),timing,Holo,Mid,18
+M-cycle trained finder (D43 C),timing,Holo,Holo,25
+M-cycle trained finder (D43 C),shape,Normal,Normal,450
+M-cycle trained finder (D43 C),shape,Normal,Decrescendo,9
+M-cycle trained finder (D43 C),shape,Normal,Diamond,0
+M-cycle trained finder (D43 C),shape,Normal,Plateau,6
+M-cycle trained finder (D43 C),shape,Decrescendo,Normal,3
+M-cycle trained finder (D43 C),shape,Decrescendo,Decrescendo,10
+M-cycle trained finder (D43 C),shape,Decrescendo,Diamond,3
+M-cycle trained finder (D43 C),shape,Decrescendo,Plateau,8
+M-cycle trained finder (D43 C),shape,Diamond,Normal,1
+M-cycle trained finder (D43 C),shape,Diamond,Decrescendo,2
+M-cycle trained finder (D43 C),shape,Diamond,Diamond,19
+M-cycle trained finder (D43 C),shape,Diamond,Plateau,0
+M-cycle trained finder (D43 C),shape,Plateau,Normal,23
+M-cycle trained finder (D43 C),shape,Plateau,Decrescendo,15
+M-cycle trained finder (D43 C),shape,Plateau,Diamond,22
+M-cycle trained finder (D43 C),shape,Plateau,Plateau,12
+M-cycle trained finder (D43 C),pitch,Normal,Normal,441
+M-cycle trained finder (D43 C),pitch,Normal,Low,24
+M-cycle trained finder (D43 C),pitch,Normal,Medium,0
+M-cycle trained finder (D43 C),pitch,Normal,High,0
+M-cycle trained finder (D43 C),pitch,Low,Normal,20
+M-cycle trained finder (D43 C),pitch,Low,Low,29
+M-cycle trained finder (D43 C),pitch,Low,Medium,6
+M-cycle trained finder (D43 C),pitch,Low,High,0
+M-cycle trained finder (D43 C),pitch,Medium,Normal,1
+M-cycle trained finder (D43 C),pitch,Medium,Low,6
+M-cycle trained finder (D43 C),pitch,Medium,Medium,10
+M-cycle trained finder (D43 C),pitch,Medium,High,16
+M-cycle trained finder (D43 C),pitch,High,Normal,0
+M-cycle trained finder (D43 C),pitch,High,Low,1
+M-cycle trained finder (D43 C),pitch,High,Medium,5
+M-cycle trained finder (D43 C),pitch,High,High,25
+M-cycle trained finder (D43 C),quality,Normal,Normal,446
+M-cycle trained finder (D43 C),quality,Normal,Blowing,16
+M-cycle trained finder (D43 C),quality,Normal,Harsh,3
+M-cycle trained finder (D43 C),quality,Blowing,Normal,14
+M-cycle trained finder (D43 C),quality,Blowing,Blowing,22
+M-cycle trained finder (D43 C),quality,Blowing,Harsh,17
+M-cycle trained finder (D43 C),quality,Harsh,Normal,9
+M-cycle trained finder (D43 C),quality,Harsh,Blowing,12
+M-cycle trained finder (D43 C),quality,Harsh,Harsh,44

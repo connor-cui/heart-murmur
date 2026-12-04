@@ -1,0 +1,246 @@
+model,true_class,spread,n,recall
+C-simple (expert marks),Loud,all 4,46,0.9347826086956522
+C-simple (expert marks),Normal,no murmur,465,0.886021505376344
+C-simple (expert marks),Soft,<4,48,0.5833333333333334
+C-simple (expert marks),Soft,all 4,25,0.68
+C-simple (expert marks),Loud,REFERENCE RULE,46,1.0
+C-simple (expert marks),Normal,REFERENCE RULE,465,1.0
+C-simple (expert marks),Soft,REFERENCE RULE,73,0.6575342465753424
+C-simple (trained finder),Loud,all 4,46,0.8695652173913043
+C-simple (trained finder),Normal,no murmur,465,0.8881720430107527
+C-simple (trained finder),Soft,<4,48,0.5625
+C-simple (trained finder),Soft,all 4,25,0.64
+C-simple (trained finder),Loud,REFERENCE RULE,46,1.0
+C-simple (trained finder),Normal,REFERENCE RULE,465,1.0
+C-simple (trained finder),Soft,REFERENCE RULE,73,0.6575342465753424
+C-simple (trained finder) + Normal offset,Loud,all 4,46,0.8695652173913043
+C-simple (trained finder) + Normal offset,Normal,no murmur,465,0.8709677419354839
+C-simple (trained finder) + Normal offset,Soft,<4,48,0.6458333333333334
+C-simple (trained finder) + Normal offset,Soft,all 4,25,0.68
+C-simple (trained finder) + Normal offset,Loud,REFERENCE RULE,46,1.0
+C-simple (trained finder) + Normal offset,Normal,REFERENCE RULE,465,1.0
+C-simple (trained finder) + Normal offset,Soft,REFERENCE RULE,73,0.6575342465753424
+C-simple (old automatic finder),Loud,all 4,46,0.7391304347826086
+C-simple (old automatic finder),Normal,no murmur,465,0.8193548387096774
+C-simple (old automatic finder),Soft,<4,48,0.5
+C-simple (old automatic finder),Soft,all 4,25,0.56
+C-simple (old automatic finder),Loud,REFERENCE RULE,46,1.0
+C-simple (old automatic finder),Normal,REFERENCE RULE,465,1.0
+C-simple (old automatic finder),Soft,REFERENCE RULE,73,0.6575342465753424
+C-simple (old automatic finder) + Normal offset,Loud,all 4,46,0.7391304347826086
+C-simple (old automatic finder) + Normal offset,Normal,no murmur,465,0.832258064516129
+C-simple (old automatic finder) + Normal offset,Soft,<4,48,0.4375
+C-simple (old automatic finder) + Normal offset,Soft,all 4,25,0.52
+C-simple (old automatic finder) + Normal offset,Loud,REFERENCE RULE,46,1.0
+C-simple (old automatic finder) + Normal offset,Normal,REFERENCE RULE,465,1.0
+C-simple (old automatic finder) + Normal offset,Soft,REFERENCE RULE,73,0.6575342465753424
+C-simple (expert marks) + Normal offset,Loud,all 4,46,0.9347826086956522
+C-simple (expert marks) + Normal offset,Normal,no murmur,465,0.8666666666666667
+C-simple (expert marks) + Normal offset,Soft,<4,48,0.6041666666666666
+C-simple (expert marks) + Normal offset,Soft,all 4,25,0.68
+C-simple (expert marks) + Normal offset,Loud,REFERENCE RULE,46,1.0
+C-simple (expert marks) + Normal offset,Normal,REFERENCE RULE,465,1.0
+C-simple (expert marks) + Normal offset,Soft,REFERENCE RULE,73,0.6575342465753424
+C (13 families),Loud,all 4,46,0.8913043478260869
+C (13 families),Normal,no murmur,465,0.896774193548387
+C (13 families),Soft,<4,48,0.6041666666666666
+C (13 families),Soft,all 4,25,0.68
+C (13 families),Loud,REFERENCE RULE,46,1.0
+C (13 families),Normal,REFERENCE RULE,465,1.0
+C (13 families),Soft,REFERENCE RULE,73,0.6575342465753424
+M (AST attention),Loud,all 4,46,0.9347826086956522
+M (AST attention),Normal,no murmur,465,0.9161290322580645
+M (AST attention),Soft,<4,48,0.5208333333333334
+M (AST attention),Soft,all 4,25,0.6
+M (AST attention),Loud,REFERENCE RULE,46,1.0
+M (AST attention),Normal,REFERENCE RULE,465,1.0
+M (AST attention),Soft,REFERENCE RULE,73,0.6575342465753424
+B0-cw,Loud,all 4,46,0.9565217391304348
+B0-cw,Normal,no murmur,465,0.8666666666666667
+B0-cw,Soft,<4,48,0.0625
+B0-cw,Soft,all 4,25,0.12
+B0-cw,Loud,REFERENCE RULE,46,1.0
+B0-cw,Normal,REFERENCE RULE,465,1.0
+B0-cw,Soft,REFERENCE RULE,73,0.6575342465753424
+B1 (AST + LR),Loud,all 4,46,0.9565217391304348
+B1 (AST + LR),Normal,no murmur,465,0.6602150537634408
+B1 (AST + LR),Soft,<4,48,0.5208333333333334
+B1 (AST + LR),Soft,all 4,25,0.52
+B1 (AST + LR),Loud,REFERENCE RULE,46,1.0
+B1 (AST + LR),Normal,REFERENCE RULE,465,1.0
+B1 (AST + LR),Soft,REFERENCE RULE,73,0.6575342465753424
+C-lda (D38),Loud,all 4,46,0.8913043478260869
+C-lda (D38),Normal,no murmur,465,0.9483870967741935
+C-lda (D38),Soft,<4,48,0.4375
+C-lda (D38),Soft,all 4,25,0.72
+C-lda (D38),Loud,REFERENCE RULE,46,1.0
+C-lda (D38),Normal,REFERENCE RULE,465,1.0
+C-lda (D38),Soft,REFERENCE RULE,73,0.6575342465753424
+B0 (paper),Loud,all 4,46,0.8913043478260869
+B0 (paper),Normal,no murmur,465,0.9505376344086022
+B0 (paper),Soft,<4,48,0.041666666666666664
+B0 (paper),Soft,all 4,25,0.08
+B0 (paper),Loud,REFERENCE RULE,46,1.0
+B0 (paper),Normal,REFERENCE RULE,465,1.0
+B0 (paper),Soft,REFERENCE RULE,73,0.6575342465753424
+C-auto (D36),Loud,all 4,46,0.7391304347826086
+C-auto (D36),Normal,no murmur,465,0.8451612903225807
+C-auto (D36),Soft,<4,48,0.4791666666666667
+C-auto (D36),Soft,all 4,25,0.64
+C-auto (D36),Loud,REFERENCE RULE,46,1.0
+C-auto (D36),Normal,REFERENCE RULE,465,1.0
+C-auto (D36),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle-auto (D29),Loud,all 4,46,0.8913043478260869
+M-cycle-auto (D29),Normal,no murmur,465,0.9204301075268817
+M-cycle-auto (D29),Soft,<4,48,0.4375
+M-cycle-auto (D29),Soft,all 4,25,0.56
+M-cycle-auto (D29),Loud,REFERENCE RULE,46,1.0
+M-cycle-auto (D29),Normal,REFERENCE RULE,465,1.0
+M-cycle-auto (D29),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle+AST-auto (D29),Loud,all 4,46,0.9130434782608695
+M-cycle+AST-auto (D29),Normal,no murmur,465,0.9354838709677419
+M-cycle+AST-auto (D29),Soft,<4,48,0.375
+M-cycle+AST-auto (D29),Soft,all 4,25,0.6
+M-cycle+AST-auto (D29),Loud,REFERENCE RULE,46,1.0
+M-cycle+AST-auto (D29),Normal,REFERENCE RULE,465,1.0
+M-cycle+AST-auto (D29),Soft,REFERENCE RULE,73,0.6575342465753424
+M-auto-S1,Loud,all 4,46,0.9130434782608695
+M-auto-S1,Normal,no murmur,465,0.9290322580645162
+M-auto-S1,Soft,<4,48,0.4375
+M-auto-S1,Soft,all 4,25,0.56
+M-auto-S1,Loud,REFERENCE RULE,46,1.0
+M-auto-S1,Normal,REFERENCE RULE,465,1.0
+M-auto-S1,Soft,REFERENCE RULE,73,0.6575342465753424
+M-audio-only,Loud,all 4,46,0.8913043478260869
+M-audio-only,Normal,no murmur,465,0.9376344086021505
+M-audio-only,Soft,<4,48,0.4166666666666667
+M-audio-only,Soft,all 4,25,0.44
+M-audio-only,Loud,REFERENCE RULE,46,1.0
+M-audio-only,Normal,REFERENCE RULE,465,1.0
+M-audio-only,Soft,REFERENCE RULE,73,0.6575342465753424
+B0-auto-S1,Loud,all 4,46,0.6739130434782609
+B0-auto-S1,Normal,no murmur,465,0.9526881720430107
+B0-auto-S1,Soft,<4,48,0.041666666666666664
+B0-auto-S1,Soft,all 4,25,0.04
+B0-auto-S1,Loud,REFERENCE RULE,46,1.0
+B0-auto-S1,Normal,REFERENCE RULE,465,1.0
+B0-auto-S1,Soft,REFERENCE RULE,73,0.6575342465753424
+B0-audio-only,Loud,all 4,46,0.6521739130434783
+B0-audio-only,Normal,no murmur,465,0.9698924731182795
+B0-audio-only,Soft,<4,48,0.020833333333333332
+B0-audio-only,Soft,all 4,25,0.08
+B0-audio-only,Loud,REFERENCE RULE,46,1.0
+B0-audio-only,Normal,REFERENCE RULE,465,1.0
+B0-audio-only,Soft,REFERENCE RULE,73,0.6575342465753424
+C-ast (D36),Loud,all 4,46,0.8913043478260869
+C-ast (D36),Normal,no murmur,465,0.8516129032258064
+C-ast (D36),Soft,<4,48,0.3333333333333333
+C-ast (D36),Soft,all 4,25,0.52
+C-ast (D36),Loud,REFERENCE RULE,46,1.0
+C-ast (D36),Normal,REFERENCE RULE,465,1.0
+C-ast (D36),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cnn14 (D27),Loud,all 4,46,0.6304347826086957
+M-cnn14 (D27),Normal,no murmur,465,0.6129032258064516
+M-cnn14 (D27),Soft,<4,48,0.2916666666666667
+M-cnn14 (D27),Soft,all 4,25,0.2
+M-cnn14 (D27),Loud,REFERENCE RULE,46,1.0
+M-cnn14 (D27),Normal,REFERENCE RULE,465,1.0
+M-cnn14 (D27),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cnn (D31),Loud,all 4,46,0.9347826086956522
+M-cnn (D31),Normal,no murmur,465,0.8903225806451613
+M-cnn (D31),Soft,<4,48,0.25
+M-cnn (D31),Soft,all 4,25,0.52
+M-cnn (D31),Loud,REFERENCE RULE,46,1.0
+M-cnn (D31),Normal,REFERENCE RULE,465,1.0
+M-cnn (D31),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cnn+AST (D31),Loud,all 4,46,0.9347826086956522
+M-cnn+AST (D31),Normal,no murmur,465,0.9139784946236559
+M-cnn+AST (D31),Soft,<4,48,0.3958333333333333
+M-cnn+AST (D31),Soft,all 4,25,0.6
+M-cnn+AST (D31),Loud,REFERENCE RULE,46,1.0
+M-cnn+AST (D31),Normal,REFERENCE RULE,465,1.0
+M-cnn+AST (D31),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle (D29),Loud,all 4,46,0.9565217391304348
+M-cycle (D29),Normal,no murmur,465,0.9505376344086022
+M-cycle (D29),Soft,<4,48,0.5
+M-cycle (D29),Soft,all 4,25,0.64
+M-cycle (D29),Loud,REFERENCE RULE,46,1.0
+M-cycle (D29),Normal,REFERENCE RULE,465,1.0
+M-cycle (D29),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle+AST (D29),Loud,all 4,46,0.9565217391304348
+M-cycle+AST (D29),Normal,no murmur,465,0.9505376344086022
+M-cycle+AST (D29),Soft,<4,48,0.3958333333333333
+M-cycle+AST (D29),Soft,all 4,25,0.76
+M-cycle+AST (D29),Loud,REFERENCE RULE,46,1.0
+M-cycle+AST (D29),Normal,REFERENCE RULE,465,1.0
+M-cycle+AST (D29),Soft,REFERENCE RULE,73,0.6575342465753424
+M-aud (D30),Loud,all 4,46,0.9347826086956522
+M-aud (D30),Normal,no murmur,465,0.9247311827956989
+M-aud (D30),Soft,<4,48,0.5
+M-aud (D30),Soft,all 4,25,0.48
+M-aud (D30),Loud,REFERENCE RULE,46,1.0
+M-aud (D30),Normal,REFERENCE RULE,465,1.0
+M-aud (D30),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle-aud (D30),Loud,all 4,46,0.9565217391304348
+M-cycle-aud (D30),Normal,no murmur,465,0.9526881720430107
+M-cycle-aud (D30),Soft,<4,48,0.3541666666666667
+M-cycle-aud (D30),Soft,all 4,25,0.72
+M-cycle-aud (D30),Loud,REFERENCE RULE,46,1.0
+M-cycle-aud (D30),Normal,REFERENCE RULE,465,1.0
+M-cycle-aud (D30),Soft,REFERENCE RULE,73,0.6575342465753424
+M-out (D32),Loud,all 4,46,0.9130434782608695
+M-out (D32),Normal,no murmur,465,0.9161290322580645
+M-out (D32),Soft,<4,48,0.5208333333333334
+M-out (D32),Soft,all 4,25,0.52
+M-out (D32),Loud,REFERENCE RULE,46,1.0
+M-out (D32),Normal,REFERENCE RULE,465,1.0
+M-out (D32),Soft,REFERENCE RULE,73,0.6575342465753424
+M-mean (ablation),Loud,all 4,46,0.8478260869565217
+M-mean (ablation),Normal,no murmur,465,0.9182795698924732
+M-mean (ablation),Soft,<4,48,0.3541666666666667
+M-mean (ablation),Soft,all 4,25,0.56
+M-mean (ablation),Loud,REFERENCE RULE,46,1.0
+M-mean (ablation),Normal,REFERENCE RULE,465,1.0
+M-mean (ablation),Soft,REFERENCE RULE,73,0.6575342465753424
+M-noloc (ablation),Loud,all 4,46,0.9130434782608695
+M-noloc (ablation),Normal,no murmur,465,0.9268817204301075
+M-noloc (ablation),Soft,<4,48,0.4375
+M-noloc (ablation),Soft,all 4,25,0.52
+M-noloc (ablation),Loud,REFERENCE RULE,46,1.0
+M-noloc (ablation),Normal,REFERENCE RULE,465,1.0
+M-noloc (ablation),Soft,REFERENCE RULE,73,0.6575342465753424
+M-single grading (ablation),Loud,all 4,46,0.8913043478260869
+M-single grading (ablation),Normal,no murmur,465,0.8946236559139785
+M-single grading (ablation),Soft,<4,48,0.3958333333333333
+M-single grading (ablation),Soft,all 4,25,0.64
+M-single grading (ablation),Loud,REFERENCE RULE,46,1.0
+M-single grading (ablation),Normal,REFERENCE RULE,465,1.0
+M-single grading (ablation),Soft,REFERENCE RULE,73,0.6575342465753424
+B0-heard (robustness),Loud,all 4,46,0.8695652173913043
+B0-heard (robustness),Normal,no murmur,465,0.9526881720430107
+B0-heard (robustness),Soft,<4,48,0.0625
+B0-heard (robustness),Soft,all 4,25,0.12
+B0-heard (robustness),Loud,REFERENCE RULE,46,1.0
+B0-heard (robustness),Normal,REFERENCE RULE,465,1.0
+B0-heard (robustness),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cnn14 + AdaBN 1950 Hz (D43 A),Loud,all 4,46,0.8913043478260869
+M-cnn14 + AdaBN 1950 Hz (D43 A),Normal,no murmur,465,0.8387096774193549
+M-cnn14 + AdaBN 1950 Hz (D43 A),Soft,<4,48,0.2916666666666667
+M-cnn14 + AdaBN 1950 Hz (D43 A),Soft,all 4,25,0.4
+M-cnn14 + AdaBN 1950 Hz (D43 A),Loud,REFERENCE RULE,46,1.0
+M-cnn14 + AdaBN 1950 Hz (D43 A),Normal,REFERENCE RULE,465,1.0
+M-cnn14 + AdaBN 1950 Hz (D43 A),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cnn 5-CNN ensemble (D43 B),Loud,all 4,46,0.9130434782608695
+M-cnn 5-CNN ensemble (D43 B),Normal,no murmur,465,0.9096774193548387
+M-cnn 5-CNN ensemble (D43 B),Soft,<4,48,0.5625
+M-cnn 5-CNN ensemble (D43 B),Soft,all 4,25,0.68
+M-cnn 5-CNN ensemble (D43 B),Loud,REFERENCE RULE,46,1.0
+M-cnn 5-CNN ensemble (D43 B),Normal,REFERENCE RULE,465,1.0
+M-cnn 5-CNN ensemble (D43 B),Soft,REFERENCE RULE,73,0.6575342465753424
+M-cycle trained finder (D43 C),Loud,all 4,46,0.9347826086956522
+M-cycle trained finder (D43 C),Normal,no murmur,465,0.9548387096774194
+M-cycle trained finder (D43 C),Soft,<4,48,0.4583333333333333
+M-cycle trained finder (D43 C),Soft,all 4,25,0.72
+M-cycle trained finder (D43 C),Loud,REFERENCE RULE,46,1.0
+M-cycle trained finder (D43 C),Normal,REFERENCE RULE,465,1.0
+M-cycle trained finder (D43 C),Soft,REFERENCE RULE,73,0.6575342465753424
