@@ -25,21 +25,24 @@ Phase: 0 (setup) + Phase 2 prep. Round: —.
   logs `*_attempt1_killed.log`, `m_cnn14_8k_adabn_750_attempt2_killed.log`.
 
 ## Declarations made
-- D46 written in docs/decisions.md (not yet committed; commit waits for the slow C-simple reproduction test
-  `results/run_logs/overnight/test_csimple_reproduction.log`). grid.yaml: 139 cells, est 614 worker-min.
+- D46 committed and pushed: commit 491356e (= the frozen Round-1 code hash for Phase 7). grid.yaml 139 cells.
+
+## Commits (this run)
+- 491356e Phases 0-2 (first commit of the run)
 
 ## Phase status
-- Phase 0: hashes done; 750 run + C check rep1/rep2 running (session jobs); primary-unchanged rerun of
-  model_c_probabilities expert primary still TODO (copy expert_primary aside first).
-- Phase 1: diagnostic tables done (subagent; `results/tables/diagnostics/overnight/`), write-up
-  `docs/diagnostics_overnight.md` done except the C-simple permutation null (running, null1-5).
-- Phase 2: grid code + tests (24) done; rep3 made; D46 written. Commit next.
-- Phase 3: next — null grid (labels null1) then Round 1 real, `grid_run.py --partition primary --labels {null1,real}`;
-  then `analyze.py`. Front ends for primary must finish first (non-base cells wait automatically).
+- Phase 0: hashes done; C check rep1 → rep2 running, then the primary-unchanged rerun (keeps the original
+  expert_primary/predictions.csv; rerun saved as predictions_rerun_overnight.csv) and the 750 Hz run (session jobs).
+- Phase 1: tables + `docs/diagnostics_overnight.md` done; C-simple permutation null 1-5 running (WMI, perm_null.log).
+- Phase 2: done (commit 491356e).
+- Phase 3: null grid running: `grid_run.py --partition primary --labels null1 --workers 3 --only H,M,L,C`
+  → `results/run_logs/overnight/grid_primary_null1.log`; REF cells for null1: expert ref comes from the perm-null
+  chain (null1), plain ref still to run (`--only REF` after null1 chain is past null1).
+  Then `analyze.py --partition primary --labels null1`, check rule, then the real grid.
 
 ## Next
-- Commit Phase 0-2 files after the reproduction test passes (check_protected first).
-- Launch null1 grid (session job), then real grid; analyze null first.
+- When null grid done: run REF for null1, analyze null1, apply the D46 null rule. Then launch real Round 1.
+- Prepare D49 (Phase 6) declarations + code; Phase 4 audit brief.
 
 ## Open problems
 - Free RAM ~1.0–1.3 GB (other projects' python jobs ~2.7 GB, chrome, claude). The W formula gives 0 at < 1.5 GB free; running 1–2 light workers anyway (each ~150–300 MB) and logging it.

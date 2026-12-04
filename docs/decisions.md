@@ -615,3 +615,22 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - If Round 1 runs well over its estimate, unstarted cells are cut from the end of the priority order (L, then M) before any result is read, and the cut is logged.
 - **Packages added to `.venv`** (2026-12-04; numpy 2.5.5, scipy 1.18.1, pandas 3.1.1 and scikit-learn 1.9.1 unchanged): lightgbm 4.7.0 (MIT), imbalanced-learn 0.14.2 (MIT), sklearn-compat 0.1.6 (BSD-3), pycatch22 1.0.2 (**GPL-3**, disclosed), kymatio 0.3.0 (BSD-3).
 - **Infrastructure finding, logged:** processes started through WMI (`Win32_Process.Create`) run inside the WMI provider host's job object. Its quota is MemoryPerHost 512 MB and MemoryAllHosts 1 GB (`__ProviderHostQuotaConfiguration`). Four overnight jobs started that way were killed together, with no error, once their combined memory passed the quota (2026-12-04 about 03:55). This is the likely cause of the unexplained kills in D37 and D43. Heavy jobs now run as background jobs of the Claude session; the quota (a system setting) was not changed.
+
+### D49 — 2026-12-04 — Past methods worth another try (Phase 6; declared before any of these results)
+- **Why:** these are the rerun list of the overnight research report (`agents/literature/reports/Murmur method grid overnight search.md`, "Four failed arms deserve a rerun"). They are declared now, while Round 1 of the D46 grid is running. All of them are explanatory and post hoc, because the earlier results are known. None changes the presented model, and `model_c_simple.py` is not touched. D47 and D48 are kept for the two audit-and-refine rounds of the grid.
+- **1. D30 audibility, redone inside C-simple's pipeline** (`code/analysis/overnight/phase6.py aud primary`).
+  - C-simple is unchanged except for its features: the 4 concatenated spots plus one audibility-weighted spot summary.
+  - The weights come from a "murmur heard at this spot" logistic regression fitted on the training children of each fit only. Training children's own weights are cross-fitted.
+  - **Reported:** the difference from C-simple (expert marks) on the main score, primary partition, with a paired stratified child-bootstrap CI (2,000 draws, seed 0, predictions held fixed), plus each task.
+  - **Called a gain** only if the lower bound is above 0. It is still exploratory, because it is post hoc.
+- **2. D31 / D43 fix B, small-CNN ensemble with pretraining on unlabelled audio:** run only if time remains after Phase 7. This is the first item to cut; if cut, it goes to `docs/next_actions.md`.
+- **3. D29 / D43 fix C on rep1 and rep2.**
+  - M-cycle with the D42 trained finder (`m_cycle_trained.yaml`) and the old-finder reference (`m_cycle_auto.yaml`) are both run with `HM_SPLIT_TAG=rep1` and `rep2`. Both configs are unchanged.
+  - The D43 rule is applied per partition: lower bound of trained − old finder above 0. D43's primary lower bound was −0.006.
+  - **Branch-collapse check** (arXiv 2611.22556), descriptive, from saved predictions on primary: does the fused M-cycle+AST behave like one of its standalone branches (M-cycle, M)? Per-task UMS and prediction agreement with each branch are reported. Branch deletion and the untrained-control probe need saved network weights, which these runs did not keep, so they are not done; this is stated.
+- **4. D44's partial-spot children, timing only, with missing-spot indicators** (`phase6.py timing_extra`).
+  - The extra children join the timing training folds only.
+  - Missing spots are filled with the training mean, and 4 missing-spot indicators are added. The other tasks keep C-simple's predictions.
+  - The primary run is **exploratory** (chosen after seeing D44: timing up, pitch down).
+  - **Its test is rep3**, scored only in Phase 7, after the D46 contrasts: timing UMS and the main score vs C-simple (expert marks) on rep3. Called a gain if the main-score lower bound is above 0 on rep3.
+- **Not rerun, with reasons:** D32 (outcome sits at a published ceiling), D36 (already fixed by D42), D37 (an infrastructure failure, now explained by the WMI quota in D46), D38 (a sample-size limit), frozen encoders. Phase 1 gave no new reason to rerun any of them.
