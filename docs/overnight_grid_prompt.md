@@ -128,8 +128,8 @@ Work through these phases in order. Commit after each one.
   - Write a new launcher, outside `Connor's_Drive`, that runs only this config, with `OMP_NUM_THREADS` sized to free RAM.
   - Don't use `results/run_logs/d43/run_cnn14.sh`: it reruns fix A first and replaces the scored fix-A log.
   - Score it with `d43_fixes_readout.py` and `diagnostic_metrics.py`. Neither takes arguments, and both pick the newest folder for each config. If any new fix-A folder appears, pin fix A to its scored run `20261203-113454_m_cnn14_8k_adabn_full` with a small, logged code change.
-- **Check that the C runner reproduces C-simple** on rep1 and rep2 (the Phase 0 check in the context).
   - Add the result to D43 in `docs/decisions.md` and to REPORT §3.
+- **Check that the C runner reproduces C-simple** on rep1 and rep2 (the Phase 0 check in the context).
 
 **Phase 1: Thorough diagnostic of every existing model**
 Give `code/analysis/diagnostic_metrics.py` a partition argument (it is primary-only now), or add scripts next to it. Then cover these models on every partition where their predictions exist:
