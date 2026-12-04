@@ -35,7 +35,7 @@ def front(source):
         path = f"{INTERIM}/frontend/{source}.npz"
         if not os.path.exists(path):
             raise FileNotFoundError(path)
-        _FRONT[source] = dict(np.load(path))
+        _FRONT[source] = np.load(path)   # lazy: an array is read only when a cell asks for it (speed only)
     return _FRONT[source]
 
 

@@ -135,6 +135,26 @@ class Procedure:
             # task of the cell from the procedure, by rule
             ok_tasks = {t for t in TASKS + ["presence"] if not any(f["task"] == t for f in meta["failures"])}
             self.cells[cid] = {"meta": meta, "d": d, "ok": ok_tasks}
+        self._cache = {}
+
+    def _calibrated(self, cid, task, k, fusion, repeat, inner_override, want_test, y_task):
+        """Member log-probabilities and temperatures (cross-fitted for inner rows, full for test), cached: they are
+        the same for every tau / gate / vote candidate that uses this member (speed only; same numbers)."""
+        key = (cid, task, k, fusion, repeat, inner_override is not None, want_test)
+        if key not in self._cache:
+            tr = np.flatnonzero((self.folds.outer != k) & (y_task >= 0))
+            te = np.flatnonzero(self.folds.outer == k)
+            parts = self.folds.inner_split(k, repeat)[tr]
+            oof, test = self._member_arrays(cid, task, k, inner_override)
+            lin = member_logp(oof[tr], fusion)
+            out = {"lin": lin, "T_in": crossfit_temperature(lin, y_task[tr], parts)}
+            if want_test:
+                out["lte"] = member_logp(test[te], fusion)
+                out["T_te"] = fit_temperature(lin, y_task[tr])
+            if len(self._cache) > 200000:
+                self._cache.clear()
+            self._cache[key] = out
+        return self._cache[key]
 
     def candidates(self, task):
         out = []
@@ -184,25 +204,26 @@ class Procedure:
         prior = np.bincount(y[tr], minlength=K) / len(tr)
         lps_in, lps_te, temps, temps_te = [], [], [], []
         for cid in cand.members:
-            oof, test = self._member_arrays(cid, task, k, inner_override)
-            lin = member_logp(oof[tr], cand.fusion)
-            lps_in.append(lin)
-            temps.append(crossfit_temperature(lin, y[tr], parts))
+            c = self._calibrated(cid, task, k, cand.fusion, repeat, inner_override, want_test, y)
+            lps_in.append(c["lin"])
+            temps.append(c["T_in"])
             if want_test:
-                lps_te.append(member_logp(test[te], cand.fusion))
-                temps_te.append(fit_temperature(lin, y[tr]))
+                lps_te.append(c["lte"])
+                temps_te.append(c["T_te"])
         g_in = g_te = gT = None
         if cand.gate != "none":
             glps_in, glps_te, gts, gts_te = [], [], [], []
             yp = self.labels["presence"]
             for cid in cand.members:
-                oof, test = self._member_arrays(cid, "presence", k, inner_override)
-                lin = member_logp(oof[tr], cand.fusion)
-                gts.append(crossfit_temperature(lin, yp[tr], parts))
-                glps_in.append(lin)
+                # the gate's rows are the TASK's outer-training rows (presence is labelled wherever the task is)
+                c = self._calibrated(cid, "presence", k, cand.fusion, repeat, inner_override, want_test, yp)
+                pr_rows = np.flatnonzero((self.folds.outer != k) & (yp >= 0))
+                sel = np.searchsorted(pr_rows, tr)
+                gts.append(c["T_in"][sel])
+                glps_in.append(c["lin"][sel])
                 if want_test:
-                    glps_te.append(member_logp(test[te], cand.fusion))
-                    gts_te.append(fit_temperature(lin, yp[tr]))
+                    glps_te.append(c["lte"])
+                    gts_te.append(c["T_te"])
             g_in = safe_log(np.mean([softmax(a / t, axis=1) for a, t in zip(glps_in, gts)], 0))
             gT = 1.0
             if want_test:

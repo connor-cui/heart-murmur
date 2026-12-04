@@ -34,3 +34,16 @@ exit 1 Fri Dec  4 07:52:12 EST 2026
 08:01:34 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.38 GB
 08:02:40 end ('results/experiments/overnight_grid/primary_null1/cells/c1125106d96590f7.npz', 'ok')
 08:02:40 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.27 GB
+08:12:24 end ('results/experiments/overnight_grid/primary_null1/cells/274f99c151322ac0.npz', 'ok')
+08:12:25 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.59 GB
+08:18:57 end ('results/experiments/overnight_grid/primary_null1/cells/251379fede483f11.npz', 'ok')
+08:18:58 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.95 GB
+08:23:54 end ('results/experiments/overnight_grid/primary_null1/cells/5914321a96f9d719.npz', 'ok')
+08:23:55 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.11 GB
+08:25:06 end ('results/experiments/overnight_grid/primary_null1/cells/e3118d79c6594c7e.npz', 'ok')
+08:25:07 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.30 GB
+08:33:16 end ('results/experiments/overnight_grid/primary_null1/cells/b5e46800bc237a9d.npz', 'ok')
+08:33:17 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.10 GB
+08:45:23 end ('results/experiments/overnight_grid/primary_null1/cells/50ec83d85d005ef0.npz', 'ok')
+08:45:24 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.38 GB
+exit 127 Fri Dec  4 12:41:09 EST 2026

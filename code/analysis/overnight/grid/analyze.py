@@ -36,23 +36,25 @@ def repeat_path(partition, labels, cid, task, k, r):
 
 
 def _repeat_job(args):
-    spec, partition, labels_mode, cid, task, k, r = args
-    path = repeat_path(partition, labels_mode, cid, task, k, r)
-    if os.path.exists(path):
-        return path
+    """All repeat refits of ONE member cell (its front end is loaded once)."""
+    spec, partition, labels_mode, cid, items = args
+    todo = [(t, k, r) for t, k, r in items if not os.path.exists(repeat_path(partition, labels_mode, cid, t, k, r))]
+    if not todo:
+        return cid
     import features as fe
     co = fe.cohort()
     labels = runner.labels_for(labels_mode, co)
-    if spec["clf"] == "csimple":
-        import csimple_ref
-        oof = csimple_ref.ref_task_fold(spec["seg"], partition, labels, task, k, r)
-    else:
-        folds = Folds(co, partition)
-        data = runner.load_data(spec, partition)
-        res = runner.task_fold(spec, data, folds, labels[task], k, len(CLASSES[task]), repeat=r, refit=False)
-        oof = res["oof"]
-    atomic_savez(path, oof=oof.astype("float32"))
-    return path
+    folds = Folds(co, partition)
+    data = None if spec["clf"] == "csimple" else runner.load_data(spec, partition)
+    for task, k, r in todo:
+        if spec["clf"] == "csimple":
+            import csimple_ref
+            oof = csimple_ref.ref_task_fold(spec["seg"], partition, labels, task, k, r)
+        else:
+            res = runner.task_fold(spec, data, folds, labels[task], k, len(CLASSES[task]), repeat=r, refit=False)
+            oof = res["oof"]
+        atomic_savez(repeat_path(partition, labels_mode, cid, task, k, r), oof=oof.astype("float32"))
+    return cid
 
 
 def run_procedure(proc, name, partition, labels_mode, workers, restrict=None):
@@ -72,8 +74,12 @@ def run_procedure(proc, name, partition, labels_mode, workers, restrict=None):
                         if c.gate != "none":
                             jobs.add((m, "presence", k, r))
     spec_of = {cid: proc.cells[cid]["meta"]["cell"] for cid in proc.cells}
-    todo = [(spec_of[m], partition, labels_mode, m, t, k, r) for (m, t, k, r) in sorted(jobs)]
-    print(f"[{name}] shortlist re-score: {len(todo)} inner refits", flush=True)
+    by_cell = {}
+    for (m, t, k, r) in sorted(jobs):
+        by_cell.setdefault(m, []).append((t, k, r))
+    todo = [(spec_of[m], partition, labels_mode, m, items) for m, items in by_cell.items()]
+    todo.sort(key=lambda x: -len(x[4]))
+    print(f"[{name}] shortlist re-score: {len(jobs)} inner refits in {len(todo)} member cells", flush=True)
     with ProcessPoolExecutor(workers) as pool:   # no max_tasks_per_child (hangs in 3.12; see cell_cli.py)
         list(pool.map(_repeat_job, todo, chunksize=1))
     preds, rows = {}, []
@@ -128,6 +134,9 @@ def main():
     for seg in ["plain", "expert"]:
         import csimple_ref
         cid = runner.job_id(csimple_ref.ref_cell(seg), a.partition, a.labels)
+        if cid not in proc.cells:
+            print(f"WARNING: reference cell C-simple ({seg}) not finished; its contrast is skipped", flush=True)
+            continue
         d = proc.cells[cid]["d"]
         ref[seg] = {t: d[f"{t}__test"].argmax(1) for t in TASKS}
     boot = pr.StratifiedChildBootstrap(labels, co.groups)
@@ -135,6 +144,9 @@ def main():
     summary = {"partition": a.partition, "labels": a.labels, "n_cells": len(paths)}
     oracle = lambda cid: proc.cells[cid]["meta"]["cell"]["seg"] != "expert"  # noqa: E731
     for name, restrict, ref_seg in [("deployable", oracle, "plain"), ("oracle", None, "expert")]:
+        if ref_seg not in ref:
+            summary[name] = {"nested_main": float("nan"), "skipped": "reference missing"}
+            continue
         preds, sel = run_procedure(proc, name, a.partition, a.labels, a.workers, restrict)
         sel.to_csv(f"{out}/selection_{name}.csv", index=False)
         rows = []

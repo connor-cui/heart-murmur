@@ -626,6 +626,17 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   
   Only L1-LR and audibility cells get new job ids. **Bootstrap sensitivity added (reported beside the declared version, which still decides):** one child-level resample shared by all four tasks, stratified on murmur presence. **Known limitation kept:** the D42 finder for fold k is trained partly on the non-cohort visits of some fold-k children (28 children, beat marks only). The C-simple-with-finder reference has the same segmentation. The null grid was restarted on the fixed code.
 
+- **D46 note 2 (2026-12-04 12:45): quick null gate passed; real Round 1 started.** On the 113 of 139 null1 cells finished so far, the nested estimate with a single inner run (no shortlist re-score) is 0.268 [0.240, 0.296]. Chance is 0.271 (`results/tables/overnight/primary_null1/quick_null_check.json`). The 26 cells still missing are waiting on slow front-end extraction; they use the same cell code. The full null analysis keeps running and gives the declared numbers: shortlist re-score, deployable and oracle procedures, winner's curse. The real-label grid was launched after this gate.
+  - **Engineering fixes since amendment 1, all logged in `results/run_logs/overnight/bugfixes.log`; none changes any cell's numbers:**
+    - one subprocess per cell, because the Python 3.12 process pool hung;
+    - running-cell markers;
+    - retry-safe manifest writes;
+    - lazy front-end loading;
+    - repeat refits grouped by cell;
+    - a calibration cache;
+    - a kymatio/scipy import shim.
+  - **Laptop standby:** the laptop was in Modern Standby from 10:24 to 12:17. Jobs paused and resumed.
+
 ### D49 — 2026-12-04 — Past methods worth another try (Phase 6; declared before any of these results)
 - **Why:** these are the rerun list of the overnight research report (`agents/literature/reports/Murmur method grid overnight search.md`, "Four failed arms deserve a rerun"). They are declared now, while Round 1 of the D46 grid is running. All of them are explanatory and post hoc, because the earlier results are known. None changes the presented model, and `model_c_simple.py` is not touched. D47 and D48 are kept for the two audit-and-refine rounds of the grid.
 - **1. D30 audibility, redone inside C-simple's pipeline** (`code/analysis/overnight/phase6.py aud primary`).

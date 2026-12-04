@@ -1,0 +1,18 @@
+{
+ "n_cells": 113,
+ "nested_main_null": 0.2681964919827322,
+ "per_task": {
+  "timing": 0.2221234541749884,
+  "shape": 0.22743971977842942,
+  "pitch": 0.2974095796676442,
+  "quality": 0.3258132143098668
+ },
+ "ci95": [
+  0.2395051858850022,
+  0.2963933557621523
+ ],
+ "chance": 0.2708,
+ "ci_includes_chance": true,
+ "mean_inner_of_winners": 0.3764332964788343,
+ "note": "single inner run, no shortlist re-score; quick gate before real labels"
+}

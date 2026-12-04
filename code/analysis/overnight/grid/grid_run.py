@@ -44,10 +44,33 @@ def source_ready(spec, partition):
     return base and cache is not None and os.path.exists(cache)
 
 
+def _pid_alive(pid):
+    import ctypes
+    h = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+    if not h:
+        return False
+    code = ctypes.c_ulong()
+    ctypes.windll.kernel32.GetExitCodeProcess(h, ctypes.byref(code))
+    ctypes.windll.kernel32.CloseHandle(h)
+    return code.value == 259     # STILL_ACTIVE
+
+
 def _run(spec, partition, labels):
-    """One fresh subprocess per cell (a crash or a kill loses only this cell)."""
+    """One fresh subprocess per cell (a crash or a kill loses only this cell). A '.running' marker with the child's
+    pid lets a second runner skip cells that are being computed."""
+    import runner
     cli = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cell_cli.py")
-    r = subprocess.run([sys.executable, "-u", cli, json.dumps(spec), partition, labels], capture_output=True, text=True)
+    marker = runner.cell_path(spec, partition, labels).replace(".npz", ".running")
+    os.makedirs(os.path.dirname(marker), exist_ok=True)
+    p = subprocess.Popen([sys.executable, "-u", cli, json.dumps(spec), partition, labels],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    open(marker, "w").write(str(p.pid))
+    out, err = p.communicate()
+    try:
+        os.remove(marker)
+    except OSError:
+        pass
+    r = subprocess.CompletedProcess(p.args, p.returncode, out, err)
     if r.returncode != 0:
         raise RuntimeError(f"exit {r.returncode}: {r.stderr[-600:]}")
     return r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "ok"
@@ -65,6 +88,8 @@ def manifest(cells, partition, labels):
             meta = json.loads(str(np.load(path)["meta"]))
             row.update(status="failed" if any("trace" in f for f in meta["failures"]) else "done",
                        seconds=meta["seconds"], n_failure_rows=len(meta["failures"]))
+        elif os.path.exists(path.replace(".npz", ".running")) and                 _pid_alive(open(path.replace(".npz", ".running")).read().strip() or 0):
+            row.update(status="running")
         elif os.path.exists(path.replace(".npz", ".failed.json")):
             row.update(status="failed", n_failure_rows=-1)    # the worker process crashed twice: failure row
         else:
@@ -72,9 +97,16 @@ def manifest(cells, partition, labels):
         rows.append(row)
     out = f"{GRID_OUT}/{partition}_{labels}/manifest.csv"
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    tmp = out + ".tmp"
+    tmp = f"{out}.{os.getpid()}.tmp"
     pd.DataFrame(rows).to_csv(tmp, index=False)
-    os.replace(tmp, out)
+    for _ in range(10):          # Windows: another runner or a reader may hold the file for a moment
+        try:
+            os.replace(tmp, out)
+            break
+        except PermissionError:
+            time.sleep(1)
+    else:
+        os.remove(tmp)           # the manifest is only a view; the cell files are the record
     return pd.DataFrame(rows)
 
 
