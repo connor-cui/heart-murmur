@@ -1708,6 +1708,8 @@ cells:
     imb: cw
     aug: none
     ens: none
+  cut: 'D46 amendment 3 (2026-12-04 13:50): measured cost > 10x the 13-min estimate (3 null cells > 35 CPU-min each, hours
+    of wall time); cut from null and real grids before any real-label result'
 - block: M MIL x segmenter
   priority: M
   est_min: 13.0
@@ -1723,6 +1725,8 @@ cells:
     imb: cw
     aug: none
     ens: none
+  cut: 'D46 amendment 3 (2026-12-04 13:50): measured cost > 10x the 13-min estimate (3 null cells > 35 CPU-min each, hours
+    of wall time); cut from null and real grids before any real-label result'
 - block: M MIL x segmenter
   priority: M
   est_min: 13.0
@@ -1738,6 +1742,8 @@ cells:
     imb: cw
     aug: none
     ens: none
+  cut: 'D46 amendment 3 (2026-12-04 13:50): measured cost > 10x the 13-min estimate (3 null cells > 35 CPU-min each, hours
+    of wall time); cut from null and real grids before any real-label result'
 - block: M band layout
   priority: H
   est_min: 9.0
@@ -2134,6 +2140,8 @@ cut_for_budget:
   why: 'budget: L1-LR is the slowest kept family; so the 4-family soft vote exists only for B1 front ends'
 - level: PLS-DA k = 16
   why: budget (PLS cost grows with k); k = 1 added at the chosen edge instead
+- level: MIL beat pooling (3 cells)
+  why: measured cost > 10x estimate (amendment 3)
 excluded:
 - level: SMOTE x {LDA, shrinkage LDA, shrunken centroids, QDA}
   why: 'X: does nothing or harms these rules in high dimensions (Blagus & Lusa 2013)'

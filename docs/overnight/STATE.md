@@ -29,22 +29,24 @@ Phase: 0 (setup) + Phase 2 prep. Round: —.
 - D49 (Phase 6) committed a82e25d.
 
 ## Commits (this run)
-- 491356e Phases 0-2 · a82e25d D49 · d904ad1 D46 amendment 1 (audit 0)
+- 491356e Phases 0-2 · a82e25d D49 · d904ad1 D46 amendment 1 (audit 0) · 0ae2e95 runner fixes · 4bd15a3 null gate
 
-## Phase status
-- Phase 0: C check rep1 → rep2 → primary-unchanged rerun, then the 750 Hz run (session jobs, chained).
-- Phase 1: done except the C-simple permutation null 1-5 (WMI chain, perm_null.log; null1 done, null2 running).
-- Phase 2: done. Audit 0 (pre-run) done: `agents/reviews/overnight_audit0_grid.md`.
-- Phase 3: null grid (null1) RESTARTED on fixed code at ~05:37: `grid_run.py --partition primary --labels null1
-  --workers 3` → `results/run_logs/overnight/grid_primary_null1.log`. When finished: `analyze.py --partition
-  primary --labels null1 --workers 3`, apply the D46 null rule, then launch the real Round 1
-  (`--labels real --workers 3`).
-- Phase 6: queued after the primary-unchanged check (`results/run_logs/overnight/phase6.log`): aud primary,
-  timing_extra primary, M fix C rep1/rep2 (m_cycle_trained, m_cycle_auto).
-- Front ends: queue A (primary sources) and queue B (rep sources) → frontend.log. Finder wiener rep2/rep3 running.
+## Phase status (2026-12-04 12:50)
+- Phase 0: DONE except the 750 Hz run and the primary-unchanged rerun (chained after the rep2 check, which finished
+  12:39: rep1 and rep2 both 2,917/2,917 identical to saved C-simple).
+- Phase 1: done; C-simple permutation null 1-5 (WMI chain; null1/2 done → `perm_null_summary.py`).
+- Phase 3: quick null gate PASSED (0.268 [0.240, 0.296]). Null grid finishing (one runner, 3 workers,
+  `grid_primary_null1.log`); full null analysis (dry run on partial cells) running → `analyze_null1_dryrun.log`;
+  rerun `analyze.py --labels null1` once all null cells are done.
+- Round 1 real: `grid_run.py --partition primary --labels real --workers 3` → `grid_primary_real.log`.
+- Phase 7 started early (same frozen procedure): rep1 with 1 worker → `grid_rep1_real.log`. rep2/rep3 later.
+- Phase 6: queued after the primary-unchanged rerun (`phase6.log`).
+- Runners: one subprocess per cell, `.running` markers (pid) prevent duplicates between runners. To relaunch any
+  grid: same command (resumes). Laptop went to Modern Standby 10:24-12:17 (jobs paused, resumed).
 
 ## Next
-- Null analysis → rule → real Round 1 → analyze real → Phase 4 audit (fresh subagent) → D47.
+- When real Round 1 done: `analyze.py --partition primary --labels real --workers 4`, then Phase 4 audit (fresh
+  subagent) → D47.
 
 ## Open problems
 - Free RAM ~1.0–1.3 GB (other projects' python jobs ~2.7 GB, chrome, claude). The W formula gives 0 at < 1.5 GB free; running 1–2 light workers anyway (each ~150–300 MB) and logging it.

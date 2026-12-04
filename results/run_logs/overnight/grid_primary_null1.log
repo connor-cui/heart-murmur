@@ -208,3 +208,17 @@ exit 1 Fri Dec  4 12:34:54 EST 2026
 12:42:41 start M phase bins x segmenter {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_4", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.23 GB
 12:42:41 start M phase bins x segmenter {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_4", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.24 GB
 12:42:42 start M phase bins x segmenter {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_4", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.23 GB
+12:44:57 end ('results/experiments/overnight_grid/primary_null1/cells/66c312714ea2f97a.npz', 'ok')
+12:45:00 start M phase bins x segmenter {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_4", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 0.65 GB
+12:45:00 end ('results/experiments/overnight_grid/primary_null1/cells/ae1adb5105ddc17e.npz', 'ok')
+12:45:02 start M phase bins x segmenter {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_4", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 0.62 GB
+12:47:21 end ('results/experiments/overnight_grid/primary_null1/cells/0690d44f76da8575.npz', 'ok')
+12:47:23 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.90 GB
+12:52:24 end ('results/experiments/overnight_grid/primary_null1/cells/6f230b858466c919.npz', 'ok')
+12:55:01 end ('results/experiments/overnight_grid/primary_null1/cells/075c1fac128f5fc3.npz', 'ok')
+14:30:57 end ('-', "crashed: RuntimeError('exit 4294967295: ')")
+14:30:58 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.23 GB
+14:30:58 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.21 GB
+14:30:58 start M MIL x segmenter {"agg": "mil", "aug": "none", "clean": "none", "clf": "mil", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.21 GB
+exit 127 Fri Dec  4 14:31:13 EST 2026
+== MIL cut (amendment 3); runners relaunched Fri Dec  4 14:31:13 EST 2026

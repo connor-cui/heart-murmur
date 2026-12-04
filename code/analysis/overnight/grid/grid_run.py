@@ -30,7 +30,8 @@ GRID = "code/configs/grid/grid.yaml"
 
 
 def load_cells(path=GRID):
-    return yaml.safe_load(open(path))["cells"]
+    """Cells of the declared grid, minus cells cut by a logged amendment ('cut' field)."""
+    return [c for c in yaml.safe_load(open(path))["cells"] if not c.get("cut")]
 
 
 def source_ready(spec, partition):

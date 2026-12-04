@@ -1,2 +1,52 @@
 105 of 139 cells finished
 [deployable] shortlist re-score: 1130 inner refits in 78 member cells
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\analyze.py", line 52, in _repeat_job
+    oof = csimple_ref.ref_task_fold(spec["seg"], partition, labels, task, k, r)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\csimple_ref.py", line 186, in ref_task_fold
+    oof[i][train & in_val] = train_and_predict_proba(setups[i][0], setups[i][1], X[train & ~in_val],
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\csimple_ref.py", line 65, in train_and_predict_proba
+    x_train, x_test = standardize(x_train, x_test)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\csimple_ref.py", line 40, in standardize
+    x_train = (x_train.astype("float32") / std).astype("float32")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.48 MiB for an array with shape (352, 3340) and data type float32
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\analyze.py", line 213, in <module>
+    main()
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\analyze.py", line 150, in main
+    preds, sel = run_procedure(proc, name, a.partition, a.labels, a.workers, restrict)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\analyze.py", line 84, in run_procedure
+    list(pool.map(_repeat_job, todo, chunksize=1))
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.48 MiB for an array with shape (352, 3340) and data type float32
+exit 1

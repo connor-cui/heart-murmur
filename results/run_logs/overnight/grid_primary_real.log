@@ -1,0 +1,9 @@
+12:43:30 start reference {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "csimple", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.88 GB
+12:43:30 start reference {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "csimple", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 0.89 GB
+12:43:30 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.91 GB
+13:10:06 end ('results/experiments/overnight_grid/primary_real/cells/842e8b0a2a0ad8a0.npz', 'ok')
+13:10:07 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.65 GB
+13:29:49 end ('results/experiments/overnight_grid/primary_real/cells/75e2941d41e1c5a9.npz', 'ok')
+13:29:49 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.50 GB
+exit 127 Fri Dec  4 14:31:13 EST 2026
+== MIL cut (amendment 3); runners relaunched Fri Dec  4 14:31:13 EST 2026

@@ -637,6 +637,8 @@ Why: the murmur model describes the sound, but the clinical question is whether 
     - a kymatio/scipy import shim.
   - **Laptop standby:** the laptop was in Modern Standby from 10:24 to 12:17. Jobs paused and resumed.
 
+- **D46 amendment 3 (2026-12-04 ~13:50, before any real-label grid result was read): MIL cells cut.** The three MIL beat-pooling cells (segmenter × MIL) cost far more than estimated. With the D42 finder there are about 36 beats per recording, so the beat-instance matrix is about 600 children × 4 spots × 36 beats. The null versions ran for hours of wall time (more than 35 CPU-minutes each, unfinished), against an estimate of 13 minutes. Under the budget rule declared in D46, they were cut from both the null and the real grids. They are marked `cut` in `grid.yaml` (not deleted), and `grid_run.load_cells` skips them. No real-label MIL cell had started. The interaction "every beat-dependent representation × three segmenters" is still covered by the phase-bin cells. MIL goes to `docs/next_actions.md`.
+
 ### D49 — 2026-12-04 — Past methods worth another try (Phase 6; declared before any of these results)
 - **Why:** these are the rerun list of the overnight research report (`agents/literature/reports/Murmur method grid overnight search.md`, "Four failed arms deserve a rerun"). They are declared now, while Round 1 of the D46 grid is running. All of them are explanatory and post hoc, because the earlier results are known. None changes the presented model, and `model_c_simple.py` is not touched. D47 and D48 are kept for the two audit-and-refine rounds of the grid.
 - **1. D30 audibility, redone inside C-simple's pipeline** (`code/analysis/overnight/phase6.py aud primary`).
