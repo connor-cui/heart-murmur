@@ -31,22 +31,24 @@ Phase: 0 (setup) + Phase 2 prep. Round: —.
 ## Commits (this run)
 - 491356e Phases 0-2 · a82e25d D49 · d904ad1 D46 amendment 1 (audit 0) · 0ae2e95 runner fixes · 4bd15a3 null gate
 
-## Phase status (2026-12-04 12:50)
-- Phase 0: DONE except the 750 Hz run and the primary-unchanged rerun (chained after the rep2 check, which finished
-  12:39: rep1 and rep2 both 2,917/2,917 identical to saved C-simple).
-- Phase 1: done; C-simple permutation null 1-5 (WMI chain; null1/2 done → `perm_null_summary.py`).
-- Phase 3: quick null gate PASSED (0.268 [0.240, 0.296]). Null grid finishing (one runner, 3 workers,
-  `grid_primary_null1.log`); full null analysis (dry run on partial cells) running → `analyze_null1_dryrun.log`;
-  rerun `analyze.py --labels null1` once all null cells are done.
-- Round 1 real: `grid_run.py --partition primary --labels real --workers 3` → `grid_primary_real.log`.
-- Phase 7 started early (same frozen procedure): rep1 with 1 worker → `grid_rep1_real.log`. rep2/rep3 later.
-- Phase 6: queued after the primary-unchanged rerun (`phase6.log`).
-- Runners: one subprocess per cell, `.running` markers (pid) prevent duplicates between runners. To relaunch any
-  grid: same command (resumes). Laptop went to Modern Standby 10:24-12:17 (jobs paused, resumed).
+## Phase status (2026-12-04 15:00, ~12 h elapsed incl. 2 standbys: 10:24-12:17 and 14:05-14:25)
+- Grid now 110 cells (amendments 3 and 4 cut MIL + 26 L/M cells; marked `cut` in grid.yaml; load_cells skips them).
+- Phase 0: 750 run PAUSED (memory) → rerun unchanged at the end: `HM... train_test_model_m --config
+  code/configs/model_m/m_cnn14_8k_adabn_750.yaml --full-mode --user-authorized`; primary-unchanged rerun running
+  (below-normal priority). rep1/rep2 checks DONE (2,917/2,917).
+- Phase 1: perm null chain (null3 running; WMI).
+- Phase 3: quick null gate PASSED. Null grid: 1 worker finishing (`grid_primary_null1.log`); then
+  `analyze.py --partition primary --labels null1 --workers 3` (repeats partly cached).
+- Round 1 real primary: 4 workers (`grid_primary_real.log`).
+- Phase 7: rep1 runner stopped for memory; relaunch when primary real is mostly done:
+  `grid_run.py --partition rep1|rep2|rep3 --labels real`. Front ends needed per rep: plain_X__none (full),
+  wiener_X__none and plain_X__fdenoise (`frontend_extract.py <src> 1 --minimal`). Done: plain_rep1. Running:
+  plain_rep2 (redo after OOM), plain_rep3; fdenoise primary running.
+- Phase 6: queued after primary-unchanged (phase6.log).
 
 ## Next
-- When real Round 1 done: `analyze.py --partition primary --labels real --workers 4`, then Phase 4 audit (fresh
-  subagent) → D47.
+- When real primary done → analyze real → Phase 4 audit (fresh subagent, code+logs only) → D47.
+- Launch minimal front ends for reps (wiener_rep1-3, plain_rep1-3__fdenoise) when RAM allows.
 
 ## Open problems
 - Free RAM ~1.0–1.3 GB (other projects' python jobs ~2.7 GB, chrome, claude). The W formula gives 0 at < 1.5 GB free; running 1–2 light workers anyway (each ~150–300 MB) and logging it.

@@ -7,3 +7,13 @@
 13:29:49 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.50 GB
 exit 127 Fri Dec  4 14:31:13 EST 2026
 == MIL cut (amendment 3); runners relaunched Fri Dec  4 14:31:13 EST 2026
+14:31:46 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.71 GB
+14:31:46 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.72 GB
+14:31:46 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.74 GB
+14:37:47 end ('results/experiments/overnight_grid/primary_real/cells/e5d3b9ba9b5d2316.npz', 'ok')
+14:37:47 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.16 GB
+14:39:36 end ('results/experiments/overnight_grid/primary_real/cells/93cf8b60d22fad45.npz', 'ok')
+14:40:00 end ('results/experiments/overnight_grid/primary_real/cells/5b88d92ce221fddb.npz', 'ok')
+14:40:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.11 GB
+14:40:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.11 GB
+exit 127 Fri Dec  4 14:48:06 EST 2026

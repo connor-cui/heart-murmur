@@ -1,0 +1,68 @@
+== expert__none start Fri Dec  4 04:10:01 EST 2026
+expert__none: 2406 recordings, median beats 18.0, 26.2 min | identical to the expert C-simple cache: 1.0000
+expert__none exit 0 Fri Dec  4 04:36:26 EST 2026
+== plain_primary__none start Fri Dec  4 04:36:27 EST 2026
+plain_primary__none: 2406 recordings, median beats 36.0plain_rep1__none: 2406 recordings, median beats 36.0, 192.5 min | identical to the D42 cache: 1.0000
+26
+== fixed__none start Fri Dec  4 05:49:02 EST 2026
+fixed__none: 2406 recordings, median beats 25.0, 148.4 min
+6
+fixed__none exit 0 Fri Dec  4 08:17:47 EST 2026
+== wiener_primary__none start Fri Dec  4 08:17:48 EST 2026
+wiener_primary__none: 2406 recordings, median beats 36.0, 375.6 min
+one start Fri Dec  4 08:20:38 EST 2026
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\frontend_extract.py", line 230, in _work
+    res.append((r["recording_id"], per_recording(x, fs, beats)))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\frontend_extract.py", line 151, in per_recording
+    t, E = band_energy_db(x, fs, CFG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code/src\heart_murmur\methods\features\heartbeat_cycle_features.py", line 121, in band_energy_db
+    f, t, Z = stft(x, fs=fs, nperseg=cfg.n_fft, noverlap=cfg.n_fft - cfg.hop, boundary=None, padded=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\scipy\signal\_spectral_py.py", line 1613, in stft
+    freqs, time, Zxx = _spectral_helper(x, x, fs, window, nperseg, noverlap,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\scipy\signal\_spectral_py.py", line 2306, in _spectral_helper
+    result = _fft_helper(x, win, detrend_func, nperseg, noverlap, nfft, sides)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\scipy\signal\_spectral_py.py", line 2387, in _fft_helper
+    result = win * result
+             ~~~~^~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 5.47 MiB for an array with shape (4485, 160) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\frontend_extract.py", line 276, in <module>
+    extract(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2)
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\frontend_extract.py", line 241, in extract
+    for part in pool.map(_work, chunks):
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 5.47 MiB for an array with shape (4485, 160) and data type float64
+plain_rep2__none exit 1 Fri Dec  4 14:41:38 EST 2026
+== plain_rep3__none start Fri Dec  4 14:41:38 EST 2026

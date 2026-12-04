@@ -8,3 +8,4 @@ Task: timing
   fold 0 chose L1 LR 0.03 inner 0.585 | offset b = 0.0 inner 0.585
   fold 1 chose L1 LR 0.03 inner 0.635 | offset b = 0.0 inner 0.635
   fold 2 chose PCA + LDA 32 inner 0.596 | offset b = -1.25 inner 0.617
+  fold 3 chose PCA + LDA 64 inner 0.62 | offset b = -3.0 inner 0.661

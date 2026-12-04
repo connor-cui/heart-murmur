@@ -145,12 +145,17 @@ def state_frames(t, beat, phase):
     return (t >= a) & (t < b)
 
 
-def per_recording(x, fs, beats):
-    """All per-recording front-end arrays for one recording (see module docstring)."""
+def per_recording(x, fs, beats, minimal=False):
+    """All per-recording front-end arrays for one recording (see module docstring). minimal=True computes only what
+    the grid's cells read from segmenter / clean-up sources other than the base ones (b8_26 median+IQR, per-state MFCC,
+    per-state statistics); the arrays it does compute are identical to the full mode's."""
     out = {}
     t, E = band_energy_db(x, fs, CFG)
     m26 = beat_matrices(t, E, beats, CFG)
     out["b8_26_mediqr"] = recording_vector(m26, beats, CFG)[0]
+    if minimal:
+        t2, E9, f2, P2, xn = padded_energy(x, fs, H11)
+        return _mfcc_stats(out, t, t2, f2, P2, xn, fs, beats, m26, minimal=True)
     out["b8_26_pct"] = aggregate(m26, beats, BINS[26], "pct") if len(m26) else np.zeros(3 * 416 + 3, "float32")
     out["b8_26_trim"] = aggregate(m26, beats, BINS[26], "trim") if len(m26) else np.zeros(835, "float32")
     out["b8_12_mediqr"] = aggregate(matrices(t, E, beats, BINS[12]), beats, BINS[12], "mediqr")
@@ -158,6 +163,10 @@ def per_recording(x, fs, beats):
     t2, E9, f2, P2, xn = padded_energy(x, fs, H11)
     out["p9_26_mediqr"] = aggregate(matrices(t2, E9[:9], beats, BINS[26]), beats, BINS[26], "mediqr", 9)
     out["h11_26_mediqr"] = aggregate(matrices(t2, E9, beats, BINS[26]), beats, BINS[26], "mediqr", 11)
+    return _mfcc_stats(out, t, t2, f2, P2, xn, fs, beats, m26, minimal=False)
+
+
+def _mfcc_stats(out, t, t2, f2, P2, xn, fs, beats, m26, minimal):
     # MFCC per state
     fb = mel_filterbank(f2)
     mfcc = dct(np.log(fb @ P2 + 1e-10), type=2, axis=0, norm="ortho")[:13]   # (13, frames)
@@ -176,7 +185,7 @@ def per_recording(x, fs, beats):
             seg = xn[(xs >= b[p][0]) & (xs < b[p][1])]
             st += [skew(seg) if len(seg) > 3 else 0.0, kurtosis(seg) if len(seg) > 3 else 0.0]
         per_beat_stats.append(st)
-        for name, store in (("systole", env_s), ("diastole", env_d)):
+        for name, store in ([] if minimal else (("systole", env_s), ("diastole", env_d))):
             m = state_frames(t2, b, name)
             seg = envE[:, m] if m.sum() >= 2 else envE[:, [np.argmin(np.abs(t2 - np.mean(b[name])))] * 2]
             grid = np.linspace(0, 1, 32)
@@ -189,13 +198,15 @@ def per_recording(x, fs, beats):
         ratios = [np.median(d[:, 1] / d[:, 4]), np.median(d[:, 3] / d[:, 4]), np.median(d[:, 1] / d[:, 3])]
         out["stats"] = np.concatenate([med, q75 - q25, ratios, np.nan_to_num(np.median(np.array(per_beat_stats), 0))]
                                       ).astype("float32")
-        out["env_sys"] = np.median(np.stack(env_s), 0).ravel().astype("float32")
-        out["env_dia"] = np.median(np.stack(env_d), 0).ravel().astype("float32")
+        if not minimal:
+            out["env_sys"] = np.median(np.stack(env_s), 0).ravel().astype("float32")
+            out["env_dia"] = np.median(np.stack(env_d), 0).ravel().astype("float32")
     else:
         out["mfcc_state"] = np.zeros(52, "float32")
         out["stats"] = np.zeros(21, "float32")
-        out["env_sys"] = np.zeros(128, "float32")
-        out["env_dia"] = np.zeros(128, "float32")
+        if not minimal:
+            out["env_sys"] = np.zeros(128, "float32")
+            out["env_dia"] = np.zeros(128, "float32")
     out["beats_b8_26"] = m26.astype("float32")
     out["beat_dur"] = np.array([[b["diastole"][1] - b["S1"][0],
                                  (b["systole"][1] - b["systole"][0]) / max(1e-6, b["diastole"][1] - b["S1"][0])]
@@ -205,7 +216,8 @@ def per_recording(x, fs, beats):
 
 
 def _work(args):
-    source, rows = args
+    source, rows = args[0], args[1]
+    minimal = len(args) > 2 and args[2]
     seg, clean = source.split("__")
     marks = load_marks(seg) if seg.startswith(("plain_", "wiener_")) else None
     res = []
@@ -227,15 +239,15 @@ def _work(args):
             x = wiener_denoise(x, fs)
         elif clean != "none":
             raise ValueError(clean)
-        res.append((r["recording_id"], per_recording(x, fs, beats)))
+        res.append((r["recording_id"], per_recording(x, fs, beats, minimal)))
     return res
 
 
-def extract(source, workers=2):
+def extract(source, workers=2, minimal=False):
     t0 = time.time()
     rec = Cohort().recordings
     rows = rec.to_dict("records")
-    chunks = [(source, rows[i::workers]) for i in range(workers)]
+    chunks = [(source, rows[i::workers], minimal) for i in range(workers)]
     results = []
     with ProcessPoolExecutor(workers) as pool:
         for part in pool.map(_work, chunks):
@@ -273,4 +285,4 @@ def extract(source, workers=2):
 
 
 if __name__ == "__main__":
-    extract(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2)
+    extract(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2, minimal="--minimal" in sys.argv)

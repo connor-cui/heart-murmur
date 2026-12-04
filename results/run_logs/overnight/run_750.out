@@ -1,2 +1,4 @@
 == m_cnn14_8k_adabn_750 overnight relaunch Fri Dec  4 02:57:20 EST 2026
 == m_cnn14_8k_adabn_750 attempt 3 (session-bound) Fri Dec  4 12:39:11 EST 2026
+exit 127 Fri Dec  4 14:50:57 EST 2026
+stopped by Claude Fri Dec  4 14:51:00 EST 2026 to free memory for the grid (1.6 GB private); rerun unchanged at the end
