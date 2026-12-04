@@ -10,7 +10,8 @@ Tier 2 = levels computed from saved probabilities, no refit:
                 renormalised) | hard (Normal if P(murmur) < 0.5, else the best murmur class)
   vote        : soft vote = mean of calibrated probabilities of the four C-simple families (l2lr, l1lr, plslr,
                 pcalda) on the same front end and reduction
-  fusion      : per-spot cells: mean of the 4 spots' calibrated probabilities ("mean") or of their logs ("geo")
+  fusion      : per-spot cells: mean of the 4 spots' probabilities ("mean") or of their logs ("geo"), then the
+                fused probabilities are calibrated like any cell (audit 0: fusion happens before calibration)
 
 The procedure, per task and outer fold k (outer-test labels never enter):
   1. score every candidate (cell x Tier-2 level) by pooled inner out-of-fold UMS over the fixed class list;
@@ -59,6 +60,15 @@ def fit_temperature(logp, y):
         if loss < best - 1e-12:
             best, bt = loss, T
     return bt
+
+
+def crossfit_temperature(logp, y, parts):
+    """Per-row temperatures: rows of inner fold j get the temperature fitted on the other inner folds' rows."""
+    T = np.ones((len(y), 1))
+    for j in np.unique(parts):
+        m = parts == j
+        T[m] = fit_temperature(logp[~m], y[~m])
+    return T
 
 
 def safe_log(p):
@@ -121,11 +131,9 @@ class Procedure:
         for p in cell_paths:
             meta, d = load_cell(p)
             cid = os.path.basename(p).replace(".npz", "")
-            if any("trace" in f for f in meta["failures"]):
-                ok_tasks = {t for t in TASKS + ["presence"]
-                            if not any(f["task"] == t and "trace" in f for f in meta["failures"])}
-            else:
-                ok_tasks = set(TASKS + ["presence"])
+            # audit 0: any failure row (crash, all grid points non-converged, non-converged refit) excludes that
+            # task of the cell from the procedure, by rule
+            ok_tasks = {t for t in TASKS + ["presence"] if not any(f["task"] == t for f in meta["failures"])}
             self.cells[cid] = {"meta": meta, "d": d, "ok": ok_tasks}
 
     def candidates(self, task):
@@ -164,42 +172,46 @@ class Procedure:
             return inner_override[(cid, task, k)]
         return d[f"{task}__oof"][k], d[f"{task}__test"]
 
-    def evaluate(self, cand, task, k, inner_override=None, want_test=True):
-        """Inner score and (optionally) outer-test predictions of a candidate for task, fold k."""
+    def evaluate(self, cand, task, k, inner_override=None, want_test=True, repeat=0):
+        """Inner score and (optionally) outer-test predictions of a candidate for task, fold k. Temperatures for the
+        inner score are cross-fitted over the inner folds (audit 0); the outer test uses the temperature fitted
+        on all inner out-of-fold rows."""
         y = self.labels[task]
+        parts = self.folds.inner_split(k, repeat)[(self.folds.outer != k) & (y >= 0)]
         K = len(CLASSES[task])
         tr = np.flatnonzero((self.folds.outer != k) & (y >= 0))
         te = np.flatnonzero(self.folds.outer == k)
         prior = np.bincount(y[tr], minlength=K) / len(tr)
-        lps_in, lps_te, temps = [], [], []
+        lps_in, lps_te, temps, temps_te = [], [], [], []
         for cid in cand.members:
             oof, test = self._member_arrays(cid, task, k, inner_override)
             lin = member_logp(oof[tr], cand.fusion)
-            T = fit_temperature(lin, y[tr])
             lps_in.append(lin)
-            temps.append(T)
+            temps.append(crossfit_temperature(lin, y[tr], parts))
             if want_test:
                 lps_te.append(member_logp(test[te], cand.fusion))
+                temps_te.append(fit_temperature(lin, y[tr]))
         g_in = g_te = gT = None
         if cand.gate != "none":
-            glps_in, glps_te, gts = [], [], []
+            glps_in, glps_te, gts, gts_te = [], [], [], []
             yp = self.labels["presence"]
             for cid in cand.members:
                 oof, test = self._member_arrays(cid, "presence", k, inner_override)
                 lin = member_logp(oof[tr], cand.fusion)
-                gts.append(fit_temperature(lin, yp[tr]))
+                gts.append(crossfit_temperature(lin, yp[tr], parts))
                 glps_in.append(lin)
                 if want_test:
                     glps_te.append(member_logp(test[te], cand.fusion))
+                    gts_te.append(fit_temperature(lin, yp[tr]))
             g_in = safe_log(np.mean([softmax(a / t, axis=1) for a, t in zip(glps_in, gts)], 0))
             gT = 1.0
             if want_test:
-                g_te = safe_log(np.mean([softmax(a / t, axis=1) for a, t in zip(glps_te, gts)], 0))
+                g_te = safe_log(np.mean([softmax(a / t, axis=1) for a, t in zip(glps_te, gts_te)], 0))
         s_in = transform(lps_in, temps, y[tr], K, cand.tau, cand.gate, g_in, gT, prior)
         score = ums_fixed(y[tr], s_in.argmax(1), K)
         if not want_test:
             return score, None
-        s_te = transform(lps_te, temps, y[tr], K, cand.tau, cand.gate, g_te, gT, prior)
+        s_te = transform(lps_te, temps_te, y[tr], K, cand.tau, cand.gate, g_te, gT, prior)
         return score, (te, s_te.argmax(1))
 
 
@@ -284,6 +296,25 @@ class StratifiedChildBootstrap:
             self.rows[t] = draws
         self.n_boot = n_boot
 
+    @classmethod
+    def shared(cls, labels, groups, tasks=TASKS, n_boot=2000, seed=0):
+        """Sensitivity version (D46 amendment 1): ONE child-level resample per draw, shared by every task, stratified
+        on murmur presence of the child's first record; each task keeps its labelled rows of the drawn children."""
+        self = cls.__new__(cls)
+        pres = labels["presence"]
+        uniq, first, inv = np.unique(groups, return_index=True, return_inverse=True)
+        members = [np.flatnonzero(inv == i) for i in range(len(uniq))]
+        strat = pres[first]
+        strata = [np.flatnonzero(strat == c) for c in np.unique(strat)]
+        rng = np.random.default_rng(seed)
+        draws = []
+        for _ in range(n_boot):
+            pick = np.concatenate([rng.choice(s, len(s), replace=True) for s in strata])
+            draws.append(np.concatenate([members[i] for i in pick]))
+        self.rows = {t: [d[labels[t][d] >= 0] for d in draws] for t in tasks}
+        self.n_boot = n_boot
+        return self
+
     def diff(self, pred_a, pred_b, labels, tasks=MAIN, alphas=(0.05, 0.10)):
         """Main-score difference A - B with percentile intervals (95% and 90%)."""
         point = main_score(pred_a, labels, tasks)[0] - main_score(pred_b, labels, tasks)[0]
@@ -305,7 +336,7 @@ def effective_number(correct):
     C = np.corrcoef(correct.astype(float))
     C = np.nan_to_num(C, nan=0.0)
     np.fill_diagonal(C, 1.0)
-    lam = np.clip(np.linalg.eigvalsh(C), 0, None)
+    lam = np.round(np.clip(np.linalg.eigvalsh(C), 0, None), 8)   # audit 0: duplicates give exact integers
     M = len(lam)
     li_ji = float(np.sum((lam >= 1).astype(float) + (lam - np.floor(lam))))
     nyholt = float(1 + (M - 1) * (1 - np.var(lam, ddof=1) / M)) if M > 1 else 1.0

@@ -85,7 +85,7 @@ def run_aud(partition):
     heard = fe.heard_at()
 
     def X_of(tr, te):
-        w_tr, w_te = runner.audibility_weights(X3[tr], X3[te], heard[tr], md.ConvergenceLog())
+        w_tr, w_te = runner.audibility_weights(X3[tr], X3[te], heard[tr], md.ConvergenceLog(), co.groups[tr])
         a = np.concatenate([X3[tr].reshape(len(tr), -1), np.einsum("nsp,ns->np", X3[tr], w_tr)], 1).astype("float32")
         b = np.concatenate([X3[te].reshape(len(te), -1), np.einsum("nsp,ns->np", X3[te], w_te)], 1).astype("float32")
         return a, b

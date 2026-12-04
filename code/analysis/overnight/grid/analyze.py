@@ -11,6 +11,10 @@ Outputs in results/tables/overnight/<partition>_<labels>/:
 The shortlist re-score (2 extra inner repeats) refits member cells on new inner splits; those fits are cached in
 results/experiments/overnight_grid/<partition>_<labels>/repeats/.
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):   # audit 0: before numpy
+    os.environ[_v] = "1"
 import argparse
 import json
 import os
@@ -88,7 +92,7 @@ def run_procedure(proc, name, partition, labels_mode, workers, restrict=None):
                         ov[(m, task, k)] = (np.load(repeat_path(partition, labels_mode, m, task, k, r))["oof"], None)
                         if c.gate != "none":
                             ov[(m, "presence", k)] = (np.load(repeat_path(partition, labels_mode, m, "presence", k, r))["oof"], None)
-                    reps.append(proc.evaluate(c, task, k, inner_override=ov, want_test=False)[0])
+                    reps.append(proc.evaluate(c, task, k, inner_override=ov, want_test=False, repeat=r)[0])
                 final[c.name] = (np.mean([s0] + reps), c, s0, reps)
             best = max(v[0] for v in final.values())
             tied = [v[1] for v in final.values() if np.isclose(v[0], best, rtol=0, atol=1e-12)]
@@ -127,6 +131,7 @@ def main():
         d = proc.cells[cid]["d"]
         ref[seg] = {t: d[f"{t}__test"].argmax(1) for t in TASKS}
     boot = pr.StratifiedChildBootstrap(labels, co.groups)
+    boot_shared = pr.StratifiedChildBootstrap.shared(labels, co.groups)
     summary = {"partition": a.partition, "labels": a.labels, "n_cells": len(paths)}
     oracle = lambda cid: proc.cells[cid]["meta"]["cell"]["seg"] != "expert"  # noqa: E731
     for name, restrict, ref_seg in [("deployable", oracle, "plain"), ("oracle", None, "expert")]:
@@ -143,6 +148,8 @@ def main():
         ms, per = pr.main_score(nested, labels)
         rs, rper = pr.main_score(ref[ref_seg], labels)
         con = boot.diff(nested, ref[ref_seg], labels)
+        sh = boot_shared.diff(nested, ref[ref_seg], labels)
+        con["sensitivity_shared_child_draw"] = {"ci95": sh["ci95"], "ci90": sh["ci90"]}
         con.update({"procedure": name, "reference": f"C-simple ({'D42 finder' if ref_seg == 'plain' else 'expert marks'})",
                     "nested_main": ms, "nested_per_task": per, "reference_main": rs, "reference_per_task": rper,
                     "nested_grading": pr.main_score(nested, labels, ["grading"])[0],

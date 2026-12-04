@@ -191,7 +191,8 @@ def fit_predict(clf, setting, x_tr, y, x_te, n_classes, conv, seed=0):
         cls = present
         scores = []
         for c in present:
-            m = conv.fit(LogisticRegression(C=setting, l1_ratio=1.0, solver="liblinear", max_iter=1000),
+            m = conv.fit(LogisticRegression(C=setting, l1_ratio=1.0, solver="liblinear", max_iter=1000,
+                                            intercept_scaling=1e3),   # audit 0: do not penalise the intercept
                          x_tr, (y == c).astype(int), sample_weight=w)
             scores.append(m.predict_proba(x_te)[:, 1])
         p = np.stack(scores, 1)

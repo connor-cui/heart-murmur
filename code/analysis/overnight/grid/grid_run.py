@@ -7,6 +7,10 @@ Each cell's result is one .npz written atomically (runner.run_cell / csimple_ref
 (cell spec, partition, label mode, code version). The manifest (done / pending / failed / waiting for a front end)
 is rewritten after every finished cell. Cells whose front-end file does not exist yet are skipped and retried.
 """
+import os
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):   # audit 0: before numpy
+    os.environ[_v] = "1"
 import argparse
 import json
 import os

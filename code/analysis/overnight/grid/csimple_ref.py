@@ -156,7 +156,9 @@ def run_ref(seg, partition, label_mode="real", force=False, inner_repeat=0, task
                        f"{task}__nfeat": np.full(5, X.shape[1])})
     arrays["meta"] = np.array(json.dumps({"cell": cell, "partition": partition, "labels": label_mode,
                                           "code": runner.CODE_VERSION, "seconds": round(time.time() - t0, 1),
-                                          "failures": [], "grid": [f"{a} {b}" for a, b in setups]}))
+                                          "failures": [], "grid": [f"{a} {b}" for a, b in setups],
+                                          "convergence": "not measured (C-simple as published; D37: its saga L1 is "
+                                                         "not fully converged)"}))
     atomic_savez(path, **arrays)
     return path, "ok"
 

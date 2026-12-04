@@ -31,7 +31,21 @@ CODE_VERSION = "grid-v1"
 
 
 def job_id(cell, partition, label_mode):
-    return stable_hash({"cell": cell, "partition": partition, "labels": label_mode, "code": CODE_VERSION})
+    key = {"cell": cell, "partition": partition, "labels": label_mode, "code": CODE_VERSION}
+    fixes = method_fixes(cell)
+    if fixes:                       # only cells whose method changed after audit 0 get new ids (D46 log)
+        key["fixes"] = fixes
+    return stable_hash(key)
+
+
+def method_fixes(cell):
+    """Bug fixes from the pre-run audit (audit 0, 2026-12-04) that change a cell's numbers."""
+    f = []
+    if cell.get("clf") == "l1lr":
+        f.append("l1-intercept-unpenalised")
+    if cell.get("spot") == "aud":
+        f.append("audibility-crossfit-grouped")
+    return f
 
 
 def cell_path(cell, partition, label_mode):
@@ -52,7 +66,7 @@ def grid_points(cell):
 
 
 # ----------------------------------------------------------------------------------- spot aggregation
-def spot_aggregate(kind, X_tr, X_te, heard_tr, conv):
+def spot_aggregate(kind, X_tr, X_te, heard_tr, conv, groups_tr=None):
     """X_*: (n, 4, p). Returns 2-D arrays and the column blocks (one per spot-like block, for spot PCA)."""
     n_tr, _, p = X_tr.shape
     if kind == "concat":
@@ -65,13 +79,13 @@ def spot_aggregate(kind, X_tr, X_te, heard_tr, conv):
         f = lambda X: np.concatenate([X.reshape(len(X), -1), X.mean(1)], axis=1)  # noqa: E731
         return f(X_tr), f(X_te), [np.arange(s * p, (s + 1) * p) for s in range(5)]
     if kind == "aud":
-        w_tr, w_te = audibility_weights(X_tr, X_te, heard_tr, conv)
+        w_tr, w_te = audibility_weights(X_tr, X_te, heard_tr, conv, groups_tr)
         f = lambda X, w: np.concatenate([X.reshape(len(X), -1), np.einsum("nsp,ns->np", X, w)], axis=1)  # noqa: E731
         return f(X_tr, w_tr), f(X_te, w_te), [np.arange(s * p, (s + 1) * p) for s in range(5)]
     raise ValueError(kind)
 
 
-def audibility_weights(X_tr, X_te, heard_tr, conv):
+def audibility_weights(X_tr, X_te, heard_tr, conv, groups_tr=None):
     """Cross-fitted spot weights: an L2 logistic regression (C = 0.01) predicts 'murmur heard at this spot' from
     the spot's own vector, trained on the training children's spots only. Training children get weights from a
     4-fold cross-fit inside the training rows (so their weights never come from a model that saw them); test
@@ -90,7 +104,11 @@ def audibility_weights(X_tr, X_te, heard_tr, conv):
         return q / q.sum(1, keepdims=True)
 
     w_tr = np.zeros((n, 4))
-    part = np.arange(n) % 4
+    if groups_tr is None:
+        part = np.arange(n) % 4
+    else:                            # audit 0: by child, so both visits of a child are in the same part
+        uniq, inv = np.unique(np.asarray(groups_tr), return_inverse=True)
+        part = (np.arange(len(uniq)) % 4)[inv]
     for j in range(4):
         w_tr[part == j] = fit_pred(X_tr[part != j], heard_tr[part != j], X_tr[part == j])
     return w_tr, fit_pred(X_tr, heard_tr, X_te)
@@ -128,9 +146,14 @@ def fit_and_predict(cell, data, tr_idx, te_idx, y, settings, n_classes, convs):
         groups = [(Xtr[:, s], Xte[:, s]) for s in range(4)]
     else:
         heard = data["heard"][tr_idx]
+        groups = data["groups"][tr_idx] if "groups" in data else None
         if weight_rows:
             heard = np.tile(heard, (weight_rows, 1))
-        a, b, blocks = spot_aggregate(spot, Xtr, Xte, heard, convs[0])
+            groups = np.tile(groups, weight_rows) if groups is not None else None
+        shared = md.ConvergenceLog()
+        a, b, blocks = spot_aggregate(spot, Xtr, Xte, heard, shared, groups)
+        for c in convs:              # audit 0: a non-converged audibility model counts against every grid point
+            c.failed += shared.failed
         groups = [(a, b, blocks)]
     per_group = []
     for g in groups:
@@ -235,7 +258,7 @@ def task_fold(cell, data, folds, y, k, n_classes, repeat=0, refit=True):
 
 
 def load_data(cell, partition, need_boot=True):
-    data = {"heard": fe.heard_at()}
+    data = {"heard": fe.heard_at(), "groups": fe.cohort().groups}
     if cell.get("agg") == "mil":
         data["beats"] = fe.child_beats(cell, partition)
     else:

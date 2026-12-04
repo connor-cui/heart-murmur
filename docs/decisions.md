@@ -616,6 +616,16 @@ Why: the murmur model describes the sound, but the clinical question is whether 
 - **Packages added to `.venv`** (2026-12-04; numpy 2.5.5, scipy 1.18.1, pandas 3.1.1 and scikit-learn 1.9.1 unchanged): lightgbm 4.7.0 (MIT), imbalanced-learn 0.14.2 (MIT), sklearn-compat 0.1.6 (BSD-3), pycatch22 1.0.2 (**GPL-3**, disclosed), kymatio 0.3.0 (BSD-3).
 - **Infrastructure finding, logged:** processes started through WMI (`Win32_Process.Create`) run inside the WMI provider host's job object. Its quota is MemoryPerHost 512 MB and MemoryAllHosts 1 GB (`__ProviderHostQuotaConfiguration`). Four overnight jobs started that way were killed together, with no error, once their combined memory passed the quota (2026-12-04 about 03:55). This is the likely cause of the unexplained kills in D37 and D43. Heavy jobs now run as background jobs of the Claude session; the quota (a system setting) was not changed.
 
+- **D46 amendment 1 (2026-12-04 ~05:40, before any real-label grid result; bug fixes from a fresh pre-run audit, `agents/reviews/overnight_audit0_grid.md`):** no outer-test leakage or grouping error was found. The fixes:
+  - the L1-LR intercept is no longer penalised;
+  - the audibility cross-fit is grouped by child;
+  - any failure row (crash, all grid points non-converged, or a non-converged refit) excludes that task of that cell from the procedure;
+  - inner-score temperatures are cross-fitted over the inner folds;
+  - BLAS threads are limited before numpy loads;
+  - Li & Ji eigenvalues are rounded.
+  
+  Only L1-LR and audibility cells get new job ids. **Bootstrap sensitivity added (reported beside the declared version, which still decides):** one child-level resample shared by all four tasks, stratified on murmur presence. **Known limitation kept:** the D42 finder for fold k is trained partly on the non-cohort visits of some fold-k children (28 children, beat marks only). The C-simple-with-finder reference has the same segmentation. The null grid was restarted on the fixed code.
+
 ### D49 — 2026-12-04 — Past methods worth another try (Phase 6; declared before any of these results)
 - **Why:** these are the rerun list of the overnight research report (`agents/literature/reports/Murmur method grid overnight search.md`, "Four failed arms deserve a rerun"). They are declared now, while Round 1 of the D46 grid is running. All of them are explanatory and post hoc, because the earlier results are known. None changes the presented model, and `model_c_simple.py` is not touched. D47 and D48 are kept for the two audit-and-refine rounds of the grid.
 - **1. D30 audibility, redone inside C-simple's pipeline** (`code/analysis/overnight/phase6.py aud primary`).
