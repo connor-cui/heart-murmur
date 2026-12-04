@@ -17,7 +17,8 @@ import os
 import shutil
 import sys
 import time
-from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+import subprocess
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 import pandas as pd
 import yaml
@@ -44,12 +45,12 @@ def source_ready(spec, partition):
 
 
 def _run(spec, partition, labels):
-    os.environ.setdefault("OMP_NUM_THREADS", "1")
-    import runner
-    if spec["clf"] == "csimple":
-        import csimple_ref
-        return csimple_ref.run_ref(spec["seg"], partition, labels)
-    return runner.run_cell(spec, partition, labels)
+    """One fresh subprocess per cell (a crash or a kill loses only this cell)."""
+    cli = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cell_cli.py")
+    r = subprocess.run([sys.executable, "-u", cli, json.dumps(spec), partition, labels], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"exit {r.returncode}: {r.stderr[-600:]}")
+    return r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "ok"
 
 
 def manifest(cells, partition, labels):
@@ -86,6 +87,8 @@ def main():
     ap.add_argument("--grid", default=GRID)
     ap.add_argument("--only", default="", help="comma-separated priorities to run (default all)")
     ap.add_argument("--resume", action="store_true", help="(default behaviour) skip finished cells")
+    ap.add_argument("--reverse", action="store_true", help="take pending cells from the end of the list (a second "
+                                                           "runner on the same grid; results are atomic per cell)")
     a = ap.parse_args()
     import runner
     cells = load_cells(a.grid)
@@ -95,12 +98,15 @@ def main():
     t0 = time.time()
     running = {}
     attempts = {}
-    with ProcessPoolExecutor(a.workers, max_tasks_per_child=1) as pool:
+    with ThreadPoolExecutor(a.workers) as pool:
         while True:
             m = manifest(cells, a.partition, a.labels)
             in_flight = {runner.job_id(c["spec"], a.partition, a.labels) for c in running.values()}
+            in_flight |= set(filter(None, os.environ.get("GRID_SKIP_JOBS", "").split(",")))  # computed elsewhere
             todo = [cells[i] for i in m.index[m.status == "pending"]
                     if runner.job_id(cells[i]["spec"], a.partition, a.labels) not in in_flight]
+            if a.reverse:
+                todo = todo[::-1]
             waiting = int((m.status == "waiting_front_end").sum())
             if not todo and not running:
                 if waiting == 0:

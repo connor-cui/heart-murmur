@@ -1,0 +1,14 @@
+{
+ "n_permutations": 2,
+ "main_score_per_permutation": {
+  "1": 0.2677,
+  "2": 0.2813
+ },
+ "main_score_mean": 0.27449726953118325,
+ "main_score_min": 0.2676938499062894,
+ "main_score_max": 0.2813006891560771,
+ "chance_main": 0.2708333333333333,
+ "task_rows_with_ci_including_chance": 10,
+ "task_rows": 10,
+ "note": "C-simple on real features with permuted labels; bootstrap holds predictions fixed"
+}

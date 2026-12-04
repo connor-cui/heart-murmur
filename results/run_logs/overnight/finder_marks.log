@@ -27,3 +27,36 @@ minutes: 10.8
 marks plain rep3 exit 0 Fri Dec  4 04:45:21 EST 2026
 step features (wiener): 3163 recordings, 9.2 min
 steps wiener exit 0 Fri Dec  4 04:54:47 EST 2026
+fold 0 done, 482 recordings, 2.4 min
+fold 1 done, 477 recordings, 5.2 min
+fold 2 done, 482 recordings, 7.7 min
+fold 3 done, 488 recordings, 10.1 min
+fold 4 done, 477 recordings, 13.0 min
+S1 agreement (wiener, primary): F1 0.8932
+minutes: 13.2
+marks wiener primary exit 0 Fri Dec  4 05:08:15 EST 2026
+fold 0 done, 481 recordings, 3.3 min
+fold 1 done, 485 recordings, 8.6 min
+fold 2 done, 481 recordings, 14.1 min
+fold 3 done, 482 recordings, 19.7 min
+fold 4 done, 477 recordings, 27.0 min
+S1 agreement (wiener, rep1): F1 0.8937
+minutes: 27.5
+marks wiener rep1 exit 0 Fri Dec  4 05:36:11 EST 2026
+fold 0 done, 482 recordings, 7.2 min
+fold 1 done, 481 recordings, 13.7 min
+fold 2 done, 479 recordings, 20.4 min
+fold 3 done, 483 recordings, 27.3 min
+fold 4 done, 481 recordings, 34.1 min
+S1 agreement (wiener, rep2): F1 0.8926
+minutes: 34.5
+marks wiener rep2 exit 0 Fri Dec  4 06:11:08 EST 2026
+fold 0 done, 483 recordings, 7.3 min
+fold 1 done, 483 recordings, 14.4 min
+fold 2 done, 478 recordings, 21.6 min
+fold 3 done, 483 recordings, 28.6 min
+fold 4 done, 479 recordings, 36.0 min
+S1 agreement (wiener, rep3): F1 0.8932
+minutes: 36.5
+marks wiener rep3 exit 0 Fri Dec  4 06:48:07 EST 2026
+== all done Fri Dec  4 06:48:07 EST 2026

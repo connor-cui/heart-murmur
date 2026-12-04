@@ -25,24 +25,26 @@ Phase: 0 (setup) + Phase 2 prep. Round: —.
   logs `*_attempt1_killed.log`, `m_cnn14_8k_adabn_750_attempt2_killed.log`.
 
 ## Declarations made
-- D46 committed and pushed: commit 491356e (= the frozen Round-1 code hash for Phase 7). grid.yaml 139 cells.
+- D46 committed 491356e; **D46 amendment 1 (audit-0 bug fixes) d904ad1 = the frozen Round-1 code for Phase 7.**
+- D49 (Phase 6) committed a82e25d.
 
 ## Commits (this run)
-- 491356e Phases 0-2 (first commit of the run)
+- 491356e Phases 0-2 · a82e25d D49 · d904ad1 D46 amendment 1 (audit 0)
 
 ## Phase status
-- Phase 0: hashes done; C check rep1 → rep2 running, then the primary-unchanged rerun (keeps the original
-  expert_primary/predictions.csv; rerun saved as predictions_rerun_overnight.csv) and the 750 Hz run (session jobs).
-- Phase 1: tables + `docs/diagnostics_overnight.md` done; C-simple permutation null 1-5 running (WMI, perm_null.log).
-- Phase 2: done (commit 491356e).
-- Phase 3: null grid running: `grid_run.py --partition primary --labels null1 --workers 3 --only H,M,L,C`
-  → `results/run_logs/overnight/grid_primary_null1.log`; REF cells for null1: expert ref comes from the perm-null
-  chain (null1), plain ref still to run (`--only REF` after null1 chain is past null1).
-  Then `analyze.py --partition primary --labels null1`, check rule, then the real grid.
+- Phase 0: C check rep1 → rep2 → primary-unchanged rerun, then the 750 Hz run (session jobs, chained).
+- Phase 1: done except the C-simple permutation null 1-5 (WMI chain, perm_null.log; null1 done, null2 running).
+- Phase 2: done. Audit 0 (pre-run) done: `agents/reviews/overnight_audit0_grid.md`.
+- Phase 3: null grid (null1) RESTARTED on fixed code at ~05:37: `grid_run.py --partition primary --labels null1
+  --workers 3` → `results/run_logs/overnight/grid_primary_null1.log`. When finished: `analyze.py --partition
+  primary --labels null1 --workers 3`, apply the D46 null rule, then launch the real Round 1
+  (`--labels real --workers 3`).
+- Phase 6: queued after the primary-unchanged check (`results/run_logs/overnight/phase6.log`): aud primary,
+  timing_extra primary, M fix C rep1/rep2 (m_cycle_trained, m_cycle_auto).
+- Front ends: queue A (primary sources) and queue B (rep sources) → frontend.log. Finder wiener rep2/rep3 running.
 
 ## Next
-- When null grid done: run REF for null1, analyze null1, apply the D46 null rule. Then launch real Round 1.
-- Prepare D49 (Phase 6) declarations + code; Phase 4 audit brief.
+- Null analysis → rule → real Round 1 → analyze real → Phase 4 audit (fresh subagent) → D47.
 
 ## Open problems
 - Free RAM ~1.0–1.3 GB (other projects' python jobs ~2.7 GB, chrome, claude). The W formula gives 0 at < 1.5 GB free; running 1–2 light workers anyway (each ~150–300 MB) and logging it.

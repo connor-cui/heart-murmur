@@ -74,7 +74,7 @@ def run_procedure(proc, name, partition, labels_mode, workers, restrict=None):
     spec_of = {cid: proc.cells[cid]["meta"]["cell"] for cid in proc.cells}
     todo = [(spec_of[m], partition, labels_mode, m, t, k, r) for (m, t, k, r) in sorted(jobs)]
     print(f"[{name}] shortlist re-score: {len(todo)} inner refits", flush=True)
-    with ProcessPoolExecutor(workers, max_tasks_per_child=4) as pool:
+    with ProcessPoolExecutor(workers) as pool:   # no max_tasks_per_child (hangs in 3.12; see cell_cli.py)
         list(pool.map(_repeat_job, todo, chunksize=1))
     preds, rows = {}, []
     for task in TASKS:

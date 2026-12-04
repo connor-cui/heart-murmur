@@ -1,0 +1,36 @@
+06:43:16 start L added family (envelope FPCA) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "envpca", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.64 GB
+06:43:17 start L added family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "scatter", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.60 GB
+06:43:43 end ('-', 'crashed: ImportError("cannot import name \'sph_harm\' from \'scipy.special\' (D:\\\\Connor\'s_Drive\\\\heart-murmur\\\\.venv\\\\Lib\\\\site-packages\\\\scipy\\\\special\\\\__init__.py)")')
+06:43:44 start L added family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "scatter", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.39 GB
+06:44:29 end ('-', 'crashed: ImportError("cannot import name \'sph_harm\' from \'scipy.special\' (D:\\\\Connor\'s_Drive\\\\heart-murmur\\\\.venv\\\\Lib\\\\site-packages\\\\scipy\\\\special\\\\__init__.py)")')
+06:44:30 start L classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "lgbm", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.58 GB
+06:52:03 end ('results/experiments/overnight_grid/primary_null1/cells/648c0592d9e607d0.npz', 'ok')
+06:52:04 start M classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "ridge", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.03 GB
+06:55:50 end ('results/experiments/overnight_grid/primary_null1/cells/853b6fe62f73b80f.npz', 'ok')
+06:55:51 start L added family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "scatter", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.99 GB
+06:59:59 end ('results/experiments/overnight_grid/primary_null1/cells/95c4a9c20ca1550b.npz', 'ok')
+07:00:01 start M classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "ridge", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.83 GB
+07:03:16 end ('results/experiments/overnight_grid/primary_null1/cells/2176a876d64ea685.npz', 'ok')
+07:03:17 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 1.02 GB
+07:10:50 end ('results/experiments/overnight_grid/primary_null1/cells/7a56e823854aa4c8.npz', 'ok')
+07:10:51 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 0.64 GB
+07:13:24 end ('results/experiments/overnight_grid/primary_null1/cells/a93b3916abc33b1e.npz', 'ok')
+07:13:25 start M spot aggregation {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concatmean"} free RAM 0.78 GB
+07:20:33 end ('results/experiments/overnight_grid/primary_null1/cells/524af6582ef9dd12.npz', 'ok')
+07:20:34 start M spot aggregation {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "aud"} free RAM 0.74 GB
+07:33:39 end ('results/experiments/overnight_grid/primary_null1/cells/0f2260d8730d92fa.npz', 'ok')
+07:33:41 start M beat aggregation {"agg": "trim", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.97 GB
+07:38:50 end ('results/experiments/overnight_grid/primary_null1/cells/8af2aa4d9f94a6df.npz', 'ok')
+07:38:52 start M added family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "catch22", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.14 GB
+07:44:00 end ('results/experiments/overnight_grid/primary_null1/cells/88476e8dcbfa8baa.npz', 'ok')
+07:44:07 start M beat aggregation {"agg": "trim", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.08 GB
+07:45:13 end ('results/experiments/overnight_grid/primary_null1/cells/85b4037c42a9ae9a.npz', 'ok')
+07:45:14 start M added family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "catch22", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.73 GB
+exit 1 Fri Dec  4 07:52:12 EST 2026
+== runners replaced (subprocess per cell) Fri Dec  4 07:52:13 EST 2026
+07:53:51 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.87 GB
+07:53:51 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.85 GB
+08:01:33 end ('results/experiments/overnight_grid/primary_null1/cells/d6ce586f2e37935e.npz', 'ok')
+08:01:34 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.38 GB
+08:02:40 end ('results/experiments/overnight_grid/primary_null1/cells/c1125106d96590f7.npz', 'ok')
+08:02:40 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.27 GB

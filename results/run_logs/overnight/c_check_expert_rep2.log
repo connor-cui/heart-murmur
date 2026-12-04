@@ -1,0 +1,14 @@
+Task: grading
+  fold 0 chose PCA + LDA 32 inner 0.821 | offset b = -1.0 inner 0.831
+  fold 1 chose L1 LR 0.1 inner 0.819 | offset b = 0.0 inner 0.819
+  fold 2 chose PLS-DA + LR 2 inner 0.812 | offset b = 0.5 inner 0.814
+  fold 3 chose L1 LR 0.3 inner 0.818 | offset b = 0.25 inner 0.822
+  fold 4 chose PLS-DA + LR 4 inner 0.838 | offset b = -1.5 inner 0.846
+Task: timing
+  fold 0 chose L1 LR 0.03 inner 0.64 | offset b = 0.0 inner 0.64
+  fold 1 chose PCA + LDA 64 inner 0.599 | offset b = -2.75 inner 0.628
+  fold 2 chose PCA + LDA 32 inner 0.618 | offset b = -0.75 inner 0.637
+  fold 3 chose PLS-DA + LR 4 inner 0.629 | offset b = -1.5 inner 0.631
+  fold 4 chose L1 LR 0.1 inner 0.602 | offset b = 0.0 inner 0.602
+Task: shape
+  fold 0 chose L1 LR 0.1 inner 0.66 | offset b = 0.25 inner 0.661

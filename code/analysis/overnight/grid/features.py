@@ -83,6 +83,9 @@ def extra_family(name, f, source):
     elif name == "envpca":
         out = np.hstack([f["env_sys"], f["env_dia"]]).astype("float32")   # PCA is fitted per fold (spotpca)
     elif name == "scatter":
+        import scipy.special as _sp
+        if not hasattr(_sp, "sph_harm"):   # kymatio 0.3 imports sph_harm (3-D only); removed in scipy >= 1.17
+            _sp.sph_harm = lambda m, n, theta, phi: _sp.sph_harm_y(n, m, phi, theta)
         from kymatio.numpy import Scattering1D
         S = Scattering1D(J=4, shape=32, Q=2)
         rows = []

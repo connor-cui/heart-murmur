@@ -14,3 +14,22 @@ Task: shape
   fold 0 chose L1 LR 0.03 inner 0.619 | offset b = 0.0 inner 0.619
   fold 1 chose PCA + LDA 32 inner 0.65 | offset b = -3.0 inner 0.684
   fold 2 chose L1 LR 0.03 inner 0.582 | offset b = 0.25 inner 0.587
+  fold 3 chose PCA + LDA 32 inner 0.683 | offset b = -1.75 inner 0.699
+  fold 4 chose L1 LR 0.1 inner 0.623 | offset b = 0.0 inner 0.623
+Task: pitch
+  fold 0 chose PLS-DA + LR 2 inner 0.762 | offset b = -0.25 inner 0.77
+  fold 1 chose PCA + LDA 32 inner 0.766 | offset b = -0.5 inner 0.768
+  fold 2 chose PLS-DA + LR 4 inner 0.752 | offset b = -1.25 inner 0.76
+  fold 3 chose PLS-DA + LR 2 inner 0.743 | offset b = -0.25 inner 0.745
+  fold 4 chose PLS-DA + LR 2 inner 0.714 | offset b = -0.25 inner 0.726
+Task: quality
+  fold 0 chose L1 LR 0.3 inner 0.671 | offset b = 0.25 inner 0.672
+  fold 1 chose PLS-DA + LR 2 inner 0.667 | offset b = 0.25 inner 0.675
+  fold 2 chose PCA + LDA 32 inner 0.682 | offset b = -0.5 inner 0.693
+  fold 3 chose PLS-DA + LR 4 inner 0.684 | offset b = -0.25 inner 0.689
+  fold 4 chose PLS-DA + LR 2 inner 0.656 | offset b = 1.0 inner 0.663
+y_pred {'grading': np.float64(0.774), 'timing': np.float64(0.624), 'shape': np.float64(0.569), 'pitch': np.float64(0.738), 'quality': np.float64(0.602)} main score 0.633
+y_pred_offset {'grading': np.float64(0.772), 'timing': np.float64(0.606), 'shape': np.float64(0.604), 'pitch': np.float64(0.739), 'quality': np.float64(0.607)} main score 0.639
+Same labels as the saved C-simple: 1.0 of 2917
+minutes: 122.0
+exit 0 Fri Dec  4 06:12:29 EST 2026
