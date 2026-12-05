@@ -28,3 +28,5 @@ data/external/datasets/
 # BMD-HS (CC BY-NC-ND): per-recording and per-patient tables repeat the dataset's diagnosis labels; kept local
 results/tables/diagnostics/d45/bmd_hs_predictions.csv
 results/tables/diagnostics/d45/bmd_hs_per_patient.csv
+# overnight grid: per-cell 'in progress' markers (pid files)
+results/experiments/overnight_grid/**/*.running
