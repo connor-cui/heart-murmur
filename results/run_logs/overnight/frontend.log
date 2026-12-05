@@ -13,3 +13,7 @@ plain_rep1__fdenoise exit 0 Sat Dec  5 02:28:34 EST 2026
 wiener_rep2__none: 2406 recordings, median beats 36.0, 96.7 min
 wiener_rep2__none exit 0 Sat Dec  5 04:05:28 EST 2026
 == plain_rep2__fdenoise start --minimal Sat Dec  5 04:05:28 EST 2026
+skip wiener_rep1__none (exists)
+skip plain_rep1__fdenoise (exists)
+skip wiener_rep2__none (exists)
+== plain_rep2__fdenoise start --minimal Sat Dec  5 12:32:39 EST 2026

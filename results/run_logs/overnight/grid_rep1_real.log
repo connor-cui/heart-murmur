@@ -90,3 +90,5 @@ exit 127 Fri Dec  4 13:27:32 EST 2026
 06:01:57 end ('results/experiments/overnight_grid/rep1_real/cells/ce565f1b3a10157e.npz', 'ok')
 06:04:46 end ('results/experiments/overnight_grid/rep1_real/cells/5fdca3abbd550742.npz', 'ok')
 finished: {'done': 59, 'failed': 51} 337.4 min
+finished: {'done': 59, 'failed': 51} 0.0 min
+exit 0 Sat Dec  5 12:32:50 EST 2026
