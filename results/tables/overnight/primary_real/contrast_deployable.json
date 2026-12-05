@@ -1,0 +1,41 @@
+{
+ "diff": 0.017793944406847673,
+ "n_boot": 2000,
+ "ci95": [
+  -0.01280727293852766,
+  0.04955287416858038
+ ],
+ "ci90": [
+  -0.006955446248806188,
+  0.04455047033219871
+ ],
+ "sensitivity_shared_child_draw": {
+  "ci95": [
+   -0.015762223283552007,
+   0.052343565993600204
+  ],
+  "ci90": [
+   -0.01099965305439699,
+   0.04758969356431134
+  ]
+ },
+ "procedure": "deployable",
+ "reference": "C-simple (D42 finder)",
+ "nested_main": 0.6652858965754213,
+ "nested_per_task": {
+  "timing": 0.6722722366801832,
+  "shape": 0.5934384164222873,
+  "pitch": 0.7304496578690127,
+  "quality": 0.6649832753302017
+ },
+ "reference_main": 0.6474919521685736,
+ "reference_per_task": {
+  "timing": 0.6247019306421352,
+  "shape": 0.5778185076572173,
+  "pitch": 0.7118768328445748,
+  "quality": 0.675570537530367
+ },
+ "nested_grading": 0.8326743389242188,
+ "reference_grading": 0.7822594520974894,
+ "note": "bootstrap holds predictions fixed: no training or search variance"
+}

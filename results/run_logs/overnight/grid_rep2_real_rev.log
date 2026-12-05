@@ -1,0 +1,4 @@
+14:14:53 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 2.38 GB
+14:14:53 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 2.42 GB
+14:17:40 end ('results/experiments/overnight_grid/rep2_real/cells/f827bbe072149f25.npz', 'ok')
+14:17:40 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.12 GB
