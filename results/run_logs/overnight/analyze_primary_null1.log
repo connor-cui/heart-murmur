@@ -1,0 +1,26 @@
+110 of 110 cells finished
+[deployable] shortlist re-score: 1120 inner refits in 77 member cells
+deployable {"diff": -0.005357992120639088, "ci95": [-0.03753856548822477, 0.026322869729316727], "ci90": [-0.0315348960780538, 0.02142517732975125], "nested_main": 0.26578829610225274, "reference_main": 0.27114628822289183}
+[oracle] shortlist re-score: 1124 inner refits in 82 member cells
+oracle {"diff": 0.007253966512665633, "ci95": [-0.0306883207742197, 0.04320135281962453], "ci90": [-0.02442325019300811, 0.03752142072321065], "nested_main": 0.27494781641895505, "reference_main": 0.2676938499062894}
+{
+ "nested_deployable": 0.26578829610225274,
+ "nested_oracle": 0.27494781641895505,
+ "best_fixed_configuration": "66e808ebd4fadb3d|None|tau1.5|hard",
+ "best_fixed_main": 0.3192872013950072,
+ "gap_best_minus_nested_oracle": 0.044339384976052165,
+ "best_per_task_max": {
+  "grading": 0.42857136757884123,
+  "timing": 0.32204301075268815,
+  "shape": 0.3315127077223851,
+  "pitch": 0.3557184750733138,
+  "quality": 0.38994959189724865
+ },
+ "n_candidates_scored": 1452,
+ "effective_number": {
+  "n_configs": 1452,
+  "li_ji": 243.00000007999998,
+  "nyholt": 948.9471177145066
+ }
+}
+exit 0

@@ -1,15 +1,15 @@
 # Overnight run — STATE
 
-**STOPPED 2026-12-04 ~15:13: the Claude session ended and every session-bound job died with it.** Nothing has
-been running since. At the stop: primary null1 129/110+ cells (grid complete except fdenoise/wiener controls),
-primary real 20/110 cells, rep1/rep2/rep3 0 cells, no real-label analysis. Phases 4-8 not started. To resume:
-relaunch the grid runners (same commands; finished cells are skipped), the front ends
-(plain_rep2__none, plain_rep3__none full; wiener_rep1-3 and plain_rep1-3__fdenoise with --minimal), then
-analyze.py null1 → real. Waiting for the student's go-ahead after they asked for results (2026-12-05 00:25).
-
-
-Started: 2026-12-04 02:51 EST (session clock). Resume rule: read this file first.
-Phase: 0 (setup) + Phase 2 prep. Round: —.
+**2026-12-05 12:30: second session end (~04:10). All jobs died again; resuming now.**
+Progress at the stop: primary real 110/110 cells DONE; null1 grid + full null analysis DONE
+(results/tables/overnight/primary_null1/); primary real analysis was mid-way (repeats cached in
+results/experiments/overnight_grid/primary_real/repeats/) → rerun `analyze.py --partition primary --labels real`;
+rep1 59/110, rep2 1, rep3 1 cells. Front ends done: expert, fixed, plain_primary, plain_rep1-3, wiener_primary,
+plain_primary__fdenoise. Still needed: wiener_rep1-3 and plain_rep1-3__fdenoise (`--minimal`).
+**Final project deliverables (student's CS4320 report)**: `final_project/` — report.md → Final_Report.docx
+(build_report_docx.py), Final_Presentation.pptx (build_slides.py), Code_Submission.zip, figures (make_figures.py).
+AI-credit section left blank for the student. Real-label grid result to be added to the report when analyzed.
+Never edit/stage `code/model_c_simple/model_c_simple.py`. Commit + push after every step.
 
 ## Done
 - Protected hashes recorded: `results/run_logs/overnight/protected_hashes.txt` (6,344 files); checker `code/analysis/overnight/check_protected.py check` (run before every commit).

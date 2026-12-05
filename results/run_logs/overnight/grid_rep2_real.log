@@ -1,0 +1,3 @@
+01:57:26 start reference {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "csimple", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.07 GB
+03:15:21 end ('results/experiments/overnight_grid/rep2_real/cells/f7f3edd7b8e7f741.npz', 'ok')
+03:15:21 start reference {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "csimple", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.54 GB

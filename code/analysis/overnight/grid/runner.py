@@ -333,6 +333,9 @@ def run_cell(cell, partition, label_mode="real", force=False):
         arrays.update({f"{task}__oof": oof, f"{task}__test": test, f"{task}__scores": scores,
                        f"{task}__conv": conv, f"{task}__chosen": chosen, f"{task}__ties": ties,
                        f"{task}__train_ums": train_ums, f"{task}__nfeat": nfeat})
+    mem = [f for f in failures if "MemoryError" in f.get("error", "") or "ArrayMemoryError" in f.get("error", "")]
+    if mem:   # out of memory is the machine, not the method: no result file, so the runner retries the cell
+        raise MemoryError(f"{len(mem)} task-fold fits ran out of memory; cell not saved (will be retried)")
     arrays["meta"] = np.array(json.dumps({"cell": cell, "partition": partition, "labels": label_mode,
                                           "code": CODE_VERSION, "seconds": round(time.time() - t0, 1),
                                           "failures": failures, "grid": [list(map(str, g)) for g in grid_points(cell)]}))

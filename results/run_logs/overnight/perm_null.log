@@ -5,3 +5,10 @@ null1 exit 0 Fri Dec  4 04:52:11 EST 2026
 ('results/experiments/overnight_grid/primary_null2/cells/da4cb0eb210141c3.npz', 'ok')
 null2 exit 0 Fri Dec  4 07:31:01 EST 2026
 == null3 start Fri Dec  4 07:31:01 EST 2026
+== null3 start Sat Dec  5 00:27:55 EST 2026
+('results/experiments/overnight_grid/primary_null3/cells/ca033f1fc4ba7e41.npz', 'ok')
+null3 exit 0 Sat Dec  5 02:07:15 EST 2026
+== null4 start Sat Dec  5 02:07:16 EST 2026
+('results/experiments/overnight_grid/primary_null4/cells/fd206896f75183b8.npz', 'ok')
+null4 exit 0 Sat Dec  5 03:08:14 EST 2026
+== null5 start Sat Dec  5 03:08:14 EST 2026

@@ -1,0 +1,1 @@
+{"spec": {"seg": "plain", "clean": "none", "layout": "b8_26", "agg": "mediqr", "family": "none", "spot": "concat", "reduce": "spotpca", "clf": "l2lr", "imb": "bag", "aug": "none", "ens": "none"}, "error": "RuntimeError('exit 3221225794: ')"}

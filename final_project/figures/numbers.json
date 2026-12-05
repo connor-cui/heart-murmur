@@ -1,0 +1,479 @@
+{
+ "main_scores": {
+  "B0-cw": {
+   "main": 0.4561733054812991,
+   "ci": [
+    0.4258717717395144,
+    0.48366444782162804
+   ],
+   "grading": 0.6351267288730065,
+   "timing": 0.38682543525187113,
+   "shape": 0.4450594656239818,
+   "pitch": 0.4781036168132942,
+   "quality": 0.5147047042360494
+  },
+  "B1 (AST + LR)": {
+   "main": 0.5262540164362892,
+   "ci": [
+    0.48608377198628544,
+    0.5666540363586027
+   ],
+   "grading": 0.7124282460331184,
+   "timing": 0.4623562609695576,
+   "shape": 0.5072356630824373,
+   "pitch": 0.5471163245356794,
+   "quality": 0.5883078171574824
+  },
+  "M (AST attention)": {
+   "main": 0.5901847014821219,
+   "ci": [
+    0.5492882357374929,
+    0.6346951184437266
+   ],
+   "grading": 0.7996189488110562,
+   "timing": 0.5236155661804757,
+   "shape": 0.5342823395242751,
+   "pitch": 0.681622678396872,
+   "quality": 0.6212182218268646
+  },
+  "C-simple (expert marks)": {
+   "main": 0.6444060352230221,
+   "ci": [
+    0.6055853996562496,
+    0.6833043896852566
+   ],
+   "grading": 0.81241415674546,
+   "timing": 0.5875378260606428,
+   "shape": 0.6302561909416748,
+   "pitch": 0.7386608015640274,
+   "quality": 0.6211693223257435
+  },
+  "C-simple (trained finder)": {
+   "main": 0.6474919521685736,
+   "ci": [
+    0.6055591896466813,
+    0.6881238406222837
+   ],
+   "grading": 0.7822594520974894,
+   "timing": 0.6247019306421352,
+   "shape": 0.5778185076572173,
+   "pitch": 0.7118768328445748,
+   "quality": 0.675570537530367
+  }
+ },
+ "csimple_vs": {
+  "M": [
+   0.05422133374090021,
+   0.004474343498954259,
+   0.10332695915353414
+  ],
+  "B0-cw": [
+   0.188232729741723,
+   0.14680450186009777,
+   0.22892716747521952
+  ]
+ },
+ "roc_auc": [
+  {
+   "model": "B0-cw",
+   "task": "grading",
+   "macro_auc": 0.7974,
+   "murmur_auc": 0.7953
+  },
+  {
+   "model": "B0-cw",
+   "task": "timing",
+   "macro_auc": 0.8084,
+   "murmur_auc": 0.8391
+  },
+  {
+   "model": "B0-cw",
+   "task": "shape",
+   "macro_auc": 0.844,
+   "murmur_auc": 0.8511
+  },
+  {
+   "model": "B0-cw",
+   "task": "pitch",
+   "macro_auc": 0.7802,
+   "murmur_auc": 0.7706
+  },
+  {
+   "model": "B0-cw",
+   "task": "quality",
+   "macro_auc": 0.757,
+   "murmur_auc": 0.8135
+  },
+  {
+   "model": "B1 (AST + LR)",
+   "task": "grading",
+   "macro_auc": 0.8675,
+   "murmur_auc": 0.8682
+  },
+  {
+   "model": "B1 (AST + LR)",
+   "task": "timing",
+   "macro_auc": 0.8525,
+   "murmur_auc": 0.8849
+  },
+  {
+   "model": "B1 (AST + LR)",
+   "task": "shape",
+   "macro_auc": 0.8353,
+   "murmur_auc": 0.8676
+  },
+  {
+   "model": "B1 (AST + LR)",
+   "task": "pitch",
+   "macro_auc": 0.8575,
+   "murmur_auc": 0.8734
+  },
+  {
+   "model": "B1 (AST + LR)",
+   "task": "quality",
+   "macro_auc": 0.8282,
+   "murmur_auc": 0.88
+  },
+  {
+   "model": "M (AST attention)",
+   "task": "grading",
+   "macro_auc": 0.8923,
+   "murmur_auc": 0.9024
+  },
+  {
+   "model": "M (AST attention)",
+   "task": "timing",
+   "macro_auc": 0.8694,
+   "murmur_auc": 0.9011
+  },
+  {
+   "model": "M (AST attention)",
+   "task": "shape",
+   "macro_auc": 0.8497,
+   "murmur_auc": 0.8987
+  },
+  {
+   "model": "M (AST attention)",
+   "task": "pitch",
+   "macro_auc": 0.8965,
+   "murmur_auc": 0.8981
+  },
+  {
+   "model": "M (AST attention)",
+   "task": "quality",
+   "macro_auc": 0.8581,
+   "murmur_auc": 0.8993
+  },
+  {
+   "model": "C-simple (expert marks)",
+   "task": "grading",
+   "macro_auc": 0.9206,
+   "murmur_auc": 0.9268
+  },
+  {
+   "model": "C-simple (expert marks)",
+   "task": "timing",
+   "macro_auc": 0.8433,
+   "murmur_auc": 0.9126
+  },
+  {
+   "model": "C-simple (expert marks)",
+   "task": "shape",
+   "macro_auc": 0.8632,
+   "murmur_auc": 0.9352
+  },
+  {
+   "model": "C-simple (expert marks)",
+   "task": "pitch",
+   "macro_auc": 0.9177,
+   "murmur_auc": 0.9294
+  },
+  {
+   "model": "C-simple (expert marks)",
+   "task": "quality",
+   "macro_auc": 0.8185,
+   "murmur_auc": 0.8917
+  },
+  {
+   "model": "C-simple (trained finder)",
+   "task": "grading",
+   "macro_auc": 0.9129,
+   "murmur_auc": 0.9293
+  },
+  {
+   "model": "C-simple (trained finder)",
+   "task": "timing",
+   "macro_auc": 0.8618,
+   "murmur_auc": 0.9062
+  },
+  {
+   "model": "C-simple (trained finder)",
+   "task": "shape",
+   "macro_auc": 0.8795,
+   "murmur_auc": 0.9297
+  },
+  {
+   "model": "C-simple (trained finder)",
+   "task": "pitch",
+   "macro_auc": 0.9254,
+   "murmur_auc": 0.9308
+  },
+  {
+   "model": "C-simple (trained finder)",
+   "task": "quality",
+   "macro_auc": 0.8718,
+   "murmur_auc": 0.9412
+  }
+ ],
+ "learning_curve": [
+  {
+   "fraction": 0.25,
+   "test": 0.5453,
+   "test_sd": 0.0155,
+   "train": 0.9118,
+   "n": 116.25
+  },
+  {
+   "fraction": 0.5,
+   "test": 0.5886,
+   "test_sd": 0.0061,
+   "train": 0.8814,
+   "n": 232.95
+  },
+  {
+   "fraction": 0.75,
+   "test": 0.6134,
+   "test_sd": 0.0054,
+   "train": 0.8684,
+   "n": 350.35
+  },
+  {
+   "fraction": 1.0,
+   "test": 0.635,
+   "test_sd": NaN,
+   "train": 0.8547,
+   "n": 466.6
+  }
+ ],
+ "importance_phase_share": {
+  "timing": {
+   "S1": 0.1,
+   "S2": 0.045,
+   "diastole": 0.176,
+   "scalar": 0.0,
+   "systole": 0.679
+  },
+  "shape": {
+   "S1": 0.116,
+   "S2": 0.089,
+   "diastole": 0.282,
+   "scalar": 0.003,
+   "systole": 0.511
+  },
+  "pitch": {
+   "S1": 0.099,
+   "S2": 0.076,
+   "diastole": 0.262,
+   "scalar": 0.002,
+   "systole": 0.561
+  },
+  "quality": {
+   "S1": 0.114,
+   "S2": 0.101,
+   "diastole": 0.274,
+   "scalar": 0.003,
+   "systole": 0.508
+  }
+ },
+ "murmur_views": {
+  "grading": {
+   "murmur_errors_called_normal": 21.0,
+   "murmur_errors_wrong_type": 10.0,
+   "presence_sensitivity": 0.824,
+   "false_alarm_rate": 0.114,
+   "correct_Soft_murmurs": 0.616,
+   "correct_Loud_murmurs": 0.935,
+   "detected_Soft_murmurs": 0.712
+  },
+  "timing": {
+   "murmur_errors_called_normal": 18.0,
+   "murmur_errors_wrong_type": 34.0,
+   "presence_sensitivity": 0.847,
+   "false_alarm_rate": 0.103,
+   "correct_Soft_murmurs": 0.5,
+   "correct_Loud_murmurs": 0.652,
+   "detected_Soft_murmurs": 0.75
+  },
+  "shape": {
+   "murmur_errors_called_normal": 16.0,
+   "murmur_errors_wrong_type": 48.0,
+   "presence_sensitivity": 0.864,
+   "false_alarm_rate": 0.099,
+   "correct_Soft_murmurs": 0.342,
+   "correct_Loud_murmurs": 0.644,
+   "detected_Soft_murmurs": 0.781
+  },
+  "pitch": {
+   "murmur_errors_called_normal": 18.0,
+   "murmur_errors_wrong_type": 20.0,
+   "presence_sensitivity": 0.849,
+   "false_alarm_rate": 0.153,
+   "correct_Soft_murmurs": 0.603,
+   "correct_Loud_murmurs": 0.804,
+   "detected_Soft_murmurs": 0.753
+  },
+  "quality": {
+   "murmur_errors_called_normal": 28.0,
+   "murmur_errors_wrong_type": 34.0,
+   "presence_sensitivity": 0.763,
+   "false_alarm_rate": 0.054,
+   "correct_Soft_murmurs": 0.288,
+   "correct_Loud_murmurs": 0.778,
+   "detected_Soft_murmurs": 0.616
+  },
+  "any of 5 tasks vs y_presence": {
+   "murmur_errors_called_normal": NaN,
+   "murmur_errors_wrong_type": NaN,
+   "presence_sensitivity": 0.958,
+   "false_alarm_rate": 0.252,
+   "correct_Soft_murmurs": NaN,
+   "correct_Loud_murmurs": NaN,
+   "detected_Soft_murmurs": NaN
+  }
+ },
+ "all_wrong": [
+  {
+   "task": "shape",
+   "y_true": "Diamond",
+   "n_all_core_wrong": 1,
+   "n_in_class": 22,
+   "share_of_class": 0.045
+  },
+  {
+   "task": "grading",
+   "y_true": "Soft",
+   "n_all_core_wrong": 9,
+   "n_in_class": 73,
+   "share_of_class": 0.123
+  },
+  {
+   "task": "pitch",
+   "y_true": "Low",
+   "n_all_core_wrong": 8,
+   "n_in_class": 55,
+   "share_of_class": 0.145
+  },
+  {
+   "task": "timing",
+   "y_true": "Early",
+   "n_all_core_wrong": 6,
+   "n_in_class": 41,
+   "share_of_class": 0.146
+  },
+  {
+   "task": "quality",
+   "y_true": "Harsh",
+   "n_all_core_wrong": 10,
+   "n_in_class": 65,
+   "share_of_class": 0.154
+  },
+  {
+   "task": "timing",
+   "y_true": "Holo",
+   "n_all_core_wrong": 12,
+   "n_in_class": 65,
+   "share_of_class": 0.185
+  },
+  {
+   "task": "pitch",
+   "y_true": "Medium",
+   "n_all_core_wrong": 7,
+   "n_in_class": 33,
+   "share_of_class": 0.212
+  },
+  {
+   "task": "shape",
+   "y_true": "Plateau",
+   "n_all_core_wrong": 17,
+   "n_in_class": 72,
+   "share_of_class": 0.236
+  },
+  {
+   "task": "shape",
+   "y_true": "Decrescendo",
+   "n_all_core_wrong": 7,
+   "n_in_class": 24,
+   "share_of_class": 0.292
+  },
+  {
+   "task": "quality",
+   "y_true": "Blowing",
+   "n_all_core_wrong": 19,
+   "n_in_class": 53,
+   "share_of_class": 0.358
+  },
+  {
+   "task": "timing",
+   "y_true": "Mid",
+   "n_all_core_wrong": 5,
+   "n_in_class": 12,
+   "share_of_class": 0.417
+  }
+ ],
+ "partitions": {
+  "primary": {
+   "C-simple (expert marks)": 0.6444060352230221,
+   "C-simple (trained finder)": 0.6474919521685736,
+   "M (AST attention)": 0.5901847014821219,
+   "B0-cw": 0.4561733054812991
+  },
+  "rep1": {
+   "C-simple (expert marks)": 0.6332420476838824,
+   "C-simple (trained finder)": 0.6434191718642428,
+   "M (AST attention)": 0.5889534685789677,
+   "B0-cw": 0.46321604610242284
+  },
+  "rep2": {
+   "C-simple (expert marks)": 0.6367727743033456,
+   "C-simple (trained finder)": 0.6362017818257473,
+   "M (AST attention)": 0.5980111409117317,
+   "B0-cw": 0.4716788125628336
+  }
+ },
+ "null": {
+  "perm_null_csimple": {
+   "n_permutations": 2,
+   "main_score_per_permutation": {
+    "1": 0.2677,
+    "2": 0.2813
+   },
+   "main_score_mean": 0.27449726953118325,
+   "main_score_min": 0.2676938499062894,
+   "main_score_max": 0.2813006891560771,
+   "chance_main": 0.2708333333333333,
+   "task_rows_with_ci_including_chance": 10,
+   "task_rows": 10,
+   "note": "C-simple on real features with permuted labels; bootstrap holds predictions fixed"
+  },
+  "grid_null": {
+   "nested_deployable": 0.26578829610225274,
+   "nested_oracle": 0.27494781641895505,
+   "best_fixed_configuration": "66e808ebd4fadb3d|None|tau1.5|hard",
+   "best_fixed_main": 0.3192872013950072,
+   "gap_best_minus_nested_oracle": 0.044339384976052165,
+   "best_per_task_max": {
+    "grading": 0.42857136757884123,
+    "timing": 0.32204301075268815,
+    "shape": 0.3315127077223851,
+    "pitch": 0.3557184750733138,
+    "quality": 0.38994959189724865
+   },
+   "n_candidates_scored": 1452,
+   "effective_number": {
+    "n_configs": 1452,
+    "li_ji": 243.00000007999998,
+    "nyholt": 948.9471177145066
+   }
+  }
+ }
+}

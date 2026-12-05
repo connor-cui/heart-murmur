@@ -1,0 +1,237 @@
+02:56:38 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 1.64 GB
+02:56:38 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 1.64 GB
+02:58:23 end ('results/experiments/overnight_grid/rep1_real/cells/b9338cb8a33d0e3f.npz', 'ok')
+02:58:23 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.81 GB
+03:00:36 end ('results/experiments/overnight_grid/rep1_real/cells/1d7a92c538dd9c03.npz', 'ok')
+03:00:36 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.29 GB
+03:05:32 end ('results/experiments/overnight_grid/rep1_real/cells/e5f7b87c51481671.npz', 'ok')
+03:05:32 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.67 GB
+03:07:09 end ('results/experiments/overnight_grid/rep1_real/cells/1acdbbe40082d128.npz', 'ok')
+03:07:09 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.65 GB
+03:07:38 end ('results/experiments/overnight_grid/rep1_real/cells/9d8afd23ccad91c1.npz', 'ok')
+03:07:38 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.64 GB
+03:09:55 end ('results/experiments/overnight_grid/rep1_real/cells/462ec23eae5aefaa.npz', 'ok')
+03:09:55 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.51 GB
+03:11:17 end ('results/experiments/overnight_grid/rep1_real/cells/0e958800208b7842.npz', 'ok')
+03:11:18 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.51 GB
+03:13:59 end ('results/experiments/overnight_grid/rep1_real/cells/20b695554ee5972e.npz', 'ok')
+03:13:59 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.48 GB
+03:16:16 end ('results/experiments/overnight_grid/rep1_real/cells/50eb112a46e322ab.npz', 'ok')
+03:16:17 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.56 GB
+04:01:03 end ('results/experiments/overnight_grid/rep1_real/cells/e6f498f5f521e018.npz', 'ok')
+04:01:03 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.43 GB
+04:03:00 end ('results/experiments/overnight_grid/rep1_real/cells/7f3c8a23e3f6aba6.npz', 'ok')
+04:03:01 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.65 GB
+04:05:10 end ('results/experiments/overnight_grid/rep1_real/cells/467cbf289ff92352.npz', 'ok')
+04:05:10 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.29 GB
+04:05:42 end ('results/experiments/overnight_grid/rep1_real/cells/f343ad6c2407f0b0.npz', 'ok')
+04:05:43 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.69 GB
+04:07:56 end ('results/experiments/overnight_grid/rep1_real/cells/b6f327d031fd6206.npz', 'ok')
+04:07:57 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.92 GB
+04:08:12 end ('results/experiments/overnight_grid/rep1_real/cells/3871d02697e2e665.npz', 'ok')
+04:08:13 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.41 GB
+04:08:13 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:13 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.38 GB
+04:08:13 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:13 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.37 GB
+04:08:13 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:13 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.43 GB
+04:08:13 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:13 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.41 GB
+04:08:13 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:14 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.41 GB
+04:08:14 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:14 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.40 GB
+04:08:14 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:14 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.40 GB
+04:08:14 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:14 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.38 GB
+04:08:14 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:15 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.41 GB
+04:08:15 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:15 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.43 GB
+04:08:15 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:15 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.30 GB
+04:08:15 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:15 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.35 GB
+04:08:15 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:16 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.35 GB
+04:08:16 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:17 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.34 GB
+04:08:17 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:18 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.38 GB
+04:08:18 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:19 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.39 GB
+04:08:19 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:19 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.46 GB
+04:08:19 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:19 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.47 GB
+04:08:19 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:21 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.44 GB
+04:08:21 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:21 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.45 GB
+04:08:21 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:21 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.54 GB
+04:08:21 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:21 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.64 GB
+04:08:21 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:21 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.61 GB
+04:08:21 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:22 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.65 GB
+04:08:22 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:22 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.66 GB
+04:08:22 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:22 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.59 GB
+04:08:22 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:22 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.59 GB
+04:08:22 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:22 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.60 GB
+04:08:22 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:23 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.58 GB
+04:08:23 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:23 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.58 GB
+04:08:23 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:23 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.65 GB
+04:08:23 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:23 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.63 GB
+04:08:23 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:24 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.72 GB
+04:08:24 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:24 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.58 GB
+04:08:24 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:26 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.66 GB
+04:08:26 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:26 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.79 GB
+04:08:26 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:26 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.73 GB
+04:08:26 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:26 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.78 GB
+04:08:26 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:26 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.69 GB
+04:08:26 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:27 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.74 GB
+04:08:27 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:27 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.72 GB
+04:08:27 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:27 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.78 GB
+04:08:27 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:27 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.78 GB
+04:08:27 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:27 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.76 GB
+04:08:27 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:28 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.78 GB
+04:08:28 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:28 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.70 GB
+04:08:28 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:28 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.78 GB
+04:08:28 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:29 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.82 GB
+04:08:29 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:29 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.80 GB
+04:08:29 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:29 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.85 GB
+04:08:29 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:29 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.79 GB
+04:08:30 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:30 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.84 GB
+04:08:30 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:30 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.85 GB
+04:08:30 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:31 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.84 GB
+04:08:31 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:31 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.86 GB
+04:08:31 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:31 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.84 GB
+04:08:31 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:31 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.90 GB
+04:08:31 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:32 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.77 GB
+04:08:33 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:33 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.74 GB
+04:08:33 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:33 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.79 GB
+04:08:33 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:34 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.75 GB
+04:08:34 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:34 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.70 GB
+04:08:34 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:34 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.73 GB
+04:08:34 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:35 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.78 GB
+04:08:35 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:35 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.79 GB
+04:08:35 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:35 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.81 GB
+04:08:35 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:35 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.82 GB
+04:08:35 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:36 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.79 GB
+04:08:36 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:36 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.77 GB
+04:08:36 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:37 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.85 GB
+04:08:37 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:38 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.85 GB
+04:08:38 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:40 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.83 GB
+04:08:41 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:42 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.84 GB
+04:08:42 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:42 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.88 GB
+04:08:42 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:42 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 2.87 GB
+04:08:42 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:43 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.86 GB
+04:08:44 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:45 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.91 GB
+04:08:46 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:48 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.96 GB
+04:08:48 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:50 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.99 GB
+04:08:51 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:52 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 3.10 GB
+04:08:52 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:52 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 3.01 GB
+04:08:54 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:55 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.94 GB
+04:08:55 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:56 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.91 GB
+04:08:56 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:56 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.93 GB
+04:08:57 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:57 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.92 GB
+04:08:57 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:58 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.84 GB
+04:08:58 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:58 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 2.75 GB
+04:08:58 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:58 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.76 GB
+04:08:58 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:59 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.75 GB
+04:08:59 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:59 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.85 GB
+04:08:59 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:59 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.78 GB
+04:08:59 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:08:59 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.74 GB
+04:08:59 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:00 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.75 GB
+04:09:00 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:00 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.78 GB
+04:09:00 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:00 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.78 GB
+04:09:00 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:00 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.74 GB
+04:09:00 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.72 GB
+04:09:01 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.75 GB
+04:09:01 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 2.76 GB
+04:09:01 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:01 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.79 GB
+04:09:02 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+04:09:02 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.75 GB
+04:09:02 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+06:03:55 end ('results/experiments/overnight_grid/rep1_real/cells/4f1db9596beb3670.npz', 'ok')
+finished: {'done': 58, 'failed': 51, 'running': 1} 187.3 min
