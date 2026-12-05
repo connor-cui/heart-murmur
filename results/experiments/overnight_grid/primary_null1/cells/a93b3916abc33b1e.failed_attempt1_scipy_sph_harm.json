@@ -1,0 +1,1 @@
+{"spec": {"seg": "plain", "clean": "none", "layout": "b8_26", "agg": "mediqr", "family": "scatter", "spot": "concat", "reduce": "none", "clf": "l2lr", "imb": "cw", "aug": "none", "ens": "none"}, "error": "ImportError(\"cannot import name 'sph_harm' from 'scipy.special' (D:\\\\Connor's_Drive\\\\heart-murmur\\\\.venv\\\\Lib\\\\site-packages\\\\scipy\\\\special\\\\__init__.py)\")"}

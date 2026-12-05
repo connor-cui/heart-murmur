@@ -1,5 +1,13 @@
 # Overnight run — STATE
 
+**STOPPED 2026-12-04 ~15:13: the Claude session ended and every session-bound job died with it.** Nothing has
+been running since. At the stop: primary null1 129/110+ cells (grid complete except fdenoise/wiener controls),
+primary real 20/110 cells, rep1/rep2/rep3 0 cells, no real-label analysis. Phases 4-8 not started. To resume:
+relaunch the grid runners (same commands; finished cells are skipped), the front ends
+(plain_rep2__none, plain_rep3__none full; wiener_rep1-3 and plain_rep1-3__fdenoise with --minimal), then
+analyze.py null1 → real. Waiting for the student's go-ahead after they asked for results (2026-12-05 00:25).
+
+
 Started: 2026-12-04 02:51 EST (session clock). Resume rule: read this file first.
 Phase: 0 (setup) + Phase 2 prep. Round: —.
 
