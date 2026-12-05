@@ -2,3 +2,17 @@
 14:14:53 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 2.42 GB
 14:17:40 end ('results/experiments/overnight_grid/rep2_real/cells/f827bbe072149f25.npz', 'ok')
 14:17:40 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.12 GB
+14:19:03 end ('results/experiments/overnight_grid/rep2_real/cells/5eeaef9bdb1dd026.npz', 'ok')
+14:19:03 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.46 GB
+14:26:45 end ('results/experiments/overnight_grid/rep2_real/cells/2c0c302182bfd25b.npz', 'ok')
+14:26:45 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.55 GB
+14:28:33 end ('results/experiments/overnight_grid/rep2_real/cells/f8530785372c201a.npz', 'ok')
+14:28:33 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.48 GB
+14:29:21 end ('results/experiments/overnight_grid/rep2_real/cells/2976178900ebcdba.npz', 'ok')
+14:29:21 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.29 GB
+14:32:12 end ('results/experiments/overnight_grid/rep2_real/cells/6941de71cf7d050d.npz', 'ok')
+14:32:12 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.74 GB
+14:34:02 end ('results/experiments/overnight_grid/rep2_real/cells/4a94d3751d2f7cc6.npz', 'ok')
+14:34:02 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.86 GB
+14:36:31 end ('results/experiments/overnight_grid/rep2_real/cells/f5d13fd240699ceb.npz', 'ok')
+14:36:32 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.86 GB
