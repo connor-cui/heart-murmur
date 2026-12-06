@@ -5,3 +5,24 @@ D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag
 deployable {"diff": 0.049686172883440016, "ci95": [0.021864017015436197, 0.07981760342125079], "ci90": [0.025801414393784708, 0.07461889380027642], "nested_main": 0.6858879547091873, "reference_main": 0.6362017818257473}
 [oracle] shortlist re-score: 850 inner refits in 59 member cells
 oracle {"diff": 0.05474812273233243, "ci95": [0.017811085641531842, 0.09162066427966202], "ci90": [0.024688902863811372, 0.08561854168559621], "nested_main": 0.691520897035678, "reference_main": 0.6367727743033456}
+{
+ "nested_deployable": 0.6858879547091873,
+ "nested_oracle": 0.691520897035678,
+ "best_fixed_configuration": "3f76057336c92f3d|None|tau1.5|hard",
+ "best_fixed_main": 0.6959687513873881,
+ "gap_best_minus_nested_oracle": 0.004447854351710134,
+ "best_per_task_max": {
+  "grading": 0.8776968711107695,
+  "timing": 0.6953673162662147,
+  "shape": 0.689161779081134,
+  "pitch": 0.7717986314760508,
+  "quality": 0.7047375293266954
+ },
+ "n_candidates_scored": 1452,
+ "effective_number": {
+  "n_configs": 1452,
+  "li_ji": 262.00000001999996,
+  "nyholt": 905.320288950447
+ }
+}
+exit 0

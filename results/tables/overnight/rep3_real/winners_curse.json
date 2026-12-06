@@ -1,0 +1,20 @@
+{
+ "nested_deployable": 0.6600420577313261,
+ "nested_oracle": 0.6600420577313261,
+ "best_fixed_configuration": "e734ab136baea261|None|tau1.5|none",
+ "best_fixed_main": 0.6945214176843326,
+ "gap_best_minus_nested_oracle": 0.03447935995300655,
+ "best_per_task_max": {
+  "grading": 0.8709788425863664,
+  "timing": 0.733064011781557,
+  "shape": 0.6925993809058325,
+  "pitch": 0.7851417399804497,
+  "quality": 0.7115813786538071
+ },
+ "n_candidates_scored": 1452,
+ "effective_number": {
+  "n_configs": 1452,
+  "li_ji": 260.99999995999997,
+  "nyholt": 902.9459910008201
+ }
+}

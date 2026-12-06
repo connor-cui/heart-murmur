@@ -1,0 +1,87 @@
+{
+ "partition": "rep3",
+ "labels": "real",
+ "n_cells": 110,
+ "deployable": {
+  "diff": -0.013107683720376406,
+  "n_boot": 2000,
+  "ci95": [
+   -0.04581989094322824,
+   0.019501418264566413
+  ],
+  "ci90": [
+   -0.04114342175236304,
+   0.015459559849949293
+  ],
+  "sensitivity_shared_child_draw": {
+   "ci95": [
+    -0.04510947335117431,
+    0.02182769428854462
+   ],
+   "ci90": [
+    -0.03949186908870954,
+    0.016555204608021904
+   ]
+  },
+  "procedure": "deployable",
+  "reference": "C-simple (D42 finder)",
+  "nested_main": 0.6600420577313261,
+  "nested_per_task": {
+   "timing": 0.6338855938187173,
+   "shape": 0.6408907624633431,
+   "pitch": 0.7285434995112414,
+   "quality": 0.6368483751320025
+  },
+  "reference_main": 0.6731497414517025,
+  "reference_per_task": {
+   "timing": 0.6641714075329339,
+   "shape": 0.5784742587161942,
+   "pitch": 0.7465298142717498,
+   "quality": 0.7034234852859319
+  },
+  "nested_grading": 0.8202221837968923,
+  "reference_grading": 0.7924818707158425,
+  "note": "bootstrap holds predictions fixed: no training or search variance"
+ },
+ "oracle": {
+  "diff": 0.014699003617298811,
+  "n_boot": 2000,
+  "ci95": [
+   -0.02851080969885467,
+   0.05586789204691342
+  ],
+  "ci90": [
+   -0.02144632891998448,
+   0.05163023057582182
+  ],
+  "sensitivity_shared_child_draw": {
+   "ci95": [
+    -0.027709022724660092,
+    0.05908226712884527
+   ],
+   "ci90": [
+    -0.019423660407720564,
+    0.05184019035823263
+   ]
+  },
+  "procedure": "oracle",
+  "reference": "C-simple (expert marks)",
+  "nested_main": 0.6600420577313261,
+  "nested_per_task": {
+   "timing": 0.6338855938187173,
+   "shape": 0.6408907624633431,
+   "pitch": 0.7285434995112414,
+   "quality": 0.6368483751320025
+  },
+  "reference_main": 0.6453430541140273,
+  "reference_per_task": {
+   "timing": 0.6218299239444007,
+   "shape": 0.579869257086999,
+   "pitch": 0.7362658846529815,
+   "quality": 0.6434071507717277
+  },
+  "nested_grading": 0.8202221837968923,
+  "reference_grading": 0.8210163072830944,
+  "note": "bootstrap holds predictions fixed: no training or search variance"
+ }
+}
