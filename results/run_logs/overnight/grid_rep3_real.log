@@ -519,3 +519,14 @@
 00:21:15 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.62 GB
 00:23:10 end ('results/experiments/overnight_grid/rep3_real/cells/e6543cf976b08a1c.npz', 'ok')
 00:23:10 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.93 GB
+00:25:51 end ('results/experiments/overnight_grid/rep3_real/cells/c092e2e7ecc68a7a.npz', 'ok')
+00:25:51 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 2.16 GB
+00:25:56 end ('results/experiments/overnight_grid/rep3_real/cells/fad121c8ef11695a.npz', 'ok')
+00:25:57 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.17 GB
+00:28:22 end ('results/experiments/overnight_grid/rep3_real/cells/4467c74e4dd082bc.npz', 'ok')
+00:28:22 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.87 GB
+00:28:25 end ('results/experiments/overnight_grid/rep3_real/cells/ee5e018ca009cac8.npz', 'ok')
+00:28:25 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.85 GB
+00:31:35 end ('results/experiments/overnight_grid/rep3_real/cells/8cb4b62bfe7b39e0.npz', 'ok')
+00:33:48 end ('results/experiments/overnight_grid/rep3_real/cells/1f7d5e1329c43fee.npz', 'ok')
+00:35:13 end ('results/experiments/overnight_grid/rep3_real/cells/f1733513ac99218b.npz', 'ok')

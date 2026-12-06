@@ -3,3 +3,24 @@
 deployable {"diff": 0.017793944406847673, "ci95": [-0.01280727293852766, 0.04955287416858038], "ci90": [-0.006955446248806188, 0.04455047033219871], "nested_main": 0.6652858965754213, "reference_main": 0.6474919521685736}
 [oracle] shortlist re-score: 1018 inner refits in 63 member cells
 oracle {"diff": 0.023578372518652246, "ci95": [-0.013185516611715846, 0.06433356899442315], "ci90": [-0.0076651221319369465, 0.05714190671944411], "nested_main": 0.6679844077416743, "reference_main": 0.6444060352230221}
+{
+ "nested_deployable": 0.6652858965754213,
+ "nested_oracle": 0.6679844077416743,
+ "best_fixed_configuration": "2ec35fcde1c0c790|None|tau1.0|hard",
+ "best_fixed_main": 0.6931924705397347,
+ "gap_best_minus_nested_oracle": 0.025208062798060316,
+ "best_per_task_max": {
+  "grading": 0.8620342796638211,
+  "timing": 0.7444082995420525,
+  "shape": 0.6884999185402412,
+  "pitch": 0.7598729227761486,
+  "quality": 0.7040820679286899
+ },
+ "n_candidates_scored": 1452,
+ "effective_number": {
+  "n_configs": 1452,
+  "li_ji": 254.00000002000007,
+  "nyholt": 897.6180640394567
+ }
+}
+exit 0
