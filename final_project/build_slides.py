@@ -256,8 +256,9 @@ s = slide("Conclusion and next steps")
 bullets(s, ["Phase-aligned heartbeat features + regularised linear models describe murmurs better than the published method (+0.188) and match a transformer network",
             "A trained heartbeat finder makes it fully automatic with no loss",
             "Errors concentrate in soft murmurs and rare or ambiguous classes; some is label noise",
-            "Next: more labelled children (incl. the 344 with fewer spots), soft-murmur features, second-annotator review, calibrated probabilities, a new hospital's data"],
-        size=19)
+            "Next: more labelled children (incl. the 344 with fewer spots), soft-murmur features, second-annotator review, calibrated probabilities, a new hospital's data",
+            "Follow-ups already run (rules fixed first): envelope descriptors helped murmur type on all 4 splits, choosing timing + shape together added +0.03 to +0.05; neither is reliable yet, so C-simple stays"],
+        size=17)
 notes(s, "")
 
 # 17. AI credit

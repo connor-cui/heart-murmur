@@ -294,6 +294,13 @@ It also matched or beat a pretrained-transformer neural network. A trained heart
 4. **Calibrated probabilities and a presence gate,** so the output can be read as a risk and not only a class.
 5. **Test on a new population.** Collect recordings from another hospital or stethoscope to check that the heartbeat finder and the features carry over.
 
+**Follow-ups already run.** After the main study I tested three of these ideas on the same four fold partitions, with the tests and decision rules written down before any result (decision D50 in `docs/decisions.md`). These use a narrower score, **murmur-only macro recall**: the mean recall over the murmur classes, counting only children who really have a murmur. All the versions share C-simple's murmur detector, so the score measures only how well the murmur *type* is named.
+- **Training the type models only on children with a murmur** made them worse on all four partitions (−0.038, −0.021, −0.033, −0.016), mostly for timing and pitch. The Normal children help the models learn what a murmur is not.
+- **Within-systole envelope descriptors** (next step 2): 155 hand-made numbers per child, such as murmur onset and offset, peak position, rising or falling loudness, and the highest frequency band still above the background. Added to those murmur-only models, they helped on all four partitions (+0.037, +0.024, +0.009, +0.005), and shape improved every time. The gain cleared the pre-set bar (lower end of the 97.5% interval above 0) only on primary, so it is not yet reliable.
+- **Choosing timing and shape together.** Some pairs almost always occur together (every Mid-systolic murmur in this cohort is Diamond-shaped), so I scored each (timing, shape) pair instead of choosing the two separately. This raised the timing-plus-shape murmur-only score by +0.027, +0.029, +0.044 and +0.049. It was exploratory, so it needs its own pre-registered test.
+
+None of these changed the final model, which stays C-simple. The most promising next experiment is to add the envelope descriptors and the joint timing-shape choice to C-simple's own models, which are trained on all children. Sources: `results/tables/overnight/round2/cells/round2_contrasts.csv` and `joint_decoding.csv`.
+
 ## 7. AI Credit
 
 [To be added by the author.]
@@ -313,7 +320,7 @@ All code is in the `code/` folder of the submission; the full map is in `code/RE
 
 | File | What it does |
 |---|---|
-| `code/model_c_simple/model_c_simple.py` | The final model in one file: loads the data, builds the heartbeat-cycle features, runs nested cross-validation over the 4 families, and checks itself against the saved results |
+| `code/model_c_simple/model_c_simple.py` | The final model in one file: loads the data, builds the heartbeat-cycle features, runs nested cross-validation over the 4 families (17 setups), saves every outer-test prediction to `results/experiments/simple_c/<partition>/predictions_one_file.csv`, and prints the macro recall per task, the main score and the setups chosen |
 | `code/src/heart_murmur/methods/features/heartbeat_cycle_features.py` | The 835-number heartbeat-cycle features |
 | `code/analysis/trained_heartbeat_finder.py` | The trained heartbeat finder (logistic regression + Viterbi decoder), cross-fitted |
 | `code/analysis/model_c_probabilities.py` | C-simple with probabilities saved (for ROC curves) on any partition |
@@ -322,4 +329,6 @@ All code is in the `code/` folder of the submission; the full map is in `code/RE
 | `code/src/heart_murmur/support/data/splits.py` | Child-grouped outer and inner folds |
 | `code/analysis/overnight/diag/` | Diagnostic metrics (ROC/AUC, confusion, calibration, error breakdowns, label stability) |
 | `code/analysis/overnight/grid/` | The pre-registered configuration search and its negative control |
+| `code/analysis/overnight/d46_verdict.py` | Applies the search's pre-registered decision rule to the four partitions (Section 4.6) |
+| `code/analysis/overnight/round2/` | The follow-up experiments in Section 6 (murmur-only models, envelope descriptors, joint timing × shape decoding, TabICL) |
 | `final_project/make_figures.py` | Every figure in this report, drawn from saved result files |
