@@ -18,3 +18,8 @@ pytest==9.2.0
 torch==2.15.0
 torchaudio==2.11.1
 transformers==5.23.0
+# Round 2 cell R3 only (decision D50, exploratory). Installed 2026-12-06; TabICL downloads its checkpoint
+# tabicl-classifier-v2-20260212.ckpt from Hugging Face (jingang/TabICL) on first use.
+tabicl==2.2.1
+einops==0.8.2
+psutil==7.2.2
