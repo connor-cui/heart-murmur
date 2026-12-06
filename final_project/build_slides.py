@@ -214,7 +214,9 @@ picture(s, F + "fig10_null_control.png", 0.6, 1.8, height=4.5)
 bullets(s, ["C-simple on shuffled labels: 0.268 and 0.281 (chance 0.271)",
             "Honest nested estimate of the whole search: 0.275",
             "Best of 1,452 settings picked after the fact: 0.319 → a +0.044 fake gain",
-            "Nested evaluation keeps that luck out of the reported score"], left=7.0, top=2.0, width=5.9, size=17)
+            "Nested evaluation keeps that luck out of the reported score",
+            "Real labels: honest search 0.665 vs C-simple 0.647 = +0.018 [−0.013, +0.050], not distinguishable"],
+        left=7.0, top=2.0, width=5.9, size=16)
 notes(s, "About 243 effectively independent configurations, from the correlation of their errors.")
 
 # 14. misclassifications

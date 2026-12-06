@@ -203,6 +203,23 @@ The correlation between configurations' errors gives about 243 effectively indep
 
 ![Figure 10. Negative control. With shuffled labels, the honest nested estimate sits at chance, while the best configuration picked after the fact looks 0.044 better.](figures/fig10_null_control.png)
 
+**On the real labels (primary folds), the honest search only slightly beats C-simple.** The deployable version of the search uses only segmenters available for a new patient (the trained finder, a denoised finder, fixed windows). Scored the nested way, it reaches **0.665**, against 0.647 for C-simple with the same trained finder. That is **+0.018, 95% CI [−0.013, +0.050]**, so the difference cannot be told apart from zero.
+
+| Task | Search (nested) | C-simple (trained finder) |
+|---|---|---|
+| Timing | 0.672 | 0.625 |
+| Shape | 0.593 | 0.578 |
+| Pitch | 0.730 | 0.712 |
+| Quality | 0.665 | 0.676 |
+| Grading | 0.833 | 0.782 |
+
+The configurations the search picked are informative even though the total gain is small:
+- **Timing:** it mostly picked the per-state MFCC features added to the phase bins, with an ANOVA filter or a 4-family soft vote.
+- **Grading and pitch:** it mostly picked PLS-DA after an ANOVA filter or per-spot PCA.
+- **Several tasks:** it chose a "hard presence gate", where a separate murmur-vs-no-murmur model decides Normal first.
+
+C-simple's own 17-setup menu, with a prior adjustment or presence gate on top, won 5 of the 25 task × fold choices (3 for pitch, 2 for quality). The search ran on one fold partition here; reruns on the other partitions are still computing.
+
 
 ## 5. Analysis and Discussion
 
