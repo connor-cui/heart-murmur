@@ -52,9 +52,9 @@ The **main score** is the mean macro recall over timing, shape, pitch and qualit
 | Pitch | 465 | Low 55, Medium 33, High 31 |
 | Quality | 465 | Blowing 53, Harsh 65 |
 
-**Features available.** The raw input is audio only. Age, sex, height and weight exist but are not used as model inputs. They are used only to break errors down by subgroup. CirCor's `Outcome` field (a clinical judgement) is also not used, because it is not a murmur label: 263 children with no murmur have Outcome = Abnormal.
+**Features available.** The raw input is audio only. Age, sex, height and weight exist but are not used as model inputs. They are used only to break errors down by subgroup. CirCor's `Outcome` field (a clinical judgement) is also not used, because it is not a murmur label: in the four-spot cohort, 185 of the 465 children with no murmur have Outcome = Abnormal.
 
-**Targets.** The five attribute labels above. All labels come from one annotator per recording. A missing label is never turned into "Normal".
+**Targets.** The five attribute labels above. One annotator labelled all murmurs, and no inter-rater agreement is reported for CirCor. A missing label is never turned into "Normal".
 
 ## 3. Methodology
 
@@ -199,11 +199,25 @@ With shuffled labels (no real signal):
 - **The whole search, scored the honest nested way,** gave **0.275**.
 - **The best single configuration picked after looking at the test results** scored **0.319**. That **+0.044 gap is pure selection luck**: it would look like a real improvement, and it is not.
 
-The correlation between configurations' errors gives about 243 effectively independent configurations. A gap of this size is what statistical theory predicts for picking the best of a few hundred independent tries at this sample size (Varma and Simon 2006 show the same effect).
+The correlation between configurations' errors gives about 243 effectively independent configurations (Li and Ji method). So the search behaves like a few hundred separate tries, and the best of them looks better by luck alone. Varma and Simon (2006) describe the same optimism when the configuration is chosen on the data used to score it.
 
 ![Figure 10. Negative control. With shuffled labels, the honest nested estimate sits at chance, while the best configuration picked after the fact looks 0.044 better.](figures/fig10_null_control.png)
 
-**On the real labels (primary folds), the honest search only slightly beats C-simple.** The deployable version of the search uses only segmenters available for a new patient (the trained finder, a denoised finder, fixed windows). Scored the nested way, it reaches **0.665**, against 0.647 for C-simple with the same trained finder. That is **+0.018, 95% CI [−0.013, +0.050]**, so the difference cannot be told apart from zero.
+**On the real labels, the honest search did not reliably beat C-simple.** The deployable version of the search uses only segmenters available for a new patient (the trained finder, a denoised finder, fixed windows). I fixed the decision rule before seeing any real-label result, and scored the search on four different fold partitions of the same children:
+- **Better:** the 95% lower bound is above 0 on all four partitions.
+- **Equivalent:** the 90% CI stays inside ±0.03 on all four.
+- **Inconclusive:** anything else.
+
+| Partition | Search (nested) | C-simple (trained finder) | Difference [95% CI] |
+|---|---|---|---|
+| Primary | 0.665 | 0.647 | +0.018 [−0.013, +0.050] |
+| Rep1 | 0.691 | 0.643 | +0.048 [+0.019, +0.079] |
+| Rep2 | 0.686 | 0.636 | +0.050 [+0.022, +0.080] |
+| Rep3 | 0.660 | 0.673 | −0.013 [−0.046, +0.020] |
+
+The verdict is **Inconclusive**. The search was clearly ahead on rep1 and rep2 and level on primary and rep3. Scoring the search with expert heartbeat marks instead gives the same verdict. All four partitions use the same 568 children; only the fold assignment changes. So the swing from −0.013 to +0.050 shows how much a result can move from fold assignment alone, and that swing is about as wide as one confidence interval.
+
+Shape was the one task the search improved on every partition (+0.016, +0.062, +0.084 and +0.105). Timing, pitch and quality moved both ways. On primary, the per-task results were:
 
 | Task | Search (nested) | C-simple (trained finder) |
 |---|---|---|
@@ -213,12 +227,12 @@ The correlation between configurations' errors gives about 243 effectively indep
 | Quality | 0.665 | 0.676 |
 | Grading | 0.833 | 0.782 |
 
-The configurations the search picked are informative even though the total gain is small:
+The configurations the search picked are informative even though the total gain is unreliable:
 - **Timing:** it mostly picked the per-state MFCC features added to the phase bins, with an ANOVA filter or a 4-family soft vote.
 - **Grading and pitch:** it mostly picked PLS-DA after an ANOVA filter or per-spot PCA.
 - **Several tasks:** it chose a "hard presence gate", where a separate murmur-vs-no-murmur model decides Normal first.
 
-C-simple's own 17-setup menu, with a prior adjustment or presence gate on top, won 5 of the 25 task × fold choices (3 for pitch, 2 for quality). The search ran on one fold partition here; reruns on the other partitions are still computing.
+On primary, C-simple's own 17-setup menu, with a prior adjustment or presence gate on top, won 5 of the 25 task × fold choices (3 for pitch, 2 for quality). Sources: `results/tables/overnight/d46_verdict.json` and the per-partition folders in `results/tables/overnight/`.
 
 
 ## 5. Analysis and Discussion
@@ -271,7 +285,7 @@ Cutting every heartbeat into phase-aligned bins, and letting heavily regularised
 - **+0.188** on the main score against B0-cw, the published method with class weights;
 - **0.927** ROC AUC for murmur detection against 0.795.
 
-It also matched or beat a pretrained-transformer neural network. A trained heartbeat finder makes the method fully automatic with no loss. The model's mistakes are concentrated in soft murmurs and in a few rare or ambiguous classes, and a measurable part of the error looks like label noise. A shuffled-label control showed that the model selection is honest, and showed how large the winner's curse would have been without nested evaluation.
+It also matched or beat a pretrained-transformer neural network. A trained heartbeat finder makes the method fully automatic with no loss. The model's mistakes are concentrated in soft murmurs and in a few rare or ambiguous classes, and a measurable part of the error looks like label noise. A pre-registered search over 110 configurations could not show a reliable gain over the simple model: it was ahead on two of four fold partitions and level on the other two. One shuffled-label run showed that the nested search sits at chance when there is no signal, and that picking the best configuration after the fact would have added about 0.044 by luck.
 
 **Next steps if I continued:**
 1. **More labelled children.** The learning curve is still rising, and the rarest classes have 12 to 33 examples. Adding the 344 CirCor children recorded at fewer than four spots, with proper handling of missing spots, is the cheapest source.
