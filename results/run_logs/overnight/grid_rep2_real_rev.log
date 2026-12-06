@@ -54,3 +54,22 @@
 23:55:26 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.43 GB
 00:02:26 end ('results/experiments/overnight_grid/rep2_real/cells/04591723b57d9f1b.npz', 'ok')
 00:02:28 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.67 GB
+00:08:19 end ('results/experiments/overnight_grid/rep2_real/cells/f75e26aaf6deca7e.npz', 'ok')
+00:08:19 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.12 GB
+00:08:48 end ('results/experiments/overnight_grid/rep2_real/cells/b25f4b3b293a7753.npz', 'ok')
+00:08:49 start B2 segmenter x family (control: fixed windows) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "fixed", "spot": "concat"} free RAM 1.12 GB
+00:10:21 end ('results/experiments/overnight_grid/rep2_real/cells/fdcdf368c86df25a.npz', 'ok')
+00:10:21 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.65 GB
+00:12:13 end ('results/experiments/overnight_grid/rep2_real/cells/026329f6e30c7a87.npz', 'ok')
+00:12:13 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.23 GB
+00:12:37 end ('results/experiments/overnight_grid/rep2_real/cells/fc885669ed73d45c.npz', 'ok')
+00:12:38 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.29 GB
+00:15:17 end ('results/experiments/overnight_grid/rep2_real/cells/52d1138efe9107d2.npz', 'ok')
+00:15:17 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.17 GB
+00:17:18 end ('results/experiments/overnight_grid/rep2_real/cells/06c87896ba8dfd8d.npz', 'ok')
+00:17:18 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.26 GB
+00:19:20 end ('results/experiments/overnight_grid/rep2_real/cells/b29031fe3e9b3aea.npz', 'ok')
+00:19:20 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 1.59 GB
+00:21:04 end ('results/experiments/overnight_grid/rep2_real/cells/71547340ffe27d35.npz', 'ok')
+00:22:41 end ('results/experiments/overnight_grid/rep2_real/cells/02210632bc5c5685.npz', 'ok')
+finished: {'done': 109, 'running': 1} 57.7 min

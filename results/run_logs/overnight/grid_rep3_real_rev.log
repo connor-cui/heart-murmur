@@ -14,3 +14,9 @@
 23:59:47 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.61 GB
 00:07:15 end ('results/experiments/overnight_grid/rep3_real/cells/ff4843e9f408cb00.npz', 'ok')
 00:07:15 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.95 GB
+00:10:45 end ('results/experiments/overnight_grid/rep3_real/cells/598a74cc6cf078a1.npz', 'ok')
+00:10:45 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.35 GB
+00:11:31 end ('results/experiments/overnight_grid/rep3_real/cells/fc0243dd46679993.npz', 'ok')
+00:11:31 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.43 GB
+00:13:53 end ('results/experiments/overnight_grid/rep3_real/cells/6d6c75637a1ca4b9.npz', 'ok')
+00:13:53 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.13 GB
