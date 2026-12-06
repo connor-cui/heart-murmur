@@ -681,3 +681,39 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - The primary run is **exploratory** (chosen after seeing D44: timing up, pitch down).
   - **Its test is rep3**, scored only in Phase 7, after the D46 contrasts: timing UMS and the main score vs C-simple (expert marks) on rep3. Called a gain if the main-score lower bound is above 0 on rep3.
 - **Not rerun, with reasons:** D32 (outcome sits at a published ceiling), D36 (already fixed by D42), D37 (an infrastructure failure, now explained by the WMI quota in D46), D38 (a sample-size limit), frozen encoders. Phase 1 gave no new reason to rerun any of them.
+
+### D50 — 2026-12-06 — Round 2: murmur-only heads and a physics descriptor block (declared before any Round 2 result)
+- **Why:** the D46 search was Inconclusive. The audit (`agents/literature/reports/Research grade audit and future work.md`) and the method review (`agents/literature/reports/Murmur method combinations and new methods.md`) found that most remaining errors are wrong-type, not missed murmurs, and that every attribute head (and the D46 presence gates) is trained on all children, about 80% Normal. Round 2 tests two specific mechanisms. It is small on purpose, to limit winner's-curse optimism (measured at +0.044 on the D46 null).
+- **Reference model:** Round 2 uses the grid's frozen C-simple copy (`code/analysis/overnight/grid/csimple_ref.py`, committed). It never imports `code/model_c_simple/model_c_simple.py`, which stays untouched.
+- **Data and folds:** the same cohort, partitions (primary, rep1, rep2, rep3), outer and inner folds as D46. Features come from the D42 trained finder (`plain_<partition>__none`); the label-free physics block is computed once from saved per-recording arrays.
+- **Cells (every one is reported; none is chosen by outer score):**
+  - **R0 (reference):** C-simple's saved cell (`csimple`, plain finder). Attribute probabilities get prior shift τ = 1.5 (score = log p − 0.5 log π, π = class frequencies of the outer-training children). Then a hard gate: Normal if the same cell's presence probability P(murmur) < 0.5, else the best murmur class. Raw, uncalibrated probabilities. No refit.
+  - **R1 (new):** the same presence model and gate. The timing, shape, pitch and quality heads are C-simple's 17-setup menu with the same standardisation, class weights and selection rule (pooled inner macro recall, ties to the earlier setup), fitted only on outer-training children whose true label is a murmur class. Selection uses inner macro recall over the murmur classes. Prior shift τ = 1.5 uses the murmur-class frequencies.
+  - **R2 (new):** R1 with the physics block added to the head features (concatenated with C-simple's 3,340, standardised together, same menu). The presence model and gate are unchanged.
+  - **Physics block (label-free, fixed thresholds, 31 per spot × 4 spots + a copy for the loudest spot = 155):**
+    - From `env_sys` and `env_dia` (log-energy envelopes, 32 points per beat, median over beats) in the 25-150, 150-400 and 400-800 Hz bands. Excess e(t) = systolic envelope minus that band's diastolic floor (median of diastolic points 8-23), on systolic points 2-29.
+    - Nine descriptors per band: mean excess, max excess, peak position, fraction of points with e > 6 dB, onset (first point > 6 dB), offset (last point > 6 dB), early-third minus late-third mean, and linear and quadratic coefficients of a fit of e on normalised time.
+    - From the C-simple absolute-dB median matrix (8 bands × 26 phase bins): systolic excess per band (mean of systole bins minus mean of diastole bins). Its excess-weighted spectral centroid, the high-frequency limit (centre of the highest band with excess ≥ 6 dB), the spectral flatness of the excess over bands 1-6, and the excess-weighted bandwidth.
+    - The loudest spot is the one with the largest mean 150-400 Hz excess.
+  - **R3 (exploratory, conditional):** R1's hurdle with a TabICL head (defaults, seed 0) on at most 100 features (PCA-64 fitted inside each fold, plus the loudest-spot physics copy). Run only if TabICL installs without changing numpy, scipy, pandas or scikit-learn. Otherwise logged as not run.
+  - **T (exploratory, no refit):** joint timing × shape decoding on R0 and R1 probabilities with a smoothed co-occurrence prior estimated from outer-training children. The weight λ ∈ {0, 0.5, 1} is chosen on pooled inner out-of-fold scores.
+- **Confirmatory family (two contrasts):** C1 = R1 − R0 and C2 = R2 − R1. Primary scale: **murmur-only mean macro recall**, meaning per task the mean recall over the murmur classes among children whose true label is a murmur class, averaged over timing, shape, pitch and quality. Because R0, R1 and R2 share one presence model and gate, Normal recall is identical, so the main score (co-reported) moves in the same direction. D46's paired stratified child bootstrap is used (2,000 draws, seed 0, one resample matrix per task, restricted to murmur children for the murmur-only scale).
+- **Decision rule per contrast (Bonferroni split over the two):**
+  - **Better:** the lower bound of the two-sided 97.5% interval is above 0 on all four partitions.
+  - **Equivalent:** the 90% interval lies inside ±0.04 on all four.
+  - **Harm flag:** any single task's murmur-only change has its 97.5% upper bound below 0 on at least two partitions.
+  - **Inconclusive:** otherwise.
+  - Descriptive beside it: a Bayesian correlated t-test on the 20 fold differences (ρ = 0.2, ROPE ±0.04).
+- **If one model must be named afterwards (fixed in advance):** R2 if C2 is Better; else R1 if C1 is Better; else C-simple.
+- **Stated prior:** with plausible effects of 0 to +0.06 murmur-only, against a minimum detectable difference of roughly 0.055-0.08, both contrasts will most likely be Inconclusive.
+- **Descriptive analyses on saved out-of-fold predictions (D46 grid and Round 2):**
+  - a murmur-only / detection split;
+  - per-class Wilson intervals;
+  - prior-corrected and temperature-scaled calibration;
+  - conformal prediction sets and risk-coverage curves;
+  - a label-ceiling comparison on children recorded twice;
+  - a Bayesian correlated t-test on the D46 contrast.
+
+  All are descriptive and never used to choose a model.
+- **Not done in this round:** location-masked per-spot targets, bilinear models, QUANT, stacking, the cut D46 cells, and frozen audio encoders (Round 3 only if Round 2 shows a consistent direction on at least 3 partitions).
+
