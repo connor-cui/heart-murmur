@@ -1,0 +1,6 @@
+23:25:05 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 2.37 GB
+23:25:05 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 2.36 GB
+23:27:05 end ('results/experiments/overnight_grid/rep3_real/cells/8645d696700c1f6c.npz', 'ok')
+23:27:06 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.85 GB
+23:32:44 end ('results/experiments/overnight_grid/rep3_real/cells/5ae8e82311e13d00.npz', 'ok')
+23:32:45 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.09 GB

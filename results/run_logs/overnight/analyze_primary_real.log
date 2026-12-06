@@ -1,1 +1,4 @@
 110 of 110 cells finished
+[deployable] shortlist re-score: 1030 inner refits in 64 member cells
+deployable {"diff": 0.017793944406847673, "ci95": [-0.01280727293852766, 0.04955287416858038], "ci90": [-0.006955446248806188, 0.04455047033219871], "nested_main": 0.6652858965754213, "reference_main": 0.6474919521685736}
+[oracle] shortlist re-score: 1018 inner refits in 63 member cells
