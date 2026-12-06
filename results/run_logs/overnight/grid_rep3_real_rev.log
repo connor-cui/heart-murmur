@@ -20,3 +20,17 @@
 00:11:31 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.43 GB
 00:13:53 end ('results/experiments/overnight_grid/rep3_real/cells/6d6c75637a1ca4b9.npz', 'ok')
 00:13:53 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.13 GB
+00:16:25 end ('results/experiments/overnight_grid/rep3_real/cells/24d403fcc1f58763.npz', 'ok')
+00:16:26 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.05 GB
+00:18:51 end ('results/experiments/overnight_grid/rep3_real/cells/62664689fef928a2.npz', 'ok')
+00:18:51 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.18 GB
+00:18:59 end ('results/experiments/overnight_grid/rep3_real/cells/e734ab136baea261.npz', 'ok')
+00:18:59 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.55 GB
+00:20:51 end ('results/experiments/overnight_grid/rep3_real/cells/116c5e452706fc7e.npz', 'ok')
+00:20:52 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.50 GB
+00:21:36 end ('results/experiments/overnight_grid/rep3_real/cells/b4be5b913bb4696c.npz', 'ok')
+00:21:36 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.67 GB
+00:23:11 end ('results/experiments/overnight_grid/rep3_real/cells/974a187f800ae7e1.npz', 'ok')
+00:23:11 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.00 GB
+00:24:56 end ('results/experiments/overnight_grid/rep3_real/cells/4fe0466d189eced6.npz', 'ok')
+00:24:57 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 2.17 GB
