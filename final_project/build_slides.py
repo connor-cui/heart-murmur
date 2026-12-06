@@ -214,10 +214,23 @@ picture(s, F + "fig10_null_control.png", 0.6, 1.8, height=4.5)
 bullets(s, ["C-simple on shuffled labels: 0.268 and 0.281 (chance 0.271)",
             "Honest nested estimate of the whole search: 0.275",
             "Best of 1,452 settings picked after the fact: 0.319 → a +0.044 fake gain",
-            "Nested evaluation keeps that luck out of the reported score",
-            "Real labels: honest search 0.665 vs C-simple 0.647 = +0.018 [−0.013, +0.050], not distinguishable"],
+            "Nested evaluation keeps that luck out of the reported score"],
         left=7.0, top=2.0, width=5.9, size=16)
 notes(s, "About 243 effectively independent configurations, from the correlation of their errors.")
+
+# 13b. real-label search result on four partitions
+s = slide("Real labels: did the search beat C-simple?", "Rule fixed before any result · same 568 children, four fold partitions")
+table(s, [["Partition", "Search (nested)", "C-simple", "Difference [95% CI]"],
+          ["Primary", "0.665", "0.647", "+0.018 [−0.013, +0.050]"],
+          ["Rep1", "0.691", "0.643", "+0.048 [+0.019, +0.079]"],
+          ["Rep2", "0.686", "0.636", "+0.050 [+0.022, +0.080]"],
+          ["Rep3", "0.660", "0.673", "−0.013 [−0.046, +0.020]"]], 0.8, 1.9, 11.7, size=16)
+bullets(s, ["Better needed the lower bound above 0 on all four; Equivalent needed every 90% CI within ±0.03",
+            "Verdict: Inconclusive (same with expert heartbeat marks)",
+            "Swing from −0.013 to +0.050 comes from fold assignment alone, about one CI wide",
+            "Shape gained on every partition; timing, pitch and quality moved both ways"],
+        top=4.6, size=16)
+notes(s, "Source: results/tables/overnight/d46_verdict.json. Deployable search uses only segmenters available for a new patient.")
 
 # 14. misclassifications
 s = slide("Inspecting the mistakes", "It finds the murmur; it gets the type wrong")
