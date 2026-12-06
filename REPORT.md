@@ -277,6 +277,31 @@ Other metrics, averaged over the five tasks (M for reference: MCC 0.542, false a
 - Fix A's 750 Hz split (AdaBN alone) had not finished when this was written, so the gain cannot yet be split between AdaBN and the wider band.
 - Fix A's run was relaunched twice after session ends (no error); the scored run is the declared config, unchanged (`docs/progress_log.md`, 2026-12-03).
 
+
+### Pre-registered method grid (D46, declared before any grid result; confirmatory)
+A grid of 110 configurations was declared before any grid result: feature families × classifiers × reductions, segmenters, aggregation, band layouts and spot handling, plus a Tier-2 layer of calibration, prior shift τ, presence gates, soft voting and per-spot fusion. Selection is by pooled inner out-of-fold UMS, with a top-20 shortlist re-scored on two extra inner repeats. The nested estimate of that whole selection procedure is compared with C-simple on all four partitions. Sources: `results/tables/overnight/d46_verdict.json` and `.csv` (rule applied by `code/analysis/overnight/d46_verdict.py`), plus the per-partition `contrast_*.json` and `winners_curse.json` files in `results/tables/overnight/<partition>_real/`. Each contrast uses a paired stratified child bootstrap (2,000 draws, seed 0).
+
+| Partition | Nested search (deployable) | C-simple (D42 finder) | Deployable diff [95% CI] | Oracle-labelled diff [95% CI] |
+|---|---|---|---|---|
+| primary | 0.665 | 0.647 | +0.018 [−0.013, +0.050] | +0.024 [−0.013, +0.064] |
+| rep1 | 0.691 | 0.643 | +0.048 [+0.019, +0.079] | +0.062 [+0.026, +0.097] |
+| rep2 | 0.686 | 0.636 | +0.050 [+0.022, +0.080] | +0.055 [+0.018, +0.092] |
+| rep3 | 0.660 | 0.673 | −0.013 [−0.046, +0.020] | +0.015 [−0.029, +0.056] |
+
+**Verdict: Inconclusive for both contrasts.**
+- **Not Better:** that call needs the 95% lower bound above 0 on all four partitions, and it is above 0 on only two (rep1 and rep2).
+- **Not Equivalent:** that call needs every 90% CI inside ±0.03, and none is.
+
+**Null check and winner's curse:**
+- **Null run:** with grouped permuted labels, the nested estimate is 0.266 (deployable) and 0.275 (oracle). Chance is 0.271.
+- **Null inflation:** the best fixed configuration on the null scores 0.319, so picking the best of 1,452 candidates after the fact adds +0.044 by luck alone.
+- **Real labels:** the best fixed configuration beats the nested estimate by +0.025, −0.002, +0.004 and +0.034 across the four partitions. Effective number of independent configurations: about 254 (Li & Ji) and 898 (Nyholt) on primary.
+
+**How to read this:**
+- **The partitions disagree.** They reuse the same 568 children, so the spread of the contrast (−0.013 to +0.050) is refitting and fold-assignment variance. That variance is the size of one CI, and the per-partition bootstrap leaves it out.
+- **Per task (deployable, search minus C-simple):** shape improved on all four partitions (+0.016, +0.105, +0.084, +0.062). Timing (+0.048, +0.026, +0.054, −0.030), pitch and quality moved both ways, and rep3 lost on quality (−0.067). The winners usually added MFCC-per-state or statistics features with an ANOVA filter, and often a hard presence gate (`selection_deployable.csv`).
+- **Not done:** the audit-and-refine rounds (D47, D48) and the Phase 6 reruns (D49) were not run before this result, so they are now post hoc. The follow-up plan is D50.
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 

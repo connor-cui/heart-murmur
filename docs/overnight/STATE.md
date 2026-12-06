@@ -1,5 +1,14 @@
 # Overnight run — STATE
 
+**2026-12-06 (latest): Phase 7 DONE. All grids 110/110 on primary, rep1, rep2, rep3; all analyses exit 0.**
+D46 verdict: **Inconclusive** for both contrasts (`results/tables/overnight/d46_verdict.json`, decisions.md "D46 result",
+REPORT.md "Pre-registered method grid"). Deployable: +0.018 / +0.048 / +0.050 / −0.013 (lower 95% > 0 on 2 of 4).
+Literature: `agents/literature/reports/Research grade audit and future work.md` and
+`Murmur method combinations and new methods.md`. **Next: D50 Round 2** (murmur-only hurdle heads, physics descriptor
+block, TabICL exploratory, joint decoding) plus saved-prediction analyses (Bayesian t-test, conformal, label ceiling).
+Phases 4–6 (D47–D49) not run; now post hoc. Still open: C-simple permutation nulls 3–5, the 750 Hz CNN14 rerun.
+
+
 **2026-12-05 12:30: second session end (~04:10). All jobs died again; resuming now.**
 Progress at the stop: primary real 110/110 cells DONE; null1 grid + full null analysis DONE
 (results/tables/overnight/primary_null1/); primary real analysis was mid-way (repeats cached in

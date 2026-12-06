@@ -14,7 +14,7 @@ The grid's choices show which parts of the method space are saturated. Across 80
 - Classifiers L2-LR 35, PLS-LR 33, the C-simple menu 25, PCA-LDA 24 and L1-LR 20.
 - Tier-2 settings most often prior shift τ1.5 with a hard gate (22) and τ1.0 with a hard gate (19).
 
-The front end has stopped moving. Wavelet scattering (kymatio), catch22 on envelopes, the P9 and H11 band layouts, 12- and 4-bin phase grids, percentile and trimmed-mean pooling, Wiener denoising, audibility-weighted spots, per-spot decision fusion, LightGBM, balanced bagging and CNN14 were all in or around the grid and **never chosen** ([decisions.md D46](../../../docs/decisions.md); [feature notes](../research_notes/Murmur%20method%20combinations%20and%20new%20methods/feature_combinations.md)). This report therefore treats scattering and catch22 as tested, not new.
+The front end has stopped moving within what was actually run. The P9 and H11 band layouts, percentile pooling, feature-input denoising, Wiener and fixed-window segmenters, symmetric spot features, per-spot decision fusion, shrinkage LDA, nearest shrunken centroids and balanced bagging were all run in the D46 grid and **never chosen**, and CNN14 lost in earlier experiments. Wavelet scattering, catch22, envelope FPCA, 12- and 4-bin phase grids, trimmed-mean pooling, audibility-weighted spots, ridge, LightGBM, SMOTE and MIL were declared but **cut for budget before any result was read** (D46 amendments 3 and 4, `code/configs/grid/grid.yaml` `cut` entries), so they are untested, not failed ([decisions.md D46](../../../docs/decisions.md)). *Coordinator correction, 2026-12-06: an earlier draft of this report called scattering and catch22 tested; the grid file shows they were cut.*
 
 The errors point somewhere specific. Given a true murmur, the murmur-only macro recall is **timing 0.484, shape 0.540, pitch 0.702 and quality 0.459**, over 118-119 children ([murmur_views.csv](../../../results/tables/diagnostics/overnight/primary/murmur_views.csv)). Wrong-type errors outnumber missed murmurs: 34 vs 18 for timing and 48 vs 16 for shape ([diagnostics_overnight.md](../../../docs/diagnostics_overnight.md)). Per-class recall is 0.25 for Mid, 0.35 for Plateau and 0.30 for Blowing (same source). The rare classes are tiny: **Mid has 12 children, Diamond 22 and Decrescendo 24**, so an outer training fold holds about 9-10 Mid children ([data_card.md](../../../docs/data_card.md)). The detector is not the bottleneck. The subtype boundary is.
 
@@ -106,7 +106,7 @@ Elola's grading network shows a small CNN can be CPU-scale. It has about 33,000 
 |---|---|---|---|---|---|---|
 | **QUANT on median-beat envelope curves** (numpy reimplementation) | **New** | UCR state of the art; no PCG result | Timing, shape | Minutes (estimate) | Deterministic, cacheable; per-block scaling and penalty inside fold | 0 to +0.02; overlaps MDS. Round 3 |
 | MiniRocket / MultiRocket / Hydra | **Designed, cut** (numpy conflict) | UCR; CirCor paper leaky | Timing, shape | Minutes; ≥3 seeds | Biases fitted in fold or on a non-cohort pool | Same as QUANT plus seed variance. Drop unless install is solved |
-| Wavelet scattering (incl. phase-pooled) | **Tested, never chosen** | CirCor presence UAR 0.697 with attention+SVM (own split) | — | — | — | Drop as new work ([arXiv 2509.18424](https://arxiv.org/html/2509.18424v2)) |
+| Wavelet scattering (incl. phase-pooled) | **Declared, cut for budget (D46 am. 4); untested** | CirCor presence UAR 0.697 with attention+SVM (own split) | — | — | — | Round 3 candidate, low priority ([arXiv 2509.18424](https://arxiv.org/html/2509.18424v2)) |
 | CLAP audio tower, phase-pooled | New | Preliminary "best", no numbers | Presence-level | A few hours (est.) | PCA per phase inside fold | ≤0 to +0.01. One control at most, Round 3 |
 | OPERA-CT, phase-pooled | New | LP AUROC 0.673 (presence) | Presence-level | A few hours (est.) | Same | ≈0. Drop |
 | BEATs | New in this project | Frozen UAR 0.493 on CirCor | — | Hours | — | ≈0 or negative. Drop |
@@ -264,7 +264,8 @@ Joint decoding (T) also belongs here, because the inner OOF arrays make it a nes
 
 Drop the following outright:
 
-- **Tested and never chosen:** scattering in any pooling, catch22, band-layout swaps (CQT, gammatone, ERB), percentile and trimmed pooling, denoising and LightGBM.
+- **Run in the grid and never chosen:** P9/H11 band layouts, percentile pooling, feature-input denoising, Wiener and fixed-window segmenters, symmetric and per-spot fusion, nearest shrunken centroids, balanced bagging. (Shrinkage LDA was run and never chosen as a full-cohort classifier; it stays in R1 only as a murmur-only head.)
+- **Cut for budget, still untested (Round 3 candidates):** scattering, catch22, envelope FPCA, 12/4-bin phase grids, trimmed-mean pooling, audibility-weighted spots, ridge, LightGBM, SMOTE, MIL.
 - **Redundant transforms:** wavelet packets, delta and per-child normalisation (linear transforms of existing features) and harmonicity (one Musical child).
 - **Weak or blocked encoders:** frozen BEATs, OPERA-CT, HeAR, YAMNet/VGGish, codec latents and wav2vec2; M2D and Audio-MAE (licence); MiniRocket while the numpy conflict stands.
 - **Out of scope for compute or labels:** any transformer fine-tuning or continued pretraining, mean-teacher SSL, attention-MIL, horseshoe MCMC and the full label powerset.

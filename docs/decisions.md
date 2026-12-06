@@ -648,6 +648,21 @@ Why: the murmur model describes the sound, but the clinical question is whether 
   - **The 750 Hz CNN14 run (Phase 0)** was paused to free memory, since it alone held 1.6 GB. Its partial folder is `results/experiments/20261204-124007_m_cnn14_8k_adabn_750_full_failed_paused_memory`. It will be rerun unchanged once the grid is done.
   - **Memory failure:** the plain rep2 front end ran out of memory after 6 hours and is being redone.
 
+- **D46 result (2026-12-06; all four partitions finished, rule applied by `code/analysis/overnight/d46_verdict.py` -> `results/tables/overnight/d46_verdict.json` / `.csv`): both contrasts are Inconclusive.**
+
+  | Partition | Deployable diff [95% CI] | Oracle-labelled diff [95% CI] |
+  |---|---|---|
+  | primary | +0.018 [-0.013, +0.050] | +0.024 [-0.013, +0.064] |
+  | rep1 | +0.048 [+0.019, +0.079] | +0.062 [+0.026, +0.097] |
+  | rep2 | +0.050 [+0.022, +0.080] | +0.055 [+0.018, +0.092] |
+  | rep3 | -0.013 [-0.046, +0.020] | +0.015 [-0.029, +0.056] |
+
+  - **Better** fails: the 95% lower bound is above 0 on 2 of 4 partitions for each contrast. **Equivalent** fails: no 90% CI lies inside +/-0.03.
+  - Nested deployable search: 0.665 / 0.691 / 0.686 / 0.660; C-simple with the D42 finder: 0.647 / 0.643 / 0.636 / 0.673 (primary / rep1 / rep2 / rep3).
+  - Winner's curse (best fixed configuration minus nested oracle estimate): real +0.025 / -0.002 / +0.004 / +0.034; null (primary_null1) +0.044, with null nested estimates 0.266 (deployable) and 0.275 (oracle) against chance 0.271.
+  - The four partitions reuse the same 568 children, so the spread between them (contrast range -0.013 to +0.050) is refitting and fold-assignment variance that the per-partition bootstrap does not include.
+  - **Not done, logged:** Phases 4-5 (D47, D48 audit-and-refine rounds) and Phase 6 (D49) were not run before this result; they are now post hoc. The follow-up plan is D50.
+
 ### D49 — 2026-12-04 — Past methods worth another try (Phase 6; declared before any of these results)
 - **Why:** these are the rerun list of the overnight research report (`agents/literature/reports/Murmur method grid overnight search.md`, "Four failed arms deserve a rerun"). They are declared now, while Round 1 of the D46 grid is running. All of them are explanatory and post hoc, because the earlier results are known. None changes the presented model, and `model_c_simple.py` is not touched. D47 and D48 are kept for the two audit-and-refine rounds of the grid.
 - **1. D30 audibility, redone inside C-simple's pipeline** (`code/analysis/overnight/phase6.py aud primary`).
