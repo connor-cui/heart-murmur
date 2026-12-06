@@ -4,3 +4,5 @@
 23:27:06 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.85 GB
 23:32:44 end ('results/experiments/overnight_grid/rep3_real/cells/5ae8e82311e13d00.npz', 'ok')
 23:32:45 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.09 GB
+23:41:08 end ('results/experiments/overnight_grid/rep3_real/cells/b20b0c861cbc1dd0.npz', 'ok')
+23:41:10 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "h11_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.99 GB
