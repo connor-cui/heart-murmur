@@ -1,0 +1,25 @@
+{
+ "inputs": {
+  "primary": {
+   "csimple_cell": "results/experiments/overnight_grid/primary_real/cells/5dff6883f24d1298.npz",
+   "search_predictions": "results/tables/overnight/primary_real/nested_deployable.csv"
+  },
+  "rep1": {
+   "csimple_cell": "results/experiments/overnight_grid/rep1_real/cells/9133fc76a9045e30.npz",
+   "search_predictions": "results/tables/overnight/rep1_real/nested_deployable.csv"
+  },
+  "rep2": {
+   "csimple_cell": "results/experiments/overnight_grid/rep2_real/cells/f7f3edd7b8e7f741.npz",
+   "search_predictions": "results/tables/overnight/rep2_real/nested_deployable.csv"
+  },
+  "rep3": {
+   "csimple_cell": "results/experiments/overnight_grid/rep3_real/cells/14a66b74b498c3f7.npz",
+   "search_predictions": "results/tables/overnight/rep3_real/nested_deployable.csv"
+  }
+ },
+ "n_records": 598,
+ "n_children": 568,
+ "n_boot": 2000,
+ "seed": 0,
+ "descriptive_only": true
+}
