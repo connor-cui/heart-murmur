@@ -1,6 +1,6 @@
 # Overnight progress snapshot (auto, every 10 min)
 
-Updated: Sun Dec  6 01:55:21 EST 2026
+Updated: Sun Dec  6 02:05:59 EST 2026
 
 | Grid | finished cells (of 110) |
 |---|---|
@@ -13,7 +13,7 @@ Updated: Sun Dec  6 01:55:21 EST 2026
 Analyses (last log line):
 - primary_null1: exit 0
 - primary_real: exit 0
-- rep1_real: [oracle] shortlist re-score: 860 inner refits in 62 member cells
+- rep1_real: oracle {"diff": 0.062282877781115964, "ci95": [0.026454421372436487, 0.09684857708550366], "ci90": [0.032284463674563196, 0.09158930808604847], "nested_main": 0.6955249254649983, "reference_main": 0.6
 - rep2_real:   warnings.warn(
 - rep3_real: [deployable] shortlist re-score: 828 inner refits in 57 member cells
 
