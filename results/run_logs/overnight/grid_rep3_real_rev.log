@@ -50,3 +50,8 @@
 00:52:45 start B2 segmenter x family {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "wiener", "spot": "concat"} free RAM 2.08 GB
 00:58:37 end ('results/experiments/overnight_grid/rep3_real/cells/dd40202e39cd5bfb.npz', 'ok')
 01:01:48 end ('results/experiments/overnight_grid/rep3_real/cells/bc29db5a0b8317b1.npz', 'ok')
+01:29:00 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.20 GB
+01:29:00 start M signal clean-up (control: feature-input denoising) {"agg": "mediqr", "aug": "none", "clean": "fdenoise", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.20 GB
+01:29:45 end ('results/experiments/overnight_grid/rep3_real/cells/df977c25e0a89e34.npz', 'ok')
+01:31:15 end ('results/experiments/overnight_grid/rep3_real/cells/145f08abb57c96e7.npz', 'ok')
+finished: {'done': 110} 126.2 min

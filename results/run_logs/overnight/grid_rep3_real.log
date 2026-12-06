@@ -544,3 +544,4 @@
 00:59:10 end ('results/experiments/overnight_grid/rep3_real/cells/d94539506e2e23aa.npz', 'ok')
 01:00:33 end ('results/experiments/overnight_grid/rep3_real/cells/defdd24320a7a7f0.npz', 'ok')
 01:03:06 end ('results/experiments/overnight_grid/rep3_real/cells/59109b375b0eabb2.npz', 'ok')
+finished: {'done': 108, 'running': 2} 124.6 min
