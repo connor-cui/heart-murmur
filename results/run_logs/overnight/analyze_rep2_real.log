@@ -2,3 +2,5 @@
 [deployable] shortlist re-score: 850 inner refits in 55 member cells
 D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
   warnings.warn(
+deployable {"diff": 0.049686172883440016, "ci95": [0.021864017015436197, 0.07981760342125079], "ci90": [0.025801414393784708, 0.07461889380027642], "nested_main": 0.6858879547091873, "reference_main": 0.6362017818257473}
+[oracle] shortlist re-score: 850 inner refits in 59 member cells
