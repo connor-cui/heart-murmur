@@ -319,8 +319,9 @@ Round 2 asked two narrow questions, holding detection fixed. Every cell uses C-s
 - **C2:** the 155 physics descriptors helped on all four partitions, and shape improved on every one (+0.032 to +0.074). The lower bound cleared 0 only on primary.
 - **Exploratory, joint timing × shape decoding on the all-children heads:** +0.027, +0.029, +0.044 and +0.049 (95% CI above 0 on rep2 and rep3).
 - **Descriptive, the hard gate with τ1.5 on C-simple's own cell:** main score +0.035, +0.036, +0.044 and +0.000.
+- **Exploratory R3, TabICL head on the murmur-only setup (PCA-64 + 31 loudest-spot physics features; `r3_tabicl.json` / `.csv`):** against R1 (same training children, C-simple's menu) +0.034, +0.047, +0.048 and +0.088 murmur-only, almost all from timing (+0.120 to +0.212). Against R0: −0.004, +0.026, +0.015 and +0.072. The 97.5% lower bound clears 0 only on rep3. R3's main score: 0.680, 0.698, 0.691 and 0.728.
 
-These consistent directions are post hoc, so any follow-up (physics descriptors on the all-children heads, plus joint decoding) must be declared before it runs.
+These consistent directions are post hoc, so any follow-up (physics descriptors on the all-children heads, joint decoding, and a TabICL head on all children) must be declared before it runs.
 
 **Descriptive analyses on saved predictions (D50; `results/tables/overnight/round2/descriptive/SUMMARY.md` lists every source):**
 - **Murmur-only scale, D46 search − C-simple:** +0.009 [−0.031, +0.052], +0.044 [+0.006, +0.085], +0.060 [+0.023, +0.100] and −0.030 [−0.076, +0.014]. The same split as on the main score.

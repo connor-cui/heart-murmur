@@ -6,8 +6,9 @@ REPORT.md "Pre-registered method grid"). Deployable: +0.018 / +0.048 / +0.050 / 
 Literature: `agents/literature/reports/Research grade audit and future work.md` and
 `Murmur method combinations and new methods.md`. **D50 Round 2 DONE (2026-12-06):** C1 (murmur-only heads) and C2 (physics block) both Inconclusive;
 C-simple stays the named model. Exploratory joint timing x shape decoding on R0 helped on 4/4 partitions. Descriptive
-analyses in `results/tables/overnight/round2/descriptive/`. R3 (TabICL) waits for the student's OK to download it.
-Next: declare Round 3 (physics block on all-children heads + joint decoding) before running.
+analyses in `results/tables/overnight/round2/descriptive/`. R3 (TabICL, exploratory) DONE: beat R1 on 4/4 partitions
+(+0.034 to +0.088 murmur-only, mostly timing); vs R0 −0.004 / +0.026 / +0.015 / +0.072.
+Next: declare Round 3 (physics block on all-children heads + joint decoding + TabICL on all children) before running.
 Phases 4–6 (D47–D49) not run; now post hoc. Still open: C-simple permutation nulls 3–5, the 750 Hz CNN14 rerun.
 
 

@@ -1,5 +1,5 @@
 """Builds final_project/Final_Report.docx from final_project/report.md (headings, paragraphs, bullet and numbered
-lists, tables, images with captions, **bold** and `code`). Run from the project root:
+lists, tables, images with captions, **bold**, *italic* and `code`). Run from the project root:
     .venv/Scripts/python.exe final_project/build_report_docx.py
 """
 import os
@@ -17,13 +17,16 @@ SRC, OUT = "report.md", "Final_Report.docx"
 
 
 def add_runs(par, text, size=None):
-    """**bold**, `code`, plain."""
-    for tok in re.split(r"(\*\*[^*]+\*\*|`[^`]+`)", text):
+    """**bold**, *italic*, `code`, plain."""
+    for tok in re.split(r"(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)", text):
         if not tok:
             continue
         if tok.startswith("**"):
             r = par.add_run(tok[2:-2])
             r.bold = True
+        elif tok.startswith("*") and tok.endswith("*") and len(tok) > 2:
+            r = par.add_run(tok[1:-1])
+            r.italic = True
         elif tok.startswith("`"):
             r = par.add_run(tok[1:-1])
             r.font.name = "Consolas"
@@ -103,8 +106,11 @@ def main():
             p = doc.add_paragraph(style="List Bullet" if level == 0 else "List Bullet 2")
             add_runs(p, ln.strip()[2:])
         elif re.match(r"^\d+\. ", ln):
-            p = doc.add_paragraph(style="List Number")
-            add_runs(p, re.sub(r"^\d+\. ", "", ln))
+            # numbers written out, not Word auto-numbering, so each list starts at its own first number
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Inches(0.35)
+            p.paragraph_format.first_line_indent = Inches(-0.25)
+            add_runs(p, ln)
         elif ln.strip() == "":
             pass
         else:

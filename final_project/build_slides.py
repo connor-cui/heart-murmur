@@ -257,7 +257,7 @@ bullets(s, ["Phase-aligned heartbeat features + regularised linear models descri
             "A trained heartbeat finder makes it fully automatic with no loss",
             "Errors concentrate in soft murmurs and rare or ambiguous classes; some is label noise",
             "Next: more labelled children (incl. the 344 with fewer spots), soft-murmur features, second-annotator review, calibrated probabilities, a new hospital's data",
-            "Follow-ups already run (rules fixed first): envelope descriptors helped murmur type on all 4 splits, choosing timing + shape together added +0.03 to +0.05; neither is reliable yet, so C-simple stays"],
+            "Follow-ups already run (rules fixed first): envelope descriptors helped murmur type on all 4 splits; choosing timing + shape together added +0.03 to +0.05; a pretrained TabICL head improved timing. None is reliable yet, so C-simple stays"],
         size=17)
 notes(s, "")
 
