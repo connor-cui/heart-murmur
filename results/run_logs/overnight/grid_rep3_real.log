@@ -380,3 +380,82 @@
 06:06:52 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
 06:06:53 start H decision-level spot fusion (per-spot models) {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "perspot"} free RAM 3.66 GB
 06:06:53 end ('-', "crashed: RuntimeError('exit 3221225794: ')")
+12:33:56 start reference {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "csimple", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "expert", "spot": "concat"} free RAM 1.69 GB
+12:33:56 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.67 GB
+12:41:02 end ('results/experiments/overnight_grid/rep3_real/cells/fbe62175bde7635a.npz', 'ok')
+12:41:02 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.52 GB
+12:56:54 end ('results/experiments/overnight_grid/rep3_real/cells/1928bf2f2792cbfb.npz', 'ok')
+12:56:54 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.06 GB
+13:00:42 end ('results/experiments/overnight_grid/rep3_real/cells/4ec3d8d9356d474e.npz', 'ok')
+13:00:42 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.70 GB
+13:02:46 end ('results/experiments/overnight_grid/rep3_real/cells/39c37b621cba7f77.npz', 'ok')
+13:02:47 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.73 GB
+13:04:37 end ('results/experiments/overnight_grid/rep3_real/cells/3f083f7187a339a3.npz', 'ok')
+13:04:37 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.19 GB
+13:06:22 end ('results/experiments/overnight_grid/rep3_real/cells/d80b90770693dc68.npz', 'ok')
+13:06:23 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.44 GB
+13:10:07 end ('results/experiments/overnight_grid/rep3_real/cells/000efde1b1dd731f.npz', 'ok')
+13:10:07 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.36 GB
+13:14:43 end ('results/experiments/overnight_grid/rep3_real/cells/c6a0852962cc20fe.npz', 'ok')
+13:14:43 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.86 GB
+13:16:57 end ('results/experiments/overnight_grid/rep3_real/cells/7d64c7337fbf8ede.npz', 'ok')
+13:16:58 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.95 GB
+13:18:24 end ('results/experiments/overnight_grid/rep3_real/cells/5f45ee0e5ef2e094.npz', 'ok')
+13:18:24 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.90 GB
+13:21:06 end ('results/experiments/overnight_grid/rep3_real/cells/89de3a3579436c64.npz', 'ok')
+13:21:06 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.68 GB
+13:22:59 end ('results/experiments/overnight_grid/rep3_real/cells/349531e3b2229edd.npz', 'ok')
+13:22:59 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.11 GB
+13:27:19 end ('results/experiments/overnight_grid/rep3_real/cells/e8524becbd8098e9.npz', 'ok')
+13:27:20 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.71 GB
+13:30:40 end ('results/experiments/overnight_grid/rep3_real/cells/7f438c6e72f3613a.npz', 'ok')
+13:30:40 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.64 GB
+13:56:52 end ('results/experiments/overnight_grid/rep3_real/cells/25d0ada7b8bb236a.npz', 'ok')
+13:57:52 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.60 GB
+13:59:52 end ('results/experiments/overnight_grid/rep3_real/cells/e94c4d43b0a99155.npz', 'ok')
+13:59:52 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.82 GB
+14:03:08 end ('results/experiments/overnight_grid/rep3_real/cells/3faefc418517c408.npz', 'ok')
+14:03:08 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.75 GB
+14:05:20 end ('results/experiments/overnight_grid/rep3_real/cells/657513b2141adf5b.npz', 'ok')
+14:05:21 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.96 GB
+14:11:25 end ('results/experiments/overnight_grid/rep3_real/cells/8d9b359bfa11186f.npz', 'ok')
+14:11:25 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 2.62 GB
+14:21:18 end ('results/experiments/overnight_grid/rep3_real/cells/978de20302508477.npz', 'ok')
+14:21:18 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.46 GB
+14:25:22 end ('results/experiments/overnight_grid/rep3_real/cells/37a8d48ea0298584.npz', 'ok')
+14:25:23 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.54 GB
+14:28:09 end ('results/experiments/overnight_grid/rep3_real/cells/630e814541592096.npz', 'ok')
+14:28:09 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.31 GB
+14:30:41 end ('results/experiments/overnight_grid/rep3_real/cells/7b009655f872b360.npz', 'ok')
+14:30:41 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.16 GB
+14:32:39 end ('results/experiments/overnight_grid/rep3_real/cells/88c9131e9f141ae8.npz', 'ok')
+14:32:39 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.92 GB
+14:38:19 end ('results/experiments/overnight_grid/rep3_real/cells/e75fb276cf99e9cd.npz', 'ok')
+14:38:19 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.72 GB
+14:39:16 end ('results/experiments/overnight_grid/rep3_real/cells/57054e18d65dfc50.npz', 'ok')
+14:39:16 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.27 GB
+14:45:12 end ('results/experiments/overnight_grid/rep3_real/cells/e0e14e6b7a9cebab.npz', 'ok')
+14:45:12 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.82 GB
+14:45:13 end ('results/experiments/overnight_grid/rep3_real/cells/b962d5c380efec86.npz', 'ok')
+14:45:13 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.91 GB
+14:48:03 end ('results/experiments/overnight_grid/rep3_real/cells/09c18054ba68e789.npz', 'ok')
+14:48:04 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 1.06 GB
+14:48:16 end ('results/experiments/overnight_grid/rep3_real/cells/29221ba7051e6c98.npz', 'ok')
+14:48:16 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.12 GB
+14:49:33 end ('results/experiments/overnight_grid/rep3_real/cells/89d7d662b92762ce.npz', 'ok')
+14:49:33 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 0.67 GB
+14:51:13 end ('results/experiments/overnight_grid/rep3_real/cells/c9cb0dbc2c5dbde1.npz', 'ok')
+14:51:13 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.44 GB
+14:52:07 end ('results/experiments/overnight_grid/rep3_real/cells/c535b5967eeaedbe.npz', 'ok')
+14:52:08 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.45 GB
+14:54:38 end ('results/experiments/overnight_grid/rep3_real/cells/93302d11d07b00eb.npz', 'ok')
+14:54:38 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.61 GB
+14:54:54 end ('results/experiments/overnight_grid/rep3_real/cells/b3fc4a2dc399d75e.npz', 'ok')
+14:54:54 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "nsc", "ens": "none", "family": "mfcc", "imb": "cw", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.49 GB
+14:59:37 end ('results/experiments/overnight_grid/rep3_real/cells/fd5885fa35508f8f.npz', 'ok')
+14:59:37 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.81 GB
+14:59:41 end ('results/experiments/overnight_grid/rep3_real/cells/9bceef7468cc1ffb.npz', 'ok')
+14:59:42 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.89 GB
+23:24:40 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 3.80 GB
+23:24:40 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l1lr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 3.80 GB
+23:24:40 start B1 family x classifier x reduction {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "stats", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 3.80 GB

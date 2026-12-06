@@ -11,6 +11,18 @@ plain_primary__fdenoise. Still needed: wiener_rep1-3 and plain_rep1-3__fdenoise 
 AI-credit section left blank for the student. Real-label grid result to be added to the report when analyzed.
 Never edit/stage `code/model_c_simple/model_c_simple.py`. Commit + push after every step.
 
+**TO RESUME AFTER ANY SESSION END (one command):** `bash /d/claude_runs/heart_overnight/resume_all.sh` (run as a
+background job). It restarts the auto-commit loop, the remaining front ends, the rep2/rep3 grids and every
+analysis that has not printed `exit 0`. Before it: rename stale `*.running` / `*.failed.json` markers (see bugfixes.log).
+Session ends so far: 2026-12-04 ~15:13, 2026-12-05 ~04:10, 2026-12-05 ~15:30.
+
+**Live progress:** `docs/overnight/PROGRESS.md` is rewritten and auto-committed + pushed every 10 minutes by
+`bash /d/claude_runs/heart_overnight/autocommit.sh` (session job; restart it after a session ends). It stages only
+the run's own output folders; it never stages `code/model_c_simple/model_c_simple.py`.
+**Results so far:** null control (primary_null1) nested 0.275 / deployable 0.266 vs chance 0.271; best fixed 0.319
+(+0.044 winner's curse). Primary real deployable contrast: nested 0.665 vs C-simple (trained finder) 0.647,
++0.018 [−0.013, +0.050] (90% [−0.007, +0.045]). Oracle contrast and rep1-rep3 pending.
+
 ## Done
 - Protected hashes recorded: `results/run_logs/overnight/protected_hashes.txt` (6,344 files); checker `code/analysis/overnight/check_protected.py check` (run before every commit).
 - `model_c_probabilities.py`: check skipped when `simple_c/<partition>` is missing (logged change, 2026-12-04).

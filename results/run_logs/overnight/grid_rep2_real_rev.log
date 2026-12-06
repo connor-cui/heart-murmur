@@ -16,3 +16,25 @@
 14:34:02 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.86 GB
 14:36:31 end ('results/experiments/overnight_grid/rep2_real/cells/f5d13fd240699ceb.npz', 'ok')
 14:36:32 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.86 GB
+14:39:12 end ('results/experiments/overnight_grid/rep2_real/cells/645ae942d9d1af34.npz', 'ok')
+14:39:12 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 1.17 GB
+14:42:51 end ('results/experiments/overnight_grid/rep2_real/cells/1b50caed34928e3b.npz', 'ok')
+14:42:51 start M band layout {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "p9_26", "reduce": "none", "seg": "plain", "spot": "concat"} free RAM 0.78 GB
+14:44:40 end ('results/experiments/overnight_grid/rep2_real/cells/f131777025d7e782.npz', 'ok')
+14:44:40 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "anova", "seg": "plain", "spot": "concat"} free RAM 0.78 GB
+14:48:40 end ('results/experiments/overnight_grid/rep2_real/cells/6e29410326e68772.npz', 'ok')
+14:48:40 start B4 resampler x classifier {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "bag", "layout": "b8_26", "reduce": "spotpca", "seg": "plain", "spot": "concat"} free RAM 1.10 GB
+14:52:49 end ('results/experiments/overnight_grid/rep2_real/cells/c9b5c597612ec783.npz', 'ok')
+14:52:50 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.57 GB
+14:52:58 end ('results/experiments/overnight_grid/rep2_real/cells/659538e65b416a5d.npz', 'ok')
+14:52:58 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.63 GB
+14:54:35 end ('results/experiments/overnight_grid/rep2_real/cells/386a00515f96fd22.npz', 'ok')
+14:54:35 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.55 GB
+14:55:47 end ('results/experiments/overnight_grid/rep2_real/cells/e5a3fd485941636e.npz', 'ok')
+14:55:47 start B3 aggregation x task {"agg": "pct", "aug": "none", "clean": "none", "clf": "l2lr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.23 GB
+15:00:39 end ('results/experiments/overnight_grid/rep2_real/cells/4fe138bf8546fc0c.npz', 'ok')
+15:00:39 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "slda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 1.02 GB
+15:04:41 end ('results/experiments/overnight_grid/rep2_real/cells/b9a208c08429908c.npz', 'ok')
+15:04:42 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "pcalda", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 0.75 GB
+15:06:57 end ('results/experiments/overnight_grid/rep2_real/cells/3accac6f1f7e6eed.npz', 'ok')
+15:06:58 start B3 aggregation x task {"agg": "mediqr", "aug": "none", "clean": "none", "clf": "plslr", "ens": "none", "family": "none", "imb": "cw", "layout": "b8_26", "reduce": "none", "seg": "plain", "spot": "sym"} free RAM 0.95 GB
