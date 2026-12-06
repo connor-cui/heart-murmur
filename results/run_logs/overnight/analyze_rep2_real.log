@@ -1,2 +1,4 @@
 110 of 110 cells finished
 [deployable] shortlist re-score: 850 inner refits in 55 member cells
+D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
