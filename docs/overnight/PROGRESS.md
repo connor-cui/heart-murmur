@@ -1,14 +1,14 @@
 # Overnight progress snapshot (auto, every 10 min)
 
-Updated: Sun Dec  6 00:02:43 EST 2026
+Updated: Sun Dec  6 00:13:52 EST 2026
 
 | Grid | finished cells (of 110) |
 |---|---|
 | primary_null1 | 137 |
 | primary_real | 110 |
 | rep1_real | 110 |
-| rep2_real | 84 |
-| rep3_real | 56 |
+| rep2_real | 95 |
+| rep3_real | 69 |
 
 Analyses (last log line):
 - primary_null1: exit 0
