@@ -1,0 +1,41 @@
+{
+ "diff": 0.05474812273233243,
+ "n_boot": 2000,
+ "ci95": [
+  0.017811085641531842,
+  0.09162066427966202
+ ],
+ "ci90": [
+  0.024688902863811372,
+  0.08561854168559621
+ ],
+ "sensitivity_shared_child_draw": {
+  "ci95": [
+   0.017492148771380098,
+   0.09107711274192061
+  ],
+  "ci90": [
+   0.023726187864833655,
+   0.08423462122340192
+  ]
+ },
+ "procedure": "oracle",
+ "reference": "C-simple (expert marks)",
+ "nested_main": 0.691520897035678,
+ "nested_per_task": {
+  "timing": 0.6620029655631544,
+  "shape": 0.6376649560117302,
+  "pitch": 0.7725806451612903,
+  "quality": 0.693835021406537
+ },
+ "reference_main": 0.6367727743033456,
+ "reference_per_task": {
+  "timing": 0.5890985293227622,
+  "shape": 0.6464687194525904,
+  "pitch": 0.7124633431085043,
+  "quality": 0.5990605053295254
+ },
+ "nested_grading": 0.850750681515922,
+ "reference_grading": 0.8234319796943478,
+ "note": "bootstrap holds predictions fixed: no training or search variance"
+}
