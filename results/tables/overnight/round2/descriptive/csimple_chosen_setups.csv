@@ -1,0 +1,121 @@
+partition,task,outer_fold,setup_index,setup
+primary,grading,0,8,L1 LR 0.1
+primary,grading,1,3,L2 LR 0.01
+primary,grading,2,10,PLS-DA + LR 2
+primary,grading,3,8,L1 LR 0.1
+primary,grading,4,15,PCA + LDA 32
+primary,timing,0,8,L1 LR 0.1
+primary,timing,1,16,PCA + LDA 64
+primary,timing,2,16,PCA + LDA 64
+primary,timing,3,0,L2 LR 0.0003
+primary,timing,4,16,PCA + LDA 64
+primary,shape,0,15,PCA + LDA 32
+primary,shape,1,2,L2 LR 0.003
+primary,shape,2,15,PCA + LDA 32
+primary,shape,3,9,L1 LR 0.3
+primary,shape,4,15,PCA + LDA 32
+primary,pitch,0,11,PLS-DA + LR 4
+primary,pitch,1,10,PLS-DA + LR 2
+primary,pitch,2,10,PLS-DA + LR 2
+primary,pitch,3,10,PLS-DA + LR 2
+primary,pitch,4,10,PLS-DA + LR 2
+primary,quality,0,8,L1 LR 0.1
+primary,quality,1,10,PLS-DA + LR 2
+primary,quality,2,8,L1 LR 0.1
+primary,quality,3,8,L1 LR 0.1
+primary,quality,4,15,PCA + LDA 32
+primary,presence,0,8,L1 LR 0.1
+primary,presence,1,8,L1 LR 0.1
+primary,presence,2,9,L1 LR 0.3
+primary,presence,3,9,L1 LR 0.3
+primary,presence,4,8,L1 LR 0.1
+rep1,grading,0,10,PLS-DA + LR 2
+rep1,grading,1,8,L1 LR 0.1
+rep1,grading,2,16,PCA + LDA 64
+rep1,grading,3,9,L1 LR 0.3
+rep1,grading,4,8,L1 LR 0.1
+rep1,timing,0,16,PCA + LDA 64
+rep1,timing,1,7,L1 LR 0.03
+rep1,timing,2,16,PCA + LDA 64
+rep1,timing,3,9,L1 LR 0.3
+rep1,timing,4,7,L1 LR 0.03
+rep1,shape,0,9,L1 LR 0.3
+rep1,shape,1,15,PCA + LDA 32
+rep1,shape,2,7,L1 LR 0.03
+rep1,shape,3,15,PCA + LDA 32
+rep1,shape,4,8,L1 LR 0.1
+rep1,pitch,0,10,PLS-DA + LR 2
+rep1,pitch,1,10,PLS-DA + LR 2
+rep1,pitch,2,11,PLS-DA + LR 4
+rep1,pitch,3,10,PLS-DA + LR 2
+rep1,pitch,4,10,PLS-DA + LR 2
+rep1,quality,0,0,L2 LR 0.0003
+rep1,quality,1,8,L1 LR 0.1
+rep1,quality,2,15,PCA + LDA 32
+rep1,quality,3,11,PLS-DA + LR 4
+rep1,quality,4,11,PLS-DA + LR 4
+rep1,presence,0,9,L1 LR 0.3
+rep1,presence,1,8,L1 LR 0.1
+rep1,presence,2,8,L1 LR 0.1
+rep1,presence,3,9,L1 LR 0.3
+rep1,presence,4,9,L1 LR 0.3
+rep2,grading,0,8,L1 LR 0.1
+rep2,grading,1,0,L2 LR 0.0003
+rep2,grading,2,11,PLS-DA + LR 4
+rep2,grading,3,1,L2 LR 0.001
+rep2,grading,4,11,PLS-DA + LR 4
+rep2,timing,0,15,PCA + LDA 32
+rep2,timing,1,16,PCA + LDA 64
+rep2,timing,2,8,L1 LR 0.1
+rep2,timing,3,8,L1 LR 0.1
+rep2,timing,4,15,PCA + LDA 32
+rep2,shape,0,16,PCA + LDA 64
+rep2,shape,1,8,L1 LR 0.1
+rep2,shape,2,11,PLS-DA + LR 4
+rep2,shape,3,15,PCA + LDA 32
+rep2,shape,4,9,L1 LR 0.3
+rep2,pitch,0,10,PLS-DA + LR 2
+rep2,pitch,1,1,L2 LR 0.001
+rep2,pitch,2,10,PLS-DA + LR 2
+rep2,pitch,3,11,PLS-DA + LR 4
+rep2,pitch,4,11,PLS-DA + LR 4
+rep2,quality,0,15,PCA + LDA 32
+rep2,quality,1,16,PCA + LDA 64
+rep2,quality,2,11,PLS-DA + LR 4
+rep2,quality,3,9,L1 LR 0.3
+rep2,quality,4,15,PCA + LDA 32
+rep2,presence,0,8,L1 LR 0.1
+rep2,presence,1,9,L1 LR 0.3
+rep2,presence,2,8,L1 LR 0.1
+rep2,presence,3,8,L1 LR 0.1
+rep2,presence,4,9,L1 LR 0.3
+rep3,grading,0,2,L2 LR 0.003
+rep3,grading,1,15,PCA + LDA 32
+rep3,grading,2,10,PLS-DA + LR 2
+rep3,grading,3,0,L2 LR 0.0003
+rep3,grading,4,16,PCA + LDA 64
+rep3,timing,0,16,PCA + LDA 64
+rep3,timing,1,16,PCA + LDA 64
+rep3,timing,2,7,L1 LR 0.03
+rep3,timing,3,7,L1 LR 0.03
+rep3,timing,4,9,L1 LR 0.3
+rep3,shape,0,15,PCA + LDA 32
+rep3,shape,1,8,L1 LR 0.1
+rep3,shape,2,11,PLS-DA + LR 4
+rep3,shape,3,14,PCA + LDA 16
+rep3,shape,4,8,L1 LR 0.1
+rep3,pitch,0,11,PLS-DA + LR 4
+rep3,pitch,1,15,PCA + LDA 32
+rep3,pitch,2,10,PLS-DA + LR 2
+rep3,pitch,3,10,PLS-DA + LR 2
+rep3,pitch,4,10,PLS-DA + LR 2
+rep3,quality,0,1,L2 LR 0.001
+rep3,quality,1,9,L1 LR 0.3
+rep3,quality,2,8,L1 LR 0.1
+rep3,quality,3,8,L1 LR 0.1
+rep3,quality,4,9,L1 LR 0.3
+rep3,presence,0,9,L1 LR 0.3
+rep3,presence,1,8,L1 LR 0.1
+rep3,presence,2,9,L1 LR 0.3
+rep3,presence,3,9,L1 LR 0.3
+rep3,presence,4,9,L1 LR 0.3

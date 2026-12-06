@@ -1,0 +1,3 @@
+rep3 R1 results/experiments/round2/rep3/R1.npz
+rep3 R2 results/experiments/round2/rep3/R2.npz
+exit 0

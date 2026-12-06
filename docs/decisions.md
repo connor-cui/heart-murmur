@@ -716,4 +716,21 @@ Why: the murmur model describes the sound, but the clinical question is whether 
 
   All are descriptive and never used to choose a model.
 - **Not done in this round:** location-masked per-spot targets, bilinear models, QUANT, stacking, the cut D46 cells, and frozen audio encoders (Round 3 only if Round 2 shows a consistent direction on at least 3 partitions).
+- **D50 result (2026-12-06; `results/tables/overnight/round2/cells/round2_contrasts.json` / `.csv`, code `code/analysis/overnight/round2/cells.py`): both confirmatory contrasts are Inconclusive. Named model by the pre-declared rule: C-simple (unchanged).**
+
+  | Partition | C1 = R1 − R0, murmur-only [97.5% CI] | C2 = R2 − R1, murmur-only [97.5% CI] |
+  |---|---|---|
+  | primary | −0.038 [−0.080, +0.007] | +0.037 [+0.008, +0.069] |
+  | rep1 | −0.021 [−0.068, +0.027] | +0.024 [−0.015, +0.065] |
+  | rep2 | −0.033 [−0.076, +0.016] | +0.009 [−0.032, +0.052] |
+  | rep3 | −0.016 [−0.069, +0.039] | +0.005 [−0.026, +0.034] |
+
+  - **C1 (murmur-only heads):** below R0 on all four partitions, mostly through timing (−0.142 on primary) and pitch, with small shape gains. No harm flag fired. Bayesian correlated t-test on the 20 fold differences: P(left of ROPE) 0.30, P(in ROPE) 0.69, P(right) 0.01.
+  - **C2 (physics block added to the murmur-only heads):** above R1 on all four partitions, with shape up on all four (+0.032 to +0.074). The 97.5% lower bound clears 0 only on primary, so not Better. Bayesian: P(in ROPE) 0.90, P(right) 0.10.
+  - **R2 − R0 (exploratory):** −0.001, +0.003, −0.024, −0.012, so the physics gain only made up for the loss from murmur-only training.
+  - **R0 − C-simple (descriptive; hard gate + τ1.5 on C-simple's own cell):** murmur-only +0.035, +0.031, +0.052, −0.014; main score +0.035, +0.036, +0.044, +0.000.
+  - **T, joint timing × shape decoding (exploratory, `joint_decoding.json`):** on R0, murmur-only (timing + shape) +0.027, +0.029, +0.044, +0.049, with 95% CI above 0 on rep2 and rep3. On R1: −0.019, +0.016, +0.052, +0.014.
+  - **Runtime:** about 3.5 min per cell per partition. No menu setup was excluded.
+  - **R3 (TabICL):** not run. Installing it would download packages and model weights; that waits for the student's approval.
+  - **Round 3 condition met** (a consistent direction on at least 3 partitions) for two post-hoc ideas, to be declared before running: the physics block added to the all-children heads (R0 + physics), and joint decoding on top of it.
 

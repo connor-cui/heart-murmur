@@ -1,0 +1,4 @@
+C1 Inconclusive lower97.5>0 on 0 of 4; harm: [] bayes {'p_left': 0.302, 'p_rope': 0.69, 'p_right': 0.008}
+C2 Inconclusive lower97.5>0 on 1 of 4; harm: [] bayes {'p_left': 0.001, 'p_rope': 0.902, 'p_right': 0.097}
+named model by D50 rule: C-simple
+exit 0

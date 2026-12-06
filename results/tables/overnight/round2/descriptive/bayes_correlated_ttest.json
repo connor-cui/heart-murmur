@@ -1,0 +1,39 @@
+{
+ "main_score_rope_0.03": {
+  "n_differences": 20,
+  "mean_difference": 0.022410560802697904,
+  "sd_difference": 0.03943793436109234,
+  "rho": 0.2,
+  "rope": 0.03,
+  "posterior_df": 19,
+  "posterior_scale": 0.021601046270978363,
+  "P_left_of_rope": 0.012687877301306515,
+  "P_in_rope": 0.622714633287942,
+  "P_right_of_rope": 0.36459748941075154
+ },
+ "main_score_rope_0.04_sensitivity": {
+  "n_differences": 20,
+  "mean_difference": 0.022410560802697904,
+  "sd_difference": 0.03943793436109234,
+  "rho": 0.2,
+  "rope": 0.04,
+  "posterior_df": 19,
+  "posterior_scale": 0.021601046270978363,
+  "P_left_of_rope": 0.004699117128999509,
+  "P_in_rope": 0.7825161236366727,
+  "P_right_of_rope": 0.2127847592343278
+ },
+ "murmur_only_rope_0.04_extra": {
+  "n_differences": 20,
+  "mean_difference": 0.01638440552503053,
+  "sd_difference": 0.05505416725135492,
+  "rho": 0.2,
+  "rope": 0.04,
+  "posterior_df": 19,
+  "posterior_scale": 0.030154409288229274,
+  "P_left_of_rope": 0.038496845664722584,
+  "P_in_rope": 0.7399087690049942,
+  "P_right_of_rope": 0.2215943853302832
+ },
+ "note": "Differences are search - C-simple per partition x outer fold (20). Every class of every task has at least 2 test records in every fold, so the fixed class list is used per fold. Descriptive only."
+}

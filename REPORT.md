@@ -302,6 +302,35 @@ A grid of 110 configurations was declared before any grid result: feature famili
 - **Per task (deployable, search minus C-simple):** shape improved on all four partitions (+0.016, +0.105, +0.084, +0.062). Timing (+0.048, +0.026, +0.054, −0.030), pitch and quality moved both ways, and rep3 lost on quality (−0.067). The winners usually added MFCC-per-state or statistics features with an ANOVA filter, and often a hard presence gate (`selection_deployable.csv`).
 - **Not done:** the audit-and-refine rounds (D47, D48) and the Phase 6 reruns (D49) were not run before this result, so they are now post hoc. The follow-up plan is D50.
 
+
+### Round 2: murmur-only heads and physics descriptors (D50, declared before results; confirmatory)
+Round 2 asked two narrow questions, holding detection fixed. Every cell uses C-simple's presence model and the same hard gate, so all of them call exactly the same children Normal. Scale: murmur-only mean macro recall. Rule: Better needs the 97.5% lower bound above 0 on all four partitions. Sources: `results/tables/overnight/round2/cells/round2_contrasts.json` / `.csv` and `joint_decoding.json` (code in `code/analysis/overnight/round2/`).
+
+| Partition | C1: murmur-only heads − all-children heads [97.5% CI] | C2: + physics block − murmur-only heads [97.5% CI] |
+|---|---|---|
+| primary | −0.038 [−0.080, +0.007] | +0.037 [+0.008, +0.069] |
+| rep1 | −0.021 [−0.068, +0.027] | +0.024 [−0.015, +0.065] |
+| rep2 | −0.033 [−0.076, +0.016] | +0.009 [−0.032, +0.052] |
+| rep3 | −0.016 [−0.069, +0.039] | +0.005 [−0.026, +0.034] |
+
+**Verdict: both Inconclusive.** By the declared rule, the presented model stays C-simple.
+
+- **C1:** training heads only on murmur children hurt on all four partitions, mainly timing (−0.142 on primary) and pitch. The Normal children seem to help the heads learn what the background sounds like.
+- **C2:** the 155 physics descriptors helped on all four partitions, and shape improved on every one (+0.032 to +0.074). The lower bound cleared 0 only on primary.
+- **Exploratory, joint timing × shape decoding on the all-children heads:** +0.027, +0.029, +0.044 and +0.049 (95% CI above 0 on rep2 and rep3).
+- **Descriptive, the hard gate with τ1.5 on C-simple's own cell:** main score +0.035, +0.036, +0.044 and +0.000.
+
+These consistent directions are post hoc, so any follow-up (physics descriptors on the all-children heads, plus joint decoding) must be declared before it runs.
+
+**Descriptive analyses on saved predictions (D50; `results/tables/overnight/round2/descriptive/SUMMARY.md` lists every source):**
+- **Murmur-only scale, D46 search − C-simple:** +0.009 [−0.031, +0.052], +0.044 [+0.006, +0.085], +0.060 [+0.023, +0.100] and −0.030 [−0.076, +0.014]. The same split as on the main score.
+- **Errors on murmur children:** averaged over tasks and partitions, C-simple calls 0.176 of them Normal and gives 0.285 the wrong type.
+- **Bayesian correlated t-test on the 20 D46 fold differences** (ρ 0.2, ROPE ±0.03): P(search worse) 0.013, P(practically equal) 0.623, P(search better) 0.365.
+- **Presence calibration:** expected calibration error falls from 0.108–0.132 (raw) to 0.035–0.056 after undoing the class weights, and to 0.029–0.037 with temperature scaling.
+- **Abstention:** keeping the 70% most confident children drops rare murmur classes first (shape Decrescendo 0.43 kept, quality Blowing 0.42), against 0.70–0.75 for Normal.
+- **Conformal sets:** cross-conformal sets reach about 0.90 coverage at α = 0.1 but only 0.76–0.80 at α = 0.2. With the standard score, per-class coverage for murmur classes is low (shape Plateau 0.30). A prior-adjusted score raises it to 0.74–0.97, with larger sets.
+- **Label ceiling:** 30 children have two records. Kappa between their two labels is 0.66 for timing, 0.56 for shape, 0.46 for pitch, 0.57 for quality and 0.71 for grading. The model's prediction on one record against the other record's label gives 0.46–0.83 (`label_ceiling_kappa.csv`).
+
 ## 4. Most-audible location (H2)
 Cohort: n = 120 four-spot murmur patients with an annotated location (TV 50, PV 47, MV 14, AV 9).
 

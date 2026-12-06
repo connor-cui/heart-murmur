@@ -4,8 +4,10 @@
 D46 verdict: **Inconclusive** for both contrasts (`results/tables/overnight/d46_verdict.json`, decisions.md "D46 result",
 REPORT.md "Pre-registered method grid"). Deployable: +0.018 / +0.048 / +0.050 / −0.013 (lower 95% > 0 on 2 of 4).
 Literature: `agents/literature/reports/Research grade audit and future work.md` and
-`Murmur method combinations and new methods.md`. **Next: D50 Round 2** (murmur-only hurdle heads, physics descriptor
-block, TabICL exploratory, joint decoding) plus saved-prediction analyses (Bayesian t-test, conformal, label ceiling).
+`Murmur method combinations and new methods.md`. **D50 Round 2 DONE (2026-12-06):** C1 (murmur-only heads) and C2 (physics block) both Inconclusive;
+C-simple stays the named model. Exploratory joint timing x shape decoding on R0 helped on 4/4 partitions. Descriptive
+analyses in `results/tables/overnight/round2/descriptive/`. R3 (TabICL) waits for the student's OK to download it.
+Next: declare Round 3 (physics block on all-children heads + joint decoding) before running.
 Phases 4–6 (D47–D49) not run; now post hoc. Still open: C-simple permutation nulls 3–5, the 750 Hz CNN14 rerun.
 
 

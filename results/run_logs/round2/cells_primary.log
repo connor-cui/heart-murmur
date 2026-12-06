@@ -1,0 +1,3 @@
+primary R1 results/experiments/round2/primary/R1.npz
+primary R2 results/experiments/round2/primary/R2.npz
+exit 0
