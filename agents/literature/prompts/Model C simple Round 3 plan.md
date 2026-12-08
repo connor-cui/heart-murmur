@@ -12,7 +12,7 @@ A heart murmur is the sound of blood flowing turbulently through the heart. Most
 
 ## Dataset
 
-The data is the CirCor DigiScope Phonocardiogram Dataset v1.0.3 from PhysioNet (Oliveira et al., 2022), the public training set of the 2022 PhysioNet Challenge. It holds 942 patient records and 3,163 recordings from two screening campaigns in Brazil in 2014 and 2015. Recordings were made at four chest spots (aortic, pulmonary, tricuspid and mitral), sampled 4,000 times a second, and last 5 to 65 seconds. Each one comes with a file in which experts marked every S1 sound, systole, S2 sound and diastole. The only model input is the audio. Age, sex, height and weight are used only to check errors by subgroup, and CirCor's Outcome field is left out because it is a clinical judgement, not a murmur label. The table shows the five targets.
+The data is the CirCor DigiScope Phonocardiogram Dataset v1.0.3 from PhysioNet (Oliveira et al., 2022), the public training set of the 2022 PhysioNet Challenge. It holds 942 patient records and 3,163 recordings from two screening campaigns in Brazil in 2014 and 2015. Recordings were made at four chest spots (aortic, pulmonary, tricuspid and mitral), sampled 4,000 times a second, and last 5 to 65 seconds. Each one comes with a file in which experts marked every S1 sound, systole, S2 sound and diastole. The only model input is the audio. Age, sex, height and weight are used only to check errors by subgroup, and CirCor's Outcome field is left out because it is a clinical judgement, not a murmur label. Table 1 shows the five targets.
 
 *Table 1.* The five tasks and how many records fall in each class. Normal means no murmur.
 
@@ -26,21 +26,21 @@ The data is the CirCor DigiScope Phonocardiogram Dataset v1.0.3 from PhysioNet (
 
 ### Preprocessing and cleaning
 
-Raw recordings and labels needed cleaning before any model could use them:
+Raw recordings and labels went through five cleaning steps before any model used them:
 
 
-- **Checking the download.** All 10,434 files were checked against the official SHA-256 list, with 0 failures.
-- **Choosing the cohort.** Only the 598 records with all four chest spots were kept, so every child has the same four inputs. They belong to 568 children, because 30 children were recorded in both campaigns; their two records are linked through CirCor's Additional ID so they always stay together.
-- **Cleaning labels.** "Unknown" labels and classes with a single example (Crescendo, Late-systolic, Musical) were removed task by task. A missing label is never turned into Normal, because that would teach the model that an unlabelled murmur is no murmur.
-- **Cleaning the sound.** Each recording is filtered to remove rumble below 20 Hz and scaled so its loudest point is 1. Heartbeats taken from the expert marks are kept only if their systole lasts 0.05 to 0.6 s and their diastole 0.05 to 1.6 s, which removes marking mistakes. When a spot was recorded twice, the two recordings' features are averaged.
-- **Scaling features safely.** Every feature is standardised using the training children only, so no information from test children leaks into training.
+- All 10,434 downloaded files were checked against the official SHA-256 list, with 0 failures.
+- Only the 598 records with all four chest spots were kept, so every child has the same four inputs. They belong to 568 children, because 30 children were recorded in both campaigns; CirCor's Additional ID links their two records so they always stay together.
+- "Unknown" labels and classes with a single example (Crescendo, Late-systolic, Musical) were removed task by task. A missing label is never turned into Normal, because that would teach the model that an unlabelled murmur is no murmur.
+- Each recording is filtered to remove rumble below 20 Hz and scaled so its loudest point is 1. Heartbeats taken from the expert marks are kept only if their systole lasts 0.05 to 0.6 s and their diastole 0.05 to 1.6 s, which removes marking mistakes. When a spot was recorded twice, the two recordings' features are averaged.
+- Every feature is standardised using the training children only, so no information from test children leaks into training.
 
 
 ## Methodology and results
 
 ### Models, in the order they were built
 
-Each model below answered a question raised by the one before it, in the order they were built.
+Each model below answered a question raised by the one before it.
 
 **Published baseline (B0-cw).** I first re-implemented the most recent published method for these labels: MFCC sound features from a 3-second window, a random forest or XGBoost per chest spot, and "most severe spot wins". Because 80% of children are Normal, I added balanced class weights (B0-cw) so rare classes count. It scored 0.456, which became the bar to beat.
 
@@ -56,7 +56,7 @@ Each model below answered a question raised by the one before it, in the order t
 
 ### Feature engineering choices
 
-Every setting below was chosen for a reason tied to how murmurs sound, and to the small number of children (about 470 per training set):
+Each setting below follows from how murmurs sound and from the small number of children (about 470 per training set):
 
 
 - **20 Hz high-pass filter.** Low enough to keep the deepest heart-sound energy at about 25 Hz, high enough to remove body movement and stethoscope handling. No upper cut-off, so everything up to 2,000 Hz, the most a 4,000-per-second recording can hold, is kept.
@@ -68,7 +68,7 @@ Every setting below was chosen for a reason tied to how murmurs sound, and to th
 
 ### Algorithms and hyperparameter tuning
 
-With 3,340 features and about 470 training children, a flexible model memorises the training data, so every model in the menu is linear and strongly regularised. The menu has four families and 17 settings, and each range was set on purpose:
+With 3,340 features and about 470 training children, a flexible model memorises the training data, so every model in the menu is linear and strongly regularised. The menu has four families and 17 settings:
 
 
 - **L2 logistic regression, C from 0.0003 to 0.1.** Small values of C mean a strong penalty on large weights, which this many features need. Extending the range ten times smaller helped on only 1 of 5 tasks, so the range was kept.
@@ -80,7 +80,7 @@ Logistic regression uses balanced class weights and LDA uses equal class priors,
 
 ### Train, validation and test splits
 
-Every split is made by child, so a child's four recordings, and both visits of a twice-recorded child, always stay in the same fold. The 598 records were divided into 5 outer folds with StratifiedGroupKFold, which keeps every class in every test fold. Five folds give about 120 test records each, which still holds 2 or 3 Mid-systolic children; more folds would leave some test folds with none. Inside each training set, 4 inner folds act as the validation sets: every setting is trained on three of them and checked on the fourth, and test children are never seen during any choice. The table shows the breakdown for the main partition.
+Every split is made by child, so a child's four recordings, and both visits of a twice-recorded child, always stay in the same fold. The 598 records were divided into 5 outer folds with StratifiedGroupKFold, which keeps every class in every test fold. Five folds give about 120 test records each, which still holds 2 or 3 Mid-systolic children; more folds would leave some test folds with none. Inside each training set, 4 inner folds act as the validation sets: every setting is trained on three of them and checked on the fourth, and test children are never seen during any choice. Table 2 shows the breakdown for the main partition.
 
 *Table 2.* How the records were split in the main partition. Each fold is the test set once; the other four folds are the training data, which is split again into four parts for validation.
 
@@ -96,7 +96,7 @@ Three checks show no leakage. A unit test confirms that no child appears in two 
 
 ### Results
 
-The table and Figures 1 to 3 compare the published baseline, the transformer network and both versions of C-simple. Macro scores are averaged over timing, shape, pitch and quality; murmur detection AUC measures how well the model ranks children with a murmur above those without.
+Table 3 and Figures 1 to 3 compare the published baseline, the transformer network and both versions of C-simple. Macro scores are averaged over timing, shape, pitch and quality; murmur detection AUC measures how well the model ranks children with a murmur above those without.
 
 *Table 3.* How each model performed on the main partition, averaged over timing, shape, pitch and quality, with the 95% interval for the main score. Higher is better in every column.
 
@@ -107,7 +107,7 @@ The table and Figures 1 to 3 compare the published baseline, the transformer net
 | C-simple, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.826 | 0.553 | 0.544 | 0.861 | 0.927 |
 | C-simple, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.838 | 0.568 | 0.562 | 0.885 | 0.929 |
 
-C-simple beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every task. Against the transformer network it is +0.054 [+0.004, +0.103] on the main partition, but only +0.044 and +0.039 on two other splits, where the intervals include zero, so it is at least as good, not proven better. The automatic version scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
+C-simple beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every task. Against the transformer network it is +0.054 [+0.004, +0.103] on the main partition, but only +0.044 and +0.039 on two other splits, where the intervals include zero, so C-simple is at least as good as the transformer but not proven better. The automatic version scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
 
 ![](../../../final_project/figures/report_scores.png)
 
@@ -140,11 +140,11 @@ Figure 4 shows how the score changes from one group of test children to the next
 
 ### Three results that look unusual
 
-**Grading and High pitch look too easy.** Grading scores 0.81 while timing scores 0.59, and High pitch is found 87% of the time (AUC 0.994). The reason is in how the features are built: the code places the four spots side by side in one row per child, so a murmur heard at all four spots lights up all four blocks. All 46 loud murmurs in the data are heard at all four spots, and 30 of the 31 High-pitch murmurs are loud. Part of each score therefore measures how widely a murmur spreads, not how loud or how high it is. The published baseline shows the same effect (High pitch found 94% of the time). This is why grading is kept out of the main score. C-simple still separates Soft from Loud at 0.807 among murmurs heard at all four spots, so spread is not the whole story.
+**Grading and High pitch look too easy.** Grading scores 0.81 while timing scores 0.59, and High pitch is found 87% of the time (AUC 0.994). The cause is the feature layout: the code places the four spots side by side in one row per child, so a murmur heard at all four spots lights up all four blocks. All 46 loud murmurs in the data are heard at all four spots, and 30 of the 31 High-pitch murmurs are loud. Part of each score therefore measures how widely a murmur spreads, not how loud or how high it is. The published baseline shows the same effect (High pitch found 94% of the time). This is why grading is kept out of the main score. C-simple still separates Soft from Loud at 0.807 among murmurs heard at all four spots, so spread explains only part of the grading score.
 
 **The automatic heartbeat finder did as well as the experts.** The experts' own marks should give the best features, yet the automatic version scored 0.647 against 0.644. It did better on timing (0.625 against 0.588) and quality (0.676 against 0.621) and worse on shape (0.578 against 0.630). The overall difference, +0.003 [−0.030, +0.038], is within noise. Two parts of the code explain the per-task swings. The finder's Viterbi decoder forces every beat into realistic lengths, so its beats are regular, while some expert-marked beats fail the length check and are dropped. Different beats give different features, so nested cross-validation picks different settings in some folds, and with classes of 12 to 72 children a few children decide each task.
 
-**Scores jump between test groups and between splits.** The automatic version scored 0.555 on test fold 2 but 0.706 on fold 5, and on four splits of the same children it ranged from 0.636 to 0.673, while the larger search went from +0.050 ahead to −0.013 behind. The fold table shows why: each test fold holds only 2 or 3 Mid-systolic children. In a fold with two, getting one more right raises Mid recall by 0.5, timing's macro recall by 0.125 and the main score by about 0.03. The fold seed in StratifiedGroupKFold decides where these few children land, so small classes make single-fold scores jumpy. This is why results are pooled over all folds and checked on four splits.
+**Scores jump between test groups and between splits.** The automatic version scored 0.555 on test fold 2 but 0.706 on fold 5, and on four splits of the same children it ranged from 0.636 to 0.673, while the larger search went from +0.050 ahead to −0.013 behind. Table 2 shows why: each test fold holds only 2 or 3 Mid-systolic children. In a fold with two, getting one more right raises Mid recall by 0.5, timing's macro recall by 0.125 and the main score by about 0.03. The fold seed in StratifiedGroupKFold decides where these few children land, so small classes make single-fold scores jumpy. This is why results are pooled over all folds and checked on four splits.
 
 ### Misclassifications
 
@@ -159,16 +159,16 @@ Some of these children may be mislabelled. All six main models are wrong on 5 of
 ### Limitations and trade-offs
 
 
-- **Very little data exists.** CirCor is the only public dataset with timing, shape, pitch and quality labels, and it has 568 usable children, with only 12 Mid-systolic cases. Other heart-sound datasets, such as PhysioNet 2016, are mostly adults and lack these labels. Using any of them would mean cleaning them first: converting sampling rates, filtering noise, finding heartbeats without expert marks and matching label definitions.
-- **Labels.** One annotator labelled every murmur, with only moderate agreement between visits, so label quality caps the score.
-- **Segmentation.** The cycle features need good heartbeat boundaries. With the rule-based detector they lost 0.108, while the transformer network barely moved. The trained finder fixes this, but it is one more part that must work on new equipment.
-- **Calibration.** The balanced class weights in the code push the average predicted chance of Normal to 0.64 when the true rate is 0.80, so the probabilities would need recalibrating before anyone read them as real chances.
-- **Simplicity against flexibility.** Every flexible method lost to regularised linear models at this sample size. I chose the simple, explainable model on purpose, knowing a flexible one might win with far more data.
+- CirCor is the only public dataset with timing, shape, pitch and quality labels, and it has 568 usable children, with only 12 Mid-systolic cases. Other heart-sound datasets, such as PhysioNet 2016, are mostly adults and lack these labels. Using any of them would mean cleaning them first: converting sampling rates, filtering noise, finding heartbeats without expert marks and matching label definitions.
+- One annotator labelled every murmur, and agreement between visits is only moderate, so label quality caps the score.
+- The cycle features need good heartbeat boundaries. With the rule-based detector they lost 0.108, while the transformer network barely moved. The trained finder fixes this, but it is one more part that must work on new equipment.
+- The balanced class weights in the code push the average predicted chance of Normal to 0.64 when the true rate is 0.80, so the probabilities would need recalibrating before anyone read them as real chances.
+- Every flexible method lost to regularised linear models at this sample size. I chose the simple, explainable model on purpose, knowing a flexible one might win with far more data.
 
 
 ## Conclusion and future work
 
-The biggest lesson is that what a model listens to matters more than how complex it is. Cutting each heartbeat into phase-aligned slices let simple linear models beat both the published method (+0.188 on the main score, and a murmur detection AUC of 0.929 against 0.795) and a pretrained transformer, while 13 model families gave nothing that 4 did not. The second lesson is about honesty. A search over 110 configurations looked better than it was until nested cross-validation and a shuffled-label run showed that picking the best one afterwards adds about 0.044 by luck. The last lesson is that data sets the ceiling: the model's mistakes collect in rare classes and soft murmurs, and part of them is label noise.
+Looking back, the features mattered more than the model. Cutting each heartbeat into phase-aligned slices let simple linear models beat both the published method (+0.188 on the main score, and a murmur detection AUC of 0.929 against 0.795) and a pretrained transformer, while 13 model families gave nothing that 4 did not. I also learned to distrust my own best result: a search over 110 configurations looked better than it was until nested cross-validation and a shuffled-label run showed that picking the best one afterwards adds about 0.044 by luck. Data also sets the ceiling. The model's mistakes collect in rare classes and soft murmurs, and part of them is label noise.
 
 If I continued the project, I would:
 
