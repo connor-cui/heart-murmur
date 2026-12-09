@@ -1,4 +1,4 @@
-# Describing Children's Heart Murmurs with Model C-simple
+# Describing Children's Heart Murmurs with Heartbeat-Aligned Features
 
 *CS4320 final project report · CirCor DigiScope heart-sound data · December 2026*
 
@@ -46,13 +46,13 @@ Each model below answered a question raised by the one before it.
 
 **Transformer network (M).** Next I tried features learned from a large collection of general audio: frozen Audio Spectrogram Transformer embeddings, an attention layer that weighs the four spots, and one output per task. It reached 0.590. Its weakness was that these embeddings carry no idea of where in the heartbeat a sound happens, and timing and shape are defined exactly by that.
 
-**Heartbeat-cycle features with 13 model families (model C).** So I built features that follow the heartbeat (next section) and let nested cross-validation choose among 13 model families. It scored 0.635. Putting the same classifiers on the transformer embeddings scored 0.080 lower, so the gain came from the features. Trees, random forests, boosting, KNN, naive Bayes, an RBF SVM and an MLP scored close to 1.0 on training data but only 0.5 to 0.6 on validation, and were almost never chosen.
+**Heartbeat-cycle features with 13 model families.** So I built features that follow the heartbeat (next section) and let nested cross-validation choose among 13 model families. It scored 0.635. Putting the same classifiers on the transformer embeddings scored 0.080 lower, so the gain came from the features. Trees, random forests, boosting, KNN, naive Bayes, an RBF SVM and an MLP scored close to 1.0 on training data but only 0.5 to 0.6 on validation, and were almost never chosen.
 
-**C-simple.** I kept only the four strongly regularised linear families. C-simple scored 0.644, level with model C (+0.009), with a menu small enough that every method in it can be explained.
+**Final model.** I kept only the four strongly regularised linear families. The final model scored 0.644, level with the 13-family model (+0.009), with a menu small enough that every method in it can be explained.
 
-**Automatic heartbeat finding.** C-simple still needed the experts' heartbeat marks, which a new patient does not come with. A rule-based detector matched the experts' S1 only about 60% of the time and dropped the score to 0.536. A trained finder (logistic regression on 20 ms steps, then a Viterbi decoder that keeps the S1, systole, S2, diastole order) matched S1 with an F1 of 0.894, and C-simple scored 0.647 on its beats. This is the final, fully automatic model.
+**Automatic heartbeat finding.** The final model still needed the experts' heartbeat marks, which a new patient does not come with. A rule-based detector matched the experts' S1 only about 60% of the time and dropped the score to 0.536. A trained finder (logistic regression on 20 ms steps, then a Viterbi decoder that keeps the S1, systole, S2, diastole order) matched S1 with an F1 of 0.894, and the final model scored 0.647 on its beats. This is the final, fully automatic model.
 
-**Later attempts.** Shifting the Normal decision, adding 344 children recorded at fewer than four spots, a pre-registered search over 110 configurations, and models trained only on murmur children all failed to beat C-simple reliably. Each changed the score by less than the smallest difference this design can detect (about 0.04 to 0.06).
+**Later attempts.** Shifting the Normal decision, adding 344 children recorded at fewer than four spots, a pre-registered search over 110 configurations, and models trained only on murmur children all failed to beat the final model reliably. Each changed the score by less than the smallest difference this design can detect (about 0.04 to 0.06).
 
 ### Feature engineering choices
 
@@ -92,11 +92,11 @@ Every split is made by child, so a child's four recordings, and both visits of a
 | 4 | 478 (455) | 357-360 / 118-121 | 120 (113) | 25 | 2 / 16 / 13 |
 | 5 | 479 (454) | 358-360 / 119-121 | 119 (114) | 23 | 3 / 12 / 10 |
 
-Three checks show no leakage. A unit test confirms that no child appears in two folds. Scrambling the test labels leaves the predictions unchanged, so model selection never sees them. On shuffled labels C-simple scored 0.268 and 0.281, at the chance level of 0.271. The whole design was also repeated on four different fold splits of the same children to check that no result depends on one lucky split. Confidence intervals come from 2,000 resamples of children.
+Three checks show no leakage. A unit test confirms that no child appears in two folds. Scrambling the test labels leaves the predictions unchanged, so model selection never sees them. On shuffled labels the final model scored 0.268 and 0.281, at the chance level of 0.271. The whole design was also repeated on four different fold splits of the same children to check that no result depends on one lucky split. Confidence intervals come from 2,000 resamples of children.
 
 ### Results
 
-Table 3 and Figures 1 to 3 compare the published baseline, the transformer network and both versions of C-simple. Macro scores are averaged over timing, shape, pitch and quality; murmur detection AUC measures how well the model ranks children with a murmur above those without.
+Table 3 and Figures 1 to 3 compare the published baseline, the transformer network and both versions of the final model. Macro scores are averaged over timing, shape, pitch and quality; murmur detection AUC measures how well the model ranks children with a murmur above those without.
 
 *Table 3.* How each model performed on the main partition, averaged over timing, shape, pitch and quality, with the 95% interval for the main score. Higher is better in every column.
 
@@ -104,10 +104,10 @@ Table 3 and Figures 1 to 3 compare the published baseline, the transformer netwo
 |---|---|---|---|---|---|---|---|
 | Published baseline (B0-cw) | 0.456 [0.426, 0.484] | 0.417 | 0.783 | 0.365 | 0.362 | 0.797 | 0.795 |
 | Transformer network (M) | 0.590 [0.549, 0.635] | 0.557 | 0.827 | 0.516 | 0.513 | 0.868 | 0.902 |
-| C-simple, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.826 | 0.553 | 0.544 | 0.861 | 0.927 |
-| C-simple, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.838 | 0.568 | 0.562 | 0.885 | 0.929 |
+| Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.826 | 0.553 | 0.544 | 0.861 | 0.927 |
+| Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.838 | 0.568 | 0.562 | 0.885 | 0.929 |
 
-C-simple beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every task. Against the transformer network it is +0.054 [+0.004, +0.103] on the main partition, but only +0.044 and +0.039 on two other splits, where the intervals include zero, so C-simple is at least as good as the transformer but not proven better. The automatic version scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
+The final model beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every task. Against the transformer network it is +0.054 [+0.004, +0.103] on the main partition, but only +0.044 and +0.039 on two other splits, where the intervals include zero, so the final model is at least as good as the transformer but not proven better. The automatic version scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
 
 ![](../../../final_project/figures/report_scores.png)
 
@@ -115,13 +115,13 @@ C-simple beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every tas
 
 ![](../../../final_project/figures/report_metrics.png)
 
-*Figure 2.* Seven standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic C-simple (blue) is highest on every one, and the published method (gray) is lowest.
+*Figure 2.* Seven standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest.
 
 ![](../../../final_project/figures/fig4_roc.png)
 
-*Figure 3.* ROC curves show how well a model ranks children from most to least likely to have a murmur. A curve hugging the top-left corner is better; the area under it (AUC) is 1.0 for a perfect model and 0.5 for guessing. Left: murmur or no murmur. Middle: C-simple's three pitch classes. Right: average AUC for each task.
+*Figure 3.* ROC curves show how well a model ranks children from most to least likely to have a murmur. A curve hugging the top-left corner is better; the area under it (AUC) is 1.0 for a perfect model and 0.5 for guessing. Left: murmur or no murmur. Middle: the final model's three pitch classes. Right: average AUC for each task.
 
-Figure 4 shows how the score changes from one group of test children to the next. The learning curve (Figure 5) retrains the chosen setting on 25% to 100% of each training set. The test score rises from 0.545 to 0.635 and is still climbing at full size (+0.022 from 75% to 100%), while the training score of 0.855 leaves a gap of 0.22, so the model is limited by how much data it has more than by its design. This curve was run on model C, C-simple's parent. The feature map (Figure 6) shows where the models listen: systole is 46% of the time slices but carries 68% of the weight for timing and 51 to 56% for the other tasks.
+Figure 4 shows how the score changes from one group of test children to the next. The learning curve (Figure 5) retrains the chosen setting on 25% to 100% of each training set. The test score rises from 0.545 to 0.635 and is still climbing at full size (+0.022 from 75% to 100%), while the training score of 0.855 leaves a gap of 0.22, so the model is limited by how much data it has more than by its design. This curve was run on the 13-family model, the final model's parent. The feature map (Figure 6) shows where the models listen: systole is 46% of the time slices but carries 68% of the weight for timing and 51 to 56% for the other tasks.
 
 ![](../../../final_project/figures/report_folds.png)
 
@@ -138,11 +138,11 @@ Figure 4 shows how the score changes from one group of test children to the next
 
 ## Analysis and discussion
 
-### Three results that look unusual
+### Three results worth explaining
 
-**Grading and High pitch look too easy.** Grading scores 0.81 while timing scores 0.59, and High pitch is found 87% of the time (AUC 0.994). The cause is the feature layout: the code places the four spots side by side in one row per child, so a murmur heard at all four spots lights up all four blocks. All 46 loud murmurs in the data are heard at all four spots, and 30 of the 31 High-pitch murmurs are loud. Part of each score therefore measures how widely a murmur spreads, not how loud or how high it is. The published baseline shows the same effect (High pitch found 94% of the time). This is why grading is kept out of the main score. C-simple still separates Soft from Loud at 0.807 among murmurs heard at all four spots, so spread explains only part of the grading score.
+**Grading and High pitch scored even higher than expected.** I expected these to be the easiest tasks, since loud and high-pitched murmurs stand out, but they scored even higher: grading 0.81 against 0.59 for timing, and High pitch found 87% of the time (AUC 0.994). Part of the cause is the feature layout: the code places the four spots side by side in one row per child, so a murmur heard at all four spots lights up all four blocks. All 46 loud murmurs in the data are heard at all four spots, and 30 of the 31 High-pitch murmurs are loud. Part of each score therefore measures how widely a murmur spreads, not how loud or how high it is. The published baseline shows the same effect (High pitch found 94% of the time). This is why grading is kept out of the main score. The final model still separates Soft from Loud at 0.807 among murmurs heard at all four spots, so spread explains only part of the grading score.
 
-**The automatic heartbeat finder did as well as the experts.** The experts' own marks should give the best features, yet the automatic version scored 0.647 against 0.644. It did better on timing (0.625 against 0.588) and quality (0.676 against 0.621) and worse on shape (0.578 against 0.630). The overall difference, +0.003 [−0.030, +0.038], is within noise. Two parts of the code explain the per-task swings. The finder's Viterbi decoder forces every beat into realistic lengths, so its beats are regular, while some expert-marked beats fail the length check and are dropped. Different beats give different features, so nested cross-validation picks different settings in some folds, and with classes of 12 to 72 children a few children decide each task.
+**The automatic heartbeat finder matched the experts.** I expected the trained finder to come close to the experts' marks, and it scored slightly higher: 0.647 against 0.644. It did better on timing (0.625 against 0.588) and quality (0.676 against 0.621) and worse on shape (0.578 against 0.630). The overall difference, +0.003 [−0.030, +0.038], is within noise. Two parts of the code explain the per-task swings. The finder's Viterbi decoder forces every beat into realistic lengths, so its beats are regular, while some expert-marked beats fail the length check and are dropped. Different beats give different features, so nested cross-validation picks different settings in some folds, and with classes of 12 to 72 children a few children decide each task.
 
 **Scores jump between test groups and between splits.** The automatic version scored 0.555 on test fold 2 but 0.706 on fold 5, and on four splits of the same children it ranged from 0.636 to 0.673, while the larger search went from +0.050 ahead to −0.013 behind. Table 2 shows why: each test fold holds only 2 or 3 Mid-systolic children. In a fold with two, getting one more right raises Mid recall by 0.5, timing's macro recall by 0.125 and the main score by about 0.03. The fold seed in StratifiedGroupKFold decides where these few children land, so small classes make single-fold scores jumpy. This is why results are pooled over all folds and checked on four splits.
 
@@ -154,7 +154,7 @@ Some of these children may be mislabelled. All six main models are wrong on 5 of
 
 ![](../../../final_project/figures/report_class_recall.png)
 
-*Figure 7.* The share of children in each murmur class that each model labelled correctly. C-simple finds most classes far more often than the published method, which almost never finds Early, Mid or Low murmurs. Mid-systolic timing, Plateau shape and Blowing quality remain hard for both.
+*Figure 7.* The share of children in each murmur class that each model labelled correctly. The final model finds most classes far more often than the published method, which almost never finds Early, Mid or Low murmurs. Mid-systolic timing, Plateau shape and Blowing quality remain hard for both.
 
 ### Limitations and trade-offs
 

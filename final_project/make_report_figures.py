@@ -1,4 +1,4 @@
-"""Figures for the Model C-simple report (Google Doc version). Every number is read from a saved results file.
+"""Figures for the final report (Google Doc version). Every number is read from a saved results file.
 
 Run from the project root:  .venv/Scripts/python.exe final_project/make_report_figures.py
 Writes final_project/figures/report_*.png
@@ -21,8 +21,8 @@ TASKS = ["timing", "shape", "pitch", "quality"]
 MODELS = [  # (label, main_endpoint row, metrics row, roc row, colour)
     ("Published baseline (B0-cw)", "B0-cw", "B0-cw (paper, weighted)", "B0-cw", "#9a9a9a"),
     ("Transformer network (M)", "M (AST attention)", "M (AST attention)", "M (AST attention)", "#f47230"),
-    ("C-simple, expert heartbeat marks", "C-simple (expert marks)", "C-simple", "C-simple (expert marks)", "#00b894"),
-    ("C-simple, automatic heartbeat finder", "C-simple (trained finder)",
+    ("Final model, expert heartbeat marks", "C-simple (expert marks)", "C-simple", "C-simple (expert marks)", "#00b894"),
+    ("Final model, automatic heartbeat finder", "C-simple (trained finder)",
      "C-simple, trained finder (D42 fix 1) [probabilities]", "C-simple (trained finder)", "#257de0"),
 ]
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -120,7 +120,7 @@ a.legend(frameon=False, fontsize=8.5, loc="lower left")
 parts = ["primary", "rep1", "rep2", "rep3"]
 x = np.arange(4)
 b.plot(x, d46.set_index("partition").loc[parts, "reference_main"], "-o", color="#257de0", lw=2, ms=7,
-       label="C-simple, automatic heartbeat finder")
+       label="Final model, automatic heartbeat finder")
 b.plot(x, d46.set_index("partition").loc[parts, "nested_main"], "-o", color="#6a4ce2", lw=2, ms=7,
        label="Pre-registered search (110 configurations)")
 b.set_xticks(x, ["Split 1", "Split 2", "Split 3", "Split 4"])
@@ -132,7 +132,7 @@ b.legend(frameon=False, fontsize=8.5, loc="upper left")
 fig.tight_layout()
 save(fig, "report_folds.png")
 
-# ---------------------------------------------------------------- 4. recall for every class: baseline vs C-simple
+# ---------------------------------------------------------------- 4. recall for every class: baseline vs final model
 classes = [("timing", "Early"), ("timing", "Mid"), ("timing", "Holo"), ("shape", "Decrescendo"),
            ("shape", "Diamond"), ("shape", "Plateau"), ("pitch", "Low"), ("pitch", "Medium"), ("pitch", "High"),
            ("quality", "Blowing"), ("quality", "Harsh")]
