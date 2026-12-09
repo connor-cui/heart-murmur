@@ -26,14 +26,14 @@ The data is the CirCor DigiScope Phonocardiogram Dataset v1.0.3 from PhysioNet (
 
 ### Preprocessing and cleaning
 
-Raw recordings and labels went through five cleaning steps before any model used them:
+I put the raw recordings and labels through five cleaning steps before any model used them:
 
 
-- All 10,434 downloaded files were checked against the official SHA-256 list, with 0 failures.
-- Only the 598 records with all four chest spots were kept, so every child has the same four inputs. They belong to 568 children, because 30 children were recorded in both campaigns; CirCor's Additional ID links their two records so they always stay together.
-- "Unknown" labels and classes with a single example (Crescendo, Late-systolic, Musical) were removed task by task. A missing label is never turned into Normal, because that would teach the model that an unlabelled murmur is no murmur.
-- Each recording is filtered to remove rumble below 20 Hz and scaled so its loudest point is 1. Heartbeats taken from the expert marks are kept only if their systole lasts 0.05 to 0.6 s and their diastole 0.05 to 1.6 s, which removes marking mistakes. When a spot was recorded twice, the two recordings' features are averaged.
-- Every feature is standardised using the training children only, so no information from test children leaks into training.
+- I first checked that every file had downloaded intact. PhysioNet publishes a SHA-256 fingerprint for each file, a long code calculated from the file's contents, and changing even one byte changes the fingerprint completely. I calculated the fingerprint of all 10,434 files I downloaded and compared each one with the official list. All of them matched, so no file was corrupted or cut short.
+- I kept only the 598 records with all four chest spots, so every child has the same four inputs. They belong to 568 children, because 30 children were recorded in both campaigns.
+- Some labels were "Unknown", and three classes (Crescendo, Late-systolic and Musical) had only one child each, too few to learn from. I dropped those children from that one task and kept them in the others. I never counted an unknown label as Normal, because that would teach the model that a murmur nobody could describe is no murmur at all.
+- I cleaned the sound of each recording in two steps. First, I removed everything below 20 Hz, the low rumble from the child moving and the stethoscope rubbing against skin. For this I used a high-pass filter, which lets high frequencies through and blocks low ones. I chose a 4th-order Butterworth filter because it cuts steeply below 20 Hz and barely changes anything above it, so the deepest heart sounds, at about 25 Hz, come through almost untouched. I ran the filter forward over the recording and then backward. A filter normally delays the sound slightly, and the backward pass cancels that delay, which matters because every feature is tied to an exact moment in the heartbeat. Second, I scaled each recording so its loudest point is 1, which removes differences in how hard the stethoscope was pressed. After cleaning, I kept only heartbeats whose systole lasted 0.05 to 0.6 s and whose diastole lasted 0.05 to 1.6 s, which throws out beats where the experts' marks were placed wrongly. When a spot was recorded twice, I averaged the two recordings' features.
+- Last, I rescaled every feature so it has an average of 0 and a spread of 1. The features come on very different scales, and the regularised models I used would otherwise treat a feature with big numbers as more important just because its numbers are big. I calculated each average and spread from the training children only and then applied those same numbers to the test children, treating them like new patients I had never seen. That way nothing about the test children leaks into training.
 
 
 ## Methodology and results
