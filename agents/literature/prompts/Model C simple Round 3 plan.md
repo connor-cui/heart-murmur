@@ -1,4 +1,4 @@
-# Describing Children's Heart Murmurs with Heartbeat-Aligned Features
+# Describing Children's Heart Murmurs with Multi-Task Classification
 
 *CS4320 final project report · CirCor DigiScope heart-sound data · December 2026*
 
