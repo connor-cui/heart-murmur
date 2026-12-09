@@ -146,7 +146,7 @@ Some of these children may be mislabeled. All six main models get 5 of the 12 Mi
 
 
 - CirCor is the only public dataset with timing, shape, pitch and quality labels, and it has 568 usable children, with limited cases on the rarer observations. Other heart-sound datasets, like PhysioNet 2016, are mostly adults, and lack these labels. Adding any of them would mean cleaning them first: converting sampling rates, filtering noise, finding heartbeats without expert marks and matching label definitions.
-- One annotator labeled every murmur, and labels from a child's two visits agree only moderately, so label quality puts a ceiling on the score.
+- A single expert labeled every murmur, so my model learned to describe murmurs the way that one person hears them. Doctors don't always agree on how a murmur sounds, and another cardiologist could label some of the same children differently, so the model can be marked wrong even when it matches a reasonable reading. Even this one expert's labels for children recorded twice agree only moderately, which puts a ceiling on how high the score can go.
 - I chose a simple model on purpose. At this sample size every flexible method lost to regularized linear models, and a linear model is one I can explain. With far more data, a flexible model might win.
 
 
