@@ -6,3 +6,6 @@ rep1 B quality results/experiments/round3/rep1/B_quality.npz
 b rep1 exit 0 Thu Dec 10 17:20:33 EST 2026
 rep3 B timing results/experiments/round3/rep3/B_timing.npz
 rep3 B shape results/experiments/round3/rep3/B_shape.npz
+rep3 B pitch results/experiments/round3/rep3/B_pitch.npz
+rep3 B quality results/experiments/round3/rep3/B_quality.npz
+b rep3 exit 0 Thu Dec 10 18:24:42 EST 2026
