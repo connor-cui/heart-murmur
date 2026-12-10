@@ -3,3 +3,6 @@ primary C timing fold 0 446 s
 primary C timing fold 1 1203 s
 primary C timing fold 2 1937 s
 primary C timing fold 3 2540 s
+primary C timing fold 4 3224 s
+primary C results/experiments/round3/primary/C_timing.npz
+c primary exit 0 Thu Dec 10 16:59:16 EST 2026
