@@ -17,3 +17,8 @@ rep2 C timing fold 0 551 s
 rep2 C timing fold 1 1076 s
 rep2 C timing fold 2 1539 s
 rep2 C timing fold 3 1968 s
+rep2 C timing fold 4 2403 s
+rep2 C results/experiments/round3/rep2/C_timing.npz
+c rep2 exit 0 Thu Dec 10 18:28:54 EST 2026
+rep3 C timing fold 0 378 s
+rep3 C timing fold 1 812 s
