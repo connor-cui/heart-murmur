@@ -37,3 +37,4 @@ Read this first after any crash or new session. Update it at every step. Never t
 
 ## Notes
 - 2026-12-10 16:02: the first launch (one run.sh with background lanes, one shared hidden console) lost every job but one to an interrupt (exit 130); no error in any log. Relaunched each lane as its own process group. rep4 marks had finished (S1 F1 0.894). First autocommit loop also failed: `git add` aborts when one path is missing; fixed to add only existing paths.
+- 2026-12-10: at the student's request, comments in code/model_c_simple/model_c_simple.py were rewritten (Claude and authorship tags removed, one-line section bullets). The parsed code (AST) is identical, so results cannot change. Its SHA-256 in results/run_logs/overnight/protected_hashes.txt was updated to the new file (f2bcbdb7cad9...).

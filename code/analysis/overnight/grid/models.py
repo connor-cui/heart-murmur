@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Classifiers, reductions and spot aggregation for the D46 grid.
+"""Classifiers, reductions and spot aggregation for the D46 grid.
 
 Every fitted step (scaler, ANOVA filter, PCA, PLS, LDA, audibility weights, resampling, bagging) is fitted inside
 `Pipeline.fit` on the training rows it is given, and only applied to the rows passed to `predict_proba`. Nothing

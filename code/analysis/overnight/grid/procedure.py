@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Tier 2 and the nested search procedure of D46.
+"""Tier 2 and the nested search procedure of D46.
 
 Tier 2 = levels computed from saved probabilities, no refit:
   calibration : one temperature per (cell, task, outer fold), fitted on that fold's pooled inner out-of-fold

@@ -1,4 +1,4 @@
-"""(Claude, overnight run) The D42 trained heartbeat finder again, but SAVING its beat marks, per partition.
+"""The D42 trained heartbeat finder again, but SAVING its beat marks, per partition.
 
 Why: the D42 caches (`cycle_trained_<partition>.npz`) keep only the 835-number vectors, not where the beats are.
 Grid levels that work beat by beat (other band layouts, phase bins, MFCC per state, beat pooling, beat bootstrap)

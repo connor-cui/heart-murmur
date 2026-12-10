@@ -1,4 +1,4 @@
-"""D37: the student's own implementations (archive.own_methods, adapted from P3) reproduce the
+"""D37: the course implementations (archive.own_methods, adapted from P3) reproduce the
 scikit-learn models they replace, and plug into model C without leaking test labels."""
 import numpy as np
 import pytest

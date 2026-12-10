@@ -1,4 +1,4 @@
-"""The student's own CS4320 implementations (D37), adapted from `ML_Class_26-27/P3.py`.
+"""CS4320 course implementations (D37), adapted from `ML_Class_26-27/P3.py`.
 
 P3 standardised the features by hand (ZMUV), trained logistic regression with a hand-written sigmoid
 `h(x, w, b)` and gradient descent, and added L1 (sign) or L2 (2 * l2 * w) penalty gradients. This module
@@ -93,7 +93,7 @@ def balanced_sample_weights(y):
 
 
 class OwnLogisticRegression(ClassifierMixin, BaseEstimator):
-    """Class-weighted logistic regression trained by the student's gradient descent (see module docstring).
+    """Class-weighted logistic regression trained by P3-style gradient descent (see module docstring).
 
     penalty "l2": gradient descent on the full-rank PCA scores of the training rows (exact).
     penalty "l1": proximal gradient descent on the features themselves.

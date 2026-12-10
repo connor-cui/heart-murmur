@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Phase 8: explanation figures and tables for the D46 grid. Descriptive only: nothing here
+"""Phase 8: explanation figures and tables for the D46 grid. Descriptive only: nothing here
 feeds back into any selection.
 
   python code/analysis/overnight/grid/explain.py --partition primary

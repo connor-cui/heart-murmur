@@ -1,4 +1,4 @@
-"""(Claude, Round 2) Descriptive analyses declared in D50, run on the SAVED D46 grid predictions.
+"""Descriptive analyses declared in D50, run on the SAVED D46 grid predictions.
 
     .venv/Scripts/python.exe code/analysis/overnight/round2/oof_analyses.py      (PYTHONPATH=code/src, OMP_NUM_THREADS=1)
 

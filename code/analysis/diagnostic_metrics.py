@@ -129,7 +129,7 @@ def task_metrics(task, sub, probs, grade_of):
     yhat = sub["y_pred"].to_numpy()
     row = {"task": task, "n": len(y)}
 
-    # (Connor's) the basic ones from class
+    # - basic scores: accuracy, balanced accuracy, recall, precision, F1
     row["accuracy"] = accuracy_score(y, yhat)
     row["macro_recall"] = balanced_accuracy_score(y, yhat)  # = UMS, the project's main score
     p, r, f, s = precision_recall_fscore_support(y, yhat, labels=classes, zero_division=0)
@@ -146,13 +146,13 @@ def task_metrics(task, sub, probs, grade_of):
     row["weighted_precision"] = np.sum(p * s) / np.sum(s)
     row["weighted_f1"] = f1_score(y, yhat, labels=classes, average="weighted", zero_division=0)
 
-    # (Claude) agreement scores that correct for chance
+    # - agreement scores that correct for chance
     row["mcc"] = matthews_corrcoef(y, yhat)
     row["kappa"] = cohen_kappa_score(y, yhat, labels=classes)
     if task == "grading":  # Normal < Soft < Loud is an order, so a 2-step miss should count more
         row["kappa_quadratic"] = cohen_kappa_score(y, yhat, labels=classes, weights="quadratic")
 
-    # (Claude) error split for the murmur-type tasks: was the murmur missed, or found with the wrong type?
+    # - error split for the murmur-type tasks: was the murmur missed, or found with the wrong type?
     has_murmur = y != "Normal"
     if task != "grading" and has_murmur.sum() > 0:
         m_y, m_yhat = y[has_murmur], yhat[has_murmur]
@@ -178,7 +178,7 @@ def task_metrics(task, sub, probs, grade_of):
     row["macro_recall_fold_max"] = np.max(per_fold)
     row["macro_recall_fold_sd"] = np.std(per_fold, ddof=1)
 
-    # (Connor's ROC/AUC from class; Claude added PR AUC, Brier and log loss) only when probabilities were saved
+    # - ROC AUC, PR AUC, Brier score and log loss, only when probabilities were saved
     pm = probability_matrix(task, sub, probs)
     if pm is not None:
         onehot = np.array([[1 if yi == c else 0 for c in classes] for yi in y])
@@ -204,7 +204,7 @@ def task_metrics(task, sub, probs, grade_of):
 
 
 def overfit_gap(folder):
-    """(Claude) For C-type runs: training score, inner-validation score and outer-test score of the chosen setup."""
+    """For C-type runs: training score, inner-validation score and outer-test score of the chosen setup."""
     sel_file = os.path.join(EXP, folder, "selected.csv")
     inner_file = os.path.join(EXP, folder, "inner_scores.csv")
     if not (os.path.exists(sel_file) and os.path.exists(inner_file)):

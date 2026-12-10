@@ -20,7 +20,7 @@ Families (the course topic each one demonstrates):
   gb        PCA(64) -> gradient boosting (histogram trees, sequential)
   mlp       multilayer perceptron (one ReLU hidden layer, L2 penalty, Adam)
 
-Implementation switch (D37, withdrawn): `impl="own"` was meant to swap in the student's own CS4320 code.
+Implementation switch (D37, withdrawn): `impl="own"` was meant to swap in the CS4320 course code (P3).
 That attempt never produced a result, so its code is in `code/archive/` and `impl="own"` now stops with
 an error. The default `impl="sklearn"` is the D34/D35 model, unchanged.
 
@@ -210,7 +210,7 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
         raise ValueError(impl)
     f, p = cfg.family, dict(cfg.p)
     own = impl == "own"
-    if own:  # D37 was withdrawn; the student's own code is kept in code/archive/ and not used
+    if own:  # D37 was withdrawn; the course code is kept in code/archive/ and not used
         raise ValueError("impl='own' is archived (D37 withdrawn): see code/archive/own_methods.py")
     if n_samples is not None:  # only binds on tiny smoke/test sets; real sets have >= 350 children, >= 768 features
         if "k" in p and p["k"]:
@@ -226,7 +226,7 @@ def make_pipeline(cfg: CourseConfig, n_classes: int, seed: int = 0, n_jobs: int 
     # C sets the penalty on big weights: smaller C = stronger penalty = simpler model.
     # L2 shrinks all weights a bit; L1 pushes most weights to exactly 0 (keeps only useful features).
     # class_weight="balanced": mistakes on rare classes count more, so rare murmurs aren't ignored.
-    def lr(C, l1=False):  # logistic regression: the student's gradient descent (own) or scikit-learn
+    def lr(C, l1=False):  # logistic regression: P3-style gradient descent (own) or scikit-learn
         if own:
             return OwnLogisticRegression(C=C, penalty="l1" if l1 else "l2")
         if l1:

@@ -3,7 +3,7 @@
   record:  python code/analysis/overnight/check_protected.py record
   check:   python code/analysis/overnight/check_protected.py check   (exit 1 if anything changed)
 
-Protected: the student's C-simple file and everything it reads (patients/recordings tables, the three
+Protected: the C-simple file and everything it reads (patients/recordings tables, the three
 original fold partitions, the CirCor .wav/.tsv files, the expert feature cache). Hashes are SHA-256.
 """
 import glob

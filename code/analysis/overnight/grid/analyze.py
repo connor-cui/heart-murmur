@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Score the D46 grid on one partition and label mode.
+"""Score the D46 grid on one partition and label mode.
 
   python code/analysis/overnight/grid/analyze.py --partition primary --labels real --workers 4
 

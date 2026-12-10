@@ -136,7 +136,7 @@ The file name is the run name: results are in `results/experiments/<date>-<time>
 ## `archive/`: never produced a result
 | File | Why it's here |
 |---|---|
-| `own_methods.py`, `test_own_methods.py`, `own_presence_readout.py`, `own_rule.py`, `own_arms.sh`, `c_own.yaml` | D37, model C with the student's own P3 code. The run stopped four times and was withdrawn. |
+| `own_methods.py`, `test_own_methods.py`, `own_presence_readout.py`, `own_rule.py`, `own_arms.sh`, `c_own.yaml` | D37, model C with the P3 course code. The run stopped four times and was withdrawn. |
 | `b0_class_weighted_allpatients.yaml`, `m_attention_mtl_allpatients.yaml` | settings for an all-patients cohort that was never run |
 
 ## Old names → new names

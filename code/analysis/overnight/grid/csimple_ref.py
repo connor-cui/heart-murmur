@@ -1,4 +1,4 @@
-"""(Claude, overnight run) The C-simple reference cell of the D46 grid.
+"""The C-simple reference cell of the D46 grid.
 
 The model functions below are copied verbatim from code/analysis/model_c_probabilities.py (which is itself the
 C-simple model of code/model_c_simple/model_c_simple.py with probabilities kept): the same 17 setups, the same

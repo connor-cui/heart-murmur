@@ -110,7 +110,7 @@ def _safe_load(path):
 
 @torch.no_grad()
 def adapt_batchnorm(net: Cnn14_8k, waves, var_floor: float = 1.0) -> Cnn14_8k:
-    """(Claude) AdaBN (Li et al., 2016, "Revisiting batch normalization for practical domain adaptation").
+    """AdaBN (Li et al., 2016, "Revisiting batch normalization for practical domain adaptation").
 
     Why (D27, D43): CNN14 learned its normalisation statistics on AudioSet, where most mel bands are
     around -35 dB. Heart sounds recorded at 4 kHz leave the upper bands near -100 dB, so after bn0 more

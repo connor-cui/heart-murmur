@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Run the D46 grid's Tier-1 cells: resumable, one fresh process per cell, RAM- and disk-aware.
+"""Run the D46 grid's Tier-1 cells: resumable, one fresh process per cell, RAM- and disk-aware.
 
   python code/analysis/overnight/grid/grid_run.py --partition primary --labels real --workers 4
   (rerunning the same command resumes: finished cells are skipped; a killed run loses at most the cells in flight)

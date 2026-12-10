@@ -1,4 +1,4 @@
-"""(Claude) D45: checks of the method on other people's heart-sound datasets (declared in docs/decisions.md, D45).
+"""D45: checks of the method on other people's heart-sound datasets (declared in docs/decisions.md, D45).
 
 No other public dataset has CirCor's murmur timing / shape / pitch / quality labels, so none of this is a second
 test of the main score. It checks parts of the method on recordings it has never seen:

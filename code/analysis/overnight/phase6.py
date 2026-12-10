@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Phase 6 (D49): two past methods rerun in C-simple's own pipeline.
+"""Phase 6 (D49): two past methods rerun in C-simple's own pipeline.
 
   python code/analysis/overnight/phase6.py aud <partition>           D30 rerun: audibility-weighted spot summary
   python code/analysis/overnight/phase6.py timing_extra <partition>  D44 rerun: partial-spot children, timing only

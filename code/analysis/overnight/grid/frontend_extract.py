@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Per-recording front ends for the D46 grid, computed once per segmentation source.
+"""Per-recording front ends for the D46 grid, computed once per segmentation source.
 
 Only per-recording, unsupervised transforms happen here (no labels, nothing fitted), so computing them once for
 all recordings is leakage-free. The D42 finder marks are already cross-fitted per partition (finder_marks.py).

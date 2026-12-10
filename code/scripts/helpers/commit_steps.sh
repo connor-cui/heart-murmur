@@ -29,7 +29,7 @@ while true; do
     "${GIT[@]}" add -- "${PATHS[@]}" 2>/dev/null
     if "${GIT[@]}" diff --cached --quiet; then echo "$name" >> "$STATE"; continue; fi
     msg="$(summary "$name")"
-    if "${GIT[@]}" commit -q -m "D37 run: step $name finished${msg:+ ($msg)}" -m "Automatic commit by code/scripts/helpers/commit_steps.sh when the step's .done marker appeared." -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; then
+    if "${GIT[@]}" commit -q -m "D37 run: step $name finished${msg:+ ($msg)}" -m "Automatic commit by code/scripts/helpers/commit_steps.sh when the step's .done marker appeared."; then
       echo "$name" >> "$STATE"
       "${GIT[@]}" push -q origin HEAD 2>>"$LOGDIR/commit_steps_err.txt" || echo "push failed for $name (will retry)" >> "$LOGDIR/commit_steps_err.txt"
     fi
@@ -38,7 +38,7 @@ while true; do
   if grep -qE "$FINAL|FAILED" "$LOGDIR/out.txt" 2>/dev/null; then
     sleep 5
     "${GIT[@]}" add -- "${PATHS[@]}" 2>/dev/null
-    "${GIT[@]}" diff --cached --quiet || { "${GIT[@]}" commit -q -m "D37 run: finished ($(grep -E "$FINAL|FAILED|not run" "$LOGDIR/out.txt" | tail -1))" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; "${GIT[@]}" push -q origin HEAD; }
+    "${GIT[@]}" diff --cached --quiet || { "${GIT[@]}" commit -q -m "D37 run: finished ($(grep -E "$FINAL|FAILED|not run" "$LOGDIR/out.txt" | tail -1))"; "${GIT[@]}" push -q origin HEAD; }
     exit 0
   fi
   sleep 60

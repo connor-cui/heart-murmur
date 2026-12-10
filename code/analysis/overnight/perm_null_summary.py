@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Phase 1 negative control: C-simple's own pipeline (expert marks, primary partition) on
+"""Phase 1 negative control: C-simple's own pipeline (expert marks, primary partition) on
 grouped label permutations (runner.labels_for('null<s>'): whole children permuted, children seen twice permuted
 among themselves, all task labels moving together). UMS should sit at chance (1/K per task; main score 0.271).
 

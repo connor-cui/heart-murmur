@@ -157,7 +157,7 @@ def main():
         full, mode = True, "synthetic"
     workers = args.workers or cfg.get("workers", 4)
     seed = cfg.get("seed", 0)
-    impl = cfg.get("implementation", "sklearn")  # D37: "own" = the student's P3 code (archive.own_methods)
+    impl = cfg.get("implementation", "sklearn")  # D37: "own" = the P3 course code (archive.own_methods)
 
     run_id = time.strftime("%Y%m%d-%H%M%S") + f"_{cfg['name']}_{mode}" + (f"_split-{SPLIT_TAG}" if SPLIT_TAG else "")
     out_dir = EXPERIMENTS / run_id

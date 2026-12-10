@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Shared pieces for the D46 grid: cohort, labels, folds, scoring, atomic files.
+"""Shared pieces for the D46 grid: cohort, labels, folds, scoring, atomic files.
 
 Everything here reads the protected inputs read-only (patients.csv, recordings.csv, the fold files) and
 never writes to them.

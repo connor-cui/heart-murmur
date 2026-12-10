@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Writes code/configs/grid/grid.yaml: the D46 Round-1 grid, declared before any grid result.
+"""Writes code/configs/grid/grid.yaml: the D46 Round-1 grid, declared before any grid result.
 
 Each cell gets a block, a priority (H / M / L / C / REF), and a cost estimate from the D46 pilot timings
 (results/tables/overnight/pilot_timing.csv; one worker, measured on the shared, loaded laptop). Cells run in the

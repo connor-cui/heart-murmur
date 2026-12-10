@@ -1,4 +1,4 @@
-"""(Claude) A heartbeat finder that LEARNS from the experts' marks, to fix the automatic version of model C.
+"""A heartbeat finder that LEARNS from the experts' marks, to fix the automatic version of model C.
 
 Why: model C needs to know where each heartbeat's S1, systole, S2 and diastole are. With the experts' marks
 it scores 0.644; with the old rule-based finder (heartbeat_detector.py) it falls to about 0.57, because that
@@ -9,7 +9,7 @@ method: a classifier per time step, then a decoder that forces the S1 -> systole
 How it works:
   1. Every 20 ms (50 times a second), measure the loudness in 5 pitch bands, plus the same numbers a little
      before and after (so it sees the shape of the sound around that moment): 35 numbers per time step.
-  2. (Connor's) Logistic regression learns, from the experts' marks, which of the 4 states each time step is in.
+  2. Logistic regression learns, from the experts' marks, which of the 4 states each time step is in.
   3. Decoder (Viterbi): find the single sequence of states that agrees best with step 2 while following the
      heart's order (S1, systole, S2, diastole, S1, ...) and keeping each state's length realistic
      (S1 40-200 ms, systole 60-600 ms, S2 40-160 ms, diastole 60-1600 ms).
@@ -114,7 +114,7 @@ def path_to_marks(path):
 
 
 def train_finder(recs, seed):
-    # (Connor's) logistic regression on the marked time steps of up to 1,200 recordings (every 2nd step, for speed)
+    # - logistic regression on the marked time steps of up to 1,200 recordings (every 2nd step, for speed)
     recs = recs.sample(min(1200, len(recs)), random_state=seed)
     xs, ys = [], []
     for _, r in recs.iterrows():

@@ -1,4 +1,4 @@
-"""D37 readout: murmur presence the P3 way, with the student's own code (primary partition, explanatory).
+"""D37 readout: murmur presence the P3 way, with the course code (primary partition, explanatory).
 
 P3 (`ML_Class_26-27/P3.py`) standardised by hand, trained sigmoid logistic regression by gradient
 descent, compared models by ROC AUC and put false negatives first ("missing a malignant tumor could delay

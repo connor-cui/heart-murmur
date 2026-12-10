@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Run ONE grid cell in its own process:  python cell_cli.py '<spec json>' <partition> <labels>
+"""Run ONE grid cell in its own process:  python cell_cli.py '<spec json>' <partition> <labels>
 Used by grid_run.py (one fresh subprocess per cell; replaces ProcessPoolExecutor(max_tasks_per_child=1), which hung
 in Python 3.12 on 2026-12-04: submitted cells never started)."""
 import os

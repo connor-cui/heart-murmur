@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# D37: model C with the student's own CS4320 code (C-own), the P3-style presence readout, and, only if
+# D37: model C with the CS4320 course code (C-own), the P3-style presence readout, and, only if
 # C-own passes the D37 rule on the primary partition, C-own on the two replicate partitions.
 # Resumable (.done markers in results/run_logs/own_arms/). One step at a time.
 set -uo pipefail

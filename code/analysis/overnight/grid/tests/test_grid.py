@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Unit tests for the D46 grid, run before any grid result exists.
+"""Unit tests for the D46 grid, run before any grid result exists.
 
   PYTHONPATH=code/src OMP_NUM_THREADS=1 .venv/Scripts/python.exe -m pytest -q code/analysis/overnight/grid/tests
 The slow reproduction test (C-simple cell vs model_c_probabilities.py) runs with  -m slow  or GRID_SLOW=1.

@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Phase 2 step 1: time Tier-1 levels on ONE inner fold, before D46. Prints and saves times
+"""Phase 2 step 1: time Tier-1 levels on ONE inner fold, before D46. Prints and saves times
 and peak memory only; no score of any kind is computed or printed (the selection scores are discarded).
 
 Run: python code/analysis/overnight/grid/pilot_timing.py <source or 'cache'> [levels...]

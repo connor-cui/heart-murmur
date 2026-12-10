@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Turn a cell's front-end spec into per-child arrays.
+"""Turn a cell's front-end spec into per-child arrays.
 
 X has shape (children, 4 spots, p): each spot's vector is the mean over that spot's primary recordings, exactly as
 model_c_probabilities.py builds it (a missing spot stays all zeros). Spot aggregation happens later, inside the

@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Quick null check before real labels (D46 null rule, single inner run, no shortlist re-score):
+"""Quick null check before real labels (D46 null rule, single inner run, no shortlist re-score):
 the nested estimate of the procedure on the label-permutation null must sit at chance (0.271). The full null
 analysis with the shortlist re-score is analyze.py --labels null1.
 Out: results/tables/overnight/primary_null1/quick_null_check.json"""

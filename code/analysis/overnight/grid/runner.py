@@ -1,4 +1,4 @@
-"""(Claude, overnight run) Fit one Tier-1 grid cell with nested cross-validation and save everything Tier 2 needs.
+"""Fit one Tier-1 grid cell with nested cross-validation and save everything Tier 2 needs.
 
 A cell = front end (segmenter, clean-up, band layout, phase bins, beat aggregation, added family) x spot
 aggregation x reduction x classifier x imbalance x augmentation x ensembling. For every fitted task (the five

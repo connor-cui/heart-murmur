@@ -6,7 +6,7 @@
 # saves the probabilities. With the expert heartbeat features its labels must equal the saved C-simple
 # predictions exactly (checked at the end).
 #
-# The fix tested here, "Normal offset" (Claude): the models are trained with class weights, which push
+# The fix tested here, "Normal offset": the models are trained with class weights, which push
 # them to call rare murmur types more often. Whether that push is too strong or too weak is a decision-rule
 # question, not a features question. So after inner cross-validation picks the setup, the same inner folds
 # pick one extra number b: the model's score for "Normal" is moved by b before taking the most likely class.
