@@ -8,3 +8,5 @@ S1 agreement (plain, rep4): F1 0.894
 minutes: 8.8
 marks plain rep4 exit 0 Thu Dec 10 15:43:59 EST 2026
 == start Thu Dec 10 16:05:01 EST 2026
+plain_rep4__none: 2406 recordings, median beats 36.0, 67.5 min
+frontend plain_rep4__none exit 0 Thu Dec 10 17:12:40 EST 2026
