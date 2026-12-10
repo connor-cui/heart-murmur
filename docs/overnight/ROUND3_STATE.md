@@ -26,9 +26,9 @@ Read this first after any crash or new session. Update it at every step. Never t
 
 ## To resume after a crash
 1. Check which processes still run: `powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | Select ProcessId, CommandLine"`.
-2. Rename any partial outputs? Not needed: every output is written atomically, so a killed job leaves no partial file.
+2. Partial outputs: none to clean up. Every output is written atomically, so a killed job leaves no partial file.
 3. Relaunch whatever is not running (each skips finished work), detached:
-   `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='"C:\Program Files\Gitinash.exe" /d/claude_runs/heart_round3/<script>.sh'}`
+   `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='"C:/Program Files/Git/bin/bash.exe" /d/claude_runs/heart_round3/<script>.sh'}`
    for `rep4_pipeline.sh`, `run.sh` and `autocommit.sh`.
 4. When `run.log` says "all done": read `results/tables/overnight/round3/chain_contrasts.json`, write the D51 result into docs/decisions.md, update STATE.md, progress_log.md and ai_log.md, then `touch results/run_logs/round3/DONE`.
 
