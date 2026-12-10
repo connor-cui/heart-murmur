@@ -1,2 +1,5 @@
 == start Thu Dec 10 16:05:08 EST 2026
 primary B timing results/experiments/round3/primary/B_timing.npz
+D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\cross_decomposition\_pls.py:104: ConvergenceWarning: Maximum number of iterations reached
+  warnings.warn("Maximum number of iterations reached", ConvergenceWarning)
+primary B shape results/experiments/round3/primary/B_shape.npz
