@@ -19,17 +19,21 @@ Read this first after any crash or new session. Update it at every step. Never t
 | 10 | Score all contrasts on 5 partitions | queued in run.sh (4-partition score first, then all) | results/tables/overnight/round3/ |
 | 11 | Write D51 result, STATE.md, progress_log, ai_log | pending | |
 
-## Running jobs (started 2026-12-10 ~15:35-15:50 EST, detached via WMI)
-- `/d/claude_runs/heart_round3/rep4_pipeline.sh` (PID 7524): marks -> front end -> rep4 ref cell. Log `results/run_logs/round3/rep4_pipeline.log`.
-- `/d/claude_runs/heart_round3/run.sh` (PID 28516): B and C on 4 partitions, 4-partition score, then rep4 B, C and the final score. Log `results/run_logs/round3/run.log`.
-- `/d/claude_runs/heart_round3/autocommit.sh` (PID 35540): every 15 min hash check + commit/push of Round 3 outputs; stops when `results/run_logs/round3/DONE` exists.
+## Running jobs (relaunched 2026-12-10 ~16:15 EST; each its own WMI process, new process group, no window)
+- `rep4_pipeline.sh`: front end plain_rep4__none -> rep4 C-simple ref cell (marks already done). Log `results/run_logs/round3/rep4_pipeline.log`.
+- `lane.sh b primary rep2`, `lane.sh b rep1 rep3`, `lane.sh b rep4` (waits for the rep4 ref cell): step B heads. Logs `results/run_logs/round3/lane_b_*.log`.
+- `lane.sh c primary rep1 rep2 rep3 rep4`: step C TabICL timing head. Log `lane_c_*.log`.
+- `finish.sh`: scores the 4 old partitions when their heads exist, then all 5. Exit lines go to `run.log`.
+- `autocommit.sh`: every 15 min hash check + commit/push of Round 3 outputs; stops at `results/run_logs/round3/DONE`.
 
 ## To resume after a crash
-1. Check which processes still run: `powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='bash.exe'\" | Select ProcessId, CommandLine"`.
+1. See what still runs: PowerShell `Get-CimInstance Win32_Process -Filter "Name='bash.exe'" | Select ProcessId, CommandLine`.
 2. Partial outputs: none to clean up. Every output is written atomically, so a killed job leaves no partial file.
-3. Relaunch whatever is not running (each skips finished work), detached:
-   `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='"C:/Program Files/Git/bin/bash.exe" /d/claude_runs/heart_round3/<script>.sh'}`
-   for `rep4_pipeline.sh`, `run.sh` and `autocommit.sh`.
-4. When `run.log` says "all done": read `results/tables/overnight/round3/chain_contrasts.json`, write the D51 result into docs/decisions.md, update STATE.md, progress_log.md and ai_log.md, then `touch results/run_logs/round3/DONE`.
+3. Relaunch only what is missing (every script skips finished files), from PowerShell:
+   `$s = New-CimInstance -ClassName Win32_ProcessStartup -ClientOnly -Property @{CreateFlags=[uint32]0x08000200; ShowWindow=[uint16]0}`
+   `Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine='"C:/Program Files/Git/bin/bash.exe" /d/claude_runs/heart_round3/<script and args>'; ProcessStartupInformation=$s}`
+   Scripts: `rep4_pipeline.sh`, the four `lane.sh ...` lines above, `finish.sh`, `autocommit.sh`.
+4. When `run.log` says "all done": read `results/tables/overnight/round3/chain_contrasts.json`, write the D51 result into docs/decisions.md, update STATE.md, progress_log.md and ai_log.md, then create `results/run_logs/round3/DONE`.
 
 ## Notes
+- 2026-12-10 16:02: the first launch (one run.sh with background lanes, one shared hidden console) lost every job but one to an interrupt (exit 130); no error in any log. Relaunched each lane as its own process group. rep4 marks had finished (S1 F1 0.894). First autocommit loop also failed: `git add` aborts when one path is missing; fixed to add only existing paths.
