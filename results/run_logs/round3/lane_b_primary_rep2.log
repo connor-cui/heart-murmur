@@ -7,3 +7,4 @@ primary B pitch results/experiments/round3/primary/B_pitch.npz
 primary B quality results/experiments/round3/primary/B_quality.npz
 b primary exit 0 Thu Dec 10 17:20:57 EST 2026
 rep2 B timing results/experiments/round3/rep2/B_timing.npz
+rep2 B shape results/experiments/round3/rep2/B_shape.npz
