@@ -1,0 +1,5 @@
+phase,n_marked,median_s,slices,median_slice_ms
+S1,52016,0.12,3,40.0
+systole,51464,0.14,12,11.7
+S2,51542,0.1,3,33.3
+diastole,52007,0.22,8,27.5
