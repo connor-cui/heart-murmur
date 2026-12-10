@@ -1,0 +1,36 @@
+{
+  "seed": 59,
+  "rank": 4,
+  "imbalance_score": 0.3414634146341465,
+  "n_outer": 5,
+  "n_inner": 4,
+  "grouping": "group_id (Patient ID joined with Additional ID)",
+  "candidate_seeds": "0..99",
+  "selection_criterion": "min worst relative deviation of four-spot Formulation-A class counts per fold"
+}
+      class    cohort         task  fold0  fold1  fold2  fold3  fold4
+       Loud four_spot      grading     11      9      8      9      9
+     Normal four_spot      grading     93     93     93     93     93
+       Soft four_spot      grading     13     14     16     14     16
+      Early four_spot       timing      8      8     11      6      8
+       Holo four_spot       timing     14     13     11     13     14
+        Mid four_spot       timing      2      2      2      3      3
+     Normal four_spot       timing     93     93     93     93     93
+Decrescendo four_spot        shape      5      5      5      4      5
+    Diamond four_spot        shape      4      4      4      5      5
+     Normal four_spot        shape     93     93     93     93     93
+    Plateau four_spot        shape     15     14     15     13     15
+       High four_spot        pitch      5      8      5      5      8
+        Low four_spot        pitch     12     10     13     10     10
+     Medium four_spot        pitch      7      5      6      8      7
+     Normal four_spot        pitch     93     93     93     93     93
+    Blowing four_spot      quality     10     10     14      8     11
+      Harsh four_spot      quality     13     13     10     15     14
+     Normal four_spot      quality     93     93     93     93     93
+     Absent four_spot     presence     93     93     93     93     93
+    Present four_spot     presence     24     23     24     24     25
+    Unknown four_spot     presence      3      3      3      2      2
+         AV four_spot most_audible      2      3      2      1      1
+         MV four_spot most_audible      4      1      2      1      6
+         PV four_spot most_audible      9      8     10     12      8
+         TV four_spot most_audible      9     11     10     10     10
