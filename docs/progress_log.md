@@ -230,3 +230,8 @@ All times are local system time (EST) from `date`.
   - HLS-CMDS manikin: all early systolic murmurs found, mid systolic mostly missed, and every murmur found was given timing Holo.
 - Two runs crashed and were rerun unchanged after the fix: BMD-HS grouping ("N/A" text in the label columns) and the HLS feature save (a `file` keyword clash in `np.savez_compressed`).
 - The D43 explanatory CNN14 run at 750 Hz (`m_cnn14_8k_adabn_750`, started 11:37) was still extracting embeddings at 14:40, using CPU; not yet scored.
+
+## 2026-12-10 — Round 3 chain (D51)
+- Declared before any result, with a fresh fold split (rep4) made afterwards. Steps: A (decision step on C-simple's probabilities), B (adds D50's physics descriptors), C (TabICL timing head).
+- All three contrasts Inconclusive. A − C-simple was above 0 on 4 of 5 partitions (rep3 missed: +0.019 [−0.004, +0.042]); on rep4 alone +0.039 [+0.011, +0.068]. B − A was about 0 everywhere. C − B gained timing on every partition (+0.053 to +0.097) but no interval cleared 0.
+- Named model: C-simple, unchanged. Outputs in `results/tables/overnight/round3/`, logs in `results/run_logs/round3/`.

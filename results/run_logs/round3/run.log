@@ -10,3 +10,6 @@ c rep2 exit 0 Thu Dec 10 18:28:54 EST 2026
 c rep3 exit 0 Thu Dec 10 19:06:30 EST 2026
 score (4 partitions) exit 0 Thu Dec 10 19:08:13 EST 2026
 b rep4 exit 0 Thu Dec 10 19:21:38 EST 2026
+c rep4 exit 0 Thu Dec 10 19:41:02 EST 2026
+score (all) exit 0 Thu Dec 10 19:43:09 EST 2026
+== all done Thu Dec 10 19:43:09 EST 2026
