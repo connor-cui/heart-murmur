@@ -95,21 +95,21 @@ Table 3 and Figures 1 to 3 compare four models: the published baseline, the smal
 | Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.544 | 0.861 | 0.927 |
 | Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.562 | 0.885 | 0.929 |
 
-The automatic version of the final model is the best on every measure, with a main score of 0.647 and a murmur detection AUC of 0.929. The final model beats the published baseline by 0.19 and the small CNN by 0.08 on the main score, and both gaps stay above zero across the 95% intervals. The small CNN lands between the baseline and the final model.
+The automatic version of the final model is the best on every measure, with a main score of 0.647 and a murmur detection AUC of 0.929. The final model beats the published baseline by 0.19 and the small CNN by 0.08 on the main score. 
 
 ![](../../../final_project/figures/report_scores.png)
 
-*Figure 1.* How well each model describes murmurs. Left: one overall score per model, where higher is better, the dashed line is what random guessing would score, and the black whiskers show the range the score would likely fall in with a different sample of children. Right: the same score for each murmur property.
+*Figure 1.* How well each model describes murmurs. Left: one overall score per model, where higher is better, the dashed line is what random guessing would score, and the black brackets show the range the score would likely fall in with a different sample of children. Right: each model's macro recall on each task, including grading.
 
 ![](../../../final_project/figures/report_metrics.png)
 
-*Figure 2.* Five standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest on most.
+*Figure 2.* Five standard ways of grading a classifier, averaged over the four main tasks. 1.0 is the score for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest on most.
 
 ![](../../../final_project/figures/report_roc.png)
 
-*Figure 3.* ROC curves show how well a model ranks children from most to least likely to have a murmur. A curve hugging the top-left corner is better; the area under it (AUC) is 1.0 for a perfect model and 0.5 for guessing. Left: murmur or no murmur. Middle: the final model's three pitch classes. Right: average AUC for each task.
+*Figure 3.* ROC curves show how well a model ranks children from most to least likely to have a murmur. Left: how well each model separates children with a murmur from children without one. Middle: how well the final model with the experts' marks picks out each pitch class (Low, Medium or High) from the rest. Right: each model's average AUC on each task.
 
-Figure 4 shows how the score changes from one group of test children to the next. For the learning curve (Figure 5), I retrained the chosen setting on 25% to 100% of each training set. The test score rises from 0.545 to 0.635 and is still climbing at full size (+0.022 from 75% to 100%), while the training score of 0.855 leaves a gap of 0.22. So the model is held back more by how much data it has than by its design. I ran this curve on an earlier version of the final model that picked from a longer list of methods. The feature map (Figure 6) shows where the final model listens: systole is 46% of the time slices but carries 68% of the weight for timing and 51 to 56% for the other tasks.
+Figure 4 shows how each model’s score changes from one group of test children to the next. For the learning curve (Figure 5), I retrained the model on a quarter, a half, three quarters and all of each training set. The test score is still climbing at full size, reaching 0.635, so the model is held back more by how little data it has than by its design. I ran this curve on an earlier version of the final model that picked from a longer list of methods. The feature map (Figure 6) shows where the final model listens: systole is less than half of each heartbeat but carries most of the weight for every task.
 
 ![](../../../final_project/figures/report_folds.png)
 
