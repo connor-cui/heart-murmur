@@ -12,6 +12,7 @@ committing often.
       report `agents/literature/reports/Rare murmur class fixes.md`.
 
 ## Next
+- [x] D52 declared in `docs/decisions.md` (shared gate + inner-tuned tau; top-3 averaging). rep4 expert cell fitting in a detached process (log `results/run_logs/round4/rep4_expert.log`).
 - [ ] Declare D52 in `docs/decisions.md` before any result.
 - [ ] Run D52, commit each step's outputs.
 
