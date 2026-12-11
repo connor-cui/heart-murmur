@@ -166,18 +166,20 @@ for x, v in zip(range(1, 5), d46.loc[parts, "reference_main"]):
     b.text(x, v + 0.004, f"{v:.3f}", ha="center", fontsize=8)
 save(fig, "report_folds.png")
 
-# - Figure 5: learning curve on 25% to 100% of each training set
-lc = pd.read_csv(f"{DIAG}/overnight/primary/learning_curve_d36/learning_curve.csv")
-lc = lc[lc.task.isin(TASKS)]
+# - Figure 5: learning curve of the final model (expert marks) on 25% to 100% of each training set
+lc = pd.read_csv(f"{DIAG}/overnight/primary/learning_curve_csimple/learning_curve.csv")
 g = lc.groupby(["fraction", "draw"]).agg(test=("test_ums", "mean"), train=("train_ums", "mean"),
                                           n=("n_train_mean", "mean")).reset_index()
 s = g.groupby("fraction").agg(test=("test", "mean"), test_sd=("test", "std"), train=("train", "mean"),
                               n=("n", "mean")).reset_index()
 fig, ax = plt.subplots(figsize=(7, 3.8))
-ax.plot(s.n, s.train, "o-", color="tab:orange", label="Training children")
+ax.plot(s.n, s.train, "o-", color="tab:orange", label="Children it trained on")
 ax.errorbar(s.n, s.test, yerr=s.test_sd.fillna(0), fmt="o-", color="tab:blue", capsize=3,
-            label="Held-out test children")
-ax.set_xlabel("Training children per fold")
+            label="New children it never saw")
+for x, v in zip(s.n, s.test):
+    ax.text(x, v - 0.045, f"{v:.3f}", ha="center", fontsize=8, color="tab:blue")
+ax.set_xticks(s.n, [f"{int(f * 100)}%\n({n:.0f})" for f, n in zip(s.fraction, s.n)])
+ax.set_xlabel("Share of the training set used (children)")
 ax.set_ylabel("Main score")
 ax.set_ylim(0.4, 1)
 ax.legend(loc="center right")
