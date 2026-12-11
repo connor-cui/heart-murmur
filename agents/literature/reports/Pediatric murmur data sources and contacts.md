@@ -1,5 +1,7 @@
 # Ask for scores before asking for data
 
+**Update 2026-12-11:** the student decided the model is not ready for an outside test, so the emails now ask for training data first (see the email section). The ranking and the facts below still hold; read the "smallest ask" column as the later testing stage.
+
 The best chance of new labeled murmur data is the CirCor team itself, and the ask most likely to work is small: have them run your packaged model on the held-back CirCor recordings and send back per-class scores. Only the CirCor group (Jorge Oliveira, Miguel Coimbra and Francesco Renna in Porto) holds recordings labeled with the same timing, shape, pitch, quality and grade scheme your model predicts. No other public or private pediatric collection found in this search carries those labels. The second route is the official one. The PhysioNet Challenge team at Emory can score past-Challenge entries on the hidden test set "subject to available resources", but it only scored murmur presence and outcome, never the characterization labels ([Moody Challenge FAQ](https://moody-challenge.physionet.org/faq/)). Hospital collections at Johns Hopkins (CARD) and Children's National are larger. They are labeled mostly by diagnosis, so they can test whether your predictions make clinical sense, but they cannot score mid-systolic, plateau or blowing directly. Expect silence from most people you email: in the largest study of data requests, 81% of authors never replied and 6.8% shared data ([Gabelica et al. 2022](https://doi.org/10.1016/j.jclinepi.2022.05.019)). You also cannot sign a data use agreement yourself, so anything beyond "run my code" needs a university or hospital mentor. Even a full yes from the CirCor team adds roughly 70 murmur patients, about the same as the 59 murmur children that experiment D54 already adds from the public data. That makes the hidden set more valuable as the first outside test of your attribute heads than as extra training data.
 
 ## Eight people are worth an email, and the CirCor team comes first
@@ -49,65 +51,72 @@ The table shows what each source would add to the three weak classes. "Diagnosis
 
 Two numbers frame the whole effort. The public 344 children in D54 add 59 murmur children for free. Full access to the hidden test set would add about 71 more, and the team that owns it has said through Emory's FAQ that test data from past Challenges is not released ([FAQ](https://moody-challenge.physionet.org/faq/)). Even the best case leaves only single digits of new mid-systolic children, which will not by itself fix that class. The hidden set's real value is different. No published study, this project included, has an outside test of the shape, pitch and quality heads, and a scored run on the hidden set would be the first.
 
-## Three short emails, one ask each
+## Three short emails asking for training data
 
-Each template is 100 to 150 words with one ask. Replace every bracket, and paste in one sentence from your own results before sending. A specific number about your project reads as real; a generic compliment does not.
+**Changed on 2026-12-11.** The model is not ready for an outside test yet; the next step is training bigger models (small networks and CNNs on reduced features, D55), and those need more examples. So these emails ask for training data, not for anyone to run the model. Each email has one ask and one fallback:
+
+- **The ask:** de-identified recordings with their labels, for training only.
+- **The fallback:** if recordings cannot leave, they run a feature script on their side and send back only a table of numbers per child plus the labels. The model trains on those numbers directly, so no audio or patient details leave their group. This also avoids most of the consent problems in the Gabelica study.
+
+Before sending, have the feature script ready as one file that reads WAV files and writes a CSV, and have a one-page de-identification letter ready for the data holder to sign (the ISEF exempt study 4 letter described above). A university or hospital mentor will still be needed if the holder insists on a data use agreement. Replace every bracket and add one sentence with a real number from your results.
+
+The PhysioNet Challenge email is dropped for now. The Challenge only offers scoring, never data, so it belongs to the later testing stage.
 
 **To the CirCor team** (to joliveira@upt.pt, copy mcoimbra@fc.up.pt and francesco.renna@fc.up.pt)
 
 ```
-Subject: Running a student murmur model on the held-back CirCor recordings
+Subject: Training data request: held-back CirCor recordings
 
 Dear Dr. Oliveira,
 
-I am a high-school student at [School]. I built a model that predicts murmur timing, shape, pitch, quality and grade from the public CirCor data. Code and results: [link to project]. My weakest classes are mid-systolic, plateau and blowing, which are rare in the public release.
+I am a high-school student at [School]. I built a model that predicts murmur timing, shape, pitch, quality and grade from the public CirCor data. Code and results: [link to project]. Mid-systolic, plateau and blowing murmurs are rare in the public release, and my models are limited by how few examples there are.
 
-Would you be willing to run my model on the held-back CirCor recordings and send back only the per-class scores? It is one Python script that reads WAV and CSV files and prints a results table. No data would need to leave your group.
+Would you be willing to share the held-back CirCor recordings and labels, de-identified, for training only? If the recordings cannot leave your group, I can send a script that computes my features, so you would send back only a table of numbers per child.
 
-My teacher, [Teacher name], supervises the project and is copied here. I would credit your group in anything I present and send you the results.
+My teacher, [Teacher name], supervises the project and is copied. I would credit your group in anything I present.
 
 Thank you,
 [Your name]
 [School]
 ```
 
-**To a hospital lab** (written for Dr. Thompson at Johns Hopkins CARD; for Children's National, address Dr. Doroshow, copy Dr. Shekhar, and replace the CARD sentence with one about the Still's murmur recordings in the Murmur Library)
+**To a hospital lab** (written for Dr. Thompson at Johns Hopkins CARD; for Children's National, address Dr. Doroshow, copy Dr. Shekhar, and replace "grade, timing and written descriptions" with "Still's and pathological murmur recordings")
 
 ```
-Subject: Testing a pediatric murmur model on CARD recordings
+Subject: Pediatric murmur recordings for a student training project
 
 Dear Dr. Thompson,
 
-I am a high-school student at [School]. I trained a model on the public CirCor pediatric recordings that predicts murmur timing, grade, shape, pitch and quality. Code and results: [link to project].
+I am a high-school student at [School]. I trained a model on the public CirCor pediatric recordings that predicts murmur timing, grade, shape, pitch and quality. Code and results: [link to project]. The main limit now is training data, especially for rare murmur types.
 
-Your 2019 paper used CARD as an independent test set for an outside algorithm. Would you consider running my model on CARD the same way and sending back only the summary metrics? It is one Python script with WAV and CSV input that prints a results table, so no recordings would leave Johns Hopkins.
+Would you consider sharing a set of de-identified CARD recordings with their murmur grade, timing and written descriptions, for training only? If recordings cannot leave Johns Hopkins, I can send a script that turns each recording into a table of numbers, and you would send back only that table and the labels.
 
-My teacher, [Teacher name], is copied. I would credit CARD in anything I present and share every result with you.
-
-Thank you,
-[Your name]
-[School]
-```
-
-**To the PhysioNet Challenge team** (to challenge@physionet.org only, after the Porto email has had two weeks)
-
-```
-Subject: Post-hoc scoring request for a 2022 Challenge murmur model
-
-Dear Challenge organizers,
-
-I am a high-school student at [School]. I trained a murmur model on the public 2022 Challenge training data. I did not take part in the Challenge. My code is public: [link to project].
-
-Your FAQ says you sometimes score models after a Challenge if resources allow. Could you score my model once on the 2022 hidden test set? It uses the official 2022 entry format and outputs murmur presence and outcome. I have read the conditions in the FAQ and can meet them.
-
-I have also asked the CirCor authors about the hidden data. My teacher, [Teacher name], is copied.
+My teacher, [Teacher name], is copied. I would credit CARD in anything I present.
 
 Thank you,
 [Your name]
 [School]
 ```
 
-Before sending the third email, reread the FAQ conditions yourself, because the notes only summarize them (public code, and a team-entry restriction). Your model also needs a murmur presence output in the official format, since that is all the Challenge scored.
+**To dataset authors who offer data on request** (Dr. Wang at Yunnan, Drs. Marzbanrad and Jabbar at Monash, Dr. Zhou at Weill Cornell; change the dataset sentence for each)
+
+```
+Subject: Request for your pediatric heart sound dataset
+
+Dear Dr. Wang,
+
+I am a high-school student at [School]. I am building murmur classifiers from children's heart sounds, trained on the public CirCor dataset. Code and results: [link to project].
+
+Your 2023 paper describes 7,000 pediatric recordings with ultrasound-confirmed diagnoses and says the data are available from the authors. Could I have a copy for research use? I would use it to pretrain a small neural network before training on CirCor's murmur labels. I would cite your paper, follow any terms you set, and not share the data further.
+
+My teacher, [Teacher name], supervises the project and is copied.
+
+Thank you,
+[Your name]
+[School]
+```
+
+Send order: the CirCor email and the dataset-author emails can go out the same week, because they ask for different data. Send the hospital emails after you have the feature script and the de-identification letter ready, since those are the two things a hospital is most likely to ask for. Send one reminder after one to two weeks.
 
 ## Six addresses need checking before you hit send
 
