@@ -11,6 +11,9 @@ committing often.
 - [x] Research report done: `agents/literature/reports/Rare murmur class fixes.md` (order: decision layer, selection fixes, routed envelope features, TabICL all-children head, blind self-relabel).
 
 ## Next
+- [x] 2026-12-11: the D52-D54 chain had stopped (rep4 log empty, no processes). Restarted as `launch_resume.sh` (rep4 fit, D52 rep4 + readout, then D53, then D54).
+- [x] D55 declared (N1 reduce-then-MLP, N2 1-D CNN on the band grid). Runs in parallel via `launch_d55.sh` (rep4 waits for the rep4 expert cell), then `d55_readout.py`.
+- [x] Research report `agents/literature/reports/Pediatric murmur data sources and contacts.md` (who to email for more data).
 - [x] D54 declared (all 942 children, spot-pooled features); pooled features extracted and checked. Runs detached after D53 (`launch_d54.sh`, waits for `D53_DONE`), then `d53_d54_readout.py`.
 - [x] D53 declared (envelope block for timing and shape); envelope features extracted. D53 runs detached after D52 (`launch_d53.sh`, waits for `D52_DONE`).
 - [x] D52 declared in `docs/decisions.md` (shared gate + inner-tuned tau; top-3 averaging). rep4 expert cell fitting in a detached process (log `results/run_logs/round4/rep4_expert.log`).
