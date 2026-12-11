@@ -80,7 +80,7 @@ To test the model fairly, I cut the children into 5 equal groups called folds. E
 | 4 | 478 (455) | 357-360 / 118-121 | 120 (113) | 25 | 2 / 16 / 13 |
 | 5 | 479 (454) | 358-360 / 119-121 | 119 (114) | 23 | 3 / 12 / 10 |
 
-Three checks show there's no leakage, meaning nothing about the test children slipped into training. A unit test, a small automatic check in my code, confirms that no child appears in two folds. Scrambling the test children's labels leaves the predictions unchanged, so the model choices never see them. When I shuffled the labels so there was nothing real to learn, the final model scored 0.268 and 0.281, right at the 0.271 that random guessing gets. I also repeated the whole design on four different fold splits of the same children, so no result depends on one lucky split. The confidence intervals come from resampling the children 2,000 times and seeing how much the score moves.
+No child ever appears in two folds, either in the five main folds or in the smaller validation folds inside each one, so no test child is ever used in training. A unit test, a small automatic check in my code, confirms this. I also repeated the whole design on four different splits of the same children, so no result depends on one lucky split, and the confidence intervals come from resampling the children 2,000 times to see how much the score moves.
 
 ### Results
 
