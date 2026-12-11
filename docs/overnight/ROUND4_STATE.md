@@ -8,8 +8,7 @@ committing often.
 - [x] Research notes 1-2 of 3 in `agents/literature/research_notes/Rare murmur class fixes/` (decision rules; acoustic definitions and label reliability).
 
 ## In progress
-- [ ] Research notes 2-3 (acoustic definitions and label reliability; small-data learners and selection variance), then the
-      report `agents/literature/reports/Rare murmur class fixes.md`.
+- [x] Research report done: `agents/literature/reports/Rare murmur class fixes.md` (order: decision layer, selection fixes, routed envelope features, TabICL all-children head, blind self-relabel).
 
 ## Next
 - [x] D52 declared in `docs/decisions.md` (shared gate + inner-tuned tau; top-3 averaging). rep4 expert cell fitting in a detached process (log `results/run_logs/round4/rep4_expert.log`).
