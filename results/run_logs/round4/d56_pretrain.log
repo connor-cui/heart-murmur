@@ -1,0 +1,5 @@
+pretrain epoch 0 loss 0.7072 1 s
+pretrain epoch 50 loss 0.3565 27 s
+pretrain epoch 100 loss 0.2648 54 s
+pretrain epoch 149 loss 0.2365 80 s
+saved encoder and PCA; 6736 labelled recordings, 7063 for PCA; datasets [np.str_('bmd_hs'), np.str_('pascal'), np.str_('physionet2016'), np.str_('yaseen'), np.str_('zchsound')]

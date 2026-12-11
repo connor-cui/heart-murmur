@@ -6,7 +6,7 @@ data/external/datasets/manifest.csv; HLS-CMDS (manikin) left out.
 Pretraining label per recording, 1 = abnormal / murmur, 0 = normal, -1 = none:
   physionet2016 REFERENCE.csv (1 / -1); zchsound diagnosis != NORMAL; pascal *murmur* folders 1, *normal* folders 0,
   other folders -1; yaseen folder N 0, else 1; bmd_hs column N 0, else 1.
-Writes data/external/datasets/outside_features.npz (git-ignored: X, n_beats, dataset, label, file).
+Writes data/external/datasets/outside_features.npz (git-ignored: X, n_beats, dataset, label, files).
 """
 import glob
 import os
@@ -67,7 +67,7 @@ def main():
     X = np.stack([by_path[p][1] for p in paths]).astype("float32")
     n_beats = np.array([by_path[p][2] for p in paths])
     np.savez_compressed(f"{BASE}/outside_features.npz", X=X, n_beats=n_beats, dataset=m.dataset.to_numpy().astype(str),
-                        label=m.label.to_numpy(), file=m.file.to_numpy().astype(str))
+                        label=m.label.to_numpy(), files=m.file.to_numpy().astype(str))
     print("saved", X.shape, "recordings with 0 beats:", int((n_beats == 0).sum()), "NaN:", int(np.isnan(X).sum()))
 
 
