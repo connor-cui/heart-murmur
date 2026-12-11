@@ -1,0 +1,178 @@
+{
+ "partition": "primary",
+ "tau": {
+  "grading": [
+   0.0,
+   0.0,
+   1.0,
+   0.5,
+   0.0
+  ],
+  "timing": [
+   0.0,
+   0.0,
+   1.5,
+   0.5,
+   0.0
+  ],
+  "shape": [
+   0.5,
+   1.0,
+   0.0,
+   0.5,
+   1.0
+  ],
+  "pitch": [
+   1.5,
+   0.5,
+   0.5,
+   1.0,
+   0.0
+  ],
+  "quality": [
+   0.5,
+   0.0,
+   0.5,
+   0.5,
+   0.0
+  ]
+ },
+ "top3": {
+  "grading": [
+   [
+    "PLS-DA + LR 4",
+    "PCA + LDA 32",
+    "PLS-DA + LR 2"
+   ],
+   [
+    "L2 LR 0.0003",
+    "L1 LR 0.3",
+    "PCA + LDA 64"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "L1 LR 0.1",
+    "PLS-DA + LR 4"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "PCA + LDA 16",
+    "PCA + LDA 64"
+   ],
+   [
+    "L1 LR 0.1",
+    "PCA + LDA 32",
+    "PLS-DA + LR 2"
+   ]
+  ],
+  "timing": [
+   [
+    "L1 LR 0.03",
+    "L1 LR 0.3",
+    "L1 LR 0.1"
+   ],
+   [
+    "L1 LR 0.03",
+    "PCA + LDA 32",
+    "PLS-DA + LR 4"
+   ],
+   [
+    "PCA + LDA 32",
+    "PCA + LDA 64",
+    "L1 LR 0.3"
+   ],
+   [
+    "PCA + LDA 64",
+    "L1 LR 0.1",
+    "L1 LR 0.03"
+   ],
+   [
+    "L1 LR 0.3",
+    "L1 LR 0.03",
+    "PCA + LDA 64"
+   ]
+  ],
+  "shape": [
+   [
+    "PCA + LDA 32",
+    "PCA + LDA 16",
+    "PLS-DA + LR 2"
+   ],
+   [
+    "L1 LR 0.3",
+    "PCA + LDA 32",
+    "PLS-DA + LR 4"
+   ],
+   [
+    "L1 LR 0.1",
+    "L1 LR 0.03",
+    "L2 LR 0.001"
+   ],
+   [
+    "L1 LR 0.1",
+    "PCA + LDA 16",
+    "L1 LR 0.03"
+   ],
+   [
+    "L1 LR 0.3",
+    "PCA + LDA 64",
+    "L1 LR 0.1"
+   ]
+  ],
+  "pitch": [
+   [
+    "PLS-DA + LR 4",
+    "PLS-DA + LR 2",
+    "PCA + LDA 32"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "PLS-DA + LR 4",
+    "PCA + LDA 32"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "PCA + LDA 32",
+    "PLS-DA + LR 4"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "PCA + LDA 16",
+    "PLS-DA + LR 4"
+   ],
+   [
+    "PLS-DA + LR 2",
+    "PLS-DA + LR 4",
+    "PCA + LDA 16"
+   ]
+  ],
+  "quality": [
+   [
+    "L1 LR 0.3",
+    "L1 LR 0.1",
+    "L2 LR 0.001"
+   ],
+   [
+    "PCA + LDA 32",
+    "PLS-DA + LR 2",
+    "L1 LR 0.3"
+   ],
+   [
+    "L1 LR 0.3",
+    "L1 LR 0.1",
+    "PCA + LDA 16"
+   ],
+   [
+    "PCA + LDA 16",
+    "L1 LR 0.1",
+    "L1 LR 0.03"
+   ],
+   [
+    "PCA + LDA 32",
+    "L1 LR 0.03",
+    "PLS-DA + LR 4"
+   ]
+  ]
+ },
+ "seconds": 102.7
+}

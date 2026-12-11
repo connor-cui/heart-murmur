@@ -1,0 +1,6 @@
+primary grading ref 0.812 A 0.839 B 0.819 C 0.843 tau [0.0, 0.0, 1.0, 0.5, 0.0]
+primary timing ref 0.588 A 0.587 B 0.635 C 0.639 tau [0.0, 0.0, 1.5, 0.5, 0.0]
+primary shape ref 0.63 A 0.653 B 0.606 C 0.649 tau [0.5, 1.0, 0.0, 0.5, 1.0]
+primary pitch ref 0.739 A 0.735 B 0.744 C 0.766 tau [1.5, 0.5, 0.5, 1.0, 0.0]
+primary quality ref 0.621 A 0.662 B 0.637 C 0.65 tau [0.5, 0.0, 0.5, 0.5, 0.0]
+exit 0
