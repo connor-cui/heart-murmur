@@ -99,11 +99,10 @@ b.set_title("(b) Score on each task")
 b.legend(loc="upper left", ncol=2)
 save(fig, "report_scores.png")
 
-# - Figure 2: seven metrics averaged over the four main tasks
-names = [("macro_recall", "Macro recall"), ("macro_f1", "Macro F1"), ("accuracy", "Accuracy"),
-         ("mcc", "Matthews corr."), ("kappa", "Cohen's kappa")]
+# - Figure 2: five metrics averaged over the four main tasks
+names = [("macro_recall", "Macro recall"), ("macro_f1", "Macro F1"), ("kappa", "Cohen's kappa")]
 groups = [n[1] for n in names] + ["Macro ROC AUC", "Murmur ROC AUC"]
-fig, ax = plt.subplots(figsize=(11, 3.6))
+fig, ax = plt.subplots(figsize=(9, 3.6))
 for i, (lab, _, mrow, pname, col) in enumerate(MODELS):
     s = met[(met.method == mrow) & met.task.isin(TASKS)]
     r = aucs[aucs.model == pname]
@@ -117,7 +116,7 @@ for i, (lab, _, mrow, pname, col) in enumerate(MODELS):
 ax.set_xticks(range(len(groups)), groups)
 ax.set_ylim(0, 1.1)
 ax.set_ylabel("Value")
-ax.legend(loc="upper center", ncol=4, bbox_to_anchor=(0.5, -0.1))
+ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.1))
 save(fig, "report_metrics.png")
 
 # - Figure 3: ROC curves (murmur vs none, pitch classes) and macro AUC per task

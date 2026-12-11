@@ -88,14 +88,14 @@ Table 3 and Figures 1 to 3 compare four models: the published baseline, the smal
 
 *Table 3.* How each model performed on the main partition, averaged over timing, shape, pitch and quality, with the 95% interval for the main score. Higher is better in every column.
 
-| Model | Main score [95% CI] | Macro F1 | Accuracy | Matthews corr. | Cohen's κ | Macro ROC AUC | Murmur detection AUC |
-|---|---|---|---|---|---|---|---|
-| Published baseline (B0-cw) | 0.456 [0.426, 0.484] | 0.417 | 0.783 | 0.365 | 0.362 | 0.797 | 0.795 |
-| Small CNN | 0.564 [0.520, 0.608] | 0.528 | 0.785 | 0.418 | 0.413 | 0.788 | 0.821 |
-| Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.826 | 0.553 | 0.544 | 0.861 | 0.927 |
-| Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.838 | 0.568 | 0.562 | 0.885 | 0.929 |
+| Model | Main score [95% CI] | Macro F1 | Cohen's κ | Macro ROC AUC | Murmur detection AUC |
+|---|---|---|---|---|---|
+| Published baseline (B0-cw) | 0.456 [0.426, 0.484] | 0.417 | 0.362 | 0.797 | 0.795 |
+| Small CNN | 0.564 [0.520, 0.608] | 0.528 | 0.413 | 0.788 | 0.821 |
+| Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.544 | 0.861 | 0.927 |
+| Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.562 | 0.885 | 0.929 |
 
-The final model beats the baseline by +0.188 [+0.147, +0.229] and the small CNN by +0.080 [+0.029, +0.129], and both versions of it are ahead of both models on every task. The small CNN lands in between: it beats the baseline by +0.108 [+0.069, +0.147] on the main score, though its macro ROC AUC (0.788) is slightly below the baseline's (0.797). The automatic version of the final model scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
+The final model beats the baseline by +0.188 [+0.147, +0.229] and the small CNN by +0.080 [+0.029, +0.129], and both versions of it are ahead of both models on every task. The small CNN lands in between: it beats the baseline by +0.108 [+0.069, +0.147] on the main score, though its macro ROC AUC (0.788) is slightly below the baseline's (0.797). The automatic version of the final model scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Cohen's κ of 0.562 and a murmur detection AUC of 0.929.
 
 ![](../../../final_project/figures/report_scores.png)
 
@@ -103,7 +103,7 @@ The final model beats the baseline by +0.188 [+0.147, +0.229] and the small CNN 
 
 ![](../../../final_project/figures/report_metrics.png)
 
-*Figure 2.* Seven standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest.
+*Figure 2.* Five standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest on most.
 
 ![](../../../final_project/figures/report_roc.png)
 
