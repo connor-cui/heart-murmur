@@ -11,6 +11,7 @@ committing often.
 - [x] Research report done: `agents/literature/reports/Rare murmur class fixes.md` (order: decision layer, selection fixes, routed envelope features, TabICL all-children head, blind self-relabel).
 
 ## Next
+- [x] 2026-12-11 16:06: both runs were interrupted again (exit 130, around 15:05). Now `supervisor.ps1` (detached PowerShell) restarts `chain_a.sh` (rep4 fit, D52 rep4 + readout, D53, D54) and `chain_b.sh` (D55) whenever they stop; each step skips saved work. Log: `results/run_logs/round4/supervisor.log`.
 - [x] 2026-12-11: outside datasets downloaded and audited (`docs/external_datasets.md`): ZCHSound, PASCAL, Yaseen added to PhysioNet 2016, BMD-HS and HLS-CMDS. About 7,100 usable recordings, 34 h, for neural-network pretraining.
 - [x] 2026-12-11: the D52-D54 chain had stopped (rep4 log empty, no processes). Restarted as `launch_resume.sh` (rep4 fit, D52 rep4 + readout, then D53, then D54).
 - [x] D55 declared (N1 reduce-then-MLP, N2 1-D CNN on the band grid). Runs in parallel via `launch_d55.sh` (rep4 waits for the rep4 expert cell), then `d55_readout.py`.
