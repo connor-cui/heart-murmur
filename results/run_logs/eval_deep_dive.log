@@ -1,0 +1,10 @@
+done C-simple (expert marks) primary main 0.644
+done C-simple (expert marks) rep1 main 0.633
+done C-simple (expert marks) rep2 main 0.637
+done C-simple (expert marks) rep3 main 0.645
+done C-simple (trained finder) primary main 0.647
+done C-simple (trained finder) rep1 main 0.643
+done C-simple (trained finder) rep2 main 0.636
+done C-simple (trained finder) rep3 main 0.673
+done C-simple (trained finder) rep4 main 0.654
+written to results/tables/eval_deep_dive

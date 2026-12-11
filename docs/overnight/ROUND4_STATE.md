@@ -1,0 +1,20 @@
+# Round 4 state (resume here)
+
+Goal (student request, 2026-12-10): full evaluation metrics, analysis of what goes wrong, deep research, then refine the model,
+committing often.
+
+## Done
+- [x] Full evaluation of C-simple: `docs/evaluation_deep_dive.md`, tables in `results/tables/eval_deep_dive/`.
+- [x] Research notes 1-2 of 3 in `agents/literature/research_notes/Rare murmur class fixes/` (decision rules; acoustic definitions and label reliability).
+
+## In progress
+- [ ] Research notes 2-3 (acoustic definitions and label reliability; small-data learners and selection variance), then the
+      report `agents/literature/reports/Rare murmur class fixes.md`.
+
+## Next
+- [ ] Declare D52 in `docs/decisions.md` before any result.
+- [ ] Run D52, commit each step's outputs.
+
+## Rules that stay
+- `code/model_c_simple/model_c_simple.py` is never imported, edited or committed; use `code/analysis/overnight/grid/csimple_ref.py`.
+- Protected-file check before every commit.

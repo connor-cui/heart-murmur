@@ -1,0 +1,42 @@
+{
+ "cells": [
+  [
+   "expert",
+   "primary"
+  ],
+  [
+   "expert",
+   "rep1"
+  ],
+  [
+   "expert",
+   "rep2"
+  ],
+  [
+   "expert",
+   "rep3"
+  ],
+  [
+   "plain",
+   "primary"
+  ],
+  [
+   "plain",
+   "rep1"
+  ],
+  [
+   "plain",
+   "rep2"
+  ],
+  [
+   "plain",
+   "rep3"
+  ],
+  [
+   "plain",
+   "rep4"
+  ]
+ ],
+ "bootstrap": 2000,
+ "seed": 0
+}

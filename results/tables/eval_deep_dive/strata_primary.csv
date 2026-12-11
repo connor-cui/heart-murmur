@@ -1,0 +1,161 @@
+model,task,stratum,murmur_children,found_as_murmur,right_class,murmur_only_macro_recall,normal_children,false_alarm_rate
+C-simple (expert marks),grading,heard at all 4 spots,71.0,0.9577464788732394,0.8450704225352113,0.8073913043478261,,
+C-simple (expert marks),grading,heard at 1-3 spots,48.0,0.625,0.5833333333333334,0.5833333333333334,,
+C-simple (expert marks),grading,Soft murmur,73.0,0.7123287671232876,0.6164383561643836,0.6164383561643836,,
+C-simple (expert marks),grading,Loud murmur,46.0,1.0,0.9347826086956522,0.9347826086956522,,
+C-simple (expert marks),grading,age Adolescent,13.0,0.6923076923076923,0.6153846153846154,0.65,,
+C-simple (expert marks),grading,age Adolescent (Normal children),,,,,40.0,0.1
+C-simple (expert marks),grading,age Child,98.0,0.8469387755102041,0.7551020408163265,0.7879182963928726,,
+C-simple (expert marks),grading,age Child (Normal children),,,,,384.0,0.11979166666666667
+C-simple (expert marks),grading,age Infant,4.0,0.75,0.75,0.8333333333333333,,
+C-simple (expert marks),grading,age Infant (Normal children),,,,,12.0,0.08333333333333333
+C-simple (expert marks),grading,age Unknown,4.0,0.75,0.75,0.8333333333333333,,
+C-simple (expert marks),grading,age Unknown (Normal children),,,,,29.0,0.06896551724137931
+C-simple (expert marks),grading,sex Female,59.0,0.8983050847457628,0.8305084745762712,0.8577694235588973,,
+C-simple (expert marks),grading,sex Female (Normal children),,,,,222.0,0.1036036036036036
+C-simple (expert marks),grading,sex Male,60.0,0.75,0.65,0.6885714285714286,,
+C-simple (expert marks),grading,sex Male (Normal children),,,,,243.0,0.12345679012345678
+C-simple (expert marks),timing,heard at all 4 spots,71.0,0.971830985915493,0.647887323943662,0.560562015503876,,
+C-simple (expert marks),timing,heard at 1-3 spots,47.0,0.6595744680851063,0.425531914893617,0.41363636363636364,,
+C-simple (expert marks),timing,Soft murmur,72.0,0.75,0.5,0.328258547008547,,
+C-simple (expert marks),timing,Loud murmur,46.0,1.0,0.6521739130434783,0.5202020202020202,,
+C-simple (expert marks),timing,age Adolescent,13.0,0.7692307692307693,0.46153846153846156,0.375,,
+C-simple (expert marks),timing,age Adolescent (Normal children),,,,,40.0,0.075
+C-simple (expert marks),timing,age Child,97.0,0.8556701030927835,0.5773195876288659,0.5030472795178677,,
+C-simple (expert marks),timing,age Child (Normal children),,,,,384.0,0.11197916666666667
+C-simple (expert marks),timing,age Infant,4.0,1.0,0.75,0.75,,
+C-simple (expert marks),timing,age Infant (Normal children),,,,,12.0,0.16666666666666666
+C-simple (expert marks),timing,age Unknown,4.0,0.75,0.25,0.25,,
+C-simple (expert marks),timing,age Unknown (Normal children),,,,,29.0,0.0
+C-simple (expert marks),timing,sex Female,59.0,0.8813559322033898,0.6440677966101694,0.5327561327561328,,
+C-simple (expert marks),timing,sex Female (Normal children),,,,,222.0,0.1036036036036036
+C-simple (expert marks),timing,sex Male,59.0,0.8135593220338984,0.4745762711864407,0.42857142857142855,,
+C-simple (expert marks),timing,sex Male (Normal children),,,,,243.0,0.102880658436214
+C-simple (expert marks),shape,heard at all 4 spots,70.0,0.9714285714285714,0.5285714285714286,0.5821733821733822,,
+C-simple (expert marks),shape,heard at 1-3 spots,48.0,0.7083333333333334,0.3541666666666667,0.5772005772005772,,
+C-simple (expert marks),shape,Soft murmur,73.0,0.7808219178082192,0.3424657534246575,0.4147058823529412,,
+C-simple (expert marks),shape,Loud murmur,45.0,1.0,0.6444444444444445,0.6753968253968253,,
+C-simple (expert marks),shape,age Adolescent,13.0,0.7692307692307693,0.46153846153846156,0.5694444444444444,,
+C-simple (expert marks),shape,age Adolescent (Normal children),,,,,40.0,0.075
+C-simple (expert marks),shape,age Child,97.0,0.8762886597938144,0.4742268041237113,0.5579249848759831,,
+C-simple (expert marks),shape,age Child (Normal children),,,,,384.0,0.1015625
+C-simple (expert marks),shape,age Infant,4.0,1.0,0.25,0.16666666666666666,,
+C-simple (expert marks),shape,age Infant (Normal children),,,,,12.0,0.25
+C-simple (expert marks),shape,age Unknown,4.0,0.75,0.25,0.16666666666666666,,
+C-simple (expert marks),shape,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (expert marks),shape,sex Female,59.0,0.8813559322033898,0.4915254237288136,0.5760233918128654,,
+C-simple (expert marks),shape,sex Female (Normal children),,,,,222.0,0.07657657657657657
+C-simple (expert marks),shape,sex Male,59.0,0.847457627118644,0.423728813559322,0.4912016088486677,,
+C-simple (expert marks),shape,sex Male (Normal children),,,,,243.0,0.11934156378600823
+C-simple (expert marks),pitch,heard at all 4 spots,71.0,0.9577464788732394,0.7464788732394366,0.7290598290598291,,
+C-simple (expert marks),pitch,heard at 1-3 spots,48.0,0.6875,0.5833333333333334,0.7154761904761905,,
+C-simple (expert marks),pitch,Soft murmur,73.0,0.7534246575342466,0.6027397260273972,0.7294117647058824,,
+C-simple (expert marks),pitch,Loud murmur,46.0,1.0,0.8043478260869565,0.7770833333333333,,
+C-simple (expert marks),pitch,age Adolescent,13.0,0.8461538461538461,0.6923076923076923,0.6888888888888888,,
+C-simple (expert marks),pitch,age Adolescent (Normal children),,,,,40.0,0.1
+C-simple (expert marks),pitch,age Child,98.0,0.8469387755102041,0.6836734693877551,0.699194847020934,,
+C-simple (expert marks),pitch,age Child (Normal children),,,,,384.0,0.16666666666666666
+C-simple (expert marks),pitch,age Infant,4.0,0.75,0.5,0.6666666666666666,,
+C-simple (expert marks),pitch,age Infant (Normal children),,,,,12.0,0.16666666666666666
+C-simple (expert marks),pitch,age Unknown,4.0,1.0,0.75,0.75,,
+C-simple (expert marks),pitch,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (expert marks),pitch,sex Female,59.0,0.9152542372881356,0.7796610169491526,0.792514619883041,,
+C-simple (expert marks),pitch,sex Female (Normal children),,,,,222.0,0.13513513513513514
+C-simple (expert marks),pitch,sex Male,60.0,0.7833333333333333,0.5833333333333334,0.6168650793650793,,
+C-simple (expert marks),pitch,sex Male (Normal children),,,,,243.0,0.16872427983539096
+C-simple (expert marks),quality,heard at all 4 spots,70.0,0.9,0.6428571428571429,0.5549242424242424,,
+C-simple (expert marks),quality,heard at 1-3 spots,48.0,0.5625,0.22916666666666666,0.20398481973434535,,
+C-simple (expert marks),quality,Soft murmur,73.0,0.6164383561643836,0.2876712328767123,0.2744186046511628,,
+C-simple (expert marks),quality,Loud murmur,45.0,1.0,0.7777777777777778,0.5357142857142857,,
+C-simple (expert marks),quality,age Adolescent,13.0,0.6923076923076923,0.38461538461538464,0.35,,
+C-simple (expert marks),quality,age Adolescent (Normal children),,,,,40.0,0.075
+C-simple (expert marks),quality,age Child,97.0,0.7628865979381443,0.5051546391752577,0.4920940170940171,,
+C-simple (expert marks),quality,age Child (Normal children),,,,,384.0,0.0546875
+C-simple (expert marks),quality,age Infant,4.0,0.75,0.25,0.16666666666666666,,
+C-simple (expert marks),quality,age Infant (Normal children),,,,,12.0,0.0
+C-simple (expert marks),quality,age Unknown,4.0,1.0,0.25,0.25,,
+C-simple (expert marks),quality,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (expert marks),quality,sex Female,58.0,0.8103448275862069,0.4482758620689655,0.4575866188769414,,
+C-simple (expert marks),quality,sex Female (Normal children),,,,,222.0,0.04954954954954955
+C-simple (expert marks),quality,sex Male,60.0,0.7166666666666667,0.5,0.45215311004784686,,
+C-simple (expert marks),quality,sex Male (Normal children),,,,,243.0,0.05761316872427984
+C-simple (trained finder),grading,heard at all 4 spots,71.0,0.9436619718309859,0.7887323943661971,0.7547826086956522,,
+C-simple (trained finder),grading,heard at 1-3 spots,48.0,0.6666666666666666,0.5625,0.5625,,
+C-simple (trained finder),grading,Soft murmur,73.0,0.726027397260274,0.589041095890411,0.589041095890411,,
+C-simple (trained finder),grading,Loud murmur,46.0,1.0,0.8695652173913043,0.8695652173913043,,
+C-simple (trained finder),grading,age Adolescent,13.0,0.8461538461538461,0.6923076923076923,0.7125,,
+C-simple (trained finder),grading,age Adolescent (Normal children),,,,,40.0,0.15
+C-simple (trained finder),grading,age Child,98.0,0.8367346938775511,0.7142857142857143,0.7409821816601478,,
+C-simple (trained finder),grading,age Child (Normal children),,,,,384.0,0.11197916666666667
+C-simple (trained finder),grading,age Infant,4.0,0.75,0.5,0.6666666666666666,,
+C-simple (trained finder),grading,age Infant (Normal children),,,,,12.0,0.16666666666666666
+C-simple (trained finder),grading,age Unknown,4.0,0.75,0.5,0.6666666666666666,,
+C-simple (trained finder),grading,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (trained finder),grading,sex Female,59.0,0.9152542372881356,0.7966101694915254,0.8101503759398496,,
+C-simple (trained finder),grading,sex Female (Normal children),,,,,222.0,0.0990990990990991
+C-simple (trained finder),grading,sex Male,60.0,0.75,0.6,0.64,,
+C-simple (trained finder),grading,sex Male (Normal children),,,,,243.0,0.12345679012345678
+C-simple (trained finder),timing,heard at all 4 spots,71.0,0.9295774647887324,0.6619718309859155,0.6145025839793282,,
+C-simple (trained finder),timing,heard at 1-3 spots,47.0,0.5957446808510638,0.425531914893617,0.41363636363636364,,
+C-simple (trained finder),timing,Soft murmur,72.0,0.6666666666666666,0.5,0.3263888888888889,,
+C-simple (trained finder),timing,Loud murmur,46.0,1.0,0.6739130434782609,0.7070707070707071,,
+C-simple (trained finder),timing,age Adolescent,13.0,0.6923076923076923,0.46153846153846156,0.625,,
+C-simple (trained finder),timing,age Adolescent (Normal children),,,,,40.0,0.075
+C-simple (trained finder),timing,age Child,97.0,0.8041237113402062,0.6082474226804123,0.5346065699006876,,
+C-simple (trained finder),timing,age Child (Normal children),,,,,384.0,0.057291666666666664
+C-simple (trained finder),timing,age Infant,4.0,0.75,0.25,0.25,,
+C-simple (trained finder),timing,age Infant (Normal children),,,,,12.0,0.08333333333333333
+C-simple (trained finder),timing,age Unknown,4.0,1.0,0.25,0.25,,
+C-simple (trained finder),timing,age Unknown (Normal children),,,,,29.0,0.0
+C-simple (trained finder),timing,sex Female,59.0,0.8305084745762712,0.6101694915254238,0.5125541125541125,,
+C-simple (trained finder),timing,sex Female (Normal children),,,,,222.0,0.04954954954954955
+C-simple (trained finder),timing,sex Male,59.0,0.7627118644067796,0.5254237288135594,0.5095238095238095,,
+C-simple (trained finder),timing,sex Male (Normal children),,,,,243.0,0.06172839506172839
+C-simple (trained finder),shape,heard at all 4 spots,70.0,0.9142857142857143,0.5285714285714286,0.517948717948718,,
+C-simple (trained finder),shape,heard at 1-3 spots,48.0,0.4583333333333333,0.22916666666666666,0.17965367965367965,,
+C-simple (trained finder),shape,Soft murmur,73.0,0.5616438356164384,0.2876712328767123,0.1980392156862745,,
+C-simple (trained finder),shape,Loud murmur,45.0,1.0,0.6,0.642063492063492,,
+C-simple (trained finder),shape,age Adolescent,13.0,0.6153846153846154,0.3076923076923077,0.3611111111111111,,
+C-simple (trained finder),shape,age Adolescent (Normal children),,,,,40.0,0.05
+C-simple (trained finder),shape,age Child,97.0,0.7422680412371134,0.44329896907216493,0.48345432546884454,,
+C-simple (trained finder),shape,age Child (Normal children),,,,,384.0,0.046875
+C-simple (trained finder),shape,age Infant,4.0,0.75,0.25,0.16666666666666666,,
+C-simple (trained finder),shape,age Infant (Normal children),,,,,12.0,0.0
+C-simple (trained finder),shape,age Unknown,4.0,0.75,0.0,0.0,,
+C-simple (trained finder),shape,age Unknown (Normal children),,,,,29.0,0.06896551724137931
+C-simple (trained finder),shape,sex Female,59.0,0.7796610169491526,0.423728813559322,0.4746588693957115,,
+C-simple (trained finder),shape,sex Female (Normal children),,,,,222.0,0.04054054054054054
+C-simple (trained finder),shape,sex Male,59.0,0.6779661016949152,0.3898305084745763,0.42194570135746606,,
+C-simple (trained finder),shape,sex Male (Normal children),,,,,243.0,0.053497942386831275
+C-simple (trained finder),pitch,heard at all 4 spots,71.0,0.9295774647887324,0.6901408450704225,0.6606837606837607,,
+C-simple (trained finder),pitch,heard at 1-3 spots,48.0,0.7291666666666666,0.6041666666666666,0.6452380952380953,,
+C-simple (trained finder),pitch,Soft murmur,73.0,0.7534246575342466,0.589041095890411,0.6962566844919786,,
+C-simple (trained finder),pitch,Loud murmur,46.0,1.0,0.7608695652173914,0.7291666666666667,,
+C-simple (trained finder),pitch,age Adolescent,13.0,0.9230769230769231,0.7692307692307693,0.7555555555555555,,
+C-simple (trained finder),pitch,age Adolescent (Normal children),,,,,40.0,0.2
+C-simple (trained finder),pitch,age Child,98.0,0.8367346938775511,0.6428571428571429,0.6468491680085883,,
+C-simple (trained finder),pitch,age Child (Normal children),,,,,384.0,0.1640625
+C-simple (trained finder),pitch,age Infant,4.0,0.75,0.5,0.6666666666666666,,
+C-simple (trained finder),pitch,age Infant (Normal children),,,,,12.0,0.0
+C-simple (trained finder),pitch,age Unknown,4.0,1.0,0.75,0.75,,
+C-simple (trained finder),pitch,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (trained finder),pitch,sex Female,59.0,0.8983050847457628,0.7457627118644068,0.752748538011696,,
+C-simple (trained finder),pitch,sex Female (Normal children),,,,,222.0,0.13063063063063063
+C-simple (trained finder),pitch,sex Male,60.0,0.8,0.5666666666666667,0.5803571428571429,,
+C-simple (trained finder),pitch,sex Male (Normal children),,,,,243.0,0.17695473251028807
+C-simple (trained finder),quality,heard at all 4 spots,70.0,0.9428571428571428,0.6571428571428571,0.6022727272727273,,
+C-simple (trained finder),quality,heard at 1-3 spots,48.0,0.6875,0.4375,0.40512333965844405,,
+C-simple (trained finder),quality,Soft murmur,73.0,0.7397260273972602,0.4383561643835616,0.4124031007751938,,
+C-simple (trained finder),quality,Loud murmur,45.0,1.0,0.7777777777777778,0.5714285714285714,,
+C-simple (trained finder),quality,age Adolescent,13.0,0.8461538461538461,0.5384615384615384,0.5125,,
+C-simple (trained finder),quality,age Adolescent (Normal children),,,,,40.0,0.075
+C-simple (trained finder),quality,age Child,97.0,0.8350515463917526,0.5670103092783505,0.5632478632478632,,
+C-simple (trained finder),quality,age Child (Normal children),,,,,384.0,0.1015625
+C-simple (trained finder),quality,age Infant,4.0,0.75,0.5,0.6666666666666666,,
+C-simple (trained finder),quality,age Infant (Normal children),,,,,12.0,0.08333333333333333
+C-simple (trained finder),quality,age Unknown,4.0,1.0,0.75,0.75,,
+C-simple (trained finder),quality,age Unknown (Normal children),,,,,29.0,0.034482758620689655
+C-simple (trained finder),quality,sex Female,58.0,0.896551724137931,0.5517241379310345,0.5567502986857826,,
+C-simple (trained finder),quality,sex Female (Normal children),,,,,222.0,0.09009009009009009
+C-simple (trained finder),quality,sex Male,60.0,0.7833333333333333,0.5833333333333334,0.5657894736842105,,
+C-simple (trained finder),quality,sex Male (Normal children),,,,,243.0,0.09876543209876543
