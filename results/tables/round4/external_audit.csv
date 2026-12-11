@@ -1,0 +1,7 @@
+dataset,files,unreadable,multichannel,silent,clipped,under_2s,duplicate_audio,hours,sample_rates,label_rows
+physionet2016,3240,0,0,0,16,0,0,20.22,{2000: 3240},3240
+zchsound,1259,0,197,0,79,0,6,7.03,{8000: 1259},1259
+pascal,832,0,0,0,11,79,0,1.59,"{44100: 176, 4000: 656}",folder names
+yaseen,1000,0,0,0,12,49,0,0.68,{8000: 1000},folder names
+bmd_hs,872,0,0,0,0,0,5,4.84,{4000: 872},109
+hls_cmds,50,0,0,0,0,0,0,0.21,{4000: 50},folder names
