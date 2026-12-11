@@ -84,9 +84,9 @@ No child ever appears in two folds, either in the five main folds or in the smal
 
 ### Results
 
-Table 3 and Figures 1 to 3 compare four models: the published baseline, the small CNN, and my final model run twice, once with the experts' heartbeat marks and once with the automatic heartbeat finder. The published baseline (B0-cw) is my re-implementation of the most recent published method for these labels: MFCC sound features, a random forest or XGBoost for each chest spot, and balanced class weights. The small CNN is the first model from the Methodology section. The main score is macro recall averaged over timing, shape, pitch and quality, and the other macro scores are averaged over the same four tasks. Murmur detection AUC measures how well a model ranks children with a murmur above those without.
+Table 3 and Figures 1 to 3 compare four models: the published baseline, the small CNN, and my final model run twice, once with the experts' heartbeat marks and once with the automatic heartbeat finder. The published baseline (B0-cw) is my copy of the most recent published method for these labels, which uses MFCC sound features and a random forest or XGBoost for each chest spot. Every score in Table 3 is averaged over timing, shape, pitch and quality, and the main score is macro recall.
 
-*Table 3.* How each model performed on the main partition, averaged over timing, shape, pitch and quality, with the 95% interval for the main score. Higher is better in every column.
+*Table 3.* How each model performed
 
 | Model | Main score [95% CI] | Macro F1 | Cohen's κ | Macro ROC AUC | Murmur detection AUC |
 |---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Table 3 and Figures 1 to 3 compare four models: the published baseline, the smal
 | Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.544 | 0.861 | 0.927 |
 | Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.562 | 0.885 | 0.929 |
 
-The final model beats the baseline by +0.188 [+0.147, +0.229] and the small CNN by +0.080 [+0.029, +0.129], and both versions of it are ahead of both models on every task. The small CNN lands in between: it beats the baseline by +0.108 [+0.069, +0.147] on the main score, though its macro ROC AUC (0.788) is slightly below the baseline's (0.797). The automatic version of the final model scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Cohen's κ of 0.562 and a murmur detection AUC of 0.929.
+The automatic version of the final model is the best on every measure, with a main score of 0.647 and a murmur detection AUC of 0.929. The final model beats the published baseline by 0.19 and the small CNN by 0.08 on the main score, and both gaps stay above zero across the 95% intervals. The small CNN lands between the baseline and the final model.
 
 ![](../../../final_project/figures/report_scores.png)
 
@@ -136,13 +136,13 @@ Figure 4 shows how the score changes from one group of test children to the next
 
 ### Misclassifications
 
-The model usually finds the murmur but then names the wrong type. Among the murmur children it got wrong, 18 were called Normal and 34 were given the wrong timing; for shape the split was 16 against 48. Figure 7 shows which classes are hardest. Plateau shape is right 25 times out of 72 (18 misses called Decrescendo, 17 Diamond), Blowing quality 16 of 53 (19 called Harsh, 18 Normal) and Mid-systolic timing 3 of 12, with 6 called Holosystolic. The small CNN finds 8 of the 12 Mid-systolic murmurs, but only because it guesses Mid much more often: it called 38 children Mid-systolic and 30 of them were wrong, and its Early and Holosystolic recall fell to 0.20 and 0.28. Soft murmurs are detected 71 to 78% of the time, but their shape is fully right only 34% of the time, against 64% for loud ones, because a soft murmur's shape barely rises above the background noise.
+The final model with the experts' marks usually finds the murmur but then names the wrong type. Among the murmur children it got wrong, 18 were called Normal and 34 were given the wrong timing; for shape the split was 16 against 48. Figure 7 shows which classes are hardest. Plateau shape is right 25 times out of 72 (18 misses called Decrescendo, 17 Diamond), Blowing quality 16 of 53 (19 called Harsh, 18 Normal) and Mid-systolic timing 3 of 12, with 6 called Holosystolic. The small CNN finds 8 of the 12 Mid-systolic murmurs, but only because it guesses Mid much more often: it called 38 children Mid-systolic and 30 of them were wrong, and its Early and Holosystolic recall fell to 0.20 and 0.28. Soft murmurs are detected 71 to 78% of the time, but their shape is fully right only 34% of the time, against 64% for loud ones, because a soft murmur's shape barely rises above the background noise.
 
 Some of these children may be mislabeled. All four models in Table 3 get 3 of the 12 Mid-systolic, 20 of the 53 Blowing and 23 of the 72 Plateau children wrong. For children recorded twice, the experts' two labels agree only moderately (Cohen's κ 0.55 to 0.64), so part of the remaining error is label noise that no model can remove.
 
 ![](../../../final_project/figures/report_class_recall.png)
 
-*Figure 7.* The share of children in each murmur class that the published baseline, the small CNN and the final model labeled correctly. The final model finds most classes far more often than the baseline, which almost never finds Early, Mid or Low murmurs. The small CNN finds the most Mid-systolic murmurs, but only by guessing Mid often. Plateau shape and Blowing quality remain hard for all three.
+*Figure 7.* The share of children in each murmur class that the published baseline, the small CNN and the final model with the experts' marks labeled correctly. The final model finds most classes far more often than the baseline, which almost never finds Early, Mid or Low murmurs. The small CNN finds the most Mid-systolic murmurs, but only by guessing Mid often. Plateau shape and Blowing quality remain hard for all three.
 
 ### Limitations and trade-offs
 
