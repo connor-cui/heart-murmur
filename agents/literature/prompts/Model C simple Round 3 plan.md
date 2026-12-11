@@ -84,18 +84,18 @@ No child ever appears in two folds, either in the five main folds or in the smal
 
 ### Results
 
-Table 3 and Figures 1 to 3 compare both versions of the final model with two reference models. The published baseline (B0-cw) is my re-implementation of the most recent published method for these labels: MFCC sound features, a random forest or XGBoost for each chest spot, and balanced class weights. The transformer network (M) builds on a frozen Audio Spectrogram Transformer pretrained on general audio, with an attention layer that weighs the four chest spots. The main score is macro recall averaged over timing, shape, pitch and quality, and the other macro scores are averaged over the same four tasks. Murmur detection AUC measures how well the model ranks children with a murmur above those without.
+Table 3 and Figures 1 to 3 compare four models: the published baseline, the small CNN, and my final model run twice, once with the experts' heartbeat marks and once with the automatic heartbeat finder. The published baseline (B0-cw) is my re-implementation of the most recent published method for these labels: MFCC sound features, a random forest or XGBoost for each chest spot, and balanced class weights. The small CNN is the first model from the Methodology section. The main score is macro recall averaged over timing, shape, pitch and quality, and the other macro scores are averaged over the same four tasks. Murmur detection AUC measures how well a model ranks children with a murmur above those without.
 
 *Table 3.* How each model performed on the main partition, averaged over timing, shape, pitch and quality, with the 95% interval for the main score. Higher is better in every column.
 
 | Model | Main score [95% CI] | Macro F1 | Accuracy | Matthews corr. | Cohen's κ | Macro ROC AUC | Murmur detection AUC |
 |---|---|---|---|---|---|---|---|
 | Published baseline (B0-cw) | 0.456 [0.426, 0.484] | 0.417 | 0.783 | 0.365 | 0.362 | 0.797 | 0.795 |
-| Transformer network (M) | 0.590 [0.549, 0.635] | 0.557 | 0.827 | 0.516 | 0.513 | 0.868 | 0.902 |
+| Small CNN | 0.564 [0.520, 0.608] | 0.528 | 0.785 | 0.418 | 0.413 | 0.788 | 0.821 |
 | Final model, expert marks | 0.644 [0.606, 0.683] | 0.606 | 0.826 | 0.553 | 0.544 | 0.861 | 0.927 |
 | Final model, automatic finder | 0.647 [0.606, 0.688] | 0.627 | 0.838 | 0.568 | 0.562 | 0.885 | 0.929 |
 
-The final model beats the baseline by +0.188 [+0.147, +0.229] and is ahead on every task. Against the transformer network it leads by +0.054 [+0.004, +0.103] on the main partition, but by only +0.044 and +0.039 on two other splits, where the intervals include zero. So the final model is at least as good as the transformer, but I can't claim it's better. The automatic version scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
+The final model beats the baseline by +0.188 [+0.147, +0.229] and the small CNN by +0.080 [+0.029, +0.129], and both versions of it are ahead of both models on every task. The small CNN lands in between: it beats the baseline by +0.108 [+0.069, +0.147] on the main score, though its macro ROC AUC (0.788) is slightly below the baseline's (0.797). The automatic version of the final model scores the highest on every measure in Figure 2, with a macro F1 of 0.627, a Matthews correlation of 0.568 and a murmur detection AUC of 0.929.
 
 ![](../../../final_project/figures/report_scores.png)
 
@@ -105,21 +105,21 @@ The final model beats the baseline by +0.188 [+0.147, +0.229] and is ahead on ev
 
 *Figure 2.* Seven standard ways of grading a classifier, averaged over the four main tasks. Each is 1.0 for a perfect model. The automatic version of the final model (blue) is highest on every one, and the published method (gray) is lowest.
 
-![](../../../final_project/figures/fig4_roc.png)
+![](../../../final_project/figures/report_roc.png)
 
 *Figure 3.* ROC curves show how well a model ranks children from most to least likely to have a murmur. A curve hugging the top-left corner is better; the area under it (AUC) is 1.0 for a perfect model and 0.5 for guessing. Left: murmur or no murmur. Middle: the final model's three pitch classes. Right: average AUC for each task.
 
-Figure 4 shows how the score changes from one group of test children to the next. For the learning curve (Figure 5), I retrained the chosen setting on 25% to 100% of each training set. The test score rises from 0.545 to 0.635 and is still climbing at full size (+0.022 from 75% to 100%), while the training score of 0.855 leaves a gap of 0.22. So the model is held back more by how much data it has than by its design. I ran this curve on the 13-family model, the final model's parent. The feature map (Figure 6) shows where the models listen: systole is 46% of the time slices but carries 68% of the weight for timing and 51 to 56% for the other tasks.
+Figure 4 shows how the score changes from one group of test children to the next. For the learning curve (Figure 5), I retrained the chosen setting on 25% to 100% of each training set. The test score rises from 0.545 to 0.635 and is still climbing at full size (+0.022 from 75% to 100%), while the training score of 0.855 leaves a gap of 0.22. So the model is held back more by how much data it has than by its design. I ran this curve on an earlier version of the final model that picked from a longer list of methods. The feature map (Figure 6) shows where the final model listens: systole is 46% of the time slices but carries 68% of the weight for timing and 51 to 56% for the other tasks.
 
 ![](../../../final_project/figures/report_folds.png)
 
-*Figure 4.* Left: the overall score on each of the five groups of test children. Right: the whole experiment repeated on four different ways of splitting the same 568 children. Scores move by several points from one group to the next, which the analysis explains.
+*Figure 4.* Left: each model's overall score on each of the five groups of test children. Right: the final model with the automatic finder, run again on four different ways of splitting the same 568 children. Scores move by several points from one group to the next, which the analysis explains.
 
-![](../../../final_project/figures/fig5_learning_curve.png)
+![](../../../final_project/figures/report_learning_curve.png)
 
 *Figure 5.* What happens when the model learns from fewer children. The orange line is the score on children it trained on, the blue line on children it never saw. The blue line is still rising at full size, so more children should help.
 
-![](../../../final_project/figures/fig6_feature_importance.png)
+![](../../../final_project/figures/report_feature_map.png)
 
 *Figure 6.* Where in the heartbeat the model listens. Each panel is one task; time runs across the heartbeat from left to right and pitch from bottom to top. Darker cells carry more weight, and most of the weight sits in systole, where these murmurs happen.
 
@@ -136,13 +136,13 @@ Figure 4 shows how the score changes from one group of test children to the next
 
 ### Misclassifications
 
-The model usually finds the murmur but then names the wrong type. Among the murmur children it got wrong, 18 were called Normal and 34 were given the wrong timing; for shape the split was 16 against 48. Figure 7 shows which classes are hardest. Plateau shape is right 25 times out of 72 (18 misses called Decrescendo, 17 Diamond), Blowing quality 16 of 53 (19 called Harsh, 18 Normal) and Mid-systolic timing 3 of 12, with 6 called Holosystolic. Soft murmurs are detected 71 to 78% of the time, but their shape is fully right only 34% of the time, against 64% for loud ones, because a soft murmur's shape barely rises above the background noise.
+The model usually finds the murmur but then names the wrong type. Among the murmur children it got wrong, 18 were called Normal and 34 were given the wrong timing; for shape the split was 16 against 48. Figure 7 shows which classes are hardest. Plateau shape is right 25 times out of 72 (18 misses called Decrescendo, 17 Diamond), Blowing quality 16 of 53 (19 called Harsh, 18 Normal) and Mid-systolic timing 3 of 12, with 6 called Holosystolic. The small CNN finds 8 of the 12 Mid-systolic murmurs, but only because it guesses Mid much more often: it called 38 children Mid-systolic and 30 of them were wrong, and its Early and Holosystolic recall fell to 0.20 and 0.28. Soft murmurs are detected 71 to 78% of the time, but their shape is fully right only 34% of the time, against 64% for loud ones, because a soft murmur's shape barely rises above the background noise.
 
-Some of these children may be mislabeled. All six main models get 5 of the 12 Mid-systolic, 19 of the 53 Blowing and 17 of the 72 Plateau children wrong. For children recorded twice, the experts' two labels agree only moderately (Cohen's κ 0.55 to 0.64), so part of the remaining error is label noise that no model can remove.
+Some of these children may be mislabeled. All four models in Table 3 get 3 of the 12 Mid-systolic, 20 of the 53 Blowing and 23 of the 72 Plateau children wrong. For children recorded twice, the experts' two labels agree only moderately (Cohen's κ 0.55 to 0.64), so part of the remaining error is label noise that no model can remove.
 
 ![](../../../final_project/figures/report_class_recall.png)
 
-*Figure 7.* The share of children in each murmur class that each model labelled correctly. The final model finds most classes far more often than the published method, which almost never finds Early, Mid or Low murmurs. Mid-systolic timing, Plateau shape and Blowing quality remain hard for both.
+*Figure 7.* The share of children in each murmur class that the published baseline, the small CNN and the final model labeled correctly. The final model finds most classes far more often than the baseline, which almost never finds Early, Mid or Low murmurs. The small CNN finds the most Mid-systolic murmurs, but only by guessing Mid often. Plateau shape and Blowing quality remain hard for all three.
 
 ### Limitations and trade-offs
 
