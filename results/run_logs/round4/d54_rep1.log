@@ -1,0 +1,40 @@
+rep1 S0 timing fold 0 chose PCA + LDA 16 train 466 72 s
+rep1 S0 timing fold 1 chose L1 LR 0.03 train 466 155 s
+rep1 S0 timing fold 2 chose L1 LR 0.1 train 466 251 s
+rep1 S0 timing fold 3 chose L1 LR 0.1 train 467 336 s
+rep1 S0 timing fold 4 chose PCA + LDA 32 train 467 453 s
+rep1 S timing fold 0 chose PCA + LDA 64 train 697 166 s
+rep1 S timing fold 1 chose PCA + LDA 32 train 697 335 s
+rep1 S timing fold 2 chose PCA + LDA 64 train 697 469 s
+rep1 S timing fold 3 chose PCA + LDA 32 train 699 626 s
+rep1 S timing fold 4 chose PCA + LDA 32 train 698 832 s
+rep1 S0 shape fold 0 chose L1 LR 0.03 train 466 97 s
+rep1 S0 shape fold 1 chose PCA + LDA 16 train 466 196 s
+rep1 S0 shape fold 2 chose PCA + LDA 32 train 466 310 s
+rep1 S0 shape fold 3 chose PCA + LDA 16 train 467 406 s
+rep1 S0 shape fold 4 chose PLS-DA + LR 4 train 467 508 s
+rep1 S shape fold 0 chose L1 LR 0.1 train 696 172 s
+rep1 S shape fold 1 chose PLS-DA + LR 8 train 696 307 s
+rep1 S shape fold 2 chose L2 LR 0.0003 train 697 464 s
+rep1 S shape fold 3 chose PLS-DA + LR 4 train 698 602 s
+rep1 S shape fold 4 chose PLS-DA + LR 4 train 697 756 s
+rep1 S0 pitch fold 0 chose PLS-DA + LR 2 train 467 93 s
+rep1 S0 pitch fold 1 chose PLS-DA + LR 2 train 466 187 s
+rep1 S0 pitch fold 2 chose PLS-DA + LR 2 train 467 284 s
+rep1 S0 pitch fold 3 chose PLS-DA + LR 2 train 468 384 s
+rep1 S0 pitch fold 4 chose PLS-DA + LR 2 train 468 478 s
+rep1 S pitch fold 0 chose PLS-DA + LR 2 train 698 159 s
+rep1 S pitch fold 1 chose PLS-DA + LR 2 train 697 314 s
+rep1 S pitch fold 2 chose PLS-DA + LR 2 train 698 474 s
+rep1 S pitch fold 3 chose PLS-DA + LR 2 train 700 629 s
+rep1 S pitch fold 4 chose PLS-DA + LR 2 train 699 772 s
+rep1 S0 quality fold 0 chose L1 LR 0.3 train 466 70 s
+rep1 S0 quality fold 1 chose L1 LR 0.1 train 465 138 s
+rep1 S0 quality fold 2 chose PLS-DA + LR 2 train 466 206 s
+rep1 S0 quality fold 3 chose L1 LR 0.1 train 467 280 s
+rep1 S0 quality fold 4 chose L1 LR 0.03 train 468 348 s
+rep1 S quality fold 0 chose L1 LR 0.1 train 694 111 s
+rep1 S quality fold 1 chose L1 LR 0.1 train 694 221 s
+rep1 S quality fold 2 chose PLS-DA + LR 2 train 695 326 s
+rep1 S quality fold 3 chose L1 LR 0.3 train 697 436 s
+rep1 S quality fold 4 chose PCA + LDA 32 train 696 543 s

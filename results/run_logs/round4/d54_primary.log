@@ -1,0 +1,42 @@
+primary S0 timing fold 0 chose L1 LR 0.1 train 466 117 s
+primary S0 timing fold 1 chose PCA + LDA 32 train 468 200 s
+primary S0 timing fold 2 chose PCA + LDA 64 train 466 291 s
+primary S0 timing fold 3 chose PCA + LDA 32 train 465 391 s
+D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+primary S0 timing fold 4 chose PCA + LDA 16 train 467 568 s
+primary S timing fold 0 chose L1 LR 0.3 train 698 167 s
+primary S timing fold 1 chose PCA + LDA 32 train 699 337 s
+primary S timing fold 2 chose PCA + LDA 32 train 697 521 s
+primary S timing fold 3 chose PCA + LDA 32 train 696 695 s
+primary S timing fold 4 chose PCA + LDA 32 train 698 982 s
+primary S0 shape fold 0 chose PLS-DA + LR 4 train 466 105 s
+primary S0 shape fold 1 chose PLS-DA + LR 4 train 467 197 s
+primary S0 shape fold 2 chose PCA + LDA 32 train 466 292 s
+primary S0 shape fold 3 chose PCA + LDA 16 train 465 398 s
+primary S0 shape fold 4 chose PCA + LDA 32 train 468 497 s
+primary S shape fold 0 chose PLS-DA + LR 8 train 697 134 s
+primary S shape fold 1 chose PCA + LDA 64 train 697 274 s
+primary S shape fold 2 chose PCA + LDA 32 train 696 419 s
+primary S shape fold 3 chose PCA + LDA 16 train 696 549 s
+primary S shape fold 4 chose L2 LR 0.01 train 698 693 s
+primary S0 pitch fold 0 chose PLS-DA + LR 2 train 467 77 s
+primary S0 pitch fold 1 chose PLS-DA + LR 2 train 468 150 s
+primary S0 pitch fold 2 chose PLS-DA + LR 2 train 467 222 s
+primary S0 pitch fold 3 chose PLS-DA + LR 2 train 466 297 s
+primary S0 pitch fold 4 chose PLS-DA + LR 2 train 468 372 s
+primary S pitch fold 0 chose PLS-DA + LR 2 train 699 122 s
+primary S pitch fold 1 chose PLS-DA + LR 4 train 699 229 s
+primary S pitch fold 2 chose PLS-DA + LR 2 train 698 338 s
+primary S pitch fold 3 chose PLS-DA + LR 2 train 697 460 s
+primary S pitch fold 4 chose PLS-DA + LR 2 train 699 583 s
+primary S0 quality fold 0 chose L1 LR 0.1 train 466 56 s
+primary S0 quality fold 1 chose L1 LR 0.1 train 467 111 s
+primary S0 quality fold 2 chose L1 LR 0.3 train 467 165 s
+primary S0 quality fold 3 chose L1 LR 0.1 train 465 219 s
+primary S0 quality fold 4 chose PLS-DA + LR 4 train 467 273 s
+primary S quality fold 0 chose L1 LR 0.1 train 696 88 s
+primary S quality fold 1 chose PCA + LDA 32 train 696 177 s
+primary S quality fold 2 chose L1 LR 0.3 train 695 270 s
+primary S quality fold 3 chose PLS-DA + LR 4 train 693 355 s
+primary S quality fold 4 chose PLS-DA + LR 4 train 696 440 s

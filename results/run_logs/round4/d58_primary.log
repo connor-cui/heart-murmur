@@ -1,0 +1,32 @@
+primary MR fold 0 chose wd 0.03 inner 0.685 train 699 153 s
+primary MR fold 1 chose wd 0.03 inner 0.682 train 699 293 s
+primary MR fold 2 chose wd 0.03 inner 0.699 train 698 443 s
+primary MR fold 3 chose wd 0.1 inner 0.666 train 697 566 s
+primary MR fold 4 chose wd 0.03 inner 0.676 train 699 691 s
+primary MRo fold 0 chose wd 0.1 inner 0.685 train 699 629 s
+primary MRo fold 1 chose wd 0.03 inner 0.682 train 699 1249 s
+primary MRo fold 2 chose wd 0.03 inner 0.699 train 698 1867 s
+primary MRo fold 3 chose wd 0.03 inner 0.667 train 697 2438 s
+primary MRo fold 4 chose wd 0.1 inner 0.676 train 699 2975 s
+D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+primary CL timing fold 0 flagged 16 of 466 chose L1 LR 0.3 198 s
+primary CL timing fold 1 flagged 10 of 468 chose PCA + LDA 32 313 s
+primary CL timing fold 2 flagged 19 of 466 chose PCA + LDA 32 418 s
+primary CL timing fold 3 flagged 22 of 465 chose PCA + LDA 64 555 s
+primary CL timing fold 4 flagged 18 of 467 chose L1 LR 0.1 729 s
+primary CL shape fold 0 flagged 27 of 466 chose PCA + LDA 32 146 s
+primary CL shape fold 1 flagged 22 of 467 chose L1 LR 0.3 260 s
+primary CL shape fold 2 flagged 28 of 466 chose L1 LR 0.3 385 s
+primary CL shape fold 3 flagged 20 of 465 chose L1 LR 0.3 510 s
+primary CL shape fold 4 flagged 18 of 468 chose L1 LR 0.3 664 s
+primary CL pitch fold 0 flagged 17 of 467 chose PLS-DA + LR 2 118 s
+primary CL pitch fold 1 flagged 11 of 468 chose PLS-DA + LR 2 233 s
+primary CL pitch fold 2 flagged 22 of 467 chose PLS-DA + LR 2 355 s
+primary CL pitch fold 3 flagged 23 of 466 chose PLS-DA + LR 2 475 s
+primary CL pitch fold 4 flagged 23 of 468 chose PLS-DA + LR 2 591 s
+primary CL quality fold 0 flagged 33 of 466 chose L1 LR 0.3 79 s
+primary CL quality fold 1 flagged 34 of 467 chose L1 LR 0.3 154 s
+primary CL quality fold 2 flagged 45 of 467 chose PCA + LDA 16 228 s
+primary CL quality fold 3 flagged 51 of 465 chose L1 LR 0.3 305 s
+primary CL quality fold 4 flagged 52 of 467 chose L2 LR 0.03 376 s

@@ -1,0 +1,9 @@
+rep2 MR fold 0 chose wd 0.1 inner 0.722 train 699 102 s
+rep2 MR fold 1 chose wd 0.1 inner 0.685 train 698 199 s
+rep2 MR fold 2 chose wd 0.03 inner 0.689 train 698 299 s
+rep2 MR fold 3 chose wd 0.1 inner 0.698 train 699 397 s
+rep2 MR fold 4 chose wd 0.1 inner 0.671 train 698 496 s
+rep2 MRo fold 0 chose wd 0.03 inner 0.724 train 699 509 s
+rep2 MRo fold 1 chose wd 0.1 inner 0.685 train 698 1012 s
+rep2 MRo fold 2 chose wd 0.1 inner 0.689 train 698 6535 s
+rep2 MRo fold 3 chose wd 0.1 inner 0.698 train 699 7474 s

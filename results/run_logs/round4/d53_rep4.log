@@ -1,0 +1,10 @@
+rep4 timing fold 0 chose PCA + LDA 64 421 s
+rep4 timing fold 1 chose L1 LR 0.3 893 s
+rep4 timing fold 2 chose L1 LR 0.03 1122 s
+rep4 timing fold 3 chose L1 LR 0.1 1515 s
+rep4 timing fold 4 chose L1 LR 0.1 1921 s
+rep4 shape fold 0 chose PCA + LDA 64 285 s
+rep4 shape fold 1 chose L1 LR 0.3 536 s
+rep4 shape fold 2 chose L1 LR 0.1 752 s
+rep4 shape fold 3 chose PCA + LDA 16 1016 s
+rep4 shape fold 4 chose L2 LR 0.0003 1234 s

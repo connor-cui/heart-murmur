@@ -1,0 +1,6 @@
+rep3 S0 timing fold 0 chose PCA + LDA 32 train 467 136 s
+rep3 S0 timing fold 1 chose PCA + LDA 16 train 466 282 s
+rep3 S0 timing fold 2 chose PCA + LDA 64 train 466 439 s
+rep3 S0 timing fold 3 chose L1 LR 0.3 train 466 564 s
+rep3 S0 timing fold 4 chose L1 LR 0.03 train 467 683 s
+rep3 S timing fold 0 chose PCA + LDA 64 train 698 337 s

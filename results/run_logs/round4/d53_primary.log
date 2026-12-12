@@ -1,0 +1,10 @@
+primary timing fold 0 chose L1 LR 0.03 200 s
+primary timing fold 1 chose PCA + LDA 32 362 s
+primary timing fold 2 chose PCA + LDA 32 540 s
+primary timing fold 3 chose L1 LR 0.1 738 s
+primary timing fold 4 chose L1 LR 0.03 7082 s
+primary shape fold 0 chose PCA + LDA 32 197 s
+primary shape fold 1 chose PCA + LDA 32 453 s
+primary shape fold 2 chose L1 LR 0.1 649 s
+primary shape fold 3 chose L1 LR 0.1 880 s
+primary shape fold 4 chose L1 LR 0.1 1180 s
