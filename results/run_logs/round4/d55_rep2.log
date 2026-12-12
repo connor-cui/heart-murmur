@@ -35,3 +35,6 @@ rep2 N2 pitch fold 3 chose (8, 0.01) inner 0.593 7143 s
 rep2 N2 pitch fold 4 chose (8, 0.001) inner 0.636 7679 s
 rep2 N2 quality fold 0 chose (8, 0.001) inner 0.553 620 s
 rep2 N2 quality fold 1 chose (8, 0.01) inner 0.647 1206 s
+rep2 N2 quality fold 2 chose (8, 0.001) inner 0.63 1549 s
+rep2 N2 quality fold 3 chose (8, 0.01) inner 0.653 1817 s
+rep2 N2 quality fold 4 chose (8, 0.01) inner 0.671 13012 s
