@@ -1,0 +1,16 @@
+primary A done
+primary B done
+primary C done
+rep1 A done
+rep1 B done
+rep1 C done
+rep2 A done
+rep2 B done
+rep2 C done
+rep3 A done
+rep3 B done
+rep3 C done
+rep4 A done
+rep4 B done
+rep4 C done
+{'A': 'Inconclusive', 'B': 'Inconclusive'}
