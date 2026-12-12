@@ -3,6 +3,21 @@
 Goal (student request, 2026-12-10): full evaluation metrics, analysis of what goes wrong, deep research, then refine the model,
 committing often.
 
+## Where I stopped (2026-12-12 06:00)
+Running on their own under `results/run_logs/round4/supervisor.ps1` (detached PowerShell; restarts any chain without a `<CHAIN>_DONE` file every 180 s; log `supervisor.log`). Nothing needs a person until they finish.
+- Done: D52, D53 (`D52_DONE`, `D53_DONE`). D52 result recorded; **D53 verdict not yet written in `docs/decisions.md`** (readout runs after D54).
+- At stop: D54 at rep3 (primary, rep1, rep2 saved); D55 at rep2; D56 at rep3; D57 at rep3; D58 at rep2. Saved files per partition: `results/experiments/round4/<partition>/d5*_*.npz`.
+- Each chain runs its readout when its partitions finish: `d53_d54_readout.py` (chain A), `d55_readout.py` (B), `d56_readout.py` (C, after D55), `d57_readout.py` (D, after D55 and D56), `d58_readout.py` (E, after D57); logs `results/run_logs/round4/d5*_readout.log`.
+- D59 (Jordan) finished and recorded in `docs/decisions.md`.
+- Michigan Heart Sound and Murmur Library saved (25.8 MB zip, CC BY-SA 4.0) in `data/external/datasets/umich_library/`, **not unzipped or used yet**. Its server refuses command-line downloads (403); the browser pane's Download button worked.
+
+**Next session, in order:**
+1. Check `supervisor.log` and the `*_DONE` files; if a chain stopped with an error, read its `d5*_<partition>.log`.
+2. When readouts exist, write the D53, D54, D55, D56, D57, D58 verdicts in `docs/decisions.md` (Better / Equivalent / Harm / Inconclusive, rule in D55), commit tables and logs.
+3. Unzip the Michigan library (list entries first, check paths), read its murmur names, and decide with the student whether it is worth a declared face-validity check (it is about 23 teaching recordings, likely too few to train on).
+4. Give the student the CL flagged children (`d58_CL_*.npz`, key `flagged`) for listening review.
+5. Student decision still open: one declared contrast per round instead of the five-partition rule.
+
 ## Done
 - [x] Full evaluation of C-simple: `docs/evaluation_deep_dive.md`, tables in `results/tables/eval_deep_dive/`.
 - [x] Research notes 1-2 of 3 in `agents/literature/research_notes/Rare murmur class fixes/` (decision rules; acoustic definitions and label reliability).
@@ -13,8 +28,8 @@ committing often.
 ## Next
 - [x] Research report `Feature reduction networks and missing labels` pushed. D57 declared (B1 blend, R residual network, T TabICL all children, P1c control); `chain_d.sh` added to the supervisor.
 - [x] Outside-data audit: every outside dataset is separable from CirCor even after per-source z-scoring (AUROC 0.998 to 1.00). D58 declared (MR multi-task network on all 942 children, CL label cleaning, B4 blend, MRo outside-data check); `chain_e.sh` added to the supervisor.
-- [ ] D59 (descriptive): Jordan regurgitation dataset downloaded (Mendeley jfbdvjw6sf, 400 recordings, Littmann 3200 at 4 kHz) into `data/external/datasets/jordan_regurg/`; `jordan_audit.py` running (domain AUROC, transfer AUROC). Output `results/tables/round4/jordan_*.csv`, log `results/run_logs/round4/jordan_audit.log`.
-- [ ] Michigan Heart Sound and Murmur Library (Deep Blue, CC BY-SA 4.0, 24.6 MB zip): automated download refused by the permission check; waiting for the student to save it into `data/external/datasets/umich_library/`. HeartWave (1,353 recordings) has no public download found.
+- [x] D59 (descriptive, done: AUROC 0.999 separable, transfer AUROC 0.405): Jordan regurgitation dataset downloaded (Mendeley jfbdvjw6sf, 400 recordings, Littmann 3200 at 4 kHz) into `data/external/datasets/jordan_regurg/`; `jordan_audit.py` finished (domain AUROC, transfer AUROC). Output `results/tables/round4/jordan_*.csv`, log `results/run_logs/round4/jordan_audit.log`.
+- [x] Michigan Heart Sound and Murmur Library (Deep Blue, CC BY-SA 4.0) saved into `data/external/datasets/umich_library/` through the browser pane; not used yet. HeartWave (1,353 recordings) has no public download found.
 - [x] D52 done and recorded: A and B Inconclusive (above 0 on all five partitions, lower bound above 0 on 2 and 1); exploratory C highest everywhere (+0.018 to +0.064). rep4 expert cell done.
 - [x] Outside features saved (7,064 recordings, `data/external/datasets/outside_features.npz`, local only); D56 pretraining done (training loss 0.71 to 0.24, 6,736 labelled recordings, 80 s). D56 partitions running in chain C.
 - [x] D56 declared (P1 PCA learned from outside recordings + N1 network; P2 N2 CNN pretrained on outside recordings). `chain_c.sh` under the supervisor: waits for `outside_features.npz`, pretrains once, runs five partitions, readout after D55.

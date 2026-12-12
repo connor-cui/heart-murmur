@@ -1,0 +1,16 @@
+{'N': 230, 'TR': 84, 'MR': 68, 'AR': 17, 'ME': 1} 100 patients
+features (400, 835) recordings with 0 beats: 0
+         set     n      25-80     80-150    150-250    250-400    400-600    600-900   900-1400  1400-2000  auroc_raw  auroc_z  likeness_median  likeness_share_above_0.5
+0     circor  2392 -47.268887 -53.018871 -53.535683 -55.980938 -56.904179 -56.215569 -59.503288  -65.01078        NaN      NaN              NaN                       NaN
+1     jordan   399 -33.118031 -52.939995 -63.330883 -74.227287 -72.662964 -76.256996 -90.313194  -97.81250      0.998    0.999              0.0                     0.078
+2  jordan_AV    99        NaN        NaN        NaN        NaN        NaN        NaN        NaN        NaN      1.000      NaN              NaN                       NaN
+3  jordan_PV   100        NaN        NaN        NaN        NaN        NaN        NaN        NaN        NaN      1.000      NaN              NaN                       NaN
+4  jordan_TV   100        NaN        NaN        NaN        NaN        NaN        NaN        NaN        NaN      1.000      NaN              NaN                       NaN
+5  jordan_MV   100        NaN        NaN        NaN        NaN        NaN        NaN        NaN        NaN      0.990      NaN              NaN                       NaN
+CirCor recording-level macro recall (5-fold, grouped by child): {'timing': 0.581, 'shape': 0.54, 'pitch': 0.621, 'quality': 0.624}
+    finding  n_abnormal  n_normal  auroc  ci_lo  ci_hi  share_Holo  share_Plateau  share_Blowing
+0        MR        68.0       230  0.468  0.383  0.551       0.015          0.029          0.015
+1        TR        84.0       230  0.329  0.265  0.396       0.000          0.012          0.000
+2        AR        17.0       230  0.531  0.348  0.690       0.000          0.000          0.000
+3  MR+TR+AR       169.0       230  0.405  0.343  0.467       0.006          0.018          0.006
+4         N         NaN       230    NaN    NaN    NaN       0.004          0.030          0.004
