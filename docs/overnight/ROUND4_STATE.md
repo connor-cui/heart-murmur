@@ -5,6 +5,8 @@ committing often.
 
 ## Where I stopped (2026-12-12 06:00)
 Running on their own under `results/run_logs/round4/supervisor.ps1` (detached PowerShell; restarts any chain without a `<CHAIN>_DONE` file every 180 s; log `supervisor.log`). Nothing needs a person until they finish.
+- `results/run_logs/round4/autocommit.sh` (detached, started 2026-12-12 06:10) commits and pushes `results/experiments/round4`, `results/run_logs/round4` and `results/tables/round4` every 20 min and stops after all five `CHAIN_*_DONE` files exist. Log: `results/run_logs/round4/autocommit.log`. It commits the whole index, so stage and commit your own files in one command.
+- If the computer restarted, nothing is running: relaunch `supervisor.ps1` and `autocommit.sh` with `Invoke-CimMethod Win32_Process Create` (finished work is skipped).
 - Done: D52, D53 (`D52_DONE`, `D53_DONE`). D52 result recorded; **D53 verdict not yet written in `docs/decisions.md`** (readout runs after D54).
 - At stop: D54 at rep3 (primary, rep1, rep2 saved); D55 at rep2; D56 at rep3; D57 at rep3; D58 at rep2. Saved files per partition: `results/experiments/round4/<partition>/d5*_*.npz`.
 - Each chain runs its readout when its partitions finish: `d53_d54_readout.py` (chain A), `d55_readout.py` (B), `d56_readout.py` (C, after D55), `d57_readout.py` (D, after D55 and D56), `d58_readout.py` (E, after D57); logs `results/run_logs/round4/d5*_readout.log`.
@@ -46,4 +48,8 @@ Running on their own under `results/run_logs/round4/supervisor.ps1` (detached Po
 
 ## Rules that stay
 - `code/model_c_simple/model_c_simple.py` is never imported, edited or committed; use `code/analysis/overnight/grid/csimple_ref.py`.
-- Protected-file check before every commit.
+- Protected-file check before every commit: `set -o pipefail; .venv/Scripts/python.exe code/analysis/overnight/check_protected.py check` (never piped through `tail`). Never change `data/processed/*.csv`, `data/splits*/`, CirCor `.wav`/`.tsv` under `data/raw/`, or `data/interim/cycle/cycle_fefd1bf6d6e44cff.*`.
+- Never commit `docs/course_timeline.md`, the overnight and round3 `autocommit.log`, `agents/literature/r.json` or `results/run_logs/own_arms/.committed`.
+- Commit as `git -c user.name="heart-murmur project" -c user.email="noreply@localhost" commit`, end the message with the Co-Authored-By line, push with `git push origin master`; if rejected, `git fetch` then `git merge --no-edit origin/master`. No force-push, rebase, stash or branches.
+- Outside datasets stay in git-ignored `data/external/datasets/` and are never committed or shared. Python that reads downloaded files runs with `-I`.
+- Every experiment is declared in `docs/decisions.md` before any result. Better = 95% lower bound above 0 on all five partitions; Equivalent = 90% interval inside ±0.03 on all five; otherwise Inconclusive. The named model (C-simple) changes only if an arm is Better.
