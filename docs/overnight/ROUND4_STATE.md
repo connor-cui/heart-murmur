@@ -11,6 +11,7 @@ committing often.
 - [x] Research report done: `agents/literature/reports/Rare murmur class fixes.md` (order: decision layer, selection fixes, routed envelope features, TabICL all-children head, blind self-relabel).
 
 ## Next
+- [x] Research report `Feature reduction networks and missing labels` pushed. D57 declared (B1 blend, R residual network, T TabICL all children, P1c control); `chain_d.sh` added to the supervisor.
 - [x] D52 done and recorded: A and B Inconclusive (above 0 on all five partitions, lower bound above 0 on 2 and 1); exploratory C highest everywhere (+0.018 to +0.064). rep4 expert cell done.
 - [x] Outside features saved (7,064 recordings, `data/external/datasets/outside_features.npz`, local only); D56 pretraining done (training loss 0.71 to 0.24, 6,736 labelled recordings, 80 s). D56 partitions running in chain C.
 - [x] D56 declared (P1 PCA learned from outside recordings + N1 network; P2 N2 CNN pretrained on outside recordings). `chain_c.sh` under the supervisor: waits for `outside_features.npz`, pretrains once, runs five partitions, readout after D55.

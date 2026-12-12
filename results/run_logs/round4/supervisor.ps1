@@ -1,10 +1,10 @@
-# Restarts round-4 chains A, B and C if they stop before finishing (they were interrupted twice, exit 130).
+# Restarts round-4 chains A to D if they stop before finishing (they were interrupted twice, exit 130).
 # Each chain skips work already saved, so a restart only repeats the step that was cut off.
 $L = "D:\Connor's_Drive\heart-murmur\results\run_logs\round4"
 $bash = "C:\Program Files\Git\bin\bash.exe"
 while ($true) {
   $left = 0
-  foreach ($c in @("chain_a", "chain_b", "chain_c")) {
+  foreach ($c in @("chain_a", "chain_b", "chain_c", "chain_d")) {
     if (Test-Path "$L\$($c.ToUpper())_DONE") { continue }
     $left++
     $running = Get-CimInstance Win32_Process -Filter "Name='bash.exe'" | Where-Object { $_.CommandLine -like "*$c.sh*" }
