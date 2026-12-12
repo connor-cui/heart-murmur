@@ -11,6 +11,7 @@ Running on their own under `results/run_logs/round4/supervisor.ps1` (detached Po
 - At stop: D54 at rep3 (primary, rep1, rep2 saved); D55 at rep2; D56 at rep3; D57 at rep3; D58 at rep2. Saved files per partition: `results/experiments/round4/<partition>/d5*_*.npz`.
 - Each chain runs its readout when its partitions finish: `d53_d54_readout.py` (chain A), `d55_readout.py` (B), `d56_readout.py` (C, after D55), `d57_readout.py` (D, after D55 and D56), `d58_readout.py` (E, after D57); logs `results/run_logs/round4/d5*_readout.log`.
 - D59 (Jordan) finished and recorded in `docs/decisions.md`.
+- D60 (research-grade gaps: label ceiling, detection vs description, pooled intervals) finished and recorded; `code/analysis/round4/d60.py`, `results/tables/round4/d60_*.csv`. It points to D51 A as the candidate for one fresh declared confirmation.
 - Michigan Heart Sound and Murmur Library saved (25.8 MB zip, CC BY-SA 4.0) in `data/external/datasets/umich_library/`, **not unzipped or used yet**. Its server refuses command-line downloads (403); the browser pane's Download button worked.
 
 **Next session, in order:**
