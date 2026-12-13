@@ -4,7 +4,7 @@ $L = "D:\Connor's_Drive\heart-murmur\results\run_logs\round4"
 $bash = "C:\Program Files\Git\bin\bash.exe"
 while ($true) {
   $left = 0
-  foreach ($c in @("chain_a", "chain_b", "chain_c", "chain_d", "chain_e")) {
+  foreach ($c in @("chain_a", "chain_b", "chain_c", "chain_d", "chain_e", "rep5_pipeline", "d61_chain")) {
     if (Test-Path "$L\$($c.ToUpper())_DONE") { continue }
     $left++
     $running = Get-CimInstance Win32_Process -Filter "Name='bash.exe'" | Where-Object { $_.CommandLine -like "*$c.sh*" }
