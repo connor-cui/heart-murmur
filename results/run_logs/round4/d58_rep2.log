@@ -27,3 +27,18 @@ Traceback (most recent call last):
     oof[i][va] = cref.train_and_predict_proba(nm, st, X[tr], y[tr], X[va], K)
                                                       ~^^^^
 numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.22 MiB for an array with shape (331, 3340) and data type float32
+rep2 CL shape fold 0 flagged 26 of 467 chose L1 LR 0.3 1551 s
+rep2 CL shape fold 1 flagged 22 of 466 chose L2 LR 0.001 2170 s
+rep2 CL shape fold 2 flagged 19 of 467 chose L2 LR 0.0003 2586 s
+rep2 CL shape fold 3 flagged 19 of 466 chose L1 LR 0.3 3091 s
+rep2 CL shape fold 4 flagged 23 of 466 chose L1 LR 0.1 3457 s
+rep2 CL pitch fold 0 flagged 24 of 468 chose PLS-DA + LR 4 350 s
+rep2 CL pitch fold 1 flagged 22 of 467 chose PLS-DA + LR 4 669 s
+rep2 CL pitch fold 2 flagged 17 of 467 chose PLS-DA + LR 2 958 s
+rep2 CL pitch fold 3 flagged 33 of 467 chose PLS-DA + LR 2 1289 s
+rep2 CL pitch fold 4 flagged 18 of 467 chose PLS-DA + LR 2 1534 s
+rep2 CL quality fold 0 flagged 37 of 467 chose L1 LR 0.3 131 s
+rep2 CL quality fold 1 flagged 40 of 466 chose L1 LR 0.3 255 s
+rep2 CL quality fold 2 flagged 49 of 467 chose L1 LR 0.3 376 s
+rep2 CL quality fold 3 flagged 23 of 466 chose L1 LR 0.3 505 s
+rep2 CL quality fold 4 flagged 46 of 466 chose PCA + LDA 64 635 s

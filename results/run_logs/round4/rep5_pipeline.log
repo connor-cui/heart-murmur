@@ -87,3 +87,4 @@ fold 3 done, 483 recordings, 52.0 min
 fold 4 done, 475 recordings, 57.9 min
 S1 agreement (plain, rep5): F1 0.8942
 minutes: 58.4
+plain_rep5__none: 2406 recordings, median beats 36.0, 41.4 min
