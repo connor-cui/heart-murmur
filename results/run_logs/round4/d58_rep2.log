@@ -17,3 +17,13 @@ rep2 CL shape fold 0 flagged 26 of 467 chose L1 LR 0.3 197 s
 rep2 CL shape fold 1 flagged 22 of 466 chose L2 LR 0.001 1185 s
 rep2 CL shape fold 2 flagged 19 of 467 chose L2 LR 0.0003 1355 s
 rep2 CL shape fold 3 flagged 19 of 466 chose L1 LR 0.3 1536 s
+rep2 CL shape fold 0 flagged 26 of 467 chose L1 LR 0.3 2082 s
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d58.py", line 298, in <module>
+    main(sys.argv[1])
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d58.py", line 294, in main
+    run_cl(partition, t, X, co, folds)
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d58.py", line 256, in run_cl
+    oof[i][va] = cref.train_and_predict_proba(nm, st, X[tr], y[tr], X[va], K)
+                                                      ~^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.22 MiB for an array with shape (331, 3340) and data type float32

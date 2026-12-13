@@ -35,3 +35,48 @@ Decrescendo four_spot        shape      5      5      5      5      4
          MV four_spot most_audible      4      2      4      1      3
          PV four_spot most_audible      8      5     11     13     10
          TV four_spot most_audible     12     15      8      6      9
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\finder_marks.py", line 113, in _segment
+    vec, n_beats = features_for_signal(x, fs, beats_from_tsv(marks), cfg)   # raw audio for features
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code/src\heart_murmur\methods\features\heartbeat_cycle_features.py", line 177, in features_for_signal
+    t, E = band_energy_db(x, fs, cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\code/src\heart_murmur\methods\features\heartbeat_cycle_features.py", line 122, in band_energy_db
+    P = np.abs(Z) ** 2  # power (energy) at each frequency, per window
+        ~~~~~~~~~~^^~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.52 MiB for an array with shape (81, 4082) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\finder_marks.py", line 178, in <module>
+    run_marks(variant, sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 2)
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\overnight\grid\finder_marks.py", line 148, in run_marks
+    for part in pool.map(_segment, chunks):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\process.py", line 636, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cslha\AppData\Local\Python\pythoncore-3.12-64\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.52 MiB for an array with shape (81, 4082) and data type float64
+== start Sun Dec 13 03:11:14 EST 2026

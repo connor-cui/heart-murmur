@@ -30,3 +30,30 @@ primary CL quality fold 1 flagged 34 of 467 chose L1 LR 0.3 154 s
 primary CL quality fold 2 flagged 45 of 467 chose PCA + LDA 16 228 s
 primary CL quality fold 3 flagged 51 of 465 chose L1 LR 0.3 305 s
 primary CL quality fold 4 flagged 52 of 467 chose L2 LR 0.03 376 s
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d58.py", line 298, in <module>
+    main(sys.argv[1])
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d58.py", line 270, in main
+    p = pd.read_csv("data/processed/patients.csv").sort_values("patient_id").reset_index(drop=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\pandas\io\parsers\readers.py", line 3006, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 724, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 879, in pandas._libs.parsers.TextReader._get_header
+  File "pandas/_libs/parsers.pyx", line 1149, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 1170, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 4400, in pandas._libs.parsers.raise_parser_error
+pandas.errors.ParserError: Error tokenizing data. C error: out of memory

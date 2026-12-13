@@ -21,3 +21,29 @@ rep3 S shape fold 4 chose PCA + LDA 32 train 698 1574 s
 rep3 S0 pitch fold 0 chose PLS-DA + LR 4 train 467 81 s
 rep3 S0 pitch fold 1 chose PLS-DA + LR 4 train 467 163 s
 rep3 S0 pitch fold 2 chose PCA + LDA 16 train 467 248 s
+rep3 S0 pitch fold 0 chose PLS-DA + LR 4 train 467 1349 s
+rep3 S0 pitch fold 1 chose PLS-DA + LR 4 train 467 2514 s
+Traceback (most recent call last):
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d54.py", line 97, in <module>
+    main(sys.argv[1])
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d54.py", line 93, in main
+    run(partition, arm, task, X, y, outer, inner_all, cohort, groups)
+  File "D:\Connor's_Drive\heart-murmur\code\analysis\round4\d54.py", line 51, in run
+    oof[i][va] = cref.train_and_predict_proba(nm, st, X[tr], y[tr], X[va], K)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive/heart-murmur/code/analysis/overnight/grid\csimple_ref.py", line 65, in train_and_predict_proba
+    x_train, x_test = standardize(x_train, x_test)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive/heart-murmur/code/analysis/overnight/grid\csimple_ref.py", line 36, in standardize
+    std = np.std(x_train, axis=0, dtype="float64")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\numpy\_core\fromnumeric.py", line 4066, in std
+    return _methods._std(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\numpy\_core\_methods.py", line 219, in _std
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\numpy\_core\_methods.py", line 188, in _var
+    x = um.subtract(arr, arrmean, out=...)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.47 MiB for an array with shape (351, 1671) and data type float64
