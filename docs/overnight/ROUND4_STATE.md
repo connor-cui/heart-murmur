@@ -3,7 +3,13 @@
 Goal (student request, 2026-12-10): full evaluation metrics, analysis of what goes wrong, deep research, then refine the model,
 committing often.
 
-## Where I stopped (2026-12-12 06:00)
+## Paused (2026-12-13 ~02:50, student asked to pause; pick up from here)
+- Overnight plan the student set (work until 9:00, aim at a publishable result): (1) D61 fresh confirmation of D51 Step A on new partition rep5; (2) D62 protocol audit (re-score C-simple under published shortcuts: no Additional-ID grouping, fold-tuned selection, recording-level split, oracle murmur-positive input); (3) a large evaluation pass, deep research on the weaknesses, then fixes.
+- All Round 4 runs had died around 2026-12-12 09:50 with no error (external kill, no reboot). Restarted 02:22 under `supervisor.ps1`; `autocommit.sh` restarted too. Still running in the background at pause time.
+- D61 declared and pushed (4d2a5dd). `rep5_pipeline.sh` is running under the supervisor (split done: seed 62; finder marks, then features about 70 min, then the C-simple fit about 75 min). `d61_chain.sh` (runs `d61.py` after `REP5_PIPELINE_DONE`) is in the supervisor list but the supervisor was NOT restarted after it was added, so start it by hand or restart the supervisor.
+- Next on resume: check supervisor.log and the *_DONE files; start `d61_chain.sh` if REP5_PIPELINE_DONE exists; declare and build D62; record D53-D58 verdicts as readouts appear.
+
+## Where I stopped (earlier) (2026-12-12 06:00)
 Running on their own under `results/run_logs/round4/supervisor.ps1` (detached PowerShell; restarts any chain without a `<CHAIN>_DONE` file every 180 s; log `supervisor.log`). Nothing needs a person until they finish.
 - `results/run_logs/round4/autocommit.sh` (detached, started 2026-12-12 06:10) commits and pushes `results/experiments/round4`, `results/run_logs/round4` and `results/tables/round4` every 20 min and stops after all five `CHAIN_*_DONE` files exist. Log: `results/run_logs/round4/autocommit.log`. It commits the whole index, so stage and commit your own files in one command.
 - If the computer restarted, nothing is running: relaunch `supervisor.ps1` and `autocommit.sh` with `Invoke-CimMethod Win32_Process Create` (finished work is skipped).
