@@ -47,3 +47,23 @@ Traceback (most recent call last):
     x = um.subtract(arr, arrmean, out=...)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 numpy._core._exceptions._ArrayMemoryError: Unable to allocate 4.47 MiB for an array with shape (351, 1671) and data type float64
+rep3 S0 pitch fold 0 chose PLS-DA + LR 4 train 467 890 s
+rep3 S0 pitch fold 1 chose PLS-DA + LR 4 train 467 1381 s
+rep3 S0 pitch fold 2 chose PCA + LDA 16 train 467 1748 s
+rep3 S0 pitch fold 3 chose PLS-DA + LR 2 train 467 1900 s
+rep3 S0 pitch fold 4 chose PLS-DA + LR 2 train 468 2059 s
+rep3 S pitch fold 0 chose PLS-DA + LR 2 train 698 336 s
+rep3 S pitch fold 1 chose PCA + LDA 16 train 698 785 s
+rep3 S pitch fold 2 chose PLS-DA + LR 2 train 698 1023 s
+rep3 S pitch fold 3 chose PLS-DA + LR 2 train 699 1285 s
+rep3 S pitch fold 4 chose PLS-DA + LR 2 train 699 1515 s
+rep3 S0 quality fold 0 chose PLS-DA + LR 4 train 466 96 s
+rep3 S0 quality fold 1 chose PLS-DA + LR 4 train 467 196 s
+rep3 S0 quality fold 2 chose L1 LR 0.1 train 466 297 s
+rep3 S0 quality fold 3 chose L1 LR 0.3 train 466 398 s
+rep3 S0 quality fold 4 chose PCA + LDA 16 train 467 480 s
+rep3 S quality fold 0 chose L1 LR 0.1 train 695 163 s
+rep3 S quality fold 1 chose L1 LR 0.03 train 696 328 s
+rep3 S quality fold 2 chose L1 LR 0.1 train 695 486 s
+rep3 S quality fold 3 chose L1 LR 0.1 train 695 604 s
+rep3 S quality fold 4 chose PCA + LDA 16 train 695 709 s
