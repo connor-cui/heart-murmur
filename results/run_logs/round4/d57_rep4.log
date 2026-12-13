@@ -23,3 +23,9 @@ rep4 R timing fold 1 chose (256, 0.1) inner 0.658 420 s
 rep4 R timing fold 2 chose (256, 0.1) inner 0.613 649 s
 rep4 R timing fold 3 chose (128, 0.1) inner 0.635 887 s
 rep4 R timing fold 4 chose (256, 0.1) inner 0.635 1158 s
+rep4 R shape fold 0 chose (256, 0.1) inner 0.607 276 s
+rep4 R shape fold 1 chose (128, 0.1) inner 0.636 525 s
+rep4 R shape fold 2 chose (256, 0.1) inner 0.655 739 s
+rep4 R shape fold 3 chose (128, 0.03) inner 0.627 919 s
+rep4 R shape fold 4 chose (128, 0.03) inner 0.714 1117 s
+rep4 R pitch fold 0 chose (128, 0.1) inner 0.685 200 s
