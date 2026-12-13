@@ -80,3 +80,10 @@ Traceback (most recent call last):
     raise self._exception
 numpy._core._exceptions._ArrayMemoryError: Unable to allocate 2.52 MiB for an array with shape (81, 4082) and data type float64
 == start Sun Dec 13 03:11:14 EST 2026
+fold 0 done, 477 recordings, 24.4 min
+fold 1 done, 489 recordings, 39.7 min
+fold 2 done, 482 recordings, 47.0 min
+fold 3 done, 483 recordings, 52.0 min
+fold 4 done, 475 recordings, 57.9 min
+S1 agreement (plain, rep5): F1 0.8942
+minutes: 58.4
