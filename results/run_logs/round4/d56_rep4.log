@@ -5,3 +5,17 @@ rep4 P1 timing fold 3 chose (8, 0.001) inner 0.492 533 s
 rep4 P1 timing fold 4 chose (8, 0.01) inner 0.469 660 s
 rep4 P1 shape fold 0 chose (16, 0.01) inner 0.494 127 s
 rep4 P1 shape fold 1 chose (16, 0.01) inner 0.545 253 s
+rep4 P1 shape fold 2 chose (16, 0.001) inner 0.542 380 s
+rep4 P1 shape fold 3 chose (8, 0.01) inner 0.533 473 s
+rep4 P1 shape fold 4 chose (16, 0.001) inner 0.535 554 s
+rep4 P1 pitch fold 0 chose (16, 0.01) inner 0.588 68 s
+rep4 P1 pitch fold 1 chose (8, 0.01) inner 0.612 141 s
+rep4 P1 pitch fold 2 chose (16, 0.01) inner 0.6 209 s
+rep4 P1 pitch fold 3 chose (16, 0.01) inner 0.668 277 s
+rep4 P1 pitch fold 4 chose (8, 0.001) inner 0.643 347 s
+rep4 P1 quality fold 0 chose (16, 0.001) inner 0.605 68 s
+rep4 P1 quality fold 1 chose (16, 0.01) inner 0.606 141 s
+rep4 P1 quality fold 2 chose (16, 0.01) inner 0.593 213 s
+rep4 P1 quality fold 3 chose (16, 0.01) inner 0.609 282 s
+rep4 P1 quality fold 4 chose (8, 0.01) inner 0.63 351 s
+rep4 P2 timing fold 0 chose (8, 0.01) inner 0.587 273 s

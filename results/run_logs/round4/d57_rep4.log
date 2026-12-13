@@ -29,3 +29,14 @@ rep4 R shape fold 2 chose (256, 0.1) inner 0.655 739 s
 rep4 R shape fold 3 chose (128, 0.03) inner 0.627 919 s
 rep4 R shape fold 4 chose (128, 0.03) inner 0.714 1117 s
 rep4 R pitch fold 0 chose (128, 0.1) inner 0.685 200 s
+rep4 R pitch fold 1 chose (256, 0.1) inner 0.68 392 s
+rep4 R pitch fold 2 chose (256, 0.1) inner 0.683 531 s
+rep4 R pitch fold 3 chose (128, 0.1) inner 0.769 641 s
+rep4 R pitch fold 4 chose (128, 0.1) inner 0.708 752 s
+rep4 R quality fold 0 chose (256, 0.1) inner 0.67 109 s
+rep4 R quality fold 1 chose (128, 0.1) inner 0.656 215 s
+rep4 R quality fold 2 chose (128, 0.1) inner 0.57 328 s
+rep4 R quality fold 3 chose (256, 0.1) inner 0.671 438 s
+rep4 R quality fold 4 chose (128, 0.03) inner 0.674 563 s
+rep4 P1c timing fold 0 chose (16, 0.01) inner 0.574 86 s
+rep4 P1c timing fold 1 chose (8, 0.001) inner 0.525 174 s
