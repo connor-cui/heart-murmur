@@ -11,3 +11,14 @@ rep4 N1 shape fold 4 chose ('f64', 0.01) inner 0.638 414 s
 rep4 N1 pitch fold 0 chose ('pca16', 0.01) inner 0.637 85 s
 rep4 N1 pitch fold 1 chose ('pca16', 0.01) inner 0.645 166 s
 rep4 N1 pitch fold 2 chose ('f64', 0.01) inner 0.612 236 s
+rep4 N1 pitch fold 3 chose ('f256', 0.01) inner 0.663 309 s
+rep4 N1 pitch fold 4 chose ('f64', 0.001) inner 0.679 380 s
+rep4 N1 quality fold 0 chose ('f256', 0.01) inner 0.693 69 s
+rep4 N1 quality fold 1 chose ('pca16', 0.001) inner 0.625 143 s
+rep4 N1 quality fold 2 chose ('pca64', 0.01) inner 0.615 217 s
+rep4 N1 quality fold 3 chose ('f256', 0.01) inner 0.655 290 s
+rep4 N1 quality fold 4 chose ('f64', 0.01) inner 0.657 355 s
+rep4 N2 timing fold 0 chose (8, 0.001) inner 0.572 164 s
+rep4 N2 timing fold 1 chose (8, 0.001) inner 0.548 334 s
+rep4 N2 timing fold 2 chose (8, 0.01) inner 0.515 507 s
+rep4 N2 timing fold 3 chose (8, 0.001) inner 0.478 681 s
