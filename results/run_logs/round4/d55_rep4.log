@@ -22,3 +22,10 @@ rep4 N2 timing fold 0 chose (8, 0.001) inner 0.572 164 s
 rep4 N2 timing fold 1 chose (8, 0.001) inner 0.548 334 s
 rep4 N2 timing fold 2 chose (8, 0.01) inner 0.515 507 s
 rep4 N2 timing fold 3 chose (8, 0.001) inner 0.478 681 s
+rep4 N2 timing fold 4 chose (8, 0.01) inner 0.59 850 s
+rep4 N2 shape fold 0 chose (8, 0.001) inner 0.473 167 s
+rep4 N2 shape fold 1 chose (8, 0.01) inner 0.603 334 s
+rep4 N2 shape fold 2 chose (8, 0.001) inner 0.568 502 s
+rep4 N2 shape fold 3 chose (8, 0.01) inner 0.522 672 s
+rep4 N2 shape fold 4 chose (8, 0.01) inner 0.558 837 s
+rep4 N2 pitch fold 0 chose (8, 0.001) inner 0.593 169 s
