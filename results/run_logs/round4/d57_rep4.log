@@ -18,3 +18,8 @@ rep4 T quality fold 1 chose (100, None) inner nan 141 s
 rep4 T quality fold 2 chose (100, None) inner nan 212 s
 rep4 T quality fold 3 chose (100, None) inner nan 282 s
 rep4 T quality fold 4 chose (100, None) inner nan 352 s
+rep4 R timing fold 0 chose (256, 0.1) inner 0.605 190 s
+rep4 R timing fold 1 chose (256, 0.1) inner 0.658 420 s
+rep4 R timing fold 2 chose (256, 0.1) inner 0.613 649 s
+rep4 R timing fold 3 chose (128, 0.1) inner 0.635 887 s
+rep4 R timing fold 4 chose (256, 0.1) inner 0.635 1158 s

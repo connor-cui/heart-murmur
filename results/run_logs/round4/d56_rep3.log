@@ -31,3 +31,18 @@ Traceback (most recent call last):
     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 23229440 bytes.
+rep3 P2 shape fold 0 chose (8, 0.01) inner 0.51 1993 s
+rep3 P2 shape fold 1 chose (8, 0.01) inner 0.589 2990 s
+rep3 P2 shape fold 2 chose (8, 0.001) inner 0.497 3658 s
+rep3 P2 shape fold 3 chose (8, 0.01) inner 0.604 4317 s
+rep3 P2 shape fold 4 chose (8, 0.001) inner 0.573 4786 s
+rep3 P2 pitch fold 0 chose (8, 0.001) inner 0.62 403 s
+rep3 P2 pitch fold 1 chose (8, 0.01) inner 0.66 835 s
+rep3 P2 pitch fold 2 chose (8, 0.001) inner 0.616 1298 s
+rep3 P2 pitch fold 3 chose (8, 0.001) inner 0.664 1680 s
+rep3 P2 pitch fold 4 chose (8, 0.01) inner 0.637 2017 s
+rep3 P2 quality fold 0 chose (8, 0.001) inner 0.6 331 s
+rep3 P2 quality fold 1 chose (8, 0.01) inner 0.614 692 s
+rep3 P2 quality fold 2 chose (8, 0.001) inner 0.574 1086 s
+rep3 P2 quality fold 3 chose (8, 0.01) inner 0.662 1508 s
+rep3 P2 quality fold 4 chose (8, 0.01) inner 0.609 1952 s
