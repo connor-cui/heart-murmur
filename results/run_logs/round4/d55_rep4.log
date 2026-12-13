@@ -1,0 +1,13 @@
+rep4 N1 timing fold 0 chose ('f64', 0.01) inner 0.585 85 s
+rep4 N1 timing fold 1 chose ('f64', 0.01) inner 0.634 167 s
+rep4 N1 timing fold 2 chose ('f256', 0.01) inner 0.608 248 s
+rep4 N1 timing fold 3 chose ('f64', 0.01) inner 0.604 331 s
+rep4 N1 timing fold 4 chose ('f64', 0.01) inner 0.623 413 s
+rep4 N1 shape fold 0 chose ('f256', 0.001) inner 0.58 81 s
+rep4 N1 shape fold 1 chose ('f64', 0.01) inner 0.629 164 s
+rep4 N1 shape fold 2 chose ('f256', 0.01) inner 0.65 249 s
+rep4 N1 shape fold 3 chose ('f64', 0.001) inner 0.65 331 s
+rep4 N1 shape fold 4 chose ('f64', 0.01) inner 0.638 414 s
+rep4 N1 pitch fold 0 chose ('pca16', 0.01) inner 0.637 85 s
+rep4 N1 pitch fold 1 chose ('pca16', 0.01) inner 0.645 166 s
+rep4 N1 pitch fold 2 chose ('f64', 0.01) inner 0.612 236 s

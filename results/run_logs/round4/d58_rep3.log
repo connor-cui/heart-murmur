@@ -3,3 +3,30 @@ rep3 MR fold 1 chose wd 0.1 inner 0.691 train 698 1069 s
 rep3 MR fold 2 chose wd 0.03 inner 0.675 train 698 1401 s
 rep3 MR fold 3 chose wd 0.1 inner 0.699 train 699 1692 s
 rep3 MR fold 4 chose wd 0.03 inner 0.693 train 699 2000 s
+rep3 MRo fold 0 chose wd 0.03 inner 0.691 train 698 1291 s
+rep3 MRo fold 1 chose wd 0.03 inner 0.696 train 698 2397 s
+rep3 MRo fold 2 chose wd 0.03 inner 0.676 train 698 3209 s
+rep3 MRo fold 3 chose wd 0.1 inner 0.699 train 699 4039 s
+rep3 MRo fold 4 chose wd 0.03 inner 0.695 train 699 4893 s
+D:\Connor's_Drive\heart-murmur\.venv\Lib\site-packages\sklearn\linear_model\_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+rep3 CL timing fold 0 flagged 25 of 467 chose L1 LR 0.3 298 s
+rep3 CL timing fold 1 flagged 16 of 466 chose L1 LR 0.3 437 s
+rep3 CL timing fold 2 flagged 20 of 466 chose PCA + LDA 64 626 s
+rep3 CL timing fold 3 flagged 20 of 466 chose L2 LR 0.003 745 s
+rep3 CL timing fold 4 flagged 24 of 467 chose L1 LR 0.03 907 s
+rep3 CL shape fold 0 flagged 17 of 466 chose L1 LR 0.1 146 s
+rep3 CL shape fold 1 flagged 19 of 466 chose L1 LR 0.3 281 s
+rep3 CL shape fold 2 flagged 25 of 466 chose L1 LR 0.1 442 s
+rep3 CL shape fold 3 flagged 22 of 466 chose L1 LR 0.3 562 s
+rep3 CL shape fold 4 flagged 24 of 468 chose PLS-DA + LR 8 727 s
+rep3 CL pitch fold 0 flagged 18 of 467 chose PLS-DA + LR 4 119 s
+rep3 CL pitch fold 1 flagged 27 of 467 chose PLS-DA + LR 2 235 s
+rep3 CL pitch fold 2 flagged 29 of 467 chose PLS-DA + LR 2 354 s
+rep3 CL pitch fold 3 flagged 33 of 467 chose PLS-DA + LR 4 474 s
+rep3 CL pitch fold 4 flagged 18 of 468 chose PLS-DA + LR 2 602 s
+rep3 CL quality fold 0 flagged 49 of 466 chose PCA + LDA 64 77 s
+rep3 CL quality fold 1 flagged 38 of 467 chose L1 LR 0.1 153 s
+rep3 CL quality fold 2 flagged 48 of 466 chose L1 LR 0.3 230 s
+rep3 CL quality fold 3 flagged 20 of 466 chose L1 LR 0.3 311 s
+rep3 CL quality fold 4 flagged 38 of 467 chose PCA + LDA 32 385 s
