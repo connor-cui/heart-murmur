@@ -4,3 +4,20 @@ rep3 S0 timing fold 2 chose PCA + LDA 64 train 466 439 s
 rep3 S0 timing fold 3 chose L1 LR 0.3 train 466 564 s
 rep3 S0 timing fold 4 chose L1 LR 0.03 train 467 683 s
 rep3 S timing fold 0 chose PCA + LDA 64 train 698 337 s
+rep3 S timing fold 1 chose PCA + LDA 32 train 697 498 s
+rep3 S timing fold 2 chose PCA + LDA 64 train 697 654 s
+rep3 S timing fold 3 chose L1 LR 0.03 train 698 785 s
+rep3 S timing fold 4 chose PCA + LDA 64 train 698 972 s
+rep3 S0 shape fold 0 chose PCA + LDA 32 train 466 10115 s
+rep3 S0 shape fold 1 chose PCA + LDA 32 train 466 10787 s
+rep3 S0 shape fold 2 chose PLS-DA + LR 4 train 466 11144 s
+rep3 S0 shape fold 3 chose L1 LR 0.03 train 466 11240 s
+rep3 S0 shape fold 4 chose PLS-DA + LR 8 train 468 11326 s
+rep3 S shape fold 0 chose PCA + LDA 64 train 696 136 s
+rep3 S shape fold 1 chose L1 LR 0.1 train 696 272 s
+rep3 S shape fold 2 chose PLS-DA + LR 4 train 696 1261 s
+rep3 S shape fold 3 chose L2 LR 0.001 train 698 1402 s
+rep3 S shape fold 4 chose PCA + LDA 32 train 698 1574 s
+rep3 S0 pitch fold 0 chose PLS-DA + LR 4 train 467 81 s
+rep3 S0 pitch fold 1 chose PLS-DA + LR 4 train 467 163 s
+rep3 S0 pitch fold 2 chose PCA + LDA 16 train 467 248 s

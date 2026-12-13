@@ -7,3 +7,13 @@ rep2 MRo fold 0 chose wd 0.03 inner 0.724 train 699 509 s
 rep2 MRo fold 1 chose wd 0.1 inner 0.685 train 698 1012 s
 rep2 MRo fold 2 chose wd 0.1 inner 0.689 train 698 6535 s
 rep2 MRo fold 3 chose wd 0.1 inner 0.698 train 699 7474 s
+rep2 MRo fold 4 chose wd 0.03 inner 0.673 train 698 9156 s
+rep2 CL timing fold 0 flagged 22 of 467 chose L1 LR 0.3 184 s
+rep2 CL timing fold 1 flagged 21 of 466 chose L1 LR 0.3 402 s
+rep2 CL timing fold 2 flagged 15 of 467 chose L1 LR 0.1 11508 s
+rep2 CL timing fold 3 flagged 23 of 466 chose PCA + LDA 64 11677 s
+rep2 CL timing fold 4 flagged 22 of 466 chose PLS-DA + LR 4 11873 s
+rep2 CL shape fold 0 flagged 26 of 467 chose L1 LR 0.3 197 s
+rep2 CL shape fold 1 flagged 22 of 466 chose L2 LR 0.001 1185 s
+rep2 CL shape fold 2 flagged 19 of 467 chose L2 LR 0.0003 1355 s
+rep2 CL shape fold 3 flagged 19 of 466 chose L1 LR 0.3 1536 s
