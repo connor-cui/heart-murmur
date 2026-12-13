@@ -1,0 +1,7 @@
+{
+ "verdicts": {
+  "N1 - ref": "Inconclusive (harm flag)",
+  "N2 - ref": "Inconclusive (harm flag)"
+ },
+ "rule": "docs/decisions.md D55"
+}

@@ -1,0 +1,6 @@
+primary done ['N1', 'N2', 'ref']
+rep1 done ['N1', 'N2', 'ref']
+rep2 done ['N1', 'N2', 'ref']
+rep3 done ['N1', 'N2', 'ref']
+rep4 done ['N1', 'N2', 'ref']
+{'N1 - ref': 'Inconclusive (harm flag)', 'N2 - ref': 'Inconclusive (harm flag)'}

@@ -6,3 +6,6 @@ rep4 MR fold 4 chose wd 0.03 inner 0.68 train 698 576 s
 rep4 MRo fold 0 chose wd 0.1 inner 0.692 train 698 536 s
 rep4 MRo fold 1 chose wd 0.03 inner 0.685 train 699 1057 s
 rep4 MRo fold 2 chose wd 0.03 inner 0.683 train 698 1578 s
+rep4 MRo fold 3 chose wd 0.03 inner 0.66 train 699 2116 s
+rep4 MRo fold 4 chose wd 0.03 inner 0.677 train 698 2728 s
+rep4 CL timing fold 0 flagged 17 of 466 chose L1 LR 0.3 115 s
