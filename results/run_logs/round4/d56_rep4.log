@@ -19,3 +19,7 @@ rep4 P1 quality fold 2 chose (16, 0.01) inner 0.593 213 s
 rep4 P1 quality fold 3 chose (16, 0.01) inner 0.609 282 s
 rep4 P1 quality fold 4 chose (8, 0.01) inner 0.63 351 s
 rep4 P2 timing fold 0 chose (8, 0.01) inner 0.587 273 s
+rep4 P2 timing fold 1 chose (8, 0.001) inner 0.529 553 s
+rep4 P2 timing fold 2 chose (8, 0.01) inner 0.535 830 s
+rep4 P2 timing fold 3 chose (8, 0.001) inner 0.507 1108 s
+rep4 P2 timing fold 4 chose (8, 0.01) inner 0.629 1380 s
