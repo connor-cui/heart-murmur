@@ -1,0 +1,6 @@
+primary done ['B4', 'CL', 'MR', 'MRo', 'R', 'ref']
+rep1 done ['B4', 'CL', 'MR', 'MRo', 'R', 'ref']
+rep2 done ['B4', 'CL', 'MR', 'MRo', 'R', 'ref']
+rep3 done ['B4', 'CL', 'MR', 'MRo', 'R', 'ref']
+rep4 done ['B4', 'CL', 'MR', 'MRo', 'R', 'ref']
+{'MR - ref': 'Inconclusive', 'CL - ref': 'Inconclusive', 'B4 - ref': 'Better'}

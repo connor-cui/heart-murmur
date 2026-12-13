@@ -1,0 +1,8 @@
+{
+ "verdicts": {
+  "B1 - ref": "Inconclusive",
+  "R - ref": "Inconclusive",
+  "T - ref": "Inconclusive"
+ },
+ "rule": "docs/decisions.md D57"
+}

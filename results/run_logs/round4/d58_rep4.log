@@ -9,3 +9,22 @@ rep4 MRo fold 2 chose wd 0.03 inner 0.683 train 698 1578 s
 rep4 MRo fold 3 chose wd 0.03 inner 0.66 train 699 2116 s
 rep4 MRo fold 4 chose wd 0.03 inner 0.677 train 698 2728 s
 rep4 CL timing fold 0 flagged 17 of 466 chose L1 LR 0.3 115 s
+rep4 CL timing fold 1 flagged 18 of 467 chose L1 LR 0.1 253 s
+rep4 CL timing fold 2 flagged 27 of 466 chose PCA + LDA 64 367 s
+rep4 CL timing fold 3 flagged 14 of 468 chose L1 LR 0.1 536 s
+rep4 CL timing fold 4 flagged 13 of 465 chose PCA + LDA 32 644 s
+rep4 CL shape fold 0 flagged 22 of 466 chose L1 LR 0.1 103 s
+rep4 CL shape fold 1 flagged 22 of 467 chose L1 LR 0.3 207 s
+rep4 CL shape fold 2 flagged 16 of 466 chose L1 LR 0.1 324 s
+rep4 CL shape fold 3 flagged 19 of 468 chose L1 LR 0.3 464 s
+rep4 CL shape fold 4 flagged 34 of 465 chose PCA + LDA 32 572 s
+rep4 CL pitch fold 0 flagged 27 of 467 chose PLS-DA + LR 2 101 s
+rep4 CL pitch fold 1 flagged 26 of 468 chose PLS-DA + LR 2 200 s
+rep4 CL pitch fold 2 flagged 29 of 467 chose PLS-DA + LR 2 298 s
+rep4 CL pitch fold 3 flagged 12 of 468 chose PLS-DA + LR 4 402 s
+rep4 CL pitch fold 4 flagged 24 of 466 chose PCA + LDA 64 504 s
+rep4 CL quality fold 0 flagged 35 of 467 chose PLS-DA + LR 2 69 s
+rep4 CL quality fold 1 flagged 41 of 467 chose L1 LR 0.3 134 s
+rep4 CL quality fold 2 flagged 24 of 466 chose PLS-DA + LR 2 201 s
+rep4 CL quality fold 3 flagged 41 of 467 chose PCA + LDA 32 268 s
+rep4 CL quality fold 4 flagged 39 of 465 chose L1 LR 0.3 332 s

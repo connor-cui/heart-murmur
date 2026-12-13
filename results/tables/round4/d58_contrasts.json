@@ -1,0 +1,8 @@
+{
+ "verdicts": {
+  "MR - ref": "Inconclusive",
+  "CL - ref": "Inconclusive",
+  "B4 - ref": "Better"
+ },
+ "rule": "docs/decisions.md D58"
+}
