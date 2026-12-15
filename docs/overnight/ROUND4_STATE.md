@@ -3,6 +3,12 @@
 Goal (student request, 2026-12-10): full evaluation metrics, analysis of what goes wrong, deep research, then refine the model,
 committing often.
 
+## Latest (2026-12-15 05:00) - read this first
+- **D61 confirmed (Better): +0.033 [+0.014, +0.055] on rep5.** Named model = C-simple + Step A. Recorded in `docs/decisions.md`.
+- All chains finished 2026-12-13 09:10 (`CHAIN_A..E_DONE`). **D53 to D58 verdicts still to be read and recorded** from `results/run_logs/round4/d5*_readout.log` and `results/tables/round4/d5*_contrasts.csv`.
+- Student's current request: find the next heart-specific event from the Gmail "Competition Finder" emails of 2026-12-14 (ICHI registration, Heart Murmur paper preparation), deep research it and its technical bar, draft what it needs; also deep research on data and model improvements. Commit everything here.
+- Account weekly usage was 96% at 05:00 (resets 2026-12-16 22:00 ET), so work may be cut off; resume from this note.
+
 ## Paused (2026-12-13 ~02:50, student asked to pause; pick up from here)
 - Overnight plan the student set (work until 9:00, aim at a publishable result): (1) D61 fresh confirmation of D51 Step A on new partition rep5; (2) D62 protocol audit (re-score C-simple under published shortcuts: no Additional-ID grouping, fold-tuned selection, recording-level split, oracle murmur-positive input); (3) a large evaluation pass, deep research on the weaknesses, then fixes.
 - All Round 4 runs had died around 2026-12-12 09:50 with no error (external kill, no reboot). Restarted 02:22 under `supervisor.ps1`; `autocommit.sh` restarted too. Still running in the background at pause time.
