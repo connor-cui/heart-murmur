@@ -10,6 +10,10 @@ committing often.
 - Student's current request: find the next heart-specific event from the Gmail "Competition Finder" emails of 2026-12-14 (ICHI registration, Heart Murmur paper preparation), deep research it and its technical bar, draft what it needs; also deep research on data and model improvements. Commit everything here.
 - Account weekly usage was 96% at 05:00 (resets 2026-12-16 22:00 ET), so work may be cut off; resume from this note.
 
+- **Student, 2026-12-15: "disregard 5-7 from now on, i'm only doing 1-4. keep 5-7 in the doc for now".** Read as `docs/project_summary.md`: work only on sections 1 to 4; leave sections 5 to 7 in place, unedited. (My reading, not confirmed.)
+- January venues checked on official pages (`january_ieee_venues.md`): CBMS Jan 20, DSP Jan 23, EMBC Jan 24, ICHI abstract Jan 25 and paper Feb 1. Heart-only venues: see `heart_specific_venues.md` when present.
+- `code/analysis/round4/d62_explore.py` (exploratory: does Step A stack on B4?) writes `results/tables/round4/d62_explore.csv`.
+
 ## Paused (2026-12-13 ~02:50, student asked to pause; pick up from here)
 - Overnight plan the student set (work until 9:00, aim at a publishable result): (1) D61 fresh confirmation of D51 Step A on new partition rep5; (2) D62 protocol audit (re-score C-simple under published shortcuts: no Additional-ID grouping, fold-tuned selection, recording-level split, oracle murmur-positive input); (3) a large evaluation pass, deep research on the weaknesses, then fixes.
 - All Round 4 runs had died around 2026-12-12 09:50 with no error (external kill, no reboot). Restarted 02:22 under `supervisor.ps1`; `autocommit.sh` restarted too. Still running in the background at pause time.
