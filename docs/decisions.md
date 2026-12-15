@@ -899,3 +899,12 @@ Main score difference from C-simple (expert marks), range over the five partitio
 - **B4 is the first arm to pass the five-partition rule.** It beat the stated prior (0 to +0.02), so the prior was wrong. By D58's rule B4 becomes the named model on expert marks. D61 separately confirmed Step A on finder marks; the two have not been compared or combined.
 - **Cautions:** three confirmatory arms in D58 each used 95% intervals with no correction across arms; about a dozen arms were tried in Round 4 in total; a 117-child check of MR on primary was seen before the run; every partition reuses the same 568 children. B4 needs one fresh confirmation, as D51 A got.
 - **What did not work:** networks on their own, and anything learned from outside recordings (P2 − N2 averages +0.001; MRo − MR averages −0.001; P1 − P1c averages −0.016).
+
+### D62 — 2026-12-15 — One fresh confirmation of B4 on partition rep6 (declared before any rep6 split, model or score exists)
+- **Exploratory look first (`code/analysis/round4/d62_explore.py`, `results/tables/round4/d62_explore.csv`; expert marks, the five partitions already seen):** adding D51's Step A to B4 does nothing (B4A − B4 mean −0.001, −0.015 to +0.017, no lower bound above 0). Step A alone on expert marks gains less than on finder marks (mean +0.030, 2 of 5 lower bounds above 0). λ came from C-simple's inner folds, because MR saved no inner-fold probabilities. So B4 goes forward alone.
+- **Contrast (the only confirmatory one):** B4 − C-simple, main score, expert marks, partition rep6 (rank 6 by label counts only, same splitter as rep3 to rep5). B4 is D58's: equal average of C-simple's and MR's probabilities, highest probability wins. Nothing in either model changes.
+- **Interval:** paired stratified child bootstrap, 2,000 resamples, seed 0, 95%.
+- **Rule:** Confirmed if the 95% lower bound is above 0; otherwise Not confirmed, and D58's five-partition result is reported beside it either way.
+- **Stated prior:** +0.03 to +0.06; about an 85% chance of confirming.
+- **Limit:** rep6 reshuffles the same 568 children, so this tests stability to the split, not performance on new children.
+- **Code:** `code/analysis/round4/d62.py`, run by `results/run_logs/round4/rep6_pipeline.sh`.
