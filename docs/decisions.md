@@ -877,3 +877,25 @@ Why: the murmur model describes the sound, but the clinical question is whether 
 - **If confirmed:** Step A becomes the named model's decision step ("C-simple + A"), reported with the honest history (chosen after seeing primary to rep3; passed on rep4 and rep5, which were made after it was fixed; failed on rep3).
 - **Stated prior:** difference +0.02 to +0.05; about a 60% chance that the lower bound clears 0, since four of five earlier partitions did.
 - **D61 result (2026-12-15; `results/tables/round4/d61_contrast.json`, `d61_pooled.csv`, log `results/run_logs/round4/d61.log`): confirmed (Better).** On rep5, Step A − C-simple = **+0.033, 95% interval [+0.014, +0.055]** (90% [+0.016, +0.052]). Per task: timing +0.008, shape +0.052, pitch +0.032, quality +0.042. Pooled over six partitions +0.040 [+0.003, +0.077]. By the rule declared before rep5 had any model output, the named model becomes **C-simple + Step A** (presence gate at 0.5, τ 1.5 among murmur classes, joint timing × shape decoding). Honest history to report with it: the ingredients were chosen after seeing primary to rep3; it cleared 0 on rep4 and rep5, both made after it was fixed, and missed on rep3 (+0.019 [−0.004, +0.042]). All partitions reuse the same 568 children, so this confirms stability to the split, not performance on new children.
+
+### D53 to D58 — results (recorded 2026-12-15; readouts finished 2026-12-13)
+Main score difference from C-simple (expert marks), range over the five partitions, and how many 95% lower bounds are above 0. Tables: `results/tables/round4/d53_d54_contrasts.csv`, `d55_contrasts.csv`, `d56_contrasts.csv`, `d57_contrasts.csv`, `d58_contrasts.csv`.
+
+| Arm | Difference, min to max (mean) | Lower bound above 0 | Verdict |
+|---|---|---|---|
+| D53 E, envelope descriptors for timing and shape | +0.009 to +0.031 (+0.017) | 2 of 5 | Inconclusive |
+| D54 S, all 942 children, pooled features | +0.004 to +0.054 (+0.031) | 2 of 5 | Inconclusive |
+| D55 N1, small MLP | −0.039 to −0.020 (−0.030) | 0 of 5 | Inconclusive, harm flag |
+| D55 N2, 1-D CNN | −0.059 to −0.013 (−0.041) | 0 of 5 | Inconclusive, harm flag |
+| D56 P1, outside-data PCA then MLP | −0.087 to −0.052 (−0.075) | 0 of 5 | Inconclusive, harm flag |
+| D56 P2, CNN pretrained on outside data | −0.067 to −0.017 (−0.040) | 0 of 5 | Inconclusive, harm flag |
+| D57 B1, C-simple + N1 | −0.003 to +0.024 (+0.009) | 0 of 5 | Inconclusive |
+| D57 R, residual network | +0.022 to +0.031 (+0.026) | 0 of 5 | Inconclusive |
+| D57 T, TabICL on every child | +0.018 to +0.039 (+0.029) | 0 of 5 | Inconclusive |
+| D58 MR, multi-task residual network on 942 children | +0.041 to +0.072 (+0.054) | 3 of 5 | Inconclusive |
+| D58 CL, C-simple after label cleaning | −0.011 to +0.033 (+0.016) | 1 of 5 | Inconclusive |
+| **D58 B4, average of C-simple and MR** | **+0.042 to +0.070 (+0.054)** | **5 of 5** | **Better** |
+
+- **B4 is the first arm to pass the five-partition rule.** It beat the stated prior (0 to +0.02), so the prior was wrong. By D58's rule B4 becomes the named model on expert marks. D61 separately confirmed Step A on finder marks; the two have not been compared or combined.
+- **Cautions:** three confirmatory arms in D58 each used 95% intervals with no correction across arms; about a dozen arms were tried in Round 4 in total; a 117-child check of MR on primary was seen before the run; every partition reuses the same 568 children. B4 needs one fresh confirmation, as D51 A got.
+- **What did not work:** networks on their own, and anything learned from outside recordings (P2 − N2 averages +0.001; MRo − MR averages −0.001; P1 − P1c averages −0.016).

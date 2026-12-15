@@ -5,7 +5,8 @@ committing often.
 
 ## Latest (2026-12-15 05:00) - read this first
 - **D61 confirmed (Better): +0.033 [+0.014, +0.055] on rep5.** Named model = C-simple + Step A. Recorded in `docs/decisions.md`.
-- All chains finished 2026-12-13 09:10 (`CHAIN_A..E_DONE`). **D53 to D58 verdicts still to be read and recorded** from `results/run_logs/round4/d5*_readout.log` and `results/tables/round4/d5*_contrasts.csv`.
+- **D53 to D58 recorded in `docs/decisions.md` (2026-12-15). Only D58 B4 (C-simple + MR average) is Better: +0.042 to +0.070, 5 of 5.** Next: confirm B4 on a fresh partition, and test B4 with Step A.
+- Research notes in progress: `agents/literature/research_notes/Heart murmur paper venues 2027/` and `.../Murmur data and model next steps/`.
 - Student's current request: find the next heart-specific event from the Gmail "Competition Finder" emails of 2026-12-14 (ICHI registration, Heart Murmur paper preparation), deep research it and its technical bar, draft what it needs; also deep research on data and model improvements. Commit everything here.
 - Account weekly usage was 96% at 05:00 (resets 2026-12-16 22:00 ET), so work may be cut off; resume from this note.
 
