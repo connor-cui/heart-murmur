@@ -43,7 +43,7 @@ Three classes with one child each were removed. A missing label was left missing
 
 [Run the published recipe on all five splits so the rows match.]
 
-The combined model beat the linear model on every split, by +0.042 [+0.012, +0.074], +0.055 [+0.029, +0.081], +0.048 [+0.024, +0.072], +0.055 [+0.026, +0.085] and +0.070 [+0.044, +0.099]. It was the only one of 14 changes tested in that round to pass. [Sixth split: pending.]
+The combined model beat the linear model on every split, by +0.042 [+0.012, +0.074], +0.055 [+0.029, +0.081], +0.048 [+0.024, +0.072], +0.055 [+0.026, +0.085] and +0.070 [+0.044, +0.099]. It was the only one of 14 changes tested in that round to pass. I then fixed the model, wrote down one last test and made a sixth split. The gain there was +0.063 [+0.036, +0.092].
 
 | Change to the linear model | Mean gain | Splits with interval above zero |
 |---|---|---|

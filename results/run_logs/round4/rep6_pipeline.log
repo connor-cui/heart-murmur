@@ -1,0 +1,45 @@
+== start Tue Dec 15 05:03:31 EST 2026
+{
+  "seed": 28,
+  "rank": 6,
+  "imbalance_score": 0.3636363636363637,
+  "n_outer": 5,
+  "n_inner": 4,
+  "grouping": "group_id (Patient ID joined with Additional ID)",
+  "candidate_seeds": "0..99",
+  "selection_criterion": "min worst relative deviation of four-spot Formulation-A class counts per fold"
+}
+      class    cohort         task  fold0  fold1  fold2  fold3  fold4
+       Loud four_spot      grading      8      9     11     10      8
+     Normal four_spot      grading     93     93     93     93     93
+       Soft four_spot      grading     16     14     13     14     16
+      Early four_spot       timing      6      8      8      8     11
+       Holo four_spot       timing     14     13     14     14     10
+        Mid four_spot       timing      3      2      2      2      3
+     Normal four_spot       timing     93     93     93     93     93
+Decrescendo four_spot        shape      4      5      5      5      5
+    Diamond four_spot        shape      5      4      4      4      5
+     Normal four_spot        shape     93     93     93     93     93
+    Plateau four_spot        shape     15     14     14     15     14
+       High four_spot        pitch      4      7      7      7      6
+        Low four_spot        pitch     11     10     11     12     11
+     Medium four_spot        pitch      9      6      6      5      7
+     Normal four_spot        pitch     93     93     93     93     93
+    Blowing four_spot      quality     13     11      7     12     10
+      Harsh four_spot      quality     11     12     17     11     14
+     Normal four_spot      quality     93     93     93     93     93
+     Absent four_spot     presence     93     93     93     93     93
+    Present four_spot     presence     24     23     24     24     25
+    Unknown four_spot     presence      3      3      3      2      2
+         AV four_spot most_audible      1      1      3      2      2
+         MV four_spot most_audible      1      5      2      2      4
+         PV four_spot most_audible     15     11      7      7      7
+         TV four_spot most_audible      7      6     12     13     12
+('results/experiments/overnight_grid/rep6_real/cells/d1e025d75268e5f6.npz', 'ok')
+rep6 MR fold 0 chose wd 0.1 inner 0.689 train 698 90 s
+rep6 MR fold 1 chose wd 0.1 inner 0.698 train 699 180 s
+rep6 MR fold 2 chose wd 0.03 inner 0.681 train 699 270 s
+rep6 MR fold 3 chose wd 0.1 inner 0.662 train 698 370 s
+rep6 MR fold 4 chose wd 0.03 inner 0.681 train 698 468 s
+{"contrast": "B4 - C-simple", "partition": "rep6", "scale": "main", "per_task": {"timing": {"diff": 0.06653251023825368, "ci95": [-0.0035760704507098113, 0.13847628622229932], "a": 0.6551067703605076, "b": 0.5885742601222539, "a_main": 0.6551067703605076, "b_main": 0.5885742601222539, "a_mo": 0.5695330414842611, "b_mo": 0.4908588701271628}, "shape": {"diff": 0.10156810035842301, "ci95": [0.034835265006141244, 0.17575108816851223], "a": 0.7145466764418378, "b": 0.6129785760834148, "a_main": 0.7145466764418378, "b_main": 0.6129785760834148, "a_mo": 0.6452020202020202, "b_mo": 0.5248316498316498}, "pitch": {"diff": 0.03621700879765388, "ci95": [-0.007907547657257314, 0.0791383722622239], "a": 0.7471652003910068, "b": 0.7109481915933529, "a_main": 0.7471652003910068, "b_main": 0.7109481915933529, "a_mo": 0.6944281524926685, "b_mo": 0.6540241120886282}, "quality": {"diff": 0.04633799959423823, "ci95": [0.0016055362027311809, 0.09144977008050503], "a": 0.669060661391763, "b": 0.6227226617975248, "a_main": 0.669060661391763, "b_main": 0.6227226617975248, "a_mo": 0.5358490566037736, "b_mo": 0.47924528301886793}}, "diff": 0.0626639047471422, "ci95": [0.03589893994625082, 0.09243098216036437], "ci90": [0.040057356539421364, 0.08625803709427889], "main_diff": 0.0626639047471422, "mo_diff": 0.07401308892910369, "fold_diffs": [0.05314184023861443, 0.020870247583957197, 0.03304931515617002, 0.1301667306707629, 0.04407962109575014], "verdict": "Confirmed"}
+== done Tue Dec 15 06:19:55 EST 2026

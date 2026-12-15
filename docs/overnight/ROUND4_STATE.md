@@ -23,6 +23,8 @@ committing often.
 
 - **Data and model research done** (`Murmur data and model next steps/data_and_models.md`): no new labeled dataset; ranked experiments listed there. **D64 screen: TabICL adds nothing to B4 (+0.004), not pursued.** Next candidate after D62 and D63: beat resampling and spot dropout for MR (declare first).
 
+- **D62 confirmed (+0.063 [+0.036, +0.092]), recorded and added to the drafts.** D63 started 06:20 on 2026-12-15.
+
 ## Paused (2026-12-13 ~02:50, student asked to pause; pick up from here)
 - Overnight plan the student set (work until 9:00, aim at a publishable result): (1) D61 fresh confirmation of D51 Step A on new partition rep5; (2) D62 protocol audit (re-score C-simple under published shortcuts: no Additional-ID grouping, fold-tuned selection, recording-level split, oracle murmur-positive input); (3) a large evaluation pass, deep research on the weaknesses, then fixes.
 - All Round 4 runs had died around 2026-12-12 09:50 with no error (external kill, no reboot). Restarted 02:22 under `supervisor.ps1`; `autocommit.sh` restarted too. Still running in the background at pause time.

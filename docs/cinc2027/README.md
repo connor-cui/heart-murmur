@@ -30,14 +30,14 @@ Judged from the abstracts of five accepted heart-sound papers (2023 to 2025).
 |---|---|---|
 | Patient-level test split | Grouped by child, nested, six splits | None |
 | A fair baseline | Published recipe rebuilt on the same folds | None |
-| A gain, even about 1% | B4 over C-simple: +0.042 to +0.070 on five splits | Fresh check on rep6 running (D62) |
+| A gain, even about 1% | B4 over C-simple: +0.042 to +0.070 on five splits, then +0.063 on a fresh sixth (D62) | None |
 | Intervals | Child bootstrap on every contrast | Add refit variance for the main table |
 | More than one dataset | Only CirCor has these labels | Biggest gap. No public second dataset found |
 | Works without hand-made beat marks | C-simple does; B4 not tested yet | Rerun B4 with the trained beat finder |
 
 ## Work left, in order
-1. Read D62 (B4 on rep6).
-2. Run B4 with the trained beat finder, declared first. Without this the paper cannot say the final model is automatic.
+1. Done: D62 confirmed B4 on rep6.
+2. Running: B4 with the trained beat finder (D63). Without this the paper cannot say the final model is automatic.
 3. Protocol audit: score C-simple under the shortcuts other papers use (recording-level split, tuning on the test fold) to show how much they inflate results.
 4. Make two figures: a pipeline diagram, and per-class recall for C-simple and B4.
 5. Find a mentor or senior co-author by the end of January.
