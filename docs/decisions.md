@@ -908,3 +908,13 @@ Main score difference from C-simple (expert marks), range over the five partitio
 - **Stated prior:** +0.03 to +0.06; about an 85% chance of confirming.
 - **Limit:** rep6 reshuffles the same 568 children, so this tests stability to the split, not performance on new children.
 - **Code:** `code/analysis/round4/d62.py`, run by `results/run_logs/round4/rep6_pipeline.sh`.
+
+### D63 — 2026-12-15 — B4 without expert heartbeat marks at test time (declared before any D63 result; D62 still running)
+- **Why:** B4 has only been tested with expert marks, which a new patient would not have. The final model has to run on sound alone.
+- **Arm B4f:** equal average of C-simple on trained-finder marks (D42 "plain", saved) and MRf. MRf is D58's MR with one change: the 598 four-spot children's pooled features come from the cross-fitted finder marks. The 344 partial-spot children are only ever trained on, so they keep expert marks. That mixes two sources of marks in training and could cost some accuracy.
+- **Contrast (one, confirmatory):** B4f − C-simple (finder marks), main score, on all six finished partitions: primary and rep1 to rep5. rep5 has not been scored by any B4 variant.
+- **Rule:** Better if the 95% lower bound is above 0 on all six; Equivalent if the 90% interval is inside ±0.03 on all six; otherwise Inconclusive. Paired stratified child bootstrap, 2,000 resamples, seed 0.
+- **Explanatory:** B4f − Step A (the D61 model, finder marks), to choose between the two confirmed improvements; MRf − C-simple.
+- **What follows:** if Better, B4f is the model for the paper, unless Step A beats it in the explanatory contrast. If not, Step A stays the named model on finder marks and B4 is reported as needing expert marks.
+- **Stated prior:** +0.02 to +0.05 on average; about a 45% chance that all six lower bounds clear 0, and about a 55% chance of Inconclusive.
+- **Code:** `code/analysis/round4/d63.py`, run by `results/run_logs/round4/d63_chain.sh`.

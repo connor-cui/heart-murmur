@@ -17,6 +17,10 @@ committing often.
 - **Target event: Computing in Cardiology (CinC) 2027, Auckland, 19 to 22 September 2027; abstracts due by 15 April 2027 (standing rule, 2027 call not open yet).** Notes: `heart_specific_venues.md`.
 - **D62 running since 2026-12-15:** `results/run_logs/round4/rep6_pipeline.sh` (log `rep6_pipeline.log`, marker `REP6_PIPELINE_DONE`, result `results/tables/round4/d62_contrast.json`). If it stopped, rerun the script; saved work is skipped. Step A does not stack on B4.
 
+- **CinC drafts written:** `docs/cinc2027/` (README plan, abstract_draft, paper_draft, organizer_questions_draft). Nothing sent or submitted.
+- **D63 queued 2026-12-15 (B4 with trained-finder marks, six partitions):** `results/run_logs/round4/d63_chain.sh` waits for `REP6_PIPELINE_DONE`, then fits about 10 to 15 minutes per partition. Log `d63.log`, marker `D63_DONE`, tables `d63_contrasts.csv` and `d63_verdict.json`. Rerun the script if it stopped.
+- **When both finish:** record D62 and D63 in `docs/decisions.md`, then fill the [brackets] in `docs/cinc2027/`.
+
 ## Paused (2026-12-13 ~02:50, student asked to pause; pick up from here)
 - Overnight plan the student set (work until 9:00, aim at a publishable result): (1) D61 fresh confirmation of D51 Step A on new partition rep5; (2) D62 protocol audit (re-score C-simple under published shortcuts: no Additional-ID grouping, fold-tuned selection, recording-level split, oracle murmur-positive input); (3) a large evaluation pass, deep research on the weaknesses, then fixes.
 - All Round 4 runs had died around 2026-12-12 09:50 with no error (external kill, no reboot). Restarted 02:22 under `supervisor.ps1`; `autocommit.sh` restarted too. Still running in the background at pause time.
