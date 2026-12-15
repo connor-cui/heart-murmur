@@ -918,3 +918,8 @@ Main score difference from C-simple (expert marks), range over the five partitio
 - **What follows:** if Better, B4f is the model for the paper, unless Step A beats it in the explanatory contrast. If not, Step A stays the named model on finder marks and B4 is reported as needing expert marks.
 - **Stated prior:** +0.02 to +0.05 on average; about a 45% chance that all six lower bounds clear 0, and about a 55% chance of Inconclusive.
 - **Code:** `code/analysis/round4/d63.py`, run by `results/run_logs/round4/d63_chain.sh`.
+
+### D64 — 2026-12-15 — Exploratory screen: TabICL as a third member of B4 (not confirmatory; saved predictions, five seen partitions)
+- **Result (`code/analysis/round4/d64_explore.py`, `results/tables/round4/d64_explore.csv`):** the equal average of C-simple, MR and TabICL minus B4 is +0.004 on average (−0.004 to +0.009), with no lower bound above 0. MR + TabICL minus B4 is +0.011 (−0.009 to +0.019), also with none.
+- **Decision:** no fresh confirmation run. B4 keeps its two members.
+- **Next experiments, ranked by the research notes (`agents/literature/research_notes/Murmur data and model next steps/data_and_models.md`):** resample heartbeats and drop spots while training MR; a spot-and-beat presence model for missed murmurs; extra MR targets (audible spots, loudest spot, ordered pitch). The notes give each at most a 20% chance of confirming. No new public dataset with timing, shape, pitch or quality labels was found.
