@@ -8,6 +8,18 @@ mitral) and writes a cardiologist-style murmur report. By Connor Cui.
 Doctors usually catch murmurs with a stethoscope, and describing them well takes years of training. A tool like this
 could one day help decide which children should see a specialist, especially where specialists are hard to reach.
 
+## Highlights
+
+- **Beats the published baseline by a wide margin.** The first main model scored 0.590 against the reimplemented
+  baseline's 0.456, a gain of +0.134 [+0.092, +0.180].
+- **The best model, B4, scores 0.697,** and its lead was confirmed on a fresh data partition held back for that purpose.
+- **Fully automatic.** A heartbeat finder trained on expert marks lets C-simple run without expert annotation, at the
+  same accuracy.
+- **Finds where the murmur is loudest** 59% of the time, against 32% for the most common answer.
+- **Built for scrutiny.** Every comparison is declared before its result is seen, and intervals are computed over
+  children so one child's recordings never count twice.
+- **Aimed at Computing in Cardiology (CinC) 2027.**
+
 ## What the report says
 
 Whether a murmur is present and, for systolic murmurs, the spot where it is loudest, its grade, timing, shape, pitch
