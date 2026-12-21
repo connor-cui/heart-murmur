@@ -15,13 +15,13 @@ Each line gives the number as written in `abstract.md`, the file it was read fro
 - **4.09 to 11.62 per 1,000 live births [4]:** Paraíba, before and after the telemedicine network (`public_health_framing.md`). The abstract says "one north-east Brazilian state" and does not say CirCor came from Paraíba; that is unconfirmed.
 - **Holosystolic, harsh and diastolic murmurs [5]:** Ford et al. referral criteria (`public_health_framing.md`).
 - **The Challenge scored only presence [8]:** `baselines_and_reporting.md` Q1 item 4.
-- **735-patient cohort [9]:** `baselines_and_reporting.md` Q1 item 6. "Larger than the public release": the public release has 598 four-site records (`docs/decisions.md` D5), and the companion preprint arXiv:2608.21499 says the 735 came from all 1,568 patients.
+- **"Partly non-public cohort" [9]:** the preprint used 735 four-site patients (`baselines_and_reporting.md` Q1 item 6); the public release has only 598 four-site records (`docs/decisions.md` D5), and the companion preprint arXiv:2608.21499 says the 735 came from all 1,568 patients.
 
 ## Methods and datasets
 - **942 public records:** `docs/decisions.md` D5.
 - **598 records, 568 children:** `docs/decisions.md` D5 and D6.
 - **120 with a murmur, 465 without, 13 unknown:** `data/processed/patients.csv`, column `Murmur`, restricted to the 598 cohort records (Present 120, Absent 465, Unknown 13). Detection uses the 118 records with a labelled systolic murmur against the 465 without (`d65_detection.csv` columns n_murmur and n_none).
-- **344 records with fewer sites:** `docs/decisions.md` D54.
+- **344 partial-site records (network training only):** `docs/decisions.md` D54 and D58.
 - **One annotator:** `docs/data_card.md` line 82.
 - **835 features per site, 17 linear setups:** `docs/decisions.md` D29/line 309 (835) and `docs/project_summary.md` section 2 (17 setups from 4 linear families).
 - **942 records for the network, six task heads, one 64-unit layer, frozen class-weighted logistic regression, missing label adds no loss:** `docs/decisions.md` D58 (MR arm).
@@ -31,6 +31,7 @@ Each line gives the number as written in `abstract.md`, the file it was read fro
 - **Rebuilt recipe (S1-aligned segment, MFCC, tree classifier per site, class weighting):** `REPORT.md` lines 60 and 61 (B0 and B0-cw).
 
 ## Results
+- **Rule committed before the results; fresh partition declared before it existed:** `docs/decisions.md` D55/D57/D58 decision rules (declared before any result) and D62 (declared before any rep6 split existed, after the five-partition result).
 - **0.637 to 0.692:** `docs/dph2027/table1.csv`, the mean of the six partitions: C-simple 0.63651, B4 0.69204.
 - **Only one of 12 changes:** `docs/decisions.md`, "D53 to D58 — results" table, 12 arms, only B4 Better.
 - **Shape +0.102, 95% CI 0.035 to 0.176:** `d62_contrast.json`, per_task.shape: diff 0.10157, ci95 [0.03484, 0.17575].
@@ -39,6 +40,7 @@ Each line gives the number as written in `abstract.md`, the file it was read fro
 - **AUROC mean 0.963, range 0.957 to 0.967:** `d65_detection.csv`, B4: 0.9654, 0.9645, 0.9579, 0.9672, 0.9566, 0.9672.
 - **Sensitivity 0.92, specificity 0.88:** `d65_detection.csv`, B4 means 0.9181 and 0.8846 at P(murmur) ≥ 0.5.
 - **About 15% of murmur records labelled Normal (linear 17%):** `results/tables/round4/d65_missed.csv`, column `mean` (share of murmur records each task head calls Normal, averaged over the four tasks), mean of six partitions: B4 0.150, C-simple 0.171.
+- **Finder marks, +0.026 to +0.051, one lower bound −0.0005:** `results/tables/round4/d63_contrasts.csv`, rows `B4f - C-simple`: 0.0398, 0.0463, 0.0506, 0.0263, 0.0420, 0.0280 (primary to rep5); rep5 lo95 −0.0005; `d63_verdict.json` Inconclusive (`docs/decisions.md` D63 result).
 - **Blowing recall 0.40:** `d65_per_class.csv`, B4, quality, Blowing: 0.40 (mean of six partitions).
 
 ## Table 1

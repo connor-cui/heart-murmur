@@ -1,1 +1,58 @@
 == start Tue Dec 15 06:20:09 EST 2026
+primary MRf fold 0 chose wd 0.03 inner 0.681 train 699 103 s
+primary MRf fold 1 chose wd 0.03 inner 0.711 train 699 24597 s
+== start Sat Dec 19 08:36:21 EST 2026
+primary MRf fold 0 chose wd 0.03 inner 0.681 train 699 84 s
+primary MRf fold 1 chose wd 0.03 inner 0.711 train 699 165 s
+== start Mon Dec 21 06:01:24 EST 2026
+primary MRf fold 0 chose wd 0.03 inner 0.681 train 699 142 s
+primary MRf fold 1 chose wd 0.03 inner 0.711 train 699 294 s
+primary MRf fold 2 chose wd 0.03 inner 0.696 train 698 444 s
+primary MRf fold 3 chose wd 0.1 inner 0.68 train 697 593 s
+primary MRf fold 4 chose wd 0.03 inner 0.688 train 699 744 s
+rep1 MRf fold 0 chose wd 0.03 inner 0.696 train 698 154 s
+rep1 MRf fold 1 chose wd 0.1 inner 0.679 train 697 303 s
+rep1 MRf fold 2 chose wd 0.03 inner 0.701 train 698 454 s
+rep1 MRf fold 3 chose wd 0.03 inner 0.693 train 700 605 s
+rep1 MRf fold 4 chose wd 0.1 inner 0.712 train 699 760 s
+rep2 MRf fold 0 chose wd 0.03 inner 0.726 train 699 154 s
+rep2 MRf fold 1 chose wd 0.1 inner 0.669 train 698 303 s
+rep2 MRf fold 2 chose wd 0.03 inner 0.714 train 698 454 s
+rep2 MRf fold 3 chose wd 0.03 inner 0.689 train 699 569 s
+rep2 MRf fold 4 chose wd 0.1 inner 0.666 train 698 672 s
+rep3 MRf fold 0 chose wd 0.1 inner 0.685 train 698 134 s
+rep3 MRf fold 1 chose wd 0.1 inner 0.707 train 698 232 s
+rep3 MRf fold 2 chose wd 0.03 inner 0.691 train 698 332 s
+rep3 MRf fold 3 chose wd 0.1 inner 0.702 train 699 431 s
+rep3 MRf fold 4 chose wd 0.1 inner 0.696 train 699 525 s
+rep4 MRf fold 0 chose wd 0.03 inner 0.704 train 698 94 s
+rep4 MRf fold 1 chose wd 0.03 inner 0.68 train 699 186 s
+rep4 MRf fold 2 chose wd 0.1 inner 0.669 train 698 289 s
+rep4 MRf fold 3 chose wd 0.03 inner 0.695 train 699 419 s
+rep4 MRf fold 4 chose wd 0.03 inner 0.72 train 698 505 s
+rep5 MRf fold 0 chose wd 0.03 inner 0.708 train 698 103 s
+rep5 MRf fold 1 chose wd 0.03 inner 0.713 train 698 196 s
+rep5 MRf fold 2 chose wd 0.03 inner 0.696 train 698 304 s
+rep5 MRf fold 3 chose wd 0.1 inner 0.659 train 698 396 s
+rep5 MRf fold 4 chose wd 0.1 inner 0.682 train 700 488 s
+partition       contrast   diff   lo95  hi95   lo90  hi90
+  primary B4f - C-simple  0.040  0.019 0.062  0.023 0.059
+  primary        B4f - A -0.005 -0.032 0.020 -0.027 0.016
+  primary MRf - C-simple  0.061  0.026 0.096  0.031 0.091
+     rep1 B4f - C-simple  0.046  0.020 0.074  0.023 0.069
+     rep1        B4f - A -0.000 -0.026 0.025 -0.022 0.020
+     rep1 MRf - C-simple  0.057  0.017 0.096  0.024 0.090
+     rep2 B4f - C-simple  0.051  0.029 0.073  0.032 0.069
+     rep2        B4f - A -0.009 -0.037 0.017 -0.032 0.013
+     rep2 MRf - C-simple  0.076  0.045 0.107  0.050 0.102
+     rep3 B4f - C-simple  0.026  0.006 0.045  0.009 0.042
+     rep3        B4f - A  0.008 -0.018 0.032 -0.013 0.028
+     rep3 MRf - C-simple  0.032 -0.002 0.065  0.002 0.059
+     rep4 B4f - C-simple  0.042  0.015 0.066  0.020 0.063
+     rep4        B4f - A  0.003 -0.028 0.033 -0.024 0.028
+     rep4 MRf - C-simple  0.059  0.021 0.093  0.028 0.088
+     rep5 B4f - C-simple  0.028 -0.000 0.057  0.005 0.051
+     rep5        B4f - A -0.005 -0.035 0.024 -0.030 0.018
+     rep5 MRf - C-simple  0.041  0.004 0.078  0.010 0.073
+Inconclusive
+== done Mon Dec 21 07:03:44 EST 2026
