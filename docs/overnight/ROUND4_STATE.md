@@ -4,12 +4,13 @@ Goal (student request, 2026-12-10): full evaluation metrics, analysis of what go
 committing often.
 
 ## Latest (2026-12-21) - read this first
-- **DPH 2027 abstract drafted, audited and committed locally; NOT pushed.** The student said "do not push without asking me", and the repo is public, so pushing `docs/dph2027/` before review could reveal the author. Everything is in `docs/dph2027/` (start with its `README.md`). Deadline: treat it as 22 December, 11:59 PM ET. The student submits through EasyChair; no account was made and nothing was submitted.
+- **Paused 2026-12-21 at the student's request, after a push they asked for (merge 69edce2).** The DPH 2027 abstract is drafted, audited and on GitHub; the student chose to push even though the public repo can reveal the author to reviewers. Everything is in `docs/dph2027/` (start with its `README.md`). Deadline: treat it as 22 December, 11:59 PM ET. The student submits through EasyChair; no account was made and nothing was submitted.
 - D63 finished: **Inconclusive** (B4f − C-simple above 0 on 5 of 6 partitions; rep5 lower bound −0.0005). Step A stays the named model on finder marks, and B4 is reported as needing expert marks. B4f − A is level (−0.002).
 - D65 (descriptive): B4 detection AUROC 0.963, B4 − rebuilt recipe +0.213 to +0.230, murmur records called Normal 15% (`d65_missed.csv`). All D65 tables are saved at full precision.
 - Two independent audits of the abstract are in `docs/dph2027/audit/`: numbers all match; source errors fixed.
 - Still to fix in `docs/cinc2027/`: "about 16%" becomes 15% (`d65_missed.csv`), blowing 0.39 becomes 0.40 (six partitions), "14 changes" becomes the 12-arm D53 to D58 table, and add the D63 result.
 - Student is working on sections 1 to 4 of `docs/project_summary.md` only; leave 5 to 7 as they are.
+- **Pick up here:** (1) ask whether the student submitted to DPH or wants help with their rewrite, checking it against `docs/dph2027/numbers.md` and rebuilding with `code/analysis/round4/dph_build.py`; (2) update `docs/cinc2027/` drafts with the corrected numbers above and the D63 result; (3) the next model ideas in `agents/literature/research_notes/Murmur data and model next steps/data_and_models.md` (beat resampling with spot dropout for MR, spot-and-beat presence model). No runs are in progress.
 
 ## Latest (2026-12-15 05:00) - read this first
 - **D61 confirmed (Better): +0.033 [+0.014, +0.055] on rep5.** Named model = C-simple + Step A. Recorded in `docs/decisions.md`.
