@@ -4,7 +4,8 @@
              label, and sensitivity / specificity at P(murmur) >= 0.5, for C-simple, MR and B4 on primary to rep6.
   baseline   B4 - B0-cw and C-simple - B0-cw on the main score (primary, rep1, rep2: the partitions B0-cw ran on).
   per class  recall per class for B0-cw, C-simple and B4, averaged over the partitions each ran on.
-Writes results/tables/round4/d65_detection.csv, d65_baseline.csv, d65_per_class.csv.
+  missed     per task head, the share of murmur children whose predicted class is Normal, and its mean over tasks.
+Writes results/tables/round4/d65_detection.csv, d65_baseline.csv, d65_per_class.csv, d65_missed.csv.
 """
 import os
 import sys
@@ -78,19 +79,30 @@ def per_class(pred):
     return rows
 
 
+def missed(pred):
+    out = {}
+    for t in MAIN:
+        m = (presence == 1) & (co.labels[t] >= 0)
+        out[t] = float(np.mean(pred[t][m] == 0))
+    out["mean"] = float(np.mean([out[t] for t in MAIN]))
+    return out
+
+
 def main():
     rng = np.random.default_rng(0)
     boot = StratifiedChildBootstrap(co.labels, co.groups, tasks=MAIN)
-    det, base, cls = [], [], []
+    det, base, cls, miss = [], [], [], []
     for part in PARTS:
         prob = probabilities(part)
         preds = {name: {t: p[t].argmax(1) for t in MAIN} for name, p in prob.items()}
         for name in ("C-simple", "MR", "B4"):
             det.append({"partition": part, "model": name, **detection(prob[name], rng)})
             cls += [{"partition": part, "model": name, **r} for r in per_class(preds[name])]
+            miss.append({"partition": part, "model": name, **missed(preds[name])})
         if part in B0_RUNS:
             preds["B0-cw"] = b0_predictions(part)
             cls += [{"partition": part, "model": "B0-cw", **r} for r in per_class(preds["B0-cw"])]
+            miss.append({"partition": part, "model": "B0-cw", **missed(preds["B0-cw"])})
             for a in ("B4", "C-simple"):
                 r = chain.contrast(part, a, "B0-cw", preds, boot, "main")
                 base.append({"partition": part, "contrast": f"{a} - B0-cw", "diff": r["diff"],
@@ -99,11 +111,14 @@ def main():
                              "b": np.mean([r["per_task"][t]["b"] for t in MAIN])})
         print(part, "done", flush=True)
     det, base, cls = pd.DataFrame(det), pd.DataFrame(base), pd.DataFrame(cls)
-    det.to_csv(f"{OUT}/d65_detection.csv", index=False, float_format="%.4f")
-    base.to_csv(f"{OUT}/d65_baseline.csv", index=False, float_format="%.4f")
+    det.to_csv(f"{OUT}/d65_detection.csv", index=False)
+    base.to_csv(f"{OUT}/d65_baseline.csv", index=False)
     summary = cls.groupby(["model", "task", "class"], sort=False).agg(n=("n", "first"), recall=("recall", "mean"),
                                                                        partitions=("partition", "nunique"))
-    summary.reset_index().to_csv(f"{OUT}/d65_per_class.csv", index=False, float_format="%.4f")
+    summary.reset_index().to_csv(f"{OUT}/d65_per_class.csv", index=False)
+    miss = pd.DataFrame(miss)
+    miss.to_csv(f"{OUT}/d65_missed.csv", index=False)
+    print(miss.groupby("model")["mean"].agg(["mean", "min", "max"]).round(3))
     print(det.groupby("model")[["auroc", "sensitivity", "specificity"]].agg(["mean", "min", "max"]).round(3))
     print(det[det.partition == "rep6"].round(3).to_string(index=False))
     print(base.round(3).to_string(index=False))

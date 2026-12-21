@@ -1,0 +1,58 @@
+# Where every number in the DPH 2027 abstract comes from
+
+Each line gives the number as written in `abstract.md`, the file it was read from, and the exact value there. Paths are relative to the repository root. Rerun `code/analysis/round4/dph_table.py` to print the summary values again. Model names in the files: "C-simple" or "ref" = the linear model, "MR" = the multi-task network, "B4" = the combined model, "B0-cw" = the rebuilt published recipe.
+
+## Introduction
+- **568 children:** `fe.cohort()` has 598 records in 568 child groups (`docs/decisions.md` D5 and D6).
+- **+0.042 to +0.070:** `results/tables/round4/d58_contrasts.csv`, rows `B4 - ref`, scope `MAIN`, primary to rep4: 0.0421, 0.0554, 0.0481, 0.0546, 0.0703.
+- **+0.063, 95% CI 0.036 to 0.092:** `results/tables/round4/d62_contrast.json`: diff 0.06266, ci95 [0.03590, 0.09243], verdict Confirmed.
+- **AUROC 0.963:** `results/tables/round4/d65_detection.csv`, model B4: the mean of the six partitions is 0.9631.
+
+## Background (published sources; checked in `agents/literature/research_notes/DPH 2027 murmur extended abstract/`)
+- **9.4 per 1,000 births [1]:** pooled 9.410 per 1,000 for 2010–17 (`public_health_framing.md`).
+- **About 261,000 deaths in 2017 [2]:** 261,247 (`public_health_framing.md`).
+- **0.13 vs 8.68 surgeons per million children [3]:** under-15s, low-income vs high-income countries (`public_health_framing.md`).
+- **4.09 to 11.62 per 1,000 live births [4]:** Paraíba, before and after the telemedicine network (`public_health_framing.md`). The abstract says "one north-east Brazilian state" and does not say CirCor came from Paraíba; that is unconfirmed.
+- **Holosystolic, harsh and diastolic murmurs [5]:** Ford et al. referral criteria (`public_health_framing.md`).
+- **The Challenge scored only presence [8]:** `baselines_and_reporting.md` Q1 item 4.
+- **735-patient cohort [9]:** `baselines_and_reporting.md` Q1 item 6. "Larger than the public release": the public release has 598 four-site records (`docs/decisions.md` D5), and the companion preprint arXiv:2608.21499 says the 735 came from all 1,568 patients.
+
+## Methods and datasets
+- **942 public records:** `docs/decisions.md` D5.
+- **598 records, 568 children:** `docs/decisions.md` D5 and D6.
+- **120 with a murmur, 465 without, 13 unknown:** `data/processed/patients.csv`, column `Murmur`, restricted to the 598 cohort records (Present 120, Absent 465, Unknown 13). Detection uses the 118 records with a labelled systolic murmur against the 465 without (`d65_detection.csv` columns n_murmur and n_none).
+- **344 records with fewer sites:** `docs/decisions.md` D54.
+- **One annotator:** `docs/data_card.md` line 82.
+- **835 features per site, 17 linear setups:** `docs/decisions.md` D29/line 309 (835) and `docs/project_summary.md` section 2 (17 setups from 4 linear families).
+- **942 records for the network, six task heads, one 64-unit layer, frozen class-weighted logistic regression, missing label adds no loss:** `docs/decisions.md` D58 (MR arm).
+- **Nested 5×4 cross-validation grouped by child; five partitions:** `docs/decisions.md` D6, D51, D58.
+- **Chance 0.271:** `REPORT.md` line 296; it is the mean of 1/k over the four tasks (0.25, 0.25, 0.25, 0.333).
+- **2,000 resamples:** `docs/decisions.md` D58 and D62 decision rules.
+- **Rebuilt recipe (S1-aligned segment, MFCC, tree classifier per site, class weighting):** `REPORT.md` lines 60 and 61 (B0 and B0-cw).
+
+## Results
+- **0.637 to 0.692:** `docs/dph2027/table1.csv`, the mean of the six partitions: C-simple 0.63651, B4 0.69204.
+- **Only one of 12 changes:** `docs/decisions.md`, "D53 to D58 — results" table, 12 arms, only B4 Better.
+- **Shape +0.102, 95% CI 0.035 to 0.176:** `d62_contrast.json`, per_task.shape: diff 0.10157, ci95 [0.03484, 0.17575].
+- **+0.213 to +0.230:** `results/tables/round4/d65_baseline.csv`, `B4 - B0-cw`: primary 0.2304 [0.1938, 0.2651], rep1 0.2251 [0.1891, 0.2630], rep2 0.2125 [0.1744, 0.2538].
+- **Recipe almost never predicted mid-systolic timing and low pitch:** `results/tables/round4/d65_per_class.csv`, B0-cw recall Mid 0.03 (n = 12), Low 0.06 (n = 55).
+- **AUROC mean 0.963, range 0.957 to 0.967:** `d65_detection.csv`, B4: 0.9654, 0.9645, 0.9579, 0.9672, 0.9566, 0.9672.
+- **Sensitivity 0.92, specificity 0.88:** `d65_detection.csv`, B4 means 0.9181 and 0.8846 at P(murmur) ≥ 0.5.
+- **About 15% of murmur records labelled Normal (linear 17%):** `results/tables/round4/d65_missed.csv`, column `mean` (share of murmur records each task head calls Normal, averaged over the four tasks), mean of six partitions: B4 0.150, C-simple 0.171.
+- **Blowing recall 0.40:** `d65_per_class.csv`, B4, quality, Blowing: 0.40 (mean of six partitions).
+
+## Table 1
+- Every cell: `docs/dph2027/table1.csv` (full precision; rounded to 3 decimals only in the abstract) (built by `code/analysis/round4/dph_table.py` from `d58_contrasts.csv`, `d62_contrast.json` and `d65_detection.csv`). Partitions 1 to 5 are the files' primary and rep1 to rep4; 6 is rep6.
+
+## Figure 1
+- `results/figures/dph2027/fig1_per_class_recall.png` and `.pdf`, drawn by `code/analysis/round4/dph_figure.py` from `d65_per_class.csv`. Class sizes (n) are the cohort counts in that file.
+
+## Conclusion
+- **Same 568 children:** as above.
+- **About six points lost on the hidden test [11]:** Elola et al., UMS 86.3% in CV vs 80.4% on the hidden test (`baselines_and_reporting.md`).
+- **100 adults in Jordan, AUROC 0.405:** `results/tables/round4/jordan_transfer.csv`, row MR+TR+AR: 0.405 [0.343, 0.467]; `docs/decisions.md` D59. These were CirCor-trained recording-level models from this project (D45), not B4.
+- **120 records with a murmur:** as in Methods.
+
+## Changes from earlier drafts
+- The CinC drafts say "about 16% of murmurs were still called normal" and "blowing 0.39" (five-partition means from an unsaved script). The saved D65 values are 15% and 0.40 over six partitions. Update `docs/cinc2027/` to the saved numbers before that submission.
+- The CinC abstract says "the only one of 14 changes tested in that round"; the D53 to D58 results table has 12 arms.
