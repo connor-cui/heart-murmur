@@ -1,10 +1,54 @@
 # Heart murmur
 
-A model that listens to a child's heart at the four standard chest spots (aortic, pulmonary, tricuspid, mitral) and writes a cardiologist-style murmur report. The report says whether a murmur is present and, for systolic murmurs, gives the spot where it is loudest, its grade, timing, shape, pitch and quality.
+A research model that listens to a child's heart at the four standard chest spots (aortic, pulmonary, tricuspid,
+mitral) and writes a cardiologist-style murmur report. By Connor Cui.
 
 > Research prototype only. This is not a medical device and makes no diagnostic claims.
 
-**Status (2026-11-18): real-data results exist.** Every declared experiment arm has been run on the public CirCor data (class project, authorised by the user; see `docs/compliance_review.md`). A repeated-partition robustness check is in progress. Start with `REPORT.md` (every number traced to a saved file), then `docs/gaps_and_next_steps.md`.
+Doctors usually catch murmurs with a stethoscope, and describing them well takes years of training. A tool like this
+could one day help decide which children should see a specialist, especially where specialists are hard to reach.
+
+## Highlights
+
+- **Beats the published baseline by a wide margin.** The first main model scored 0.590 against the reimplemented
+  baseline's 0.456, a gain of +0.134 [+0.092, +0.180].
+- **The best model, B4, scores 0.697,** and its lead was confirmed on a fresh data partition held back for that purpose.
+- **Fully automatic.** A heartbeat finder trained on expert marks lets C-simple run without expert annotation, at the
+  same accuracy.
+- **Finds where the murmur is loudest** 59% of the time, against 32% for the most common answer.
+- **Built for scrutiny.** Every comparison is declared before its result is seen, and intervals are computed over
+  children so one child's recordings never count twice.
+- **Aimed at Computing in Cardiology (CinC) 2027.**
+
+## What the report says
+
+Whether a murmur is present and, for systolic murmurs, the spot where it is loudest, its grade, timing, shape, pitch
+and quality. The data is CirCor DigiScope, a public set of heart recordings from 942 children.
+
+## How it is tested
+
+- A published baseline (MFCC audio features with random forest or XGBoost, one model per chest spot) is reimplemented
+  and compared on exactly the same children and folds.
+- Every comparison and its decision rule is written in `docs/decisions.md` before the result is looked at.
+- Intervals come from a paired bootstrap over children, so several recordings from one child never count as separate
+  evidence. Folds are grouped by child, and every model choice is made inside the training folds.
+- Each result is repeated on several fold partitions, and the main ones are confirmed on a fresh partition.
+
+## Results so far
+
+The main score is the macro unweighted mean recall over timing, shape, pitch and quality (higher is better).
+
+| Model | What it is | Result |
+|---|---|---|
+| B0 | The published baseline, reimplemented (class-weighted) | 0.456 |
+| M | Frozen AST audio features with an attention model over all four spots | 0.590; M minus B0 = +0.134 [+0.092, +0.180] |
+| C-simple | The project's own heartbeat-cycle features with four scikit-learn method families | 0.633 to 0.644 across three partitions |
+| **B4** | The average of C-simple and a multi-task network | Better than C-simple on all five partitions (+0.042 to +0.070); confirmed on a fresh partition: 0.697 vs 0.634, +0.063 [+0.036, +0.092] |
+
+The final primary endpoint still needs Connor's sign-off. Every number traces to a saved file: start with `REPORT.md`,
+then `docs/decisions.md` for the latest rounds. The target venue is Computing in Cardiology (CinC) 2027.
+
+## Model history
 
 **Main model (since 2026-11-23, D34):** course-methods model C. It uses the project's own heartbeat-cycle features and scikit-learn pipelines (logistic regression, LDA, PCA/PLS, SVM, trees, MLP and others), chosen per attribute by nested cross-validation, with no pretrained network. On all three fold partitions it is non-inferior to the earlier AST-attention model M (+0.040 to +0.045 on the primary endpoint), but not shown to be better. Which course topics are used where, and how validation and overfitting are handled: `docs/course_methods.md`. C's gain over M comes from the cycle features, which need expert S1/S2 segmentation: with automatic segmentation C falls below M (D36). A heartbeat finder trained on the experts' marks (D42, `code/analysis/trained_heartbeat_finder.py`) removes that limitation: the fully automatic C-simple scores the same as with expert marks on all three partitions. To reproduce it, run `bash code/scripts/reproduce_model_c.sh` (about 50 min per partition on a 6-core laptop CPU with 3 workers).
 
