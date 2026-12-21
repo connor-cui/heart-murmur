@@ -235,3 +235,9 @@ All times are local system time (EST) from `date`.
 - Declared before any result, with a fresh fold split (rep4) made afterwards. Steps: A (decision step on C-simple's probabilities), B (adds D50's physics descriptors), C (TabICL timing head).
 - All three contrasts Inconclusive. A − C-simple was above 0 on 4 of 5 partitions (rep3 missed: +0.019 [−0.004, +0.042]); on rep4 alone +0.039 [+0.011, +0.068]. B − A was about 0 everywhere. C − B gained timing on every partition (+0.053 to +0.097) but no interval cleared 0.
 - Named model: C-simple, unchanged. Outputs in `results/tables/overnight/round3/`, logs in `results/run_logs/round3/`.
+
+## 2026-12-21 — DPH 2027 extended abstract, D63 and D65
+- Deep research on DPH 2027 (rules, framing, baselines, reporting): report `agents/literature/reports/DPH 2027 murmur extended abstract.md`, notes in `agents/literature/research_notes/DPH 2027 murmur extended abstract/`.
+- D65 (descriptive, no refit): B4 murmur-detection AUROC 0.963 (0.957 to 0.967); B4 − rebuilt recipe +0.213 to +0.230; share of murmur records called Normal: B4 15%, C-simple 17%.
+- D63 finished: Inconclusive. B4 on trained-finder marks gained +0.026 to +0.051, and rep5's lower bound was −0.0005.
+- Drafted `docs/dph2027/`: abstract (980 words with title), Table 1, Figure 1, formatted PDF and DOCX, EasyChair fields, number-to-file notes. Two independent audits: every project number recomputed and matched; cited facts checked at the source, with two errors fixed (Challenge scoring, preprint cohort) plus five wording fixes. Committed locally, not pushed.

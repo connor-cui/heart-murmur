@@ -3,6 +3,14 @@
 Goal (student request, 2026-12-10): full evaluation metrics, analysis of what goes wrong, deep research, then refine the model,
 committing often.
 
+## Latest (2026-12-21) - read this first
+- **DPH 2027 abstract drafted, audited and committed locally; NOT pushed.** The student said "do not push without asking me", and the repo is public, so pushing `docs/dph2027/` before review could reveal the author. Everything is in `docs/dph2027/` (start with its `README.md`). Deadline: treat it as 22 December, 11:59 PM ET. The student submits through EasyChair; no account was made and nothing was submitted.
+- D63 finished: **Inconclusive** (B4f − C-simple above 0 on 5 of 6 partitions; rep5 lower bound −0.0005). Step A stays the named model on finder marks, and B4 is reported as needing expert marks. B4f − A is level (−0.002).
+- D65 (descriptive): B4 detection AUROC 0.963, B4 − rebuilt recipe +0.213 to +0.230, murmur records called Normal 15% (`d65_missed.csv`). All D65 tables are saved at full precision.
+- Two independent audits of the abstract are in `docs/dph2027/audit/`: numbers all match; source errors fixed.
+- Still to fix in `docs/cinc2027/`: "about 16%" becomes 15% (`d65_missed.csv`), blowing 0.39 becomes 0.40 (six partitions), "14 changes" becomes the 12-arm D53 to D58 table, and add the D63 result.
+- Student is working on sections 1 to 4 of `docs/project_summary.md` only; leave 5 to 7 as they are.
+
 ## Latest (2026-12-15 05:00) - read this first
 - **D61 confirmed (Better): +0.033 [+0.014, +0.055] on rep5.** Named model = C-simple + Step A. Recorded in `docs/decisions.md`.
 - **D53 to D58 recorded in `docs/decisions.md` (2026-12-15). Only D58 B4 (C-simple + MR average) is Better: +0.042 to +0.070, 5 of 5.** Next: confirm B4 on a fresh partition, and test B4 with Step A.

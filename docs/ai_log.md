@@ -80,3 +80,13 @@ For the CS4320 final project, AI is meant as a coding tool; the student is expec
 
 ## Prompt log
 The full session prompt is in the chat transcript and in `docs/run_prompt.md`. Subagent briefs are summarised in `docs/progress_log.md`. If ISEF needs the full prompt log, export this Claude Code session's transcript.
+
+- *(2026-12-21, DPH 2027 extended abstract)* Claude Code (Claude Opus 5.5), at the student's request:
+  - ran three research subagents and a report writer on the DPH 2027 workshop, its public-health framing and its reporting standards;
+  - declared and ran D65, a descriptive analysis on saved predictions;
+  - recorded the D63 result;
+  - wrote `code/analysis/round4/dph_table.py`, `dph_figure.py`, `dph_wordcount.py` and `dph_build.py`;
+  - drafted every file in `docs/dph2027/`, including the abstract text and the GenAI disclosure;
+  - had two independent subagents audit the numbers and the sources, and applied their fixes.
+
+  The student must rewrite the abstract in their own words and edit the disclosure so it is accurate before submitting. DPH allows GenAI with disclosure but may exclude work "generated solely by AI tools". Nothing was submitted, and no account was created.
